@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:onboarding/shared/observer/bloc_observer.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
-import 'Onboard/View/Onboard.dart';
+import 'onboard/View/onboard.dart';
 
 void main() async {
   await Hive.initFlutter();

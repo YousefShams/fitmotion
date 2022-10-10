@@ -1,7 +1,7 @@
 // ignore_for_file: file_names
 
 import 'package:flutter/material.dart';
-import 'package:onboarding/Onboard/View/Components/onboard_components.dart';
+import 'package:onboarding/onboard/View/Components/onboard_components.dart';
 import 'dart:core';
 
 class OnboardItem extends StatelessWidget {

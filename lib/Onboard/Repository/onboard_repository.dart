@@ -1,6 +1,6 @@
 import 'package:hive/hive.dart';
 import '../Controller/onboard_states.dart';
-import '../Model/current_page.dart';
+import '../model/current_page.dart';
 
 class OnboardRepository {
   

@@ -2,11 +2,11 @@
 
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import 'package:onboarding/Onboard/Controller/cubit.dart';
-import 'package:onboarding/shared/constants/AppConsts.dart';
+import 'package:onboarding/onboard/Controller/cubit.dart';
+import 'package:onboarding/shared/constants/app_consts.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-import '../OnboardItem.dart';
+import '../onboard_item.dart';
 
 
 Widget PagesContainer(controller, length) => Expanded(

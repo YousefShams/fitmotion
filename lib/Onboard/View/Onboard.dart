@@ -2,8 +2,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/Onboard/View/Components/onboard_components.dart';
-import 'package:onboarding/shared/constants/AppConsts.dart';
+import 'package:lottie/lottie.dart';
+import 'package:onboarding/onboard/View/Components/onboard_components.dart';
+import 'package:onboarding/shared/constants/app_consts.dart';
 import '../Controller/cubit.dart';
 import '../Controller/onboard_states.dart';
 
@@ -18,7 +19,6 @@ class Onboard extends StatelessWidget {
             listener: (context, state) {},
             builder: (context, state) {
               var cubit = OnboardCubit.get(context);
-
               var pageController = PageController(initialPage: cubit.counter - 1);
 
               if (state is! DatabaseLoadingState) {
@@ -37,12 +37,7 @@ class Onboard extends StatelessWidget {
               } 
               
               else {
-                return Container(
-                  color: Colors.white,
-                  child: const Center(
-                    child: CircularProgressIndicator(color: Colors.green),
-                  ),
-                );
+                return AppConsts.LoadingScreen();
               }
             }));
   }

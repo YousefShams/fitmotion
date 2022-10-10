@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:onboarding/Onboard/Controller/onboard_states.dart';
+import 'package:onboarding/onboard/Controller/onboard_states.dart';
 //import 'package:onboarding/Onboard/Repository/onboard_repository.dart';
 
 import '../Model/current_page.dart';

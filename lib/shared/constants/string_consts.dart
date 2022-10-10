@@ -1,5 +1,6 @@
 // ignore_for_file: file_names
 
+const imagesPath = "assets/images/";
 
 //Onboard
 const images = ["onboard6.json", "onboard5.json","onboard4.json"];
