@@ -1,7 +1,8 @@
-//Onboard
 // ignore_for_file: file_names
 
-const images = ["onboard1.jpg", "onboard2.png", "onboard3.png"];
+
+//Onboard
+const images = ["onboard6.json", "onboard5.json","onboard4.json"];
 
 const titles = [
   "Lorem Ipsum is simply dummy text",
@@ -14,3 +15,4 @@ const captions = [
   "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.",
   "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."
 ];
+

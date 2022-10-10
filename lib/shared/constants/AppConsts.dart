@@ -8,10 +8,11 @@ import 'StringConsts.dart';
 class AppConsts {
   //Onboard
   static const imagesPath = "assets/images";
-  static final onBoard = List.generate(
-      3,
-      (i) => OnboardModel(
-          image: File(absolute(imagesPath, images[i])),
-          title: titles[i],
-          caption: captions[i]));
+  static final onBoard = List.generate( 
+    3, (i) => OnboardModel(
+    image: File(absolute(imagesPath, images[i])),
+    title: titles[i],
+    caption: captions[i])
+  );
+
 }

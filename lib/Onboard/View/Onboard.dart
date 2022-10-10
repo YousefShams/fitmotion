@@ -19,30 +19,29 @@ class Onboard extends StatelessWidget {
             builder: (context, state) {
               var cubit = OnboardCubit.get(context);
 
-              var pageController =
-                  PageController(initialPage: cubit.counter - 1);
+              var pageController = PageController(initialPage: cubit.counter - 1);
+
               if (state is! DatabaseLoadingState) {
                 return Scaffold(
-                    body: Padding(
-                  padding: const EdgeInsets.all(20.0),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      PagesContainer(pageController, AppConsts.onBoard.length),
-                      Row(
-                        children: [
-                          PageIndicator(
-                              pageController, AppConsts.onBoard.length),
-                          const Spacer(),
-                          NextPageButton(pageController, cubit)
-                        ],
-                      )
-                    ],
-                  ),
-                ));
-              } else {
+                  body: Padding(
+                    padding: const EdgeInsets.all(20.0),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        PagesContainer(pageController, AppConsts.onBoard.length),
+                        OnboardBottom(cubit: cubit, pageslength: 3, pageController: pageController),
+                      ],
+                    ),
+                  )
+                );
+              } 
+              
+              else {
                 return Container(
                   color: Colors.white,
+                  child: const Center(
+                    child: CircularProgressIndicator(color: Colors.green),
+                  ),
                 );
               }
             }));

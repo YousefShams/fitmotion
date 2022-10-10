@@ -6,11 +6,11 @@ class CurrentPage extends HiveObject {
   @HiveField(0)
   int page = 1;
 
-  static Map inHive({required int page}) {
+  static Map inDB ({required int page}) {
     return {"page": page};
   }
 
-  CurrentPage.fromHive(map) {
+  CurrentPage.fromDB (map) {
     page = map["page"];
   }
 }
