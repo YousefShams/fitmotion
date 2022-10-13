@@ -5,6 +5,5 @@ class OnboardModel {
   final title;
   final caption;
 
-  OnboardModel(
-      {required this.image, required this.title, required this.caption});
+  OnboardModel({required this.image, required this.title, required this.caption});
 }
