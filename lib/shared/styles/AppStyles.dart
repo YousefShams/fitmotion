@@ -10,8 +10,8 @@ class AppStyles {
 
   //App Light and Dark Modes
   static lightTheme(context) => ThemeData(
-      primarySwatch: AppStyles.primaryColor,
-      primaryColor: AppStyles.primaryColor,
+      primarySwatch: primaryColor,
+      primaryColor: primaryColor,
       backgroundColor: Colors.white,
       scaffoldBackgroundColor: Colors.white,
       fontFamily: "Poppins"
@@ -41,12 +41,9 @@ class AppStyles {
         ?.copyWith(fontWeight: FontWeight.w300, fontSize: 17);
   }
 
-  static onboardButton() {
-    return const TextStyle(fontSize: 25, fontWeight: FontWeight.w700);
-  }
 
-  static onboardSkipButton() {
-    return const TextStyle(fontSize: 15, fontWeight: FontWeight.w700);
+  static textButton() {
+    return const TextStyle(fontSize: 13, fontWeight: FontWeight.w500);
   }
 
 }

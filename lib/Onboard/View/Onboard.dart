@@ -1,21 +1,24 @@
 // ignore_for_file: file_names
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/onboard/View/Components/onboard_components.dart';
+import 'package:onboarding/onboard/controller/cubit.dart';
+import 'package:onboarding/onboard/controller/onboard_states.dart';
+import 'package:onboarding/onboard/view/components/onboard_components.dart';
+import 'package:onboarding/shared/components/app_components.dart';
 import 'package:onboarding/shared/constants/app_consts.dart';
-import '../Controller/cubit.dart';
-import '../Controller/onboard_states.dart';
 
-class Onboard extends StatelessWidget {
+
+class OnboardScreen extends StatelessWidget {
   
-  const Onboard({Key? key}) : super(key: key);
+  const OnboardScreen({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-        create: (context) => OnboardCubit()..initDatabase(),
+        create: (context) => OnboardCubit(),
         child: BlocConsumer<OnboardCubit, OnboardStates>(
             listener: (context, state) {},
             builder: (context, state) {
+
               var cubit = OnboardCubit.get(context);
               var pageController = PageController(initialPage: cubit.counter - 1);
               
@@ -27,7 +30,7 @@ class Onboard extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         PagesContainer(pageController, AppConsts.onBoard.length),
-                        OnboardBottom(cubit: cubit, pageslength: 3, pageController: pageController),
+                        OnboardBottom(cubit: cubit, pageslength: 3, pageController: pageController, context : context),
                       ],
                     ),
                   )
@@ -35,7 +38,7 @@ class Onboard extends StatelessWidget {
               } 
               
               else {
-                return AppConsts.LoadingScreen();
+                return AppComponents.LoadingScreen();
               }
             }));
   }

@@ -1,9 +1,8 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:onboarding/onboard/Controller/onboard_states.dart';
+import 'package:onboarding/onboard/controller/onboard_states.dart';
 //import 'package:onboarding/Onboard/Repository/onboard_repository.dart';
-
-import '../Model/current_page.dart';
 
 class OnboardCubit extends Cubit<OnboardStates> {
 
@@ -13,8 +12,10 @@ class OnboardCubit extends Cubit<OnboardStates> {
 
 
   //State Variables
-  int counter = 1;
   Box? box;
+  int counter = 1;
+  String rightButtonText= "Next";
+  String leftButtonText= "Skip";
 
 
   //Events
@@ -23,8 +24,8 @@ class OnboardCubit extends Cubit<OnboardStates> {
     emit(DatabaseLoadingState());
     box = await Hive.openBox("onboard");
     await box!.put(0, {"page": 1});
-    var dbCounter = CurrentPage.fromDB(box!.get(0));
-    counter = dbCounter.page;
+    //var dbCounter = CurrentPage.fromDB(box!.get(0));
+    counter = box?.get(0).page;
     emit(DatabaseSuccessState());
     
     /* Map states = await OnboardRepository.initDatabase(counter: counter, box: box, emit: emit);
@@ -34,19 +35,48 @@ class OnboardCubit extends Cubit<OnboardStates> {
   }
 
 
-  void increment() async {
+  void rightButtonEvent(PageController controller, BuildContext context) {
 
-    if (counter < 3) {
+    if (counter == 1) {
       counter++;
-      await box!.put(0, CurrentPage.inDB(page: counter));
+      controller.nextPage(duration: const Duration(seconds: 1), curve: Curves.easeInOut);
       emit(OnboardCounterIncrementState());
     }
+
+    else if (counter == 2) {
+      controller.nextPage(duration: const Duration(seconds: 1), curve: Curves.easeInOut);
+      counter=3;
+      rightButtonText= "Login";
+      leftButtonText = "Signup";
+      emit(OnboardCounterIncrementState());
+    }
+
+    else if (counter ==3) {
+        //Navigate to Login Page
+        Navigator.pushReplacementNamed(context, "/login");
+    }
+
+
+
    //counter = await OnboardRepository.increment(counter: counter, box: box, emit: emit);
   }
 
-  void onBoardSkip() {
-    counter = 3;
-    emit(OnboardSkipState());
+
+  void leftButtonEvent(PageController controller, BuildContext context) {
+    
+    if( counter != 3 ) {
+      controller.jumpToPage(2);
+      counter = 3;
+      rightButtonText= "Login";
+      leftButtonText = "Signup";
+      emit(OnboardSkipState());
+    }
+
+    else if ( counter == 3 ) {
+      //Navigate to Signup Page
+      Navigator.pushReplacementNamed(context, "/signup");
+    }
+
   }
 
 }

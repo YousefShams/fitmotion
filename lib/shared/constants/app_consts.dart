@@ -1,9 +1,10 @@
 // ignore_for_file: file_names, depend_on_referenced_packages, non_constant_identifier_names
 
 import 'dart:io';
-import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
+import 'package:onboarding/Onboard/View/Onboard.dart';
+import 'package:onboarding/login/view/login.dart';
 import 'package:onboarding/onboard/model/onboard_model.dart';
+import '../../signup/view/components/signup.dart';
 import 'string_consts.dart';
 
 class AppConsts {
@@ -16,14 +17,9 @@ class AppConsts {
     caption: captions[i])
   );
   
-  
-  static Widget LoadingScreen() {
-    return Container(
-      color: Colors.white,
-      child: Center(
-        child: Lottie.file(File("${imagesPath}loading.json")),
-      ),
-    );
-  }
-
+  static dynamic routes(context) => {
+        "/onboard" : (context) => const OnboardScreen(),
+        "/login" : (context) =>  const LoginScreen(),
+        "/signup" : (context) =>  const SignupScreen(),
+    };
 }

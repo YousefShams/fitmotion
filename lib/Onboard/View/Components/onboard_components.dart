@@ -2,10 +2,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import 'package:onboarding/onboard/Controller/cubit.dart';
 import 'package:onboarding/shared/constants/app_consts.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+import 'package:onboarding/onboard/controller/cubit.dart';
 import '../onboard_item.dart';
 
 
@@ -33,40 +33,36 @@ Widget onBoardTitle(context, index) => Text(
     style: AppStyles.onboardTitle(context)
   );
 
-Widget NextButton(controller, OnboardCubit cubit) {
-
-  String text = (cubit.counter == 3) ? "Done" :  cubit.counter.toString();
+Widget RightButton(PageController controller, OnboardCubit cubit, context) {
 
   return FloatingActionButton(
+    splashColor: Colors.cyan,
+    heroTag: "right",
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(15))),
     onPressed: () {
-      if(cubit.counter< AppConsts.onBoard.length) {
-        controller.nextPage(duration: const Duration(seconds: 1), curve: Curves.easeInOut);
-        cubit.increment();
-      }
-      else {
-        //Navigate to home
-      }
+        cubit.rightButtonEvent(controller, context);
     },
 
     child: Text(
-      text,
-      style: (cubit.counter == 3)? AppStyles.onboardSkipButton() :AppStyles.onboardButton(),
+      cubit.rightButtonText,
+      style: AppStyles.textButton(),
     ) 
   );
 
 }
 
-Widget SkipButton(PageController controller, OnboardCubit cubit) => FloatingActionButton(
-        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(15))),
+Widget LeftButton(PageController controller, OnboardCubit cubit, context) => FloatingActionButton(
+    splashColor: Colors.cyan,
+    heroTag: "left",
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(15))),
         onPressed: () {
-          controller.jumpToPage(AppConsts.onBoard.length - 1);
-          cubit.onBoardSkip();
+          cubit.leftButtonEvent(controller, context);
         },
-        child: Text(
-          "Skip",
-          style: AppStyles.onboardSkipButton(),
-        ) //Icon(Icons.arrow_forward_ios_rounded),
+
+    child: Text(
+      cubit.leftButtonText,
+      style: AppStyles.textButton(),
+    ) //,
     );
 
 Widget PageIndicator(controller, length) => SmoothPageIndicator(
@@ -74,13 +70,14 @@ Widget PageIndicator(controller, length) => SmoothPageIndicator(
     controller: controller, count: length,
   );
 
-Widget OnboardBottom({pageController, pageslength, cubit}) {
+Widget OnboardBottom({pageController, pageslength, cubit, context}) {
   return Row(
+    mainAxisSize: MainAxisSize.max,
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     children: [
-      SkipButton(pageController, cubit),
+      LeftButton(pageController, cubit, context),
       PageIndicator(pageController, pageslength),
-      NextButton(pageController, cubit)
+      RightButton(pageController, cubit, context)
     ],
   );
 }
