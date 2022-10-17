@@ -14,7 +14,7 @@ class OnboardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-        create: (context) => OnboardCubit(),
+        create: (context) => OnboardCubit()..initDatabase(),
         child: BlocConsumer<OnboardCubit, OnboardStates>(
             listener: (context, state) {},
             builder: (context, state) {

@@ -23,15 +23,8 @@ class OnboardCubit extends Cubit<OnboardStates> {
 
     emit(DatabaseLoadingState());
     box = await Hive.openBox("onboard");
-    await box!.put(0, {"page": 1});
-    //var dbCounter = CurrentPage.fromDB(box!.get(0));
-    counter = box?.get(0).page;
     emit(DatabaseSuccessState());
-    
-    /* Map states = await OnboardRepository.initDatabase(counter: counter, box: box, emit: emit);
-    counter = states["counter"];
-    box = states["box"];
-    */
+
   }
 
 
@@ -54,6 +47,7 @@ class OnboardCubit extends Cubit<OnboardStates> {
     else if (counter ==3) {
         //Navigate to Login Page
         Navigator.pushReplacementNamed(context, "/login");
+        box?.put("isOnBoard", false);
     }
 
 
@@ -74,6 +68,7 @@ class OnboardCubit extends Cubit<OnboardStates> {
 
     else if ( counter == 3 ) {
       //Navigate to Signup Page
+      box?.put("isOnBoard", false);
       Navigator.pushReplacementNamed(context, "/signup");
     }
 

@@ -22,4 +22,6 @@ class AppConsts {
         "/login" : (context) =>  const LoginScreen(),
         "/signup" : (context) =>  const SignupScreen(),
     };
+
+  static String initialRoute(bool? isOnBoard) => (isOnBoard==null) ? "/onboard" : "/login";
 }

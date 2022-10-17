@@ -10,13 +10,15 @@ import 'package:onboarding/shared/styles/AppStyles.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
+  Box database = await Hive.openBox("onboard");
+  bool? isOnBoard = database?.get('isOnBoard');
+  print("isOnboard: " + isOnBoard.toString());
   Bloc.observer = MyBlocObserver();
-  bool isOnBoard = true;
   runApp(MyApp(isOnBoard : isOnBoard));
 }
 
 class MyApp extends StatelessWidget {
-  late bool isOnBoard;
+  bool? isOnBoard;
   MyApp({required this.isOnBoard,Key? key}) : super(key: key);
 
   @override
@@ -26,7 +28,7 @@ class MyApp extends StatelessWidget {
       theme: AppStyles.lightTheme(context),
       darkTheme: AppStyles.darkTheme(context),
       themeMode: ThemeMode.light,
-      initialRoute: isOnBoard ? "/onboard" : "/login" ,
+      initialRoute: AppConsts.initialRoute(isOnBoard) ,
       routes: AppConsts.routes(context),
       home: const OnboardScreen(),
     );
