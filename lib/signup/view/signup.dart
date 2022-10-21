@@ -18,35 +18,38 @@ class SignupScreen extends StatelessWidget {
         builder: (context, state) {
           var cubit = SignupCubit.get(context);
           return Scaffold(
-              body: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      const SizedBox(height: 30),
-                      SignupLogo(screenSize),
-                      SignupTitle(),
-                      Form(
-                          child: Column(
-                            children: [
-                              SignupTextField("full name"),
-                              SignupTextField("email"),
-                              SignupTextField("password"),
-                              SignupTextField("phone"),
-                              SignupTextField("city"),
-                              SignupGenderRadio(cubit.gender, cubit.genderToggleEvent),
-                              SignupTypeRadio(cubit.type, cubit.typeToggleEvent),
-                              SignupAgeSlider(cubit.age, cubit.ageChangeEvent),
-                              SignupWeightSlider(cubit.weight, cubit.weightChangeEvent),
-                              SignupUploadImageButton(),
-                              const SizedBox(height: 35),
-                              SignupButton(),
-                              const SizedBox(height: 20),
-                            ],
-                          )
-                      ),
-                    ],
+              body: SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        const SizedBox(height: 30),
+                        SignupLogo(screenSize),
+                        SignupTitle(),
+                        Form(
+                            key: cubit.formKey,
+                            child: Column(
+                              children: [
+                                SignupTextField("full name", cubit.nameController),
+                                SignupTextField("email", cubit.emailController),
+                                SignupTextField("password", cubit.passwordController),
+                                SignupTextField("phone", cubit.phoneController),
+                                SignupTextField("city", cubit.cityController),
+                                SignupGenderRadio(cubit.gender, cubit.genderToggleEvent),
+                                SignupTypeRadio(cubit.type, cubit.typeToggleEvent),
+                                SignupAgeSlider(cubit.age, cubit.ageChangeEvent),
+                                SignupWeightSlider(cubit.weight, cubit.weightChangeEvent),
+                                SignupUploadImageButton(),
+                                const SizedBox(height: 35),
+                                SignupButton(cubit.submitFormEvent),
+                                const SizedBox(height: 20),
+                              ],
+                            )
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               )

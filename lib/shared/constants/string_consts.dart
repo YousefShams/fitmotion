@@ -3,7 +3,7 @@
 const imagesPath = "assets/images/";
 
 //Onboard
-const images = ["onboard6.json", "onboard5.json","onboard4.json"];
+const images = ["onboard1.json", "onboard5.json","onboard4.json"];
 
 const titles = [
   "Lorem Ipsum is simply dummy text",

@@ -31,17 +31,11 @@ class OnboardCubit extends Cubit<OnboardStates> {
   void rightButtonEvent(PageController controller, BuildContext context) {
 
     if (counter == 1) {
-      counter++;
       controller.nextPage(duration: const Duration(seconds: 1), curve: Curves.easeInOut);
-      emit(OnboardCounterIncrementState());
     }
 
     else if (counter == 2) {
       controller.nextPage(duration: const Duration(seconds: 1), curve: Curves.easeInOut);
-      counter=3;
-      rightButtonText= "Login";
-      leftButtonText = "Signup";
-      emit(OnboardCounterIncrementState());
     }
 
     else if (counter ==3) {
@@ -60,10 +54,6 @@ class OnboardCubit extends Cubit<OnboardStates> {
     
     if( counter != 3 ) {
       controller.jumpToPage(2);
-      counter = 3;
-      rightButtonText= "Login";
-      leftButtonText = "Signup";
-      emit(OnboardSkipState());
     }
 
     else if ( counter == 3 ) {
@@ -72,6 +62,22 @@ class OnboardCubit extends Cubit<OnboardStates> {
       Navigator.pushReplacementNamed(context, "/signup");
     }
 
+  }
+
+  void pageChangeEvent( newCounter ) {
+    counter = newCounter+1;
+    print(counter);
+
+    if(counter != 3) {
+      rightButtonText= "Next";
+      leftButtonText = "Skip";
+    }
+
+    else {
+      rightButtonText= "Login";
+      leftButtonText = "Signup";
+    }
+    emit(OnboardChangeState());
   }
 
 }

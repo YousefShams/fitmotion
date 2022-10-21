@@ -11,11 +11,14 @@ import 'package:onboarding/onboard/controller/cubit.dart';
 import '../onboard_item.dart';
 
 
-Widget PagesContainer(controller, length) => Expanded(
+Widget PagesContainer(controller, length, OnboardCubit cubit) => Expanded(
       child: PageView.builder(
         itemBuilder: (context, index) => OnboardItem(index: index),
         itemCount: length,
         controller: controller,
+        onPageChanged: (i){
+          cubit.pageChangeEvent(i);
+        },
       ),
     );
 

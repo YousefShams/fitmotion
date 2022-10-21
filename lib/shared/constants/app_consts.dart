@@ -31,7 +31,14 @@ class AppConsts {
 
   static const signupImage = "${imagesPath}signup.png";
 
-  static DefaultTextField ({ required keyboardType , required placeholder, required icon}) {
+  static DefaultTextField ({
+    required keyboardType,
+    required placeholder,
+    required icon,
+    required controller,
+    obscure = false,
+  })
+  {
     return Padding(
       padding: const EdgeInsets.fromLTRB(0,0,0,25),
       child: Container(
@@ -48,6 +55,7 @@ class AppConsts {
         ),
         child: TextFormField(
           keyboardType: keyboardType ?? TextInputType.text,
+          obscureText: obscure,
           decoration: InputDecoration(
             hintText: placeholder,
             labelStyle: TextStyle(
@@ -64,11 +72,11 @@ class AppConsts {
               fontSize: 13
           ),
           validator: (text) {
-            if(text != null) {
+            if(text!.isNotEmpty) {
               return null;
             }
             else {
-              return "Please Enter Your Information Correctly";
+              return "Please Enter $placeholder Correctly";
             }
           },
         ),
@@ -76,9 +84,9 @@ class AppConsts {
     );
   }
 
-  static DefaultButton({required text, double size= 15, double elevation =0}) {
+  static DefaultButton({required text, onPressed,double size= 15, double elevation =0}) {
     return MaterialButton(
-      onPressed: (){},
+      onPressed: onPressed,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(10),
       ),

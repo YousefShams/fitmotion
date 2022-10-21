@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/signup/controller/states.dart';
 
@@ -6,6 +7,17 @@ class SignupCubit extends Cubit<SignupState> {
   SignupCubit() : super(SignupInitialState());
 
   static SignupCubit get(context) => BlocProvider.of(context);
+
+
+
+
+  var formKey = GlobalKey<FormState>();
+
+  var nameController = TextEditingController();
+  var emailController = TextEditingController();
+  var passwordController = TextEditingController();
+  var phoneController = TextEditingController();
+  var cityController = TextEditingController();
 
   String gender = "female";
   String type = "trainee";
@@ -31,6 +43,16 @@ class SignupCubit extends Cubit<SignupState> {
   void weightChangeEvent(value) {
     weight = value;
     emit(WeightChangeState());
+  }
+
+  void submitFormEvent() {
+    if(formKey.currentState!.validate()) {
+      print("validated");
+    }
+
+    else {
+      print("not validated");
+    }
   }
 
 }

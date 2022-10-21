@@ -37,11 +37,12 @@ Widget SignupTitle () {
   );
 }
 
-Widget SignupTextField(String type) {
+Widget SignupTextField(String type, controller) {
 
   TextInputType kt = TextInputType.text;
   String placeholder = "";
   IconData? icon = Icons.person;
+  bool obscure = false;
 
   switch(type.toLowerCase()) {
     case "email": {
@@ -55,6 +56,7 @@ Widget SignupTextField(String type) {
       kt = TextInputType.visiblePassword;
       placeholder = "Password";
       icon = Icons.vpn_key_rounded;
+      obscure = true;
     }
     break;
 
@@ -84,6 +86,8 @@ Widget SignupTextField(String type) {
       keyboardType: kt,
       placeholder: placeholder,
       icon: icon,
+      obscure: obscure,
+      controller: controller
   );
 }
 
@@ -267,6 +271,6 @@ Widget SignupUploadImageButton() {
   );
 }
 
-Widget SignupButton() {
-  return AppConsts.DefaultButton(text: "Signup", size: 23, elevation: 9);
+Widget SignupButton(pressedEvent) {
+  return AppConsts.DefaultButton(text: "Signup", size: 23, elevation: 9, onPressed:pressedEvent );
 }

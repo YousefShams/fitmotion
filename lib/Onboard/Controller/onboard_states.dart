@@ -1,10 +1,10 @@
+import 'package:onboarding/onboard/Controller/onboard_states.dart';
+
 abstract class OnboardStates {}
 
 class OnboardInitialState extends OnboardStates {}
 
-class OnboardCounterIncrementState extends OnboardStates {}
-
-class OnboardSkipState extends OnboardStates {}
+class OnboardChangeState extends OnboardStates {}
 
 class DatabaseLoadingState extends OnboardStates {}
 

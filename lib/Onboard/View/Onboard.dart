@@ -29,7 +29,7 @@ class OnboardScreen extends StatelessWidget {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        PagesContainer(pageController, AppConsts.onBoard.length),
+                        PagesContainer(pageController, AppConsts.onBoard.length, cubit),
                         OnboardBottom(cubit: cubit, pagesLength: 3, pageController: pageController, context : context),
                       ],
                     ),
