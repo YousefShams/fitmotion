@@ -4,15 +4,20 @@ import 'package:flutter/material.dart';
 
 class AppStyles {
 
-  //Colors
-  static var primaryColor = Colors.green;
+  //Primary Color
+  static const primaryColor = Color.fromARGB(255, 22, 233, 143);
+  static const primaryColorDarker = Color.fromARGB(255, 22, 210, 143);
+
+
 
 
   //App Light and Dark Modes
   static lightTheme(context) => ThemeData(
-      primarySwatch: primaryColor,
       primaryColor: primaryColor,
+      errorColor: Colors.red,
+      colorScheme: ThemeData().colorScheme.copyWith(primary: AppStyles.primaryColorDarker),
       backgroundColor: Colors.white,
+      shadowColor: AppStyles.primaryColor,
       scaffoldBackgroundColor: Colors.white,
       fontFamily: "Poppins"
     );
@@ -26,24 +31,45 @@ class AppStyles {
           .apply(displayColor: Colors.white, bodyColor: Colors.white));
 
 
+
   //Onboard
-  static onboardTitle(context) {
-    return Theme.of(context)
-        .textTheme
-        .headline5
-        ?.copyWith(color: Colors.grey[700], fontWeight: FontWeight.w700, fontSize: 30);
+  static onboardTitleStyle(context) {
+    return TextStyle(
+        color: Colors.grey[700],
+        fontWeight: FontWeight.w700,
+        fontSize: 30
+    );
   }
 
-  static onboardCaption(context) {
-    return Theme.of(context)
-        .textTheme
-        .headline6
-        ?.copyWith(fontWeight: FontWeight.w300, fontSize: 17);
+  static onboardCaptionStyle(context) {
+    return const TextStyle(
+        fontWeight: FontWeight.w300,
+        fontSize: 15
+    );
   }
 
 
-  static textButton() {
+  static textButtonStyle() {
     return const TextStyle(fontSize: 13, fontWeight: FontWeight.w500);
+  }
+
+
+
+  //Signup
+  static const signupCircleColor = Color.fromARGB(255, 22, 255, 143);
+
+  static signupTitleStyle() {
+    return const TextStyle(
+      fontSize: 42,
+      fontWeight: FontWeight.w700,
+      shadows: [
+        Shadow(
+        color: AppStyles.primaryColor,
+        offset: Offset(2, 2),
+        blurRadius: 0
+      )
+      ]
+    );
   }
 
 }

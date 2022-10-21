@@ -1,5 +1,7 @@
 // ignore_for_file: non_constant_identifier_names
 
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:onboarding/shared/constants/app_consts.dart';
@@ -17,25 +19,26 @@ Widget PagesContainer(controller, length) => Expanded(
       ),
     );
 
-Widget onBoardImage(index) => Lottie.file(
-  (AppConsts.onBoard[index].image),
-  frameRate: FrameRate(50),
+Widget onBoardImage(index) => Lottie.asset(
+  AppConsts.onBoard[index].image,
+  frameRate: FrameRate(60),
   fit: BoxFit.cover,
 );
 
 Widget onBoardCaption(context, index) => Text(
     AppConsts.onBoard[index].caption,
-    style: AppStyles.onboardCaption(context)
+    style: AppStyles.onboardCaptionStyle(context)
   );
 
 Widget onBoardTitle(context, index) => Text(
     AppConsts.onBoard[index].title,
-    style: AppStyles.onboardTitle(context)
+    style: AppStyles.onboardTitleStyle(context)
   );
 
 Widget RightButton(PageController controller, OnboardCubit cubit, context) {
 
   return FloatingActionButton(
+    backgroundColor: AppStyles.primaryColorDarker,
     splashColor: Colors.cyan,
     heroTag: "right",
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(15))),
@@ -45,13 +48,15 @@ Widget RightButton(PageController controller, OnboardCubit cubit, context) {
 
     child: Text(
       cubit.rightButtonText,
-      style: AppStyles.textButton(),
+      textScaleFactor: 0.9,
+      style: AppStyles.textButtonStyle(),
     ) 
   );
 
 }
 
 Widget LeftButton(PageController controller, OnboardCubit cubit, context) => FloatingActionButton(
+    backgroundColor: AppStyles.primaryColorDarker,
     splashColor: Colors.cyan,
     heroTag: "left",
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(15))),
@@ -61,22 +66,23 @@ Widget LeftButton(PageController controller, OnboardCubit cubit, context) => Flo
 
     child: Text(
       cubit.leftButtonText,
-      style: AppStyles.textButton(),
+      textScaleFactor: 0.9,
+      style: AppStyles.textButtonStyle(),
     ) //,
     );
 
 Widget PageIndicator(controller, length) => SmoothPageIndicator(
-    effect: ExpandingDotsEffect( activeDotColor: AppStyles.primaryColor), 
+    effect: const ExpandingDotsEffect( activeDotColor: AppStyles.primaryColor),
     controller: controller, count: length,
   );
 
-Widget OnboardBottom({pageController, pageslength, cubit, context}) {
+Widget OnboardBottom({pageController, pagesLength, cubit, context}) {
   return Row(
     mainAxisSize: MainAxisSize.max,
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     children: [
       LeftButton(pageController, cubit, context),
-      PageIndicator(pageController, pageslength),
+      PageIndicator(pageController, pagesLength),
       RightButton(pageController, cubit, context)
     ],
   );

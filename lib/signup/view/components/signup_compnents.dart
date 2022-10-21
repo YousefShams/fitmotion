@@ -1,0 +1,272 @@
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:onboarding/shared/styles/AppStyles.dart';
+import '../../../shared/constants/app_consts.dart';
+
+Widget SignupLogo (size) {
+  return Container(
+    width: double.infinity,
+    child: Stack(
+        alignment: Alignment.topCenter,
+        children: [
+          Container(
+              height: size.width * 0.4,
+              width: size.width * 0.4,
+              decoration: const BoxDecoration(
+                  color: AppStyles.signupCircleColor,//AppStyles.primaryColor,
+                  shape: BoxShape.circle
+              )
+          ),
+
+          Padding(
+            padding: const EdgeInsets.fromLTRB(0,20,0,0),
+            child: Image.asset('assets/images/signup.png', width: size.width*0.7),
+          ),
+        ]
+    ),
+  );
+}
+
+Widget SignupTitle () {
+  return  Padding(
+    padding: const EdgeInsets.fromLTRB(0,20,0,40),
+    child: Text(
+      "Register",
+      style: AppStyles.signupTitleStyle(),
+    ),
+  );
+}
+
+Widget SignupTextField(String type) {
+
+  TextInputType kt = TextInputType.text;
+  String placeholder = "";
+  IconData? icon = Icons.person;
+
+  switch(type.toLowerCase()) {
+    case "email": {
+      kt = TextInputType.emailAddress;
+      placeholder = "Email";
+      icon = Icons.mail;
+    }
+    break;
+
+    case "password": {
+      kt = TextInputType.visiblePassword;
+      placeholder = "Password";
+      icon = Icons.vpn_key_rounded;
+    }
+    break;
+
+    case "full name": {
+      placeholder = "Full Name";
+    }
+    break;
+
+    case "phone": {
+      kt = TextInputType.phone;
+      placeholder = "Phone Number";
+      icon = Icons.phone_rounded;
+    }
+    break;
+
+    case "city": {
+      kt = TextInputType.text;
+      placeholder = "City";
+      icon = Icons.location_on_rounded;
+    }
+    break;
+
+  }
+
+
+  return AppConsts.DefaultTextField(
+      keyboardType: kt,
+      placeholder: placeholder,
+      icon: icon,
+  );
+}
+
+Widget SignupGenderRadio(groupValue, Function changeEvent) {
+  return Align(
+    alignment: Alignment.topLeft,
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(0,0,0,25),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SizedBox(height: 10),
+          const Text("Gender"),
+          const SizedBox(height: 5),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Radio(
+                    value: "male",
+                    groupValue: groupValue,
+                    onChanged: (value){
+                      changeEvent(value);
+                    },
+                    activeColor: AppStyles.primaryColorDarker,
+                  ),
+                  const Text("Male"),
+                ],
+              ),
+              const Spacer(),
+              Row(
+                children: [
+                Radio(
+                value: "female",
+                groupValue: groupValue,
+                onChanged: (value){
+                  changeEvent(value);
+                },
+                activeColor: AppStyles.primaryColorDarker,
+              ),
+                  const Text("Female"),
+                ],
+              ),
+              const SizedBox( width: 40 )
+            ],
+          )
+        ],
+      ),
+    ),
+  );
+}
+
+Widget SignupTypeRadio(groupValue, Function changeEvent) {
+  
+  return Align(
+    alignment: Alignment.topLeft,
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(0,0,0,25),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text("Type"),
+          const SizedBox(height: 5),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Radio(
+                    value: "trainee",
+                    groupValue: groupValue,
+                    onChanged: (value){
+                      changeEvent(value);
+                    },
+                    activeColor: AppStyles.primaryColorDarker,
+                  ),
+                  const Text("Trainee"),
+                ],
+              ),
+              //const Spacer(),
+              Row(
+                children: [
+                  Radio(
+                    value: "fitness coach",
+                    groupValue: groupValue,
+                    onChanged: (value){
+                      changeEvent(value);
+                    },
+                    activeColor: AppStyles.primaryColorDarker,
+                  ),
+                  const Text("Fitness Coach"),
+                ],
+              ),
+              //const Spacer(),
+              Row(
+                children: [
+                  Radio(
+                    value: "yoga coach",
+                    groupValue: groupValue,
+                    onChanged: (value){
+                      changeEvent(value);
+                    },
+                    activeColor: AppStyles.primaryColorDarker,
+                  ),
+                  const Text("Yoga Coach"),
+                ],
+              ),
+              //const SizedBox( width: 10 )
+            ],
+          )
+        ],
+      ),
+    ),
+  );
+}
+
+Widget SignupAgeSlider(double value, Function changeEvent) {
+  return Align(
+    alignment: Alignment.topLeft,
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(0,0,0,25),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text("Age"),
+          const SizedBox(height: 5),
+          Slider(
+            value: value,
+            activeColor: AppStyles.primaryColor,
+            thumbColor: Colors.blue,
+            min: 5,
+            max: 100,
+            divisions: 95,
+            label: value.round().toString(),
+            onChanged: (value) {
+              changeEvent(value);
+            },
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+Widget SignupWeightSlider(double value, Function changeEvent) {
+  return Align(
+    alignment: Alignment.topLeft,
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(0,0,0,25),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text("Weight"),
+          const SizedBox(height: 5),
+          Slider(
+            value: value,
+            activeColor: AppStyles.primaryColor,
+            thumbColor: Colors.blue,
+            min: 30,
+            max: 200,
+            divisions: 170,
+            label: value.round().toString(),
+            onChanged: (value) {
+              changeEvent(value);
+            },
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+Widget SignupUploadImageButton() {
+  return Padding(
+    padding: const EdgeInsets.fromLTRB(0,20,0,25),
+    child: Align(
+      alignment: Alignment.topLeft,
+      child: AppConsts.DefaultButton(text: "Upload Profile Photo", size: 10,),
+    ),
+  );
+}
+
+Widget SignupButton() {
+  return AppConsts.DefaultButton(text: "Signup", size: 23, elevation: 9);
+}

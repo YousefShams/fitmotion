@@ -23,7 +23,7 @@ class AppComponents {
       onPressed: () { onPressed(); },
       child: Text(
         text,
-        style: AppStyles.textButton(),
+        style: AppStyles.textButtonStyle(),
       ) 
   );
   }

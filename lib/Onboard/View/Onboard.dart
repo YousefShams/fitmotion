@@ -11,6 +11,7 @@ import 'package:onboarding/shared/constants/app_consts.dart';
 class OnboardScreen extends StatelessWidget {
   
   const OnboardScreen({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -18,10 +19,9 @@ class OnboardScreen extends StatelessWidget {
         child: BlocConsumer<OnboardCubit, OnboardStates>(
             listener: (context, state) {},
             builder: (context, state) {
-
               var cubit = OnboardCubit.get(context);
               var pageController = PageController(initialPage: cubit.counter - 1);
-              
+
               if (state is! DatabaseLoadingState) {
                 return Scaffold(
                   body: Padding(
@@ -30,13 +30,13 @@ class OnboardScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         PagesContainer(pageController, AppConsts.onBoard.length),
-                        OnboardBottom(cubit: cubit, pageslength: 3, pageController: pageController, context : context),
+                        OnboardBottom(cubit: cubit, pagesLength: 3, pageController: pageController, context : context),
                       ],
                     ),
                   )
                 );
-              } 
-              
+              }
+
               else {
                 return AppComponents.LoadingScreen();
               }
