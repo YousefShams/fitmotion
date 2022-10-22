@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import '../../../shared/constants/app_consts.dart';
@@ -43,53 +42,70 @@ Widget SignupTextField(String type, controller) {
   String placeholder = "";
   IconData? icon = Icons.person;
   bool obscure = false;
-
-  switch(type.toLowerCase()) {
-    case "email": {
-      kt = TextInputType.emailAddress;
-      placeholder = "Email";
-      icon = Icons.mail;
+  var pattern = RegExp(r"(\w)+");
+  String errorMessage(type) {
+    if(type == "Password") {
+      return '''First Character Should be Uppercase.\nMinimum Password Length: 6 Chars.''';
     }
-    break;
-
-    case "password": {
-      kt = TextInputType.visiblePassword;
-      placeholder = "Password";
-      icon = Icons.vpn_key_rounded;
-      obscure = true;
+    else {
+      return "Please Enter Your $type Correctly.";
     }
-    break;
-
-    case "full name": {
-      placeholder = "Full Name";
-    }
-    break;
-
-    case "phone": {
-      kt = TextInputType.phone;
-      placeholder = "Phone Number";
-      icon = Icons.phone_rounded;
-    }
-    break;
-
-    case "city": {
-      kt = TextInputType.text;
-      placeholder = "City";
-      icon = Icons.location_on_rounded;
-    }
-    break;
-
   }
 
 
-  return AppConsts.DefaultTextField(
-      keyboardType: kt,
-      placeholder: placeholder,
-      icon: icon,
-      obscure: obscure,
-      controller: controller
-  );
-}
+    switch(type.toLowerCase()) {
+      case "email": {
+        kt = TextInputType.emailAddress;
+        placeholder = "Email";
+        icon = Icons.mail;
+        pattern = RegExp(r"([a-zA-z]+(\w|_)*@[a-z]+(\.)[a-z]+)");
+      }
+      break;
+
+      case "password": {
+        kt = TextInputType.visiblePassword;
+        placeholder = "Password";
+        icon = Icons.vpn_key_rounded;
+        obscure = true;
+        pattern = RegExp(r"[A-Z](\w){5,}");
+      }
+      break;
+
+      case "full name": {
+        placeholder = "Full Name";
+        pattern = RegExp(r"[a-zA-Z]+(\s[a-zA-Z]+)+");
+      }
+      break;
+
+      case "phone": {
+        kt = TextInputType.phone;
+        placeholder = "Phone Number";
+        icon = Icons.phone_rounded;
+        pattern = RegExp(r"\d{7,}");
+      }
+      break;
+
+      case "city": {
+        kt = TextInputType.text;
+        placeholder = "City";
+        icon = Icons.location_on_rounded;
+        pattern = RegExp(r"[a-zA-Z]+(\s[a-zA-Z]+)*");
+      }
+      break;
+
+    }
+
+
+    return AppConsts.DefaultTextField(
+        keyboardType: kt,
+        placeholder: placeholder,
+        icon: icon,
+        obscure: obscure,
+        controller: controller,
+        pattern : pattern,
+        errorMessage: errorMessage(placeholder)
+    );
+  }
 
 Widget SignupGenderRadio(groupValue, Function changeEvent) {
   return Align(

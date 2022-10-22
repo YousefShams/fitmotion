@@ -8,7 +8,7 @@ class User {
   late String city;
   late String gender;
   late String type;
-  late int age;
+  late double age;
   late double weight;
   late String imageUrl;
 
@@ -25,7 +25,9 @@ class User {
         required this.imageUrl
       });
 
-  Map toJson() {
+  //Method that transforms the User object to a Map, this is required before
+  //sending data to db, because the db requires sending data to it as a Map
+  Map toDatabase() {
 
     return {
       'name': name,
@@ -42,7 +44,8 @@ class User {
 
   }
 
-  User.fromJson(json){
+  //Constructor that creates new user object from a Map that came from the db
+  User.fromDatabase(json){
      name = json["name"];
      email= json["email"];
      password= json["password"];

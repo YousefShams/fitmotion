@@ -11,73 +11,82 @@ class OnboardCubit extends Cubit<OnboardStates> {
   static OnboardCubit get(context) => BlocProvider.of(context);
 
 
-  //State Variables
-  Box? box;
-  int counter = 1;
+  //STATE VARIABLES
+  var database;
+  int counter = 0;
   String rightButtonText= "Next";
   String leftButtonText= "Skip";
 
 
-  //Events
+  //EVENTS
+
+
+  //This event is responsible for creating the onboard local database
+  // or opening it if it actually exists and save the database to the var database
   void initDatabase() async {
-
     emit(DatabaseLoadingState());
-    box = await Hive.openBox("onboard");
+    database = await Hive.openBox("onboard");
     emit(DatabaseSuccessState());
-
   }
 
 
-  void rightButtonEvent(PageController controller, BuildContext context) {
+  // This event is runs whenever the onboard page changes
+  void pageChangeEvent(newCounter) {
 
-    if (counter == 1) {
-      controller.nextPage(duration: const Duration(seconds: 1), curve: Curves.easeInOut);
-    }
+    counter = newCounter;
 
-    else if (counter == 2) {
-      controller.nextPage(duration: const Duration(seconds: 1), curve: Curves.easeInOut);
-    }
-
-    else if (counter ==3) {
-        //Navigate to Login Page
-        Navigator.pushReplacementNamed(context, "/login");
-        box?.put("isOnBoard", false);
-    }
-
-
-
-   //counter = await OnboardRepository.increment(counter: counter, box: box, emit: emit);
-  }
-
-
-  void leftButtonEvent(PageController controller, BuildContext context) {
-    
-    if( counter != 3 ) {
-      controller.jumpToPage(2);
-    }
-
-    else if ( counter == 3 ) {
-      //Navigate to Signup Page
-      box?.put("isOnBoard", false);
-      Navigator.pushReplacementNamed(context, "/signup");
-    }
-
-  }
-
-  void pageChangeEvent( newCounter ) {
-    counter = newCounter+1;
-    print(counter);
-
-    if(counter != 3) {
+    // if the counter (page number) is not the last, then the text of the
+    // two buttons are "Next" , "Skip"
+    if(counter != 2) {
       rightButtonText= "Next";
       leftButtonText = "Skip";
     }
 
+    // if the counter (page number) is the last, then the text of the
+    // two buttons are "Login" , "Signup"
     else {
       rightButtonText= "Login";
       leftButtonText = "Signup";
     }
     emit(OnboardChangeState());
+  }
+
+
+
+  // This event is responsible for handling the press of the right button
+  void rightButtonEvent(PageController controller, BuildContext context) {
+
+    // if the counter (page number) is not the last, then we go to next page
+    if (counter != 2) {
+      controller.nextPage(duration: const Duration(seconds: 1), curve: Curves.easeInOut);
+    }
+
+    // if the page number is 2 (last page) then we go to the login page
+    else {
+        //Navigate to Login Page
+        Navigator.pushReplacementNamed(context, "/login");
+
+        //Saving a false boolean in the local database, it represents that user
+        //shouldn't see the onboard page anymore when the user restart the app
+        database?.put("isOnBoard", false);
+    }
+  }
+
+
+  // This event is responsible for handling the press of the left button
+  void leftButtonEvent(PageController controller, BuildContext context) {
+
+    // if the counter (page number) is not the last, then we jump to last page
+    if( counter != 2 ) {
+      controller.jumpToPage(2);
+    }
+
+    // if the page number is 2 (last page) then we go to the signup page
+    else if ( counter == 2 ) {
+      database?.put("isOnBoard", false);
+      Navigator.pushReplacementNamed(context, "/signup");
+    }
+
   }
 
 }

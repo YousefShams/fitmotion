@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/signup/controller/states.dart';
+import 'package:onboarding/signup/model/user_model.dart';
 
 class SignupCubit extends Cubit<SignupState> {
 
@@ -10,48 +11,71 @@ class SignupCubit extends Cubit<SignupState> {
 
 
 
+  // STATE VARIABLES
 
   var formKey = GlobalKey<FormState>();
 
-  var nameController = TextEditingController();
-  var emailController = TextEditingController();
-  var passwordController = TextEditingController();
-  var phoneController = TextEditingController();
-  var cityController = TextEditingController();
+  // Text fields controllers
+  TextEditingController nameController = TextEditingController();
+  TextEditingController emailController = TextEditingController();
+  TextEditingController passwordController = TextEditingController();
+  TextEditingController phoneController = TextEditingController();
+  TextEditingController cityController = TextEditingController();
 
+  //Initial values to the radios and sliders
   String gender = "female";
   String type = "trainee";
   double age = 25;
   double weight = 75;
+  Map imageUrl = {
+    "female" : "https://react.semantic-ui.com/images/avatar/large/jenny.jpg",
+    "male" : "https://react.semantic-ui.com/images/avatar/large/justen.jpg"
+  };
+  // EVENTS
 
-
+  // Event that runs whenever we change the value of gender radio button
   void genderToggleEvent (value) {
     gender = value;
     emit(GenderToggleState());
   }
 
+  // Event that runs whenever we change the value of type radio button
   void typeToggleEvent (value) {
     type = value;
     emit(TypeToggleState());
   }
 
+  // Event that runs whenever we change the value of age slider
   void ageChangeEvent(value) {
     age = value;
     emit(AgeChangeState());
   }
 
+  // Event that runs whenever we change the value of weight slider
   void weightChangeEvent(value) {
     weight = value;
     emit(WeightChangeState());
   }
 
+
+  // Event that runs whenever we press Signup button
   void submitFormEvent() {
     if(formKey.currentState!.validate()) {
-      print("validated");
-    }
-
-    else {
-      print("not validated");
+      // TODO: Create a new user with email and password (via Firebase Auth)
+      // TODO: Save user data to the remote database (via Firebase Firestore)
+      // TODO: Navigate to the home page
+      User currentUser = User(
+        name: nameController.text,
+        email: emailController.text,
+        password: passwordController.text,
+        phone: phoneController.text,
+        city: cityController.text,
+        gender: gender,
+        type: type,
+        age: age,
+        weight: weight,
+        imageUrl: imageUrl[gender]
+      );
     }
   }
 

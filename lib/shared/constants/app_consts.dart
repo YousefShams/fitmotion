@@ -36,6 +36,8 @@ class AppConsts {
     required placeholder,
     required icon,
     required controller,
+    required pattern,
+    required errorMessage,
     obscure = false,
   })
   {
@@ -55,6 +57,7 @@ class AppConsts {
         ),
         child: TextFormField(
           keyboardType: keyboardType ?? TextInputType.text,
+          controller: controller,
           obscureText: obscure,
           decoration: InputDecoration(
             hintText: placeholder,
@@ -72,11 +75,11 @@ class AppConsts {
               fontSize: 13
           ),
           validator: (text) {
-            if(text!.isNotEmpty) {
+            if(pattern.hasMatch(text)) {
               return null;
             }
             else {
-              return "Please Enter $placeholder Correctly";
+              return errorMessage;
             }
           },
         ),
