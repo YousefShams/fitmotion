@@ -28,4 +28,28 @@ class AppComponents {
   );
   }
 
+  static Widget defaultButton({
+    required double width,
+    required double height,
+    required Function function,
+    required String text,
+    required TextStyle style,
+    required BoxDecoration decoration,
+  }) {
+    return Center(
+      child: Container(
+        width: width,
+        height: height,
+        decoration: decoration,
+        child: MaterialButton(
+          onPressed: (){},
+          child: Text(
+            text,
+            style: style,
+          ),
+        ),
+
+      ),
+    );
+  }
 }

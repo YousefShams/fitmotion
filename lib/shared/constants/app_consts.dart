@@ -23,7 +23,7 @@ class AppConsts {
   
   static dynamic routes(context) => {
     "/onboard" : (context) => const OnboardScreen(),
-    "/login" : (context) =>  const LoginScreen(),
+    "/login" : (context) =>   LoginScreen(),
     "/signup" : (context) =>  const SignupScreen(),
   };
 
