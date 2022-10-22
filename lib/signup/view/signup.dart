@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:onboarding/shared/constants/string_consts.dart';
 import 'package:onboarding/signup/view/components/signup_compnents.dart';
 import '../controller/cubit.dart';
 import '../controller/states.dart';
@@ -41,8 +44,8 @@ class SignupScreen extends StatelessWidget {
                                 SignupTypeRadio(cubit.type, cubit.typeToggleEvent),
                                 SignupAgeSlider(cubit.age, cubit.ageChangeEvent),
                                 SignupWeightSlider(cubit.weight, cubit.weightChangeEvent),
-                                SignupUploadImageButton(),
-                                const SizedBox(height: 35),
+                                SignupUploadImageRow(cubit),
+                                const SizedBox(height: 50),
                                 SignupButton(cubit.submitFormEvent),
                                 const SizedBox(height: 20),
                               ],

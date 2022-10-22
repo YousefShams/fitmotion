@@ -1,4 +1,6 @@
 
+import 'package:onboarding/signup/model/pose_model.dart';
+
 class User {
 
   late String name;
@@ -11,6 +13,11 @@ class User {
   late double age;
   late double weight;
   late String imageUrl;
+  int level = 1;
+  int secondsSpent = 0;
+  List<Pose> previousPoses=[];
+  int totalScore =0;
+  int accuracy =-1;
 
   User({
         required this.name,
@@ -39,7 +46,15 @@ class User {
       'type': type,
       'age': age,
       'weight': weight,
-      'imageUrl': imageUrl
+      'imageUrl': imageUrl,
+      "totalScore" : totalScore,
+      "accuracy" : accuracy,
+      "level" : level,
+      "secondsSpent" : secondsSpent,
+      "previousPoses" : previousPoses.map((Pose pose) => {
+        pose.toDatabase()
+      }).toList()
+
     };
 
   }
@@ -56,5 +71,48 @@ class User {
      age= json["age"];
      weight= json["weight"];
      imageUrl= json["imageUrl"];
+     totalScore = json["totalScore"];
+     accuracy = json["accuracy"];
+     level = json["level"];
+     secondsSpent = json["secondsSpent"];
+     previousPoses = List<Pose>.from(json["previousPoses"].map((pose) => {
+       Pose.fromDatabase(pose)
+     }).toList());
+  }
+
+
+  //void calculateProgression() {}
+
+  void addPoseToPreviousPoses(Pose chosenPose) {
+    previousPoses.add(chosenPose);
+  }
+
+  void addScore(int newScore) {
+    totalScore += newScore;
+  }
+
+  void calculateAccuracy (List<bool> detections) {
+      int numOfRightPoses =0;
+
+      for(bool detection in detections) {
+        if (detection == true) numOfRightPoses++;
+      }
+
+      double newPoseAccuracy = numOfRightPoses / detections.length;
+      double newAccuracy;
+
+      if (accuracy == -1) {
+          newAccuracy = newPoseAccuracy;
+          accuracy = newAccuracy.toInt();
+      }
+
+      else {
+          newAccuracy = (accuracy* previousPoses.length + newPoseAccuracy.toInt()) / previousPoses.length+1;
+          accuracy = newAccuracy.toInt();
+      }
+  }
+
+  void calculateSecondsSpent() {
+    secondsSpent = 20 * previousPoses.length;
   }
 }

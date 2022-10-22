@@ -1,5 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:onboarding/shared/constants/string_consts.dart';
 import 'package:onboarding/signup/controller/states.dart';
 import 'package:onboarding/signup/model/user_model.dart';
 
@@ -27,10 +29,8 @@ class SignupCubit extends Cubit<SignupState> {
   String type = "trainee";
   double age = 25;
   double weight = 75;
-  Map imageUrl = {
-    "female" : "https://react.semantic-ui.com/images/avatar/large/jenny.jpg",
-    "male" : "https://react.semantic-ui.com/images/avatar/large/justen.jpg"
-  };
+  String? imgUrl = "";
+
   // EVENTS
 
   // Event that runs whenever we change the value of gender radio button
@@ -58,6 +58,21 @@ class SignupCubit extends Cubit<SignupState> {
   }
 
 
+  void uploadProfilePhotoEvent() async {
+    emit(ImageUploadLoadingState());
+
+    try {
+      XFile? image = await ImagePicker().pickImage(source: ImageSource.gallery);
+      imgUrl = image!.path;
+      emit(ImageUploadSuccessState());
+    }
+
+    catch(error) {
+      imgUrl = "";
+      emit(ImageUploadErrorState());
+    }
+  }
+
   // Event that runs whenever we press Signup button
   void submitFormEvent() {
     if(formKey.currentState!.validate()) {
@@ -74,7 +89,7 @@ class SignupCubit extends Cubit<SignupState> {
         type: type,
         age: age,
         weight: weight,
-        imageUrl: imageUrl[gender]
+        imageUrl: imgUrl.toString()
       );
     }
   }

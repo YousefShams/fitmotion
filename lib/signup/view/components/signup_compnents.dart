@@ -1,6 +1,11 @@
+// ignore_for_file: non_constant_identifier_names
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import '../../../shared/constants/app_consts.dart';
+import '../../../shared/constants/string_consts.dart';
+
 
 Widget SignupLogo (size) {
   return Container(
@@ -266,7 +271,7 @@ Widget SignupWeightSlider(double value, Function changeEvent) {
             min: 30,
             max: 200,
             divisions: 170,
-            label: value.round().toString(),
+            label: "${value.round().toString()} KG",
             onChanged: (value) {
               changeEvent(value);
             },
@@ -277,13 +282,42 @@ Widget SignupWeightSlider(double value, Function changeEvent) {
   );
 }
 
-Widget SignupUploadImageButton() {
+Widget SignupUploadImageButton(imagePickerEvent) {
   return Padding(
-    padding: const EdgeInsets.fromLTRB(0,20,0,25),
+    padding: const EdgeInsets.fromLTRB(0,25,0,25),
     child: Align(
       alignment: Alignment.topLeft,
-      child: AppConsts.DefaultButton(text: "Upload Profile Photo", size: 10,),
+      child: AppConsts.DefaultButton(text: "Upload Profile Photo", size: 10, elevation: 0, onPressed: imagePickerEvent),
     ),
+  );
+}
+
+Widget SignupUploadImageRow(cubit) {
+  return Row(
+    crossAxisAlignment: CrossAxisAlignment.center,
+    children: [
+      SignupUploadImageButton(cubit.uploadProfilePhotoEvent),
+      const Spacer(),
+      (cubit.imgUrl != "") ?
+      ClipRRect(
+        borderRadius: BorderRadius.circular(7),
+        child: Image.file(
+          File(cubit.imgUrl.toString()),
+          width: 40,
+          height:40,
+        ),
+      ) :
+      ClipRRect(
+        borderRadius: BorderRadius.circular(3),
+        child: Image.network(
+          signupImageUrls[cubit.gender]["small"],
+          width: 40,
+          height:40,
+        ),
+
+      ),
+      const SizedBox(width: 40)
+    ],
   );
 }
 
