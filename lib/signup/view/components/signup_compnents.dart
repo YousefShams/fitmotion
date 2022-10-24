@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
+import '../../../shared/components/app_components.dart';
 import '../../../shared/constants/app_consts.dart';
 import '../../../shared/constants/string_consts.dart';
 
@@ -101,7 +102,7 @@ Widget SignupTextField(String type, controller) {
     }
 
 
-    return AppConsts.DefaultTextField(
+    return AppComponents.DefaultTextField(
         keyboardType: kt,
         placeholder: placeholder,
         icon: icon,
@@ -287,7 +288,7 @@ Widget SignupUploadImageButton(imagePickerEvent) {
     padding: const EdgeInsets.fromLTRB(0,25,0,25),
     child: Align(
       alignment: Alignment.topLeft,
-      child: AppConsts.DefaultButton(text: "Upload Profile Photo", size: 10, elevation: 0, onPressed: imagePickerEvent),
+      child: AppComponents.DefaultButton(text: "Upload Profile Photo", size: 10, elevation: 0, onPressed: imagePickerEvent),
     ),
   );
 }
@@ -310,7 +311,7 @@ Widget SignupUploadImageRow(cubit) {
       ClipRRect(
         borderRadius: BorderRadius.circular(3),
         child: Image.network(
-          signupImageUrls[cubit.gender]["small"],
+          AppConsts.signupImageUrls[cubit.gender]["small"],
           width: 40,
           height:40,
         ),
@@ -322,5 +323,5 @@ Widget SignupUploadImageRow(cubit) {
 }
 
 Widget SignupButton(pressedEvent) {
-  return AppConsts.DefaultButton(text: "Signup", size: 23, elevation: 9, onPressed:pressedEvent );
+  return AppComponents.DefaultButton(text: "Signup", size: 23, elevation: 9, onPressed:pressedEvent );
 }

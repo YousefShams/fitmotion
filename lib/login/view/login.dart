@@ -7,7 +7,6 @@ import '../../shared/components/app_components.dart';
 
 class LoginScreen extends StatelessWidget {
 
-
   var emailController = TextEditingController();
   var passwordController = TextEditingController();
 

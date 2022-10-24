@@ -23,18 +23,18 @@ Widget PagesContainer(controller, length, OnboardCubit cubit) => Expanded(
     );
 
 Widget onBoardImage(index) => Lottie.asset(
-  AppConsts.onBoard[index].image,
+  AppConsts.onBoard[index]["image"].toString(),
   frameRate: FrameRate(60),
   fit: BoxFit.cover,
 );
 
 Widget onBoardCaption(context, index) => Text(
-    AppConsts.onBoard[index].caption,
+    AppConsts.onBoard[index]["caption"].toString(),
     style: AppStyles.onboardCaptionStyle(context)
   );
 
 Widget onBoardTitle(context, index) => Text(
-    AppConsts.onBoard[index].title,
+    AppConsts.onBoard[index]["title"].toString(),
     style: AppStyles.onboardTitleStyle(context)
   );
 

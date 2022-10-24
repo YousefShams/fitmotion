@@ -11,7 +11,7 @@ class ButtonCubit extends Cubit<ButtonStates> {
 
   void rememberMeButtonIsTrue () {
     value=!value;
-    emit(rememberMeButtonIsTrue_State());
+    emit(rememberMeButtonIsTrue_State()); //here
   }
 
 }

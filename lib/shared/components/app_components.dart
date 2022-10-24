@@ -3,6 +3,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
+import 'package:onboarding/shared/constants/app_consts.dart';
 import '../constants/string_consts.dart';
 import '../styles/AppStyles.dart';
 
@@ -12,7 +13,7 @@ class AppComponents {
     return Container(
       color: Colors.white,
       child: Center(
-        child: Lottie.file(File("${imagesPath}loading.json")),
+        child: Lottie.file(File("${AppConsts.imagesPath}loading.json")),
       ),
     );
   }
@@ -52,4 +53,84 @@ class AppComponents {
       ),
     );
   }
+
+  static DefaultTextField ({
+    required keyboardType,
+    required placeholder,
+    required icon,
+    required controller,
+    required pattern,
+    required errorMessage,
+    obscure = false,
+  })
+  {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(0,0,0,25),
+      child: Container(
+        decoration: BoxDecoration(
+            color: Colors.grey[200],
+            borderRadius: BorderRadius.circular(15),
+            boxShadow: [
+              BoxShadow(
+                  color: AppStyles.primaryColor.withOpacity(0.39),
+                  offset: const Offset(0, 4),
+                  blurRadius: 10
+              )
+            ]
+        ),
+        child: TextFormField(
+          keyboardType: keyboardType ?? TextInputType.text,
+          controller: controller,
+          obscureText: obscure,
+          decoration: InputDecoration(
+            hintText: placeholder,
+            labelStyle: TextStyle(
+                color: Colors.grey[600],
+                fontSize: 13
+            ),
+            prefixIcon: Icon(icon),
+            border: const OutlineInputBorder(
+                borderSide: BorderSide.none
+            ),
+          ),
+          style: TextStyle(
+              color: Colors.grey[600],
+              fontSize: 13
+          ),
+          validator: (text) {
+            if(pattern.hasMatch(text)) {
+              return null;
+            }
+            else {
+              return errorMessage;
+            }
+          },
+        ),
+      ),
+    );
+  }
+
+  static DefaultButton({required text, onPressed,double size= 15, double elevation =0}) {
+    return MaterialButton(
+      onPressed: onPressed,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10),
+      ),
+      color: AppStyles.primaryColorDarker,
+      textColor: Colors.white,
+      splashColor: Colors.blue,
+      elevation: elevation,
+      child: Padding(
+        padding: EdgeInsets.all(size/2),
+        child: Text(
+          text,
+          style: TextStyle(
+              fontSize: size,
+              fontWeight: FontWeight.w700
+          ),
+        ),
+      ),
+    );
+  }
+
 }

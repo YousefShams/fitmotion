@@ -4,14 +4,18 @@ import 'package:hive_flutter/adapters.dart';
 import 'package:onboarding/shared/constants/app_consts.dart';
 import 'package:onboarding/shared/observer/bloc_observer.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
-import 'package:onboarding/signup/view/signup.dart';
-
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 import 'Onboard/View/Onboard.dart';
 
 
 void main() async {
 
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
   await Hive.initFlutter();
   Bloc.observer = MyBlocObserver();
 
@@ -21,7 +25,6 @@ void main() async {
   //runApp(MyApp(isOnBoard : isOnBoard));
   runApp(MyApp(isOnBoard : true));
 }
-
 
 
 class MyApp extends StatelessWidget {
@@ -37,7 +40,7 @@ class MyApp extends StatelessWidget {
       themeMode: ThemeMode.light,
       //initialRoute: AppConsts.initialRoute(isOnBoard) ,
       routes: AppConsts.routes(context),
-      home: const OnboardScreen(),
+      home: OnboardScreen(),
     );
   }
 }

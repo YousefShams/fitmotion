@@ -41,6 +41,7 @@ dependencies:
   hive_flutter: ^1.1.0
   lottie: ^1.4.3
   image_picker: ^0.8.6
+  firebase_core: ^2.1.0
 
 dev_dependencies:
   flutter_test:
