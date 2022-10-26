@@ -5,8 +5,8 @@ import 'package:onboarding/shared/constants/app_consts.dart';
 import 'package:onboarding/shared/observer/bloc_observer.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'firebase_options.dart';
 import 'Onboard/View/Onboard.dart';
+import 'firebase_options.dart';
 
 
 void main() async {
@@ -40,7 +40,7 @@ class MyApp extends StatelessWidget {
       themeMode: ThemeMode.light,
       //initialRoute: AppConsts.initialRoute(isOnBoard) ,
       routes: AppConsts.routes(context),
-      home: OnboardScreen(),
+      home: const OnboardScreen(),
     );
   }
 }

@@ -61,6 +61,7 @@ class AppComponents {
     required controller,
     required pattern,
     required errorMessage,
+    required autoValidate,
     obscure = false,
   })
   {
@@ -82,6 +83,7 @@ class AppComponents {
           keyboardType: keyboardType ?? TextInputType.text,
           controller: controller,
           obscureText: obscure,
+          onEditingComplete: (){ },
           decoration: InputDecoration(
             hintText: placeholder,
             labelStyle: TextStyle(
@@ -97,6 +99,7 @@ class AppComponents {
               color: Colors.grey[600],
               fontSize: 13
           ),
+          autovalidateMode: autoValidate ? AutovalidateMode.always : AutovalidateMode.disabled ,
           validator: (text) {
             if(pattern.hasMatch(text)) {
               return null;

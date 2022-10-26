@@ -11,6 +11,12 @@ class AgeChangeState extends SignupState {}
 
 class WeightChangeState extends SignupState {}
 
+class ValidationErrorState extends SignupState {}
+
 class ImageUploadLoadingState extends SignupState {}
 class ImageUploadSuccessState extends SignupState {}
 class ImageUploadErrorState extends SignupState {}
+
+class SignUpLoadingState extends SignupState {}
+class SignUpSuccessState extends SignupState {}
+class SignUpErrorState extends SignupState {}

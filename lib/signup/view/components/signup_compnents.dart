@@ -1,11 +1,9 @@
 // ignore_for_file: non_constant_identifier_names
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import '../../../shared/components/app_components.dart';
 import '../../../shared/constants/app_consts.dart';
-import '../../../shared/constants/string_consts.dart';
 
 
 Widget SignupLogo (size) {
@@ -42,13 +40,16 @@ Widget SignupTitle () {
   );
 }
 
-Widget SignupTextField(String type, controller) {
+Widget SignupTextField(String type, cubit) {
 
   TextInputType kt = TextInputType.text;
   String placeholder = "";
   IconData? icon = Icons.person;
   bool obscure = false;
-  var pattern = RegExp(r"(\w)+");
+  late TextEditingController controller;
+
+  var pattern = RegExp(r"\w+(\s\w+)+");
+
   String errorMessage(type) {
     if(type == "Password") {
       return '''First Character Should be Uppercase.\nMinimum Password Length: 6 Chars.''';
@@ -64,7 +65,8 @@ Widget SignupTextField(String type, controller) {
         kt = TextInputType.emailAddress;
         placeholder = "Email";
         icon = Icons.mail;
-        pattern = RegExp(r"([a-zA-z]+(\w|_)*@[a-z]+(\.)[a-z]+)");
+        pattern = RegExp(r"([a-zA-z]+(\w|_)*@[a-z]+(\.)[a-z]{3,})");
+        controller = cubit.emailController;
       }
       break;
 
@@ -74,12 +76,14 @@ Widget SignupTextField(String type, controller) {
         icon = Icons.vpn_key_rounded;
         obscure = true;
         pattern = RegExp(r"[A-Z](\w){5,}");
+        controller = cubit.passwordController;
       }
       break;
 
       case "full name": {
         placeholder = "Full Name";
         pattern = RegExp(r"[a-zA-Z]+(\s[a-zA-Z]+)+");
+        controller = cubit.nameController;
       }
       break;
 
@@ -88,6 +92,7 @@ Widget SignupTextField(String type, controller) {
         placeholder = "Phone Number";
         icon = Icons.phone_rounded;
         pattern = RegExp(r"\d{7,}");
+        controller = cubit.phoneController;
       }
       break;
 
@@ -96,6 +101,7 @@ Widget SignupTextField(String type, controller) {
         placeholder = "City";
         icon = Icons.location_on_rounded;
         pattern = RegExp(r"[a-zA-Z]+(\s[a-zA-Z]+)*");
+        controller = cubit.cityController;
       }
       break;
 
@@ -109,7 +115,8 @@ Widget SignupTextField(String type, controller) {
         obscure: obscure,
         controller: controller,
         pattern : pattern,
-        errorMessage: errorMessage(placeholder)
+        errorMessage: errorMessage(placeholder),
+        autoValidate: cubit.autoValidate
     );
   }
 

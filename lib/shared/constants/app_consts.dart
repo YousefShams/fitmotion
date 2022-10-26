@@ -35,7 +35,6 @@ class AppConsts {
   );
 
 
-
   //Signup
   static const Map signupImageUrls = {
     "female" : {

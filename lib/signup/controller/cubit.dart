@@ -1,8 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:onboarding/shared/constants/string_consts.dart';
 import 'package:onboarding/signup/controller/states.dart';
+import 'package:onboarding/signup/model/user_model.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:onboarding/signup/model/user_model.dart';
 
 class SignupCubit extends Cubit<SignupState> {
@@ -14,7 +15,6 @@ class SignupCubit extends Cubit<SignupState> {
 
 
   // STATE VARIABLES
-
   var formKey = GlobalKey<FormState>();
 
   // Text fields controllers
@@ -24,12 +24,15 @@ class SignupCubit extends Cubit<SignupState> {
   TextEditingController phoneController = TextEditingController();
   TextEditingController cityController = TextEditingController();
 
+
   //Initial values to the radios and sliders
   String gender = "female";
   String type = "trainee";
   double age = 25;
   double weight = 75;
   String? imgUrl = "";
+  String? signupErrorMessage;
+  bool autoValidate = false;
 
   // EVENTS
 
@@ -74,12 +77,12 @@ class SignupCubit extends Cubit<SignupState> {
   }
 
   // Event that runs whenever we press Signup button
-  void submitFormEvent() {
+  Future submitFormEvent() async{
     if(formKey.currentState!.validate()) {
       // TODO: Create a new user with email and password (via Firebase Auth)
       // TODO: Save user data to the remote database (via Firebase Firestore)
       // TODO: Navigate to the home page
-      User currentUser = User(
+      UserModel currentUser = UserModel(
         name: nameController.text,
         email: emailController.text,
         password: passwordController.text,
@@ -91,7 +94,26 @@ class SignupCubit extends Cubit<SignupState> {
         weight: weight,
         imageUrl: imgUrl.toString()
       );
+      try {
+        await FirebaseAuth.instance.createUserWithEmailAndPassword(
+          email: currentUser.email,
+          password: currentUser.password,
+        );
+        emit(SignUpSuccessState());
+      }
+      
+      on FirebaseAuthException catch(error) {
+        signupErrorMessage = error.message;
+        emit(SignUpErrorState());
+      }
+    }
+
+    else {
+        autoValidate = true;
+        emit(ValidationErrorState());
     }
   }
+
+  //Method that validates the form
 
 }

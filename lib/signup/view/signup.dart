@@ -35,11 +35,11 @@ class SignupScreen extends StatelessWidget {
                             key: cubit.formKey,
                             child: Column(
                               children: [
-                                SignupTextField("full name", cubit.nameController),
-                                SignupTextField("email", cubit.emailController),
-                                SignupTextField("password", cubit.passwordController),
-                                SignupTextField("phone", cubit.phoneController),
-                                SignupTextField("city", cubit.cityController),
+                                SignupTextField("full name", cubit),
+                                SignupTextField("email", cubit),
+                                SignupTextField("password", cubit),
+                                SignupTextField("phone", cubit),
+                                SignupTextField("city", cubit),
                                 SignupGenderRadio(cubit.gender, cubit.genderToggleEvent),
                                 SignupTypeRadio(cubit.type, cubit.typeToggleEvent),
                                 SignupAgeSlider(cubit.age, cubit.ageChangeEvent),
@@ -47,6 +47,13 @@ class SignupScreen extends StatelessWidget {
                                 SignupUploadImageRow(cubit),
                                 const SizedBox(height: 50),
                                 SignupButton(cubit.submitFormEvent),
+                                const SizedBox(height: 20),
+                                (cubit.signupErrorMessage == null) ?
+                                    const SizedBox() :
+                                    Text("${cubit.signupErrorMessage}",
+                                      style: const TextStyle(
+                                        color: Colors.red,
+                                      ),),
                                 const SizedBox(height: 20),
                               ],
                             )

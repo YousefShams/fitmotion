@@ -1,7 +1,7 @@
 
 import 'package:onboarding/signup/model/pose_model.dart';
 
-class User {
+class UserModel {
 
   late String name;
   late String email;
@@ -19,7 +19,7 @@ class User {
   int totalScore =0;
   int accuracy =-1;
 
-  User({
+  UserModel({
         required this.name,
         required this.email,
         required this.password,
@@ -60,7 +60,7 @@ class User {
   }
 
   //Constructor that creates new user object from a Map that came from the db
-  User.fromDatabase(json){
+  UserModel.fromDatabase(json){
      name = json["name"];
      email= json["email"];
      password= json["password"];
