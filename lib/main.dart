@@ -7,6 +7,7 @@ import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'Onboard/View/Onboard.dart';
 import 'firebase_options.dart';
+import 'package:tflite/tflite.dart';
 
 
 void main() async {
@@ -21,6 +22,8 @@ void main() async {
 
   Box database = await Hive.openBox("onboard");
   bool? isOnBoard = database.get('isOnBoard');
+
+  //String? res =await Tflite.loadModel(model: "assets/posenet_mv1_075_float_from_checkpoints.tflite");
 
   //runApp(MyApp(isOnBoard : isOnBoard));
   runApp(MyApp(isOnBoard : true));
