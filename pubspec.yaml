@@ -44,6 +44,7 @@ dependencies:
   firebase_core: ^2.1.0
   firebase_auth: ^4.0.2
   tflite: ^1.1.2
+  tflite_flutter: ^0.9.0
 
 dev_dependencies:
   flutter_test:
@@ -72,6 +73,7 @@ flutter:
     - assets/images/
     - assets/fonts/
     - assets/posenet_mv1_075_float_from_checkpoints.tflite
+    - assets/
   fonts:
     - family: Poppins
       fonts:
