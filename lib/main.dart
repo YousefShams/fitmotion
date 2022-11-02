@@ -13,17 +13,17 @@ import 'firebase_options.dart';
 void main() async {
 
   WidgetsFlutterBinding.ensureInitialized();
-  // await Firebase.initializeApp(
-  //   options: DefaultFirebaseOptions.currentPlatform,
-  // );
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   await Hive.initFlutter();
   Bloc.observer = MyBlocObserver();
 
   Box database = await Hive.openBox("onboard");
   bool? isOnBoard = database.get('isOnBoard');
 
-  //String? res =await Tflite.loadModel(model: "assets/posenet_mv1_075_float_from_checkpoints.tflite");
-  //print(res);
+  String? res =await Tflite.loadModel(model: "assets/posenet_mv1_075_float_from_checkpoints.tflite");
+  print(res);
 
   runApp(MyApp(isOnBoard : true));
 }
