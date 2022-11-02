@@ -1,19 +1,57 @@
 // ignore_for_file: non_constant_identifier_names
 
-import 'dart:io';
-
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lottie/lottie.dart';
 import 'package:onboarding/shared/constants/app_consts.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-import 'package:onboarding/onboard/controller/cubit.dart';
+import '../../../shared/components/app_components.dart';
+import '../../controller/cubit.dart';
+import '../../controller/onboard_states.dart';
 import '../onboard_item.dart';
 
 
+Widget ScreenContainer(cubit, pageController, context) {
+  return Scaffold(
+      body: Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            PagesContainer(pageController, AppConsts.onBoard.length, cubit),
+            OnboardBottom(cubit: cubit, pagesLength: 3, pageController: pageController, context : context),
+          ],
+        ),
+      )
+  );
+}
+
+Widget ProviderConsumer (screenContainer) {
+
+  return BlocProvider(
+      create: (context) => OnboardCubit()..initDatabase(),
+      child: BlocConsumer<OnboardCubit, OnboardStates>(
+
+          listener: (context, state) {},
+          builder: (context, state) {
+
+            var cubit = OnboardCubit.get(context);
+            var pageController = PageController(initialPage: cubit.counter - 1);
+
+            if (state is! DatabaseLoadingState) {
+              return screenContainer(cubit,pageController, context);
+            }
+
+            else {
+              return AppComponents.LoadingScreen();
+            }
+          }));
+}
+
 Widget PagesContainer(controller, length, OnboardCubit cubit) => Expanded(
       child: PageView.builder(
-        itemBuilder: (context, index) => OnboardItem(index: index),
+        itemBuilder: (context, index) => OnboardItem(index: index, cubit: cubit),
         itemCount: length,
         controller: controller,
         onPageChanged: (i){
@@ -22,11 +60,34 @@ Widget PagesContainer(controller, length, OnboardCubit cubit) => Expanded(
       ),
     );
 
-Widget onBoardImage(index) => Lottie.asset(
-  AppConsts.onBoard[index]["image"].toString(),
-  frameRate: FrameRate(60),
-  fit: BoxFit.cover,
-);
+Widget onBoardImage(index, cubit) {
+  return Stack(
+      children:  [
+        Align(
+          alignment: Alignment.center,
+          child: Lottie.asset(
+              AppConsts.onBoard[index]["image"].toString(),
+              frameRate: FrameRate(45),
+              fit: BoxFit.cover,
+              onLoaded: (_){
+                cubit.animationOnLoadedEvent(index);
+              },
+              height: 330
+          ),
+        ),
+        AnimatedOpacity(
+          opacity: cubit.currentOpacity[index],
+          duration: const Duration(seconds: 1),
+          child: Container(
+            color: Colors.white,
+            height: 335,
+          ),
+          curve: Curves.easeInOut,
+        ),
+      ]
+
+  );
+}
 
 Widget onBoardCaption(context, index) => Text(
     AppConsts.onBoard[index]["caption"].toString(),
@@ -90,3 +151,5 @@ Widget OnboardBottom({pageController, pagesLength, cubit, context}) {
     ],
   );
 }
+
+

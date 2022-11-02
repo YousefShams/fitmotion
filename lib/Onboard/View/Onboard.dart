@@ -1,11 +1,7 @@
 // ignore_for_file: file_names
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/onboard/controller/cubit.dart';
-import 'package:onboarding/onboard/controller/onboard_states.dart';
 import 'package:onboarding/onboard/view/components/onboard_components.dart';
-import 'package:onboarding/shared/components/app_components.dart';
-import 'package:onboarding/shared/constants/app_consts.dart';
+
 
 
 class OnboardScreen extends StatelessWidget {
@@ -14,33 +10,7 @@ class OnboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-        create: (context) => OnboardCubit()..initDatabase(),
-        child: BlocConsumer<OnboardCubit, OnboardStates>(
-            listener: (context, state) {},
-            builder: (context, state) {
-              var cubit = OnboardCubit.get(context);
-              var pageController = PageController(initialPage: cubit.counter - 1);
-
-              if (state is! DatabaseLoadingState) {
-                return Scaffold(
-                  body: Padding(
-                    padding: const EdgeInsets.all(20.0),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        PagesContainer(pageController, AppConsts.onBoard.length, cubit),
-                        OnboardBottom(cubit: cubit, pagesLength: 3, pageController: pageController, context : context),
-                      ],
-                    ),
-                  )
-                );
-              }
-
-              else {
-                return AppComponents.LoadingScreen();
-              }
-            }));
+    return ProviderConsumer(ScreenContainer);
   }
 }
 

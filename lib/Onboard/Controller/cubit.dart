@@ -14,6 +14,7 @@ class OnboardCubit extends Cubit<OnboardStates> {
   //STATE VARIABLES
   var database;
   int counter = 0;
+  List<double> currentOpacity = [1,1,1];
   String rightButtonText= "Next";
   String leftButtonText= "Skip";
 
@@ -89,4 +90,9 @@ class OnboardCubit extends Cubit<OnboardStates> {
 
   }
 
+
+  void animationOnLoadedEvent(i) {
+    currentOpacity[i]=0;
+    emit(AnimationLoadedState());
+  }
 }

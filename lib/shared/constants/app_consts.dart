@@ -38,12 +38,12 @@ class AppConsts {
   //Signup
   static const Map signupImageUrls = {
     "female" : {
-      "small" :"https://react.semantic-ui.com/images/avatar/small/jenny.jpg",
-      "large" :"https://react.semantic-ui.com/images/avatar/large/jenny.jpg"
+      "small" :"${imagesPath}female-small.jpg",
+      "large" :"${imagesPath}female-large.jpg"
     },
     "male" : {
-      "small" :"https://react.semantic-ui.com/images/avatar/small/justen.jpg",
-      "large" :"https://react.semantic-ui.com/images/avatar/large/justen.jpg"
+      "small" :"${imagesPath}male-small.jpg",
+      "large" :"${imagesPath}male-large.jpg"
     },
   };
 
