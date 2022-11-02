@@ -51,6 +51,7 @@ Widget ProviderConsumer (screenContainer) {
 
 Widget PagesContainer(controller, length, OnboardCubit cubit) => Expanded(
       child: PageView.builder(
+        physics: const BouncingScrollPhysics(),
         itemBuilder: (context, index) => OnboardItem(index: index, cubit: cubit),
         itemCount: length,
         controller: controller,
@@ -78,11 +79,11 @@ Widget onBoardImage(index, cubit) {
         AnimatedOpacity(
           opacity: cubit.currentOpacity[index],
           duration: const Duration(seconds: 1),
+          curve: Curves.easeInOut,
           child: Container(
             color: Colors.white,
             height: 335,
           ),
-          curve: Curves.easeInOut,
         ),
       ]
 

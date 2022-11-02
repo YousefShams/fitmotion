@@ -317,7 +317,7 @@ Widget SignupUploadImageRow(cubit) {
       ) :
       ClipRRect(
         borderRadius: BorderRadius.circular(3),
-        child: Image.network(
+        child: Image.asset(
           AppConsts.signupImageUrls[cubit.gender]["small"],
           width: 40,
           height:40,
