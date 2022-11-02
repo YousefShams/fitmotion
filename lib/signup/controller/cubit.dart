@@ -1,5 +1,7 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hive/hive.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:onboarding/signup/controller/states.dart';
 import 'package:onboarding/signup/model/user_model.dart';
@@ -30,9 +32,9 @@ class SignupCubit extends Cubit<SignupState> {
   String type = "trainee";
   double age = 25;
   double weight = 75;
-  String? imgUrl = "";
   String? signupErrorMessage;
   bool autoValidate = false;
+  bool isSignedUp = false;
 
   // EVENTS
 
@@ -62,29 +64,30 @@ class SignupCubit extends Cubit<SignupState> {
 
 
   void uploadProfilePhotoEvent() async {
-    emit(ImageUploadLoadingState());
+    //emit(ImageUploadLoadingState());
 
-    try {
-      XFile? image = await ImagePicker().pickImage(source: ImageSource.gallery);
-      imgUrl = image!.path;
-      emit(ImageUploadSuccessState());
-    }
-
-    catch(error) {
-      imgUrl = "";
-      emit(ImageUploadErrorState());
-    }
+    // try {
+    //   XFile? image = await ImagePicker().pickImage(source: ImageSource.gallery);
+    //   imgUrl = image!.path;
+    //   emit(ImageUploadSuccessState());
+    // }
+    //
+    // catch(error) {
+    //   imgUrl = "";
+    //   emit(ImageUploadErrorState());
+    // }
   }
 
   // Event that runs whenever we press Signup button
   Future submitFormEvent() async{
     if(formKey.currentState!.validate()) {
-      // TODO: Create a new user with email and password (via Firebase Auth)
-      // TODO: Save user data to the remote database (via Firebase Firestore)
-      // TODO: Navigate to the home page
-      UserModel currentUser = UserModel(
+
+      emit(SignUpLoadingState());
+
+      UserModel currentUserModel = UserModel(
         name: nameController.text,
         email: emailController.text,
+        id: emailController.text,
         password: passwordController.text,
         phone: phoneController.text,
         city: cityController.text,
@@ -92,13 +95,22 @@ class SignupCubit extends Cubit<SignupState> {
         type: type,
         age: age,
         weight: weight,
-        imageUrl: imgUrl.toString()
       );
+      Map<String, dynamic> user = currentUserModel.toDatabase();
+
+
       try {
         await FirebaseAuth.instance.createUserWithEmailAndPassword(
-          email: currentUser.email,
-          password: currentUser.password,
+          email: currentUserModel.email,
+          password: currentUserModel.password,
         );
+        await FirebaseFirestore.instance.collection("users").doc(user["id"]).set(user);
+
+        signupErrorMessage = null;
+        isSignedUp = true;
+        String? currUserEmail = FirebaseAuth.instance.currentUser?.email;
+        Hive.openBox("user").then((box) => {box.put("id", currUserEmail)});
+
         emit(SignUpSuccessState());
       }
       
@@ -110,10 +122,10 @@ class SignupCubit extends Cubit<SignupState> {
 
     else {
         autoValidate = true;
+        signupErrorMessage = "Please Enter Your Data Correctly";
         emit(ValidationErrorState());
     }
   }
 
-  //Method that validates the form
 
 }

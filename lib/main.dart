@@ -20,18 +20,20 @@ void main() async {
   await Hive.initFlutter();
   Bloc.observer = MyBlocObserver();
 
-  Box database = await Hive.openBox("onboard");
+  Box database = await Hive.openBox("user");
   bool? isOnBoard = database.get('isOnBoard');
+  String? userId = database.get('id');
 
   //String? res =await Tflite.loadModel(model: "assets/posenet_mv1_075_float_from_checkpoints.tflite");
 
-  runApp(MyApp(isOnBoard : true));
+  runApp(MyApp(isOnBoard : isOnBoard, userId: userId,));
 }
 
 
 class MyApp extends StatelessWidget {
   bool? isOnBoard;
-  MyApp({required this.isOnBoard,Key? key}) : super(key: key);
+  String? userId;
+  MyApp({required this.isOnBoard, required this.userId, Key? key }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +42,7 @@ class MyApp extends StatelessWidget {
       theme: AppStyles.lightTheme(context),
       darkTheme: AppStyles.darkTheme(context),
       themeMode: ThemeMode.light,
-      //initialRoute: AppConsts.initialRoute(isOnBoard) ,
+      initialRoute: AppConsts.initialRoute(isOnBoard, userId) ,
       routes: AppConsts.routes(context),
       home: const OnboardScreen(),
     );

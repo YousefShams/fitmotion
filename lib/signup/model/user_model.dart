@@ -5,6 +5,7 @@ class UserModel {
 
   late String name;
   late String email;
+  late String id;
   late String password;
   late String phone;
   late String city;
@@ -12,7 +13,6 @@ class UserModel {
   late String type;
   late double age;
   late double weight;
-  late String imageUrl;
   int level = 1;
   int secondsSpent = 0;
   List<Pose> previousPoses=[];
@@ -22,6 +22,7 @@ class UserModel {
   UserModel({
         required this.name,
         required this.email,
+        required this.id,
         required this.password,
         required this.phone,
         required this.city,
@@ -29,16 +30,16 @@ class UserModel {
         required this.type,
         required this.age,
         required this.weight,
-        required this.imageUrl
       });
 
   //Method that transforms the User object to a Map, this is required before
   //sending data to db, because the db requires sending data to it as a Map
-  Map toDatabase() {
+  Map<String, dynamic> toDatabase() {
 
     return {
       'name': name,
       'email': email,
+      'id': id,
       'password': password,
       'phone': phone,
       'city': city,
@@ -46,7 +47,6 @@ class UserModel {
       'type': type,
       'age': age,
       'weight': weight,
-      'imageUrl': imageUrl,
       "totalScore" : totalScore,
       "accuracy" : accuracy,
       "level" : level,
@@ -63,6 +63,7 @@ class UserModel {
   UserModel.fromDatabase(json){
      name = json["name"];
      email= json["email"];
+     id = json["id"];
      password= json["password"];
      phone= json["phone"];
      city= json["city"];
@@ -70,7 +71,6 @@ class UserModel {
      type= json["type"];
      age= json["age"];
      weight= json["weight"];
-     imageUrl= json["imageUrl"];
      totalScore = json["totalScore"];
      accuracy = json["accuracy"];
      level = json["level"];

@@ -13,7 +13,7 @@ class AppComponents {
     return Container(
       color: Colors.white,
       child: Center(
-        child: Lottie.file(File("${AppConsts.imagesPath}loading.json")),
+        child: Lottie.asset("${AppConsts.imagesPath}loading.json"),
       ),
     );
   }

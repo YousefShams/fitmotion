@@ -306,15 +306,15 @@ Widget SignupUploadImageRow(cubit) {
     children: [
       SignupUploadImageButton(cubit.uploadProfilePhotoEvent),
       const Spacer(),
-      (cubit.imgUrl != "") ?
-      ClipRRect(
-        borderRadius: BorderRadius.circular(7),
-        child: Image.file(
-          File(cubit.imgUrl.toString()),
-          width: 40,
-          height:40,
-        ),
-      ) :
+      //(cubit.imgUrl != "") ?
+      //ClipRRect(
+      //   borderRadius: BorderRadius.circular(7),
+      //   child: Image.file(
+      //     File(cubit.imgUrl.toString()),
+      //     width: 40,
+      //     height:40,
+      //   ),
+      // ) :
       ClipRRect(
         borderRadius: BorderRadius.circular(3),
         child: Image.asset(

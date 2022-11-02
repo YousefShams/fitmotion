@@ -26,7 +26,7 @@ class OnboardCubit extends Cubit<OnboardStates> {
   // or opening it if it actually exists and save the database to the var database
   void initDatabase() async {
     emit(DatabaseLoadingState());
-    database = await Hive.openBox("onboard");
+    database = await Hive.openBox("user");
     emit(DatabaseSuccessState());
   }
 

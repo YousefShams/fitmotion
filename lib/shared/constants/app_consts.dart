@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/Onboard/View/Onboard.dart';
 import 'package:onboarding/login/view/login.dart';
+import '../../home/view/home.dart';
 import '../../signup/view/signup.dart';
 import '../styles/AppStyles.dart';
 import 'string_consts.dart';
@@ -13,9 +14,22 @@ class AppConsts {
     "/onboard" : (context) => const OnboardScreen(),
     "/login" : (context) =>   LoginScreen(),
     "/signup" : (context) =>  const SignupScreen(),
+    "/home" : (context) =>  const HomeScreen(),
   };
 
-  static String initialRoute(bool? isOnBoard) => (isOnBoard==null) ? "/onboard" : "/login";
+  static String initialRoute(bool? isOnBoard , String? userId) {
+    if (isOnBoard==null && (userId == null || userId == "")) {
+      return "/onboard";
+    }
+
+    else if (isOnBoard==false && (userId == null || userId == "") ) {
+      return "/login";
+    }
+
+    else {
+      return "/home";
+    }
+  }
 
 
 
