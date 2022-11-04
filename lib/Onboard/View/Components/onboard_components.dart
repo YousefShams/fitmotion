@@ -70,10 +70,10 @@ Widget onBoardImage(index, cubit) {
               AppConsts.onBoard[index]["image"].toString(),
               frameRate: FrameRate(45),
               fit: BoxFit.cover,
-              onLoaded: (_){
+              onLoaded: (_) {
                 cubit.animationOnLoadedEvent(index);
               },
-              height: 330
+              height: 280
           ),
         ),
         AnimatedOpacity(
@@ -82,7 +82,7 @@ Widget onBoardImage(index, cubit) {
           curve: Curves.easeInOut,
           child: Container(
             color: Colors.white,
-            height: 335,
+            height: 280,
           ),
         ),
       ]

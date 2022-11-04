@@ -1,42 +1,56 @@
 // ignore_for_file: file_names, depend_on_referenced_packages, non_constant_identifier_names
 import 'package:flutter/material.dart';
-import 'package:onboarding/Onboard/View/Onboard.dart';
+import 'package:onboarding/Onboard/View/onboard.dart';
 import 'package:onboarding/login/view/login.dart';
+import '../../coaches/view/coaches.dart';
 import '../../home/view/home.dart';
+import '../../leaderboards/view/leaderboards.dart';
+import '../../main/view/main_app.dart';
+import '../../profile/view/profile.dart';
 import '../../signup/view/signup.dart';
+import '../../workout/view/workout.dart';
 import '../styles/AppStyles.dart';
 import 'string_consts.dart';
 
 class AppConsts {
+
+  static const imagesPath = "assets/images/";
+
 
   //routes
   static dynamic routes(context) => {
     "/onboard" : (context) => const OnboardScreen(),
     "/login" : (context) =>   LoginScreen(),
     "/signup" : (context) =>  const SignupScreen(),
+    "/main" : (context) =>  const MainScreen(),
     "/home" : (context) =>  const HomeScreen(),
+    "/workout" : (context) =>  const WorkoutScreen(),
+    "/profile" : (context) =>  const ProfileScreen(),
+    "/coaches" : (context) =>  const CoachesScreen(),
+    "/leaderboards" : (context) =>  const LeaderboardsScreen(),
   };
 
-  static String initialRoute(bool? isOnBoard , String? userId) {
-    if (isOnBoard==null && (userId == null || userId == "")) {
+  static String initialRoute(isOnBoard, isSignedUp, isSignedIn) {
+
+    if (isOnBoard==null) {
       return "/onboard";
     }
 
-    else if (isOnBoard==false && (userId == null || userId == "") ) {
-      return "/login";
+    else if (isSignedIn == true) {
+      return "/home";
     }
 
     else {
-      return "/home";
+      return "/login";
     }
+
   }
 
+  static var navBarRoutes = ["/leaderboards", "/coaches", "/home", "/workout", "/profile"];
 
-
+  static List<Widget> screens = const [LeaderboardsScreen(), CoachesScreen(), HomeScreen(), WorkoutScreen(), ProfileScreen()];
 
   //Onboard
-  static const imagesPath = "assets/images/";
-
   static const onBoardImages = ["onboard1.json", "onboard5.json","onboard4.json"];
 
   static final onBoard = List.generate(3,

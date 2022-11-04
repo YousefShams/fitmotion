@@ -21,7 +21,7 @@ class SignupScreen extends StatelessWidget {
       child: BlocConsumer<SignupCubit, SignupState>(
         listener: (context, state) {
           if(state is SignUpSuccessState) {
-            Navigator.pushReplacementNamed(context, "/home");
+            Navigator.pushReplacementNamed(context, "/main");
           }
         },
         builder: (context, state) {
@@ -59,14 +59,7 @@ class SignupScreen extends StatelessWidget {
                                   const SizedBox(height: 50),
                                   SignupButton(cubit.submitFormEvent),
                                   const SizedBox(height: 30),
-                                  (cubit.signupErrorMessage == null) ?
-                                  const SizedBox() :
-                                  Text(
-                                    "${cubit.signupErrorMessage}",
-                                    textAlign: TextAlign.center,
-                                    style: const TextStyle(
-                                      color: Colors.red,
-                                    ),),
+                                  SignupErrorMessage(cubit.signupErrorMessage),
                                   const SizedBox(height: 20),
                                 ],
                               )

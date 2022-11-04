@@ -1,7 +1,9 @@
 // ignore_for_file: non_constant_identifier_names
 
 import 'dart:io';
+import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:lottie/lottie.dart';
 import 'package:onboarding/shared/constants/app_consts.dart';
 import '../constants/string_consts.dart';
@@ -18,41 +20,83 @@ class AppComponents {
     );
   }
 
-  static Widget Button({ required String text, required Function onPressed}) {
-    return FloatingActionButton(
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(15))),
-      onPressed: () { onPressed(); },
-      child: Text(
-        text,
-        style: AppStyles.textButtonStyle(),
-      ) 
-  );
+  static AppBar fitkitAppBar() {
+    return AppBar(
+      title: AppComponents.BrandingImage(),
+    );
   }
 
-  static Widget defaultButton({
-    required double width,
-    required double height,
-    required Function function,
-    required String text,
-    required TextStyle style,
-    required BoxDecoration decoration,
-  }) {
-    return Center(
-      child: Container(
-        width: width,
-        height: height,
-        decoration: decoration,
-        child: MaterialButton(
-          onPressed: (){},
-          child: Text(
-            text,
-            style: style,
+  static Widget BottomNavBar(index, function, key, context) {
+    return CurvedNavigationBar(
+      key: key,
+      color: AppStyles.navBarColor,
+      buttonBackgroundColor: AppStyles.navBarActiveColor,
+      backgroundColor: Colors.transparent,
+      index: index,
+      height: 55,
+      onTap: (index){ function(index, context); },
+      items: const [
+        CircleAvatar(
+            radius: 15,
+            foregroundColor: Colors.black,
+            backgroundColor: Colors.transparent,
+            child: FaIcon(FontAwesomeIcons.rankingStar)
+        ),
+        CircleAvatar(
+            radius: 15,
+            foregroundColor: Colors.black,
+            backgroundColor: Colors.transparent,
+            child: FaIcon(FontAwesomeIcons.userNinja)
+        ),
+        CircleAvatar(
+            radius: 15,
+            foregroundColor: Colors.black,
+            backgroundColor: Colors.transparent,
+            child: FaIcon(FontAwesomeIcons.house)
+        ),
+        CircleAvatar(
+            radius: 15,
+            foregroundColor: Colors.black,
+            backgroundColor: Colors.transparent,
+            child: FaIcon(FontAwesomeIcons.dumbbell)
+        ),
+        CircleAvatar(
+            radius: 15,
+            foregroundColor: Colors.black,
+            backgroundColor: Colors.transparent,
+            child: FaIcon(FontAwesomeIcons.solidUser)
+        ),
+      ],
+    );
+  }
+
+  static Widget BrandingImage() {
+    return Image.asset("${AppConsts.imagesPath}branding.png", height: 35,);
+  }
+
+  static Widget DefaultButton({required text, onPressed,double size= 15, double elevation =0}) {
+    return MaterialButton(
+      onPressed: onPressed,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10),
+      ),
+      color: AppStyles.primaryColorDarker,
+      textColor: Colors.white,
+      splashColor: Colors.blue,
+      elevation: elevation,
+      child: Padding(
+        padding: EdgeInsets.all(size/2),
+        child: Text(
+          text,
+          style: TextStyle(
+              fontSize: size,
+              fontWeight: FontWeight.w700
           ),
         ),
-
       ),
     );
   }
+
 
   static DefaultTextField ({
     required keyboardType,
@@ -113,26 +157,40 @@ class AppComponents {
     );
   }
 
-  static DefaultButton({required text, onPressed,double size= 15, double elevation =0}) {
-    return MaterialButton(
-      onPressed: onPressed,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
-      ),
-      color: AppStyles.primaryColorDarker,
-      textColor: Colors.white,
-      splashColor: Colors.blue,
-      elevation: elevation,
-      child: Padding(
-        padding: EdgeInsets.all(size/2),
-        child: Text(
-          text,
-          style: TextStyle(
-              fontSize: size,
-              fontWeight: FontWeight.w700
+
+  static Widget defaultButton({
+    required double width,
+    required double height,
+    required Function function,
+    required String text,
+    required TextStyle style,
+    required BoxDecoration decoration,
+  }) {
+    return Center(
+      child: Container(
+        width: width,
+        height: height,
+        decoration: decoration,
+        child: MaterialButton(
+          onPressed: (){},
+          child: Text(
+            text,
+            style: style,
           ),
         ),
+
       ),
+    );
+  }
+
+  static Widget Button({ required String text, required Function onPressed}) {
+    return FloatingActionButton(
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(15))),
+        onPressed: () { onPressed(); },
+        child: Text(
+          text,
+          style: AppStyles.textButtonStyle(),
+        )
     );
   }
 

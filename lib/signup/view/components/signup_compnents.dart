@@ -332,3 +332,17 @@ Widget SignupUploadImageRow(cubit) {
 Widget SignupButton(pressedEvent) {
   return AppComponents.DefaultButton(text: "Signup", size: 23, elevation: 9, onPressed:pressedEvent );
 }
+
+Widget SignupErrorMessage(signupErrorMessage) {
+  if (signupErrorMessage != null) {
+    return Text(
+      "$signupErrorMessage",
+      textAlign: TextAlign.center,
+      style: const TextStyle(
+        color: Colors.red,
+      ),);
+  }
+  else {
+    return const SizedBox(width: 0, height: 0,);
+  }
+}

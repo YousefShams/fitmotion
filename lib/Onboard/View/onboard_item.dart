@@ -17,7 +17,7 @@ class OnboardItem extends StatelessWidget {
         children: [
           const Expanded(child: SizedBox()),
           onBoardImage(index, cubit),
-          const SizedBox(height: 30),
+          const Spacer(),
           onBoardTitle(context, index),
           const SizedBox(height: 15),
           onBoardCaption(context, index),

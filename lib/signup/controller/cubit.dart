@@ -15,7 +15,6 @@ class SignupCubit extends Cubit<SignupState> {
   static SignupCubit get(context) => BlocProvider.of(context);
 
 
-
   // STATE VARIABLES
   var formKey = GlobalKey<FormState>();
 
@@ -62,7 +61,7 @@ class SignupCubit extends Cubit<SignupState> {
     emit(WeightChangeState());
   }
 
-
+  // Event that runs whenever we press the upload profile photo button
   void uploadProfilePhotoEvent() async {
     //emit(ImageUploadLoadingState());
 
@@ -80,6 +79,7 @@ class SignupCubit extends Cubit<SignupState> {
 
   // Event that runs whenever we press Signup button
   Future submitFormEvent() async{
+
     if(formKey.currentState!.validate()) {
 
       emit(SignUpLoadingState());
@@ -104,17 +104,30 @@ class SignupCubit extends Cubit<SignupState> {
           email: currentUserModel.email,
           password: currentUserModel.password,
         );
-        await FirebaseFirestore.instance.collection("users").doc(user["id"]).set(user);
+
+        if(user["type"] == "trainee") {
+          await FirebaseFirestore.instance.collection("trainees").doc(user["id"]).set(user);
+        }
+
+        else {
+          await FirebaseFirestore.instance.collection("coaches").doc(user["id"]).set(user);
+        }
+
 
         signupErrorMessage = null;
         isSignedUp = true;
         String? currUserEmail = FirebaseAuth.instance.currentUser?.email;
-        Hive.openBox("user").then((box) => {box.put("id", currUserEmail)});
+
+        Box userBox = await Hive.openBox("user");
+        await userBox.put("isSignedUp", true);
+        await userBox.put("isSignedIn", true);
+        await userBox.put("name", user["name"]);
+        await userBox.put("data", user);
 
         emit(SignUpSuccessState());
       }
       
-      on FirebaseAuthException catch(error) {
+      on FirebaseException catch(error) {
         signupErrorMessage = error.message;
         emit(SignUpErrorState());
       }
@@ -126,6 +139,5 @@ class SignupCubit extends Cubit<SignupState> {
         emit(ValidationErrorState());
     }
   }
-
 
 }

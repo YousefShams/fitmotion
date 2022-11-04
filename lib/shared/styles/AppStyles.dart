@@ -8,16 +8,25 @@ class AppStyles {
   static const primaryColor = Color.fromARGB(255, 22, 233, 143);
   static const primaryColorDarker = Color.fromARGB(255, 22, 210, 143);
 
-
+  //Colors
+  static const appBarShadowColor = Color.fromARGB(50, 0, 255, 150);
+  static const navBarColor = Color.fromARGB(80, 22, 210, 143);
+  static const navBarActiveColor = Color.fromARGB(170, 22, 233, 143);
 
 
   //App Light and Dark Modes
   static lightTheme(context) => ThemeData(
       primaryColor: primaryColor,
       errorColor: Colors.red,
-      colorScheme: ThemeData().colorScheme.copyWith(primary: AppStyles.primaryColorDarker),
+      appBarTheme: const AppBarTheme(
+        centerTitle: true,
+        shadowColor: appBarShadowColor,
+        backgroundColor: Colors.white,
+        elevation: 20,
+      ),
+      colorScheme: ThemeData().colorScheme.copyWith(primary: primaryColorDarker),
       backgroundColor: Colors.white,
-      shadowColor: AppStyles.primaryColor,
+      shadowColor: primaryColor,
       scaffoldBackgroundColor: Colors.white,
       fontFamily: "Poppins"
     );
@@ -48,7 +57,6 @@ class AppStyles {
     );
   }
 
-
   static textButtonStyle() {
     return const TextStyle(fontSize: 13, fontWeight: FontWeight.w500);
   }
@@ -72,4 +80,13 @@ class AppStyles {
     );
   }
 
+
+  //Home
+  static homeTitleStyle({Color? color}) {
+    return TextStyle(
+        fontSize: 25,
+        fontWeight: FontWeight.w700,
+        color: (color == null) ? color = Colors.black : color = color
+    );
+  }
 }
