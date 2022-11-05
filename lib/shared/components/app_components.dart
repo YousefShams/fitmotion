@@ -74,7 +74,8 @@ class AppComponents {
     return Image.asset("${AppConsts.imagesPath}branding.png", height: 35,);
   }
 
-  static Widget DefaultButton({required text, onPressed,double size= 15, double elevation =0}) {
+  //Yousef
+  static Widget DefaultButton({required text, required onPressed,double size= 15, double elevation =0}) {
     return MaterialButton(
       onPressed: onPressed,
       shape: RoundedRectangleBorder(
@@ -158,7 +159,7 @@ class AppComponents {
   }
 
 
-  static Widget defaultButton({
+  static Widget defaultButton({ //Aliaa
     required double width,
     required double height,
     required Function function,
@@ -183,7 +184,7 @@ class AppComponents {
     );
   }
 
-  static Widget Button({ required String text, required Function onPressed}) {
+  static Widget Button({ required String text, required Function onPressed}) { //Aliaa
     return FloatingActionButton(
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(15))),
         onPressed: () { onPressed(); },

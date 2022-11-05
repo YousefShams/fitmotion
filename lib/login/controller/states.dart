@@ -1,7 +1,7 @@
-abstract class ButtonStates {}
+abstract class LoginStates {}
 
-class onPressedButton extends ButtonStates{}
+class onPressedButton extends LoginStates{}
 
-class rememberMeButtonIsTrue_State extends ButtonStates{}
+class rememberMeButtonIsTrue_State extends LoginStates{}
 
 
