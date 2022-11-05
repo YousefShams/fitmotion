@@ -13,8 +13,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var screenHeight = MediaQuery.of(context).size.height;
-    return BlocConsumer<MainCubit, MainState>(
-        listener: (context,state)=> {},
+    return BlocBuilder<MainCubit, MainState>(
         builder: (context,state) {
           var cubit = MainCubit.get(context);
             return Padding(

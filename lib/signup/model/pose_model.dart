@@ -4,19 +4,20 @@ class Pose {
   late String name;
   late int difficulty;
   late String description;
+  late String benefits;
   late String imageUrl;
-  late List landmarks;
 
-  Pose(this.name, this.difficulty, this.description, this.imageUrl, this.landmarks);
 
+  Pose(this.name, this.difficulty, this.description, this.benefits,
+      this.imageUrl);
 
   Map toDatabase () {
     return {
       "name":name,
       "difficulty": difficulty,
       "description": description,
+      "benefits" : benefits,
       "imageUrl": imageUrl,
-      "landmarks": landmarks
     };
   }
 
@@ -25,7 +26,7 @@ class Pose {
     difficulty = json["difficulty"];
     description = json["description"];
     imageUrl = json["imageUrl"];
-    landmarks = json["landmarks"];
+    benefits = json["benefits"];
   }
 
 }

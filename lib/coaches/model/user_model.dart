@@ -1,5 +1,7 @@
 
+import 'package:onboarding/shared/constants/poses_data.dart';
 import 'package:onboarding/signup/model/pose_model.dart';
+import 'dart:math';
 
 class UserModel {
 
@@ -13,6 +15,7 @@ class UserModel {
   late String type;
   late double age;
   late double weight;
+  int progressionNum = 0;
   int level = 1;
   int secondsSpent = 0;
   List<Pose> previousPoses=[];
@@ -50,6 +53,7 @@ class UserModel {
       "totalScore" : totalScore,
       "accuracy" : accuracy,
       "level" : level,
+      "progressionNum": progressionNum,
       "secondsSpent" : secondsSpent,
       "previousPoses" : previousPoses.map((Pose pose) => {
         pose.toDatabase()
@@ -74,6 +78,7 @@ class UserModel {
      totalScore = json["totalScore"];
      accuracy = json["accuracy"];
      level = json["level"];
+     progressionNum = json["progressionNum"];
      secondsSpent = json["secondsSpent"];
      previousPoses = List<Pose>.from(json["previousPoses"].map((pose) => {
        Pose.fromDatabase(pose)
@@ -81,7 +86,75 @@ class UserModel {
   }
 
 
-  //void calculateProgression() {}
+  List<Pose> calculateProgression() {
+
+    //Checking current level
+    int numOfCurrUserLevelPoses = 0;
+    int numOfCurrLevelPoses = 0;
+
+    List<String> prevPoseNames = [];
+    List<Pose> currLevelPosesNotPerformed = [];
+
+    for (Pose prevPose in previousPoses) {
+
+      bool isContainName = prevPoseNames.contains(prevPose.name);
+
+      if (prevPose.difficulty == level && !isContainName ) {
+        numOfCurrUserLevelPoses++;
+      }
+
+      prevPoseNames.add(prevPose.name);
+    }
+
+    for (Map pose in YogaPoses) {
+      if (pose["difficulty"] == level) {
+        numOfCurrLevelPoses++;
+
+        if( !(prevPoseNames.contains(pose["name"])) ) {
+          currLevelPosesNotPerformed.add(Pose.fromDatabase(pose));
+        }
+      }
+
+    }
+
+    if (numOfCurrLevelPoses == numOfCurrUserLevelPoses) {
+      level = level + 1;
+
+      for (Map pose in YogaPoses) {
+        if (pose["difficulty"] == level) {
+          currLevelPosesNotPerformed.add(Pose.fromDatabase(pose));
+        }
+      }
+    }
+
+
+    //Calculate Progression Number
+    progressionNum += 2;
+
+    for (var pose in previousPoses) {
+      progressionNum += pose.difficulty;
+    }
+
+    //Calculate Recommended Poses
+    num temp = progressionNum;
+    List<Pose> recommendedPoses = [];
+    var random = Random();
+    int randomIndex = random.nextInt(currLevelPosesNotPerformed.length);
+    recommendedPoses.add(currLevelPosesNotPerformed[randomIndex]);
+
+    //currLevelPosesNotPerformed.remove(recommendedPoses[0]);
+    temp-= level;
+
+    while(temp>0) {
+      int randomIndex = random.nextInt(YogaPoses.length);
+      if (YogaPoses[randomIndex]["difficulty"] <= level) {
+        recommendedPoses.add(Pose.fromDatabase(YogaPoses[randomIndex]));
+        temp-= YogaPoses[randomIndex]["difficulty"];
+      }
+    }
+
+    return recommendedPoses;
+  }
 
   void addPoseToPreviousPoses(Pose chosenPose) {
     previousPoses.add(chosenPose);

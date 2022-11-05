@@ -6,7 +6,6 @@ import 'package:image_picker/image_picker.dart';
 import 'package:onboarding/signup/controller/states.dart';
 import 'package:onboarding/signup/model/user_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:onboarding/signup/model/user_model.dart';
 
 class SignupCubit extends Cubit<SignupState> {
 
@@ -96,8 +95,8 @@ class SignupCubit extends Cubit<SignupState> {
         age: age,
         weight: weight,
       );
-      Map<String, dynamic> user = currentUserModel.toDatabase();
 
+      Map<String, dynamic> user = currentUserModel.toDatabase();
 
       try {
         await FirebaseAuth.instance.createUserWithEmailAndPassword(

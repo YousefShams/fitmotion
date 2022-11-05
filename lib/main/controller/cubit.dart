@@ -5,10 +5,9 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive/hive.dart';
-import 'package:onboarding/coaches/model/user_model.dart';
+import 'package:onboarding/main/model/user_model.dart';
 import 'package:onboarding/main/controller/states.dart';
-
-import '../../shared/constants/app_consts.dart';
+import '../../main/model/pose_model.dart';
 
 class MainCubit extends Cubit<MainState> {
   MainCubit() : super(MainInitialState());
@@ -17,12 +16,13 @@ class MainCubit extends Cubit<MainState> {
 
   // STATE VARIABLES
 
-  UserModel? userData = null;
+  UserModel? userData;
+  late List<Pose> recommendedPoses;
   int navBarIndex = 2; //Home
   final navBarKey = GlobalKey<CurvedNavigationBarState>();
 
   // EVENTS
-  void ToggleNavBar(index, context) async {
+  void ToggleNavBar(index, context) {
     navBarIndex = index;
     emit(PageChangeState());
   }
@@ -39,8 +39,11 @@ class MainCubit extends Cubit<MainState> {
     }
 
     userData = UserModel.fromDatabase(userBox.get("data"));
+    recommendedPoses = userData!.calculateProgression();
     print(userData?.name);
+    print(recommendedPoses.length);
     emit(DatabaseSuccessState());
 
   }
+
 }
