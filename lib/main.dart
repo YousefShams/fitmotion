@@ -16,9 +16,9 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   //Initializing some services
-  // await Firebase.initializeApp(
-  //   options: DefaultFirebaseOptions.currentPlatform,
-  // );
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   await Hive.initFlutter();
   Bloc.observer = MyBlocObserver();
 
@@ -30,8 +30,7 @@ void main() async {
 
   //String? result =await Tflite.loadModel(model: "assets/posenet_mv1_075_float_from_checkpoints.tflite");
 
-  //runApp(MyApp(isOnBoard : isOnBoard, userId: userId,));
-  runApp(MyApp(isOnBoard : null, isSignedUp: null, isSignedIn: null,));
+  runApp(MyApp(isOnBoard : isOnBoard, isSignedUp: isSignedUp, isSignedIn: isSignedIn,));
 }
 
 

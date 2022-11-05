@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/shared/components/app_components.dart';
 import '../../main/controller/cubit.dart';
 import '../../main/controller/states.dart';
-import '../controller/cubit.dart';
-import '../controller/states.dart';
+import '../../shared/constants/app_consts.dart';
 import 'components/home_compnents.dart';
 
 
@@ -15,39 +13,29 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var screenHeight = MediaQuery.of(context).size.height;
-    return BlocConsumer<HomeCubit, HomeState>(
-      listener: (context,state)=> {},
-      builder: (context,state) {
-        HomeCubit cubit = HomeCubit.get(context);
-        return BlocConsumer<MainCubit, MainState>(
+    return BlocConsumer<MainCubit, MainState>(
         listener: (context,state)=> {},
         builder: (context,state) {
-          var key = MainCubit.get(context).navBarKey;
-          if(state is HomeLocalDatabaseLoadingState) {
-            return AppComponents.LoadingScreen();
-          }
-
-          else {
+          var cubit = MainCubit.get(context);
             return Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: SingleChildScrollView(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    HomeTitle("${cubit.name}", context),
-                    const SizedBox(height: 15),
+                    HomeTitle("${cubit.userData?.name}", context),
                     HomeContinue(screenHeight),
-                    HomeYoga(screenHeight, (){cubit.ButtonPress(context, key);}),
-                    HomeFitness(screenHeight, (){cubit.ButtonPress(context, key);})
+                    HomeYoga(screenHeight, (){
+                      cubit.navBarKey.currentState!.setPage(AppConsts.navBarRoutes.indexOf("/workout"));
+                    }),
+                    HomeFitness(screenHeight, (){
+                      cubit.navBarKey.currentState!.setPage(AppConsts.navBarRoutes.indexOf("/workout"));
+                    })
                   ],
                 ),
               ),
             );
-          }
         });
-
-      },
-    );
 
 
 

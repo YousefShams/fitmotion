@@ -121,7 +121,6 @@ class SignupCubit extends Cubit<SignupState> {
         Box userBox = await Hive.openBox("user");
         await userBox.put("isSignedUp", true);
         await userBox.put("isSignedIn", true);
-        await userBox.put("name", user["name"]);
         await userBox.put("data", user);
 
         emit(SignUpSuccessState());

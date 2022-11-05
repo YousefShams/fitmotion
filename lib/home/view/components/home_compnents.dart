@@ -8,11 +8,12 @@ import 'package:onboarding/shared/styles/AppStyles.dart';
 Widget HomeTitle(String userName, context) {
 
   userName = userName[0].toUpperCase() + userName.substring(1);
+  String firstName = userName.split(" ")[0];
 
   return Padding(
-    padding: const EdgeInsets.only(top: 25),
+    padding: const EdgeInsets.only(top: 25, bottom: 15),
     child: Text(
-      "Hello, $userName!",
+      "Hello, $firstName!",
       textAlign: TextAlign.start,
       style: AppStyles.homeTitleStyle(),
     ),

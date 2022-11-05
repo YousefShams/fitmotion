@@ -1,8 +1,11 @@
 // ignore_for_file: non_constant_identifier_names
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive/hive.dart';
+import 'package:onboarding/coaches/model/user_model.dart';
 import 'package:onboarding/main/controller/states.dart';
 
 import '../../shared/constants/app_consts.dart';
@@ -13,6 +16,8 @@ class MainCubit extends Cubit<MainState> {
   static MainCubit get(context) => BlocProvider.of(context);
 
   // STATE VARIABLES
+
+  UserModel? userData = null;
   int navBarIndex = 2; //Home
   final navBarKey = GlobalKey<CurvedNavigationBarState>();
 
@@ -20,5 +25,22 @@ class MainCubit extends Cubit<MainState> {
   void ToggleNavBar(index, context) async {
     navBarIndex = index;
     emit(PageChangeState());
+  }
+
+  void GetUserLocalData() async {
+    emit(DatabaseLoadingState());
+
+    String? userId = FirebaseAuth.instance.currentUser?.email;
+    Box userBox= await Hive.openBox("user");
+
+    if(userBox.get("data") == null) {
+      final user =await FirebaseFirestore.instance.collection("users").doc(userId).get();
+      userBox.put("data", user.data());
+    }
+
+    userData = UserModel.fromDatabase(userBox.get("data"));
+    print(userData?.name);
+    emit(DatabaseSuccessState());
+
   }
 }

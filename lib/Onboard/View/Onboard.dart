@@ -27,7 +27,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/Onboard/View/Components/onboard_components.dart';
 import 'package:onboarding/shared/constants/AppConsts.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import '../Controller/cubit.dart';
+import '../Controller/controller.dart';
 import '../Controller/onboard_states.dart';
 
 class Onboard extends StatelessWidget {
