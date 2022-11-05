@@ -1,0 +1,10 @@
+^D:\ONBOARDING\BUILD\WINDOWS\CMAKEFILES\98E2BF460E3B50FB42A76A8DC643D61B\GENERATE.STAMP.RULE
+setlocal
+"D:\Visual Studio\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SD:/onboarding/windows -BD:/onboarding/build/windows --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file D:/onboarding/build/windows/onboarding.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
