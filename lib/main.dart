@@ -16,9 +16,9 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   //Initializing some services
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  // await Firebase.initializeApp(
+  //   options: DefaultFirebaseOptions.currentPlatform,
+  // );
   await Hive.initFlutter();
   Bloc.observer = MyBlocObserver();
 
@@ -50,7 +50,7 @@ class MyApp extends StatelessWidget {
       theme: AppStyles.lightTheme(context),
       darkTheme: AppStyles.darkTheme(context),
       themeMode: ThemeMode.light,
-      initialRoute: AppConsts.initialRoute(isOnBoard, isSignedUp, isSignedIn) ,
+      //initialRoute: AppConsts.initialRoute(isOnBoard, isSignedUp, isSignedIn) ,
       routes: AppConsts.routes(context),
       home: MainScreen()//const OnboardScreen(),
     );

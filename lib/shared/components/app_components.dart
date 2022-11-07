@@ -23,6 +23,14 @@ class AppComponents {
   static AppBar fitkitAppBar() {
     return AppBar(
       title: AppComponents.BrandingImage(),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          bottomLeft: Radius.circular(24),
+          bottomRight: Radius.circular(24),
+        )
+      ),
+      toolbarHeight: 65 ,
+
     );
   }
 
@@ -71,7 +79,7 @@ class AppComponents {
   }
 
   static Widget BrandingImage() {
-    return Image.asset("${AppConsts.imagesPath}branding.png", height: 35,);
+    return Image.asset("${AppConsts.imagesPath}branding.png", height: 38,);
   }
 
   //Yousef

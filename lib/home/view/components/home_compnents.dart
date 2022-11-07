@@ -61,10 +61,10 @@ Widget HomeBigButton({color, x , text, image, textStart, height, shadow, onPress
               ],
             ),
           ),
-          Image.asset("${AppConsts.imagesPath}$image", height: imageHeight,)
-        ],
-      ),
-  );
+          Image.asset("${AppConsts.imagesPath}$image", height: imageHeight),
+        ]
+          )
+      );
 }
 
 Widget HomeContinue(height) {
