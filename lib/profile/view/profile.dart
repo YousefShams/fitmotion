@@ -17,14 +17,14 @@ class ProfileScreen extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text("Profile Screen"),
-
           AppComponents.DefaultButton(
             text: "Logout",
             onPressed: () {
-              FirebaseAuth.instance.signOut().then((value) => Hive.openBox("user")).then(
+              FirebaseAuth.instance.signOut().then(
+                      (value) => Hive.openBox("user")).then(
                       (user) => user.put("isSignedIn", false)
-              ).then((value) =>
-                Navigator.pushReplacementNamed(context, "/login"));
+              ).then(
+                      (value) => Navigator.pushReplacementNamed(context, "/login"));
           })
         ],
       )
