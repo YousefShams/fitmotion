@@ -1,8 +1,11 @@
 import 'package:bloc/bloc.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hive/hive.dart';
 import 'package:onboarding/login/controller/states.dart';
+import 'package:onboarding/login/model/user_model.dart';
 
 class LoginCubit extends Cubit<LoginStates> {
 
@@ -11,33 +14,40 @@ class LoginCubit extends Cubit<LoginStates> {
 
   //Variables
   bool value=false;
-  var formKey = GlobalKey<FormState>();
+  var formKey = GlobalKey<FormState>(); //here
   var emailController = TextEditingController();
   var passwordController = TextEditingController();
 
   String? errorMessage;
 
-  Future LoginSubmitEvent() async
+  Future LoginSubmitEvent(context) async
   {
-    if(formKey.currentState!.validate()) {
+    if(formKey.currentState!.validate()) { //here
       emit(AuthLoadingState());
       try{
-        UserCredential userCre =  await  FirebaseAuth.instance.signInWithEmailAndPassword(
+        final userCredential = await  FirebaseAuth.instance.signInWithEmailAndPassword(
             email: emailController.text,
             password:passwordController.text
         );
-        print(userCre.user?.email);
+
+        //here
+        Box user = await Hive.openBox("user");
+        if(user.get("data") == null) {
+          String? userId =  userCredential.user?.email;
+          final userData = await FirebaseFirestore.instance.collection("users").doc(userId).get();
+          user.put("data", userData.data());
+          user.put("isSignedIn", true);
+        }
+
+        Navigator.pushReplacementNamed(context, "/main");
+
         errorMessage = null;
         emit(AuthSuccessState());
-      }on FirebaseAuthException catch(error)
+      }
+
+      on FirebaseAuthException catch(error)
       {
-        if(error.code == 'user-not-found')
-        {
-          errorMessage = "Not Found";
-        }else if(error.code=='Wrong-password')
-        {
-          errorMessage = "Wrong Password";
-        }
+        errorMessage = error.message;
         emit(AuthErrorState());
       }
     }

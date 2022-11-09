@@ -112,6 +112,8 @@ class SignupCubit extends Cubit<SignupState> {
           await FirebaseFirestore.instance.collection("coaches").doc(user["id"]).set(user);
         }
 
+        await FirebaseFirestore.instance.collection("users").doc(user["id"]).set(user);
+
 
         signupErrorMessage = null;
         isSignedUp = true;

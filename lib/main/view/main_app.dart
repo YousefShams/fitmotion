@@ -14,7 +14,7 @@ class MainScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_) => MainCubit()),
+        BlocProvider(create: (_) => MainCubit()..GetUserLocalData()),
       ],
       child: BlocConsumer<MainCubit, MainState>(
         listener: (context, state) => {},

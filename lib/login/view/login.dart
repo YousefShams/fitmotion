@@ -29,7 +29,8 @@ class LoginScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Lottie.asset('assets/images/login.json'),
+                      const SizedBox( height: 20,),
+                      Lottie.asset('assets/images/login.json',frameRate: FrameRate(45)),
                       Center(
                         child: Text(
                           'Login',
@@ -48,8 +49,8 @@ class LoginScreen extends StatelessWidget {
                                 placeholder: "Email",
                                 icon: Icons.email,
                                 controller: cubit.emailController ,
-                                pattern: RegExp("\w+"),
-                                errorMessage: "Email Cannot be Empty",
+                                pattern: RegExp(r"\w+"),
+                                errorMessage: "This Field is Required",
                                 autoValidate: false
                             ),
                             const SizedBox(
@@ -60,9 +61,9 @@ class LoginScreen extends StatelessWidget {
                                 placeholder: "Password",
                                 icon: Icons.password,
                                 controller: cubit.passwordController,
-                                pattern: RegExp("\w+"),
+                                pattern: RegExp(r"\w+"),
                                 obscure: true,
-                                errorMessage: "Password Cannot be Empty",
+                                errorMessage: "This Field is Required",
                                 autoValidate: false
                             ),
                           ],
@@ -71,30 +72,13 @@ class LoginScreen extends StatelessWidget {
                       const SizedBox(
                         height: 5,
                       ),
-                      // Row(
-                      //   children: [
-                      //     Checkbox(
-                      //         activeColor: AppStyles.primaryColorDarker,
-                      //         value: cubit.value,
-                      //         onChanged: (value){
-                      //           cubit.rememberMeButtonIsTrue();
-                      //
-                      //         }),
-                      //     const Text(
-                      //       'Remember Me',
-                      //       style: TextStyle(
-                      //         fontSize: 15,
-                      //       ),
-                      //     ),
-                      //   ],
-                      // ),
                       const SizedBox(
                         height: 30.0,
                       ),
                       AppComponents.DefaultButton(text: "Login",
                           onPressed: ()
                           {
-                            cubit.LoginSubmitEvent();
+                            cubit.LoginSubmitEvent(context);
 
                           },
                           size: 25),
@@ -109,7 +93,6 @@ class LoginScreen extends StatelessWidget {
                           ),
                           TextButton(
                             onPressed: () {
-                              // TODO: Navigate to Signup Page
                               Navigator.pushNamed(context, "/signup");
                             },
                             child: const Text(
@@ -125,8 +108,9 @@ class LoginScreen extends StatelessWidget {
                       ),
                       (cubit.errorMessage != null) ?
                       Text('${cubit.errorMessage}',
+                        textAlign: TextAlign.center,
                         style: const TextStyle(color: Colors.red,
-                          fontSize: 15.0,
+                          fontSize: 12.0,
                         ),
                       ) : const SizedBox(),
                       //some widget :
@@ -144,4 +128,3 @@ class LoginScreen extends StatelessWidget {
 
 }
 
-//GAMEDDD!

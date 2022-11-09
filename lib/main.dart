@@ -1,4 +1,5 @@
 import 'package:bloc/bloc.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:onboarding/login/view/login.dart';
@@ -17,9 +18,9 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   //Initializing some services
-  // await Firebase.initializeApp(
-  //   options: DefaultFirebaseOptions.currentPlatform,
-  // );
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   await Hive.initFlutter();
   Bloc.observer = MyBlocObserver();
 
@@ -30,7 +31,7 @@ void main() async {
   bool? isSignedIn = database.get('isSignedIn');
 
   //String? result =await Tflite.loadModel(model: "assets/posenet_mv1_075_float_from_checkpoints.tflite");
-
+  await FirebaseAuth.instance.signOut();
   runApp(MyApp(isOnBoard : null, isSignedUp: null, isSignedIn: null,));
 }
 
@@ -51,7 +52,7 @@ class MyApp extends StatelessWidget {
       theme: AppStyles.lightTheme(context),
       darkTheme: AppStyles.darkTheme(context),
       themeMode: ThemeMode.light,
-      //initialRoute: AppConsts.initialRoute(isOnBoard, isSignedUp, isSignedIn) ,
+      initialRoute: AppConsts.initialRoute(isOnBoard, isSignedUp, isSignedIn) ,
       routes: AppConsts.routes(context),
       home: LoginScreen()//MainScreen()//const OnboardScreen(),
     );
