@@ -12,10 +12,20 @@ Widget HomeTitle(String userName, context) {
 
   return Padding(
     padding: const EdgeInsets.only(top: 25, bottom: 15),
-    child: Text(
-      "Hello, $firstName!",
+    child: RichText(
       textAlign: TextAlign.start,
-      style: AppStyles.homeTitleStyle(),
+      text: TextSpan(
+        style: AppStyles.homeTitleStyle(),
+        children: [
+          const TextSpan(
+            text: "Hello, "
+          ),
+          TextSpan(
+              text: "$firstName",
+              style: AppStyles.homeTitleStyle(color : AppStyles.primaryColorDarker)
+          )
+        ]
+      ),
     ),
   );
 }
@@ -42,10 +52,10 @@ Widget HomeBigButton({color, x , text, image, textStart, height, shadow, onPress
                 color: color,
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [BoxShadow(
-                    color: Colors.black.withOpacity(0.27),
+                    color: shadow.withOpacity(0.45),
                     blurRadius: 15,
-                    offset: const Offset(2, 10)
-                  )]
+                    offset: const Offset(4, 8)
+                )]
             ),
             child: Row(
               mainAxisAlignment: (textStart) ? MainAxisAlignment.start : MainAxisAlignment.end,
@@ -61,7 +71,9 @@ Widget HomeBigButton({color, x , text, image, textStart, height, shadow, onPress
               ],
             ),
           ),
-          Image.asset("${AppConsts.imagesPath}$image", height: imageHeight),
+          Image.asset(
+            "${AppConsts.imagesPath}$image", height: imageHeight,
+          ),
         ]
           )
       );

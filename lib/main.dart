@@ -1,6 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/adapters.dart';
+import 'package:onboarding/login/view/login.dart';
 import 'package:onboarding/shared/constants/app_consts.dart';
 import 'package:onboarding/shared/observer/bloc_observer.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
@@ -52,7 +53,7 @@ class MyApp extends StatelessWidget {
       themeMode: ThemeMode.light,
       //initialRoute: AppConsts.initialRoute(isOnBoard, isSignedUp, isSignedIn) ,
       routes: AppConsts.routes(context),
-      home: MainScreen()//const OnboardScreen(),
+      home: LoginScreen()//MainScreen()//const OnboardScreen(),
     );
   }
 }
