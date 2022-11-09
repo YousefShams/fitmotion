@@ -23,26 +23,16 @@ void main() async {
   );
   await Hive.initFlutter();
   Bloc.observer = MyBlocObserver();
-
-  //Opening database and get some data from it
-  Box database = await Hive.openBox("user");
-  bool? isOnBoard = database.get('isOnBoard');
-  bool? isSignedUp = database.get('isSignedUp');
-  bool? isSignedIn = database.get('isSignedIn');
-  print("$isOnBoard $isSignedUp $isSignedIn");
-
+  String initialRoute = await AppConsts.initialRoute();
   //String? result =await Tflite.loadModel(model: "assets/posenet_mv1_075_float_from_checkpoints.tflite");
-  runApp(MyApp(isOnBoard : isOnBoard, isSignedUp: isSignedUp, isSignedIn: isSignedIn,));
+  runApp(MyApp(initialRoute));
 }
 
 
 class MyApp extends StatelessWidget {
 
-  final bool? isOnBoard;
-  final bool? isSignedUp;
-  final bool? isSignedIn;
-
-  const MyApp({required this.isOnBoard, required this.isSignedUp, required this.isSignedIn, Key? key }) : super(key: key);
+  final String initialRoute;
+  const MyApp(this.initialRoute,{Key? key,}) : super(key: key);
 
 
   @override
@@ -52,7 +42,7 @@ class MyApp extends StatelessWidget {
       theme: AppStyles.lightTheme(context),
       darkTheme: AppStyles.darkTheme(context),
       themeMode: ThemeMode.light,
-      initialRoute: AppConsts.initialRoute(isOnBoard, isSignedUp, isSignedIn) ,
+      initialRoute: initialRoute,
       routes: AppConsts.routes(context),
       home: LoginScreen()//MainScreen()//const OnboardScreen(),
     );

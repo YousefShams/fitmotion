@@ -1,5 +1,6 @@
 // ignore_for_file: file_names, depend_on_referenced_packages, non_constant_identifier_names
 import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
 import 'package:onboarding/Onboard/View/onboard.dart';
 import 'package:onboarding/login/view/login.dart';
 import '../../coaches/view/coaches.dart';
@@ -30,7 +31,12 @@ class AppConsts {
     "/leaderboards" : (context) =>  const LeaderboardsScreen(),
   };
 
-  static String initialRoute(isOnBoard, isSignedUp, isSignedIn) {
+  static Future<String> initialRoute() async {
+    //Opening database and get some data from it
+    Box database = await Hive.openBox("user");
+    bool? isOnBoard = database.get('isOnBoard');
+    bool? isSignedUp = database.get('isSignedUp');
+    bool? isSignedIn = database.get('isSignedIn');
 
     if (isOnBoard==null) {
       return "/onboard";

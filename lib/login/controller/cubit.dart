@@ -18,8 +18,7 @@ class LoginCubit extends Cubit<LoginStates> {
 
   String? errorMessage;
 
-  Future LoginSubmitEvent(context) async
-  {
+  Future LoginSubmitEvent(context) async {
     if(formKey.currentState!.validate()) { //here
       emit(AuthLoadingState());
       try{
