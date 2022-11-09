@@ -37,7 +37,7 @@ class AppConsts {
     }
 
     else if (isSignedIn == true) {
-      return "/home";
+      return "/main";
     }
 
     else {

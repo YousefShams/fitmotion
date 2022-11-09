@@ -1,11 +1,9 @@
-import 'package:bloc/bloc.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive/hive.dart';
 import 'package:onboarding/login/controller/states.dart';
-import 'package:onboarding/login/model/user_model.dart';
 
 class LoginCubit extends Cubit<LoginStates> {
 
@@ -32,12 +30,10 @@ class LoginCubit extends Cubit<LoginStates> {
 
         //here
         Box user = await Hive.openBox("user");
-        if(user.get("data") == null) {
-          String? userId =  userCredential.user?.email;
-          final userData = await FirebaseFirestore.instance.collection("users").doc(userId).get();
-          user.put("data", userData.data());
-          user.put("isSignedIn", true);
-        }
+        String? userId =  userCredential.user?.email;
+        final userData = await FirebaseFirestore.instance.collection("users").doc(userId).get();
+        user.put("data", userData.data());
+        user.put("isSignedIn", true);
 
         Navigator.pushReplacementNamed(context, "/main");
 

@@ -29,10 +29,10 @@ void main() async {
   bool? isOnBoard = database.get('isOnBoard');
   bool? isSignedUp = database.get('isSignedUp');
   bool? isSignedIn = database.get('isSignedIn');
+  print("$isOnBoard $isSignedUp $isSignedIn");
 
   //String? result =await Tflite.loadModel(model: "assets/posenet_mv1_075_float_from_checkpoints.tflite");
-  await FirebaseAuth.instance.signOut();
-  runApp(MyApp(isOnBoard : null, isSignedUp: null, isSignedIn: null,));
+  runApp(MyApp(isOnBoard : isOnBoard, isSignedUp: isSignedUp, isSignedIn: isSignedIn,));
 }
 
 
