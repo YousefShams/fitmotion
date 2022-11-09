@@ -32,7 +32,8 @@ class AppConsts {
   };
 
   static Future<String> initialRoute() async {
-    //Opening database and get some data from it
+
+    //Opening database and getting some data from it
     Box database = await Hive.openBox("user");
     bool? isOnBoard = database.get('isOnBoard');
     bool? isSignedUp = database.get('isSignedUp');

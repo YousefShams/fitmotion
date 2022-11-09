@@ -23,6 +23,7 @@ void main() async {
   );
   await Hive.initFlutter();
   Bloc.observer = MyBlocObserver();
+
   String initialRoute = await AppConsts.initialRoute();
   //String? result =await Tflite.loadModel(model: "assets/posenet_mv1_075_float_from_checkpoints.tflite");
   runApp(MyApp(initialRoute));

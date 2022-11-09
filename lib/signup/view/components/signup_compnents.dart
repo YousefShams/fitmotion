@@ -225,6 +225,19 @@ Widget SignupTypeRadio(groupValue, Function changeEvent) {
                   const Text("Yoga Coach"),
                 ],
               ),
+              Row(
+                children: [
+                  Radio(
+                    value: "physical therapist",
+                    groupValue: groupValue,
+                    onChanged: (value){
+                      changeEvent(value);
+                    },
+                    activeColor: AppStyles.primaryColorDarker,
+                  ),
+                  const Text("Physical Therapist"),
+                ],
+              ),
               //const SizedBox( width: 10 )
             ],
           )
