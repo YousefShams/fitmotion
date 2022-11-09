@@ -1,5 +1,11 @@
-.vscode
-.idea
-.dart_tool
-build
-windows
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+/build/
+lib/generated_plugin_registrant.dart
+/android/app/src/debug
+/android/app/src/profile
+/android/app/src/release
+
