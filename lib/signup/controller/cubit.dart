@@ -104,11 +104,7 @@ class SignupCubit extends Cubit<SignupState> {
           password: currentUserModel.password,
         );
 
-        if(user["type"] == "trainee") {
-          await FirebaseFirestore.instance.collection("trainees").doc(user["id"]).set(user);
-        }
-
-        else {
+        if(user["type"] != "trainee") {
           await FirebaseFirestore.instance.collection("coaches").doc(user["id"]).set(user);
         }
 
