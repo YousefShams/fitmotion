@@ -1,14 +1,12 @@
 import 'package:bloc/bloc.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/adapters.dart';
-import 'package:onboarding/login/view/login.dart';
 import 'package:onboarding/shared/constants/app_consts.dart';
 import 'package:onboarding/shared/observer/bloc_observer.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:tflite/tflite.dart';
-import 'onboard/view/onboard.dart';
+import 'coaches/view/coaches.dart';
 import 'firebase_options.dart';
 import 'main/view/main_app.dart';
 
@@ -43,9 +41,9 @@ class MyApp extends StatelessWidget {
       theme: AppStyles.lightTheme(context),
       darkTheme: AppStyles.darkTheme(context),
       themeMode: ThemeMode.light,
-      initialRoute: initialRoute,
+      //initialRoute: initialRoute,
       routes: AppConsts.routes(context),
-      home: LoginScreen()//MainScreen()//const OnboardScreen(),
+      home: CoachesScreen()//MainScreen()//const OnboardScreen(),
     );
   }
 }
