@@ -1,10 +1,6 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/shared/components/app_components.dart';
-import 'package:onboarding/shared/constants/app_consts.dart';
-import 'package:onboarding/shared/constants/string_consts.dart';
 import 'package:onboarding/signup/view/components/signup_compnents.dart';
 import '../controller/cubit.dart';
 import '../controller/states.dart';

@@ -4,6 +4,7 @@
 .idea/
 .vscode/
 /build/
+/windows/
 lib/generated_plugin_registrant.dart
 /android/app/src/debug
 /android/app/src/profile
