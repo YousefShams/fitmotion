@@ -89,4 +89,14 @@ class AppStyles {
         color: (color == null) ? color = Colors.black : color = color
     );
   }
+
+  static boxShadow({Color? color}) {
+
+    return [BoxShadow(
+        color: (color != null) ? color!.withOpacity(0.45) :
+        primaryColorDarker.withOpacity(0.45),
+        blurRadius: 15,
+        offset: const Offset(4, 8)
+    )];
+  }
 }

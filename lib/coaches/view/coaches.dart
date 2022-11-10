@@ -28,13 +28,15 @@ class CoachesScreen extends StatelessWidget {
                     fontWeight: FontWeight.w700
                 ),
               ),
-              const SizedBox(height: 15),
-              ListView.separated(
-                  physics: const NeverScrollableScrollPhysics() ,
-                  shrinkWrap: true,
-                  itemBuilder: (context, index) => CoachItem(),
-                  separatorBuilder: (context, index) => const SizedBox(height: 15),
-                  itemCount: 3
+              const SizedBox(height: 25),
+              SizedBox(
+                child: ListView.separated(
+                    physics: const NeverScrollableScrollPhysics() ,
+                    shrinkWrap: true,
+                    itemBuilder: (context, index) => CoachItem(),
+                    separatorBuilder: (context, index) => const SizedBox(height: 15),
+                    itemCount: 3
+                ),
               ),
             ],
           ),

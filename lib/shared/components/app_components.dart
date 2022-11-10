@@ -29,8 +29,7 @@ class AppComponents {
           bottomRight: Radius.circular(24),
         )
       ),
-      toolbarHeight: 65 ,
-
+      toolbarHeight: 65,
     );
   }
 

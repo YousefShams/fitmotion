@@ -51,11 +51,7 @@ Widget HomeBigButton({color, x , text, image, textStart, height, shadow, onPress
             decoration: BoxDecoration(
                 color: color,
                 borderRadius: BorderRadius.circular(20),
-                boxShadow: [BoxShadow(
-                    color: shadow.withOpacity(0.45),
-                    blurRadius: 15,
-                    offset: const Offset(4, 8)
-                )]
+                boxShadow: AppStyles.boxShadow(color:shadow),
             ),
             child: Row(
               mainAxisAlignment: (textStart) ? MainAxisAlignment.start : MainAxisAlignment.end,
@@ -76,7 +72,7 @@ Widget HomeBigButton({color, x , text, image, textStart, height, shadow, onPress
           ),
         ]
           )
-      );
+  );
 }
 
 Widget HomeContinue(height) {
