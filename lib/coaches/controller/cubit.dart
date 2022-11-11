@@ -16,6 +16,7 @@ class CoachesCubit extends Cubit<CoachesStates> {
 
   List<UserModel> viewCoaches = [];
 
+  String? coachesErrorMessage;
 
 
   //EVENTS
@@ -23,27 +24,39 @@ class CoachesCubit extends Cubit<CoachesStates> {
     emit(CoachesLoadingState());
     try {
       Box userBox = await Hive.openBox("user");
-      String userCountry = userBox.get("data")["country"];
+      String userCountry = userBox.get("data")["country"].toLowerCase();
+      String userCity = userBox.get("data")["city"].toLowerCase();
 
       final coachesCollection = await FirebaseFirestore.instance.collection("coaches").get();
-
       List<UserModel> foreignersCoaches =[];
+      List<UserModel> countryCoaches =[];
 
       for (var coachDoc in coachesCollection.docs) {
-        String coachCountry = coachDoc.data()["country"];
-        if (coachCountry == userCountry) {
+        String coachCountry = coachDoc.data()["country"].toLowerCase();
+        String coachCity = coachDoc.data()["city"].toLowerCase();
+
+        if (coachCity == userCity) {
           coaches.add(UserModel.fromDatabase(coachDoc.data()));
         }
+
+        else if (coachCountry == userCountry) {
+          countryCoaches.add(UserModel.fromDatabase(coachDoc.data()));
+        }
+
         else {
           foreignersCoaches.add(UserModel.fromDatabase(coachDoc.data()));
         }
       }
+
+      coaches.addAll(countryCoaches);
       coaches.addAll(foreignersCoaches);
       viewCoaches = coaches.toList();
+      coachesErrorMessage = null;
       emit(CoachesSuccessState());
     }
 
-    on FirebaseException catch(error) {
+    on FirebaseFirestore catch(error) {
+      coachesErrorMessage = error.toString();
       emit(CoachesErrorState());
     }
 

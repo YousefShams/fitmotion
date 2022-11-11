@@ -78,7 +78,6 @@ class AppComponents {
     return Image.asset("${AppConsts.imagesPath}branding.png", height: 38,);
   }
 
-  //Yousef
   static Widget DefaultButton({required text, required onPressed,double size= 15, double elevation =0}) {
     return MaterialButton(
       onPressed: onPressed,
@@ -102,6 +101,15 @@ class AppComponents {
     );
   }
 
+  static Widget PageTitle(text) {
+    return Padding(
+      padding: const EdgeInsets.only(top:20, bottom: 10),
+      child: Text(
+          text,
+          style: AppStyles.titleStyle()
+      ),
+    );
+  }
 
   static Widget DefaultTextField ({
     required keyboardType,
@@ -194,7 +202,7 @@ class AppComponents {
           style: TextStyle(
               color: Colors.grey[500],
               fontSize: 14,
-              fontWeight: FontWeight.w500
+              fontWeight: FontWeight.w300
           ),
         ),
       ),

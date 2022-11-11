@@ -82,7 +82,7 @@ class AppStyles {
 
 
   //Home
-  static homeTitleStyle({Color? color}) {
+  static titleStyle({Color? color}) {
     return TextStyle(
         fontSize: 25,
         fontWeight: FontWeight.w700,

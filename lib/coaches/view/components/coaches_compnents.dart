@@ -11,8 +11,8 @@ Widget CoachesSearchBar(searchEvent) {
 
 Widget CoachPhoto (gender) {
   return ClipRRect(
-    borderRadius: BorderRadius.circular(5),
-    child: Image.asset("${AppConsts.imagesPath}$gender-large.jpg", height: 80,),
+      borderRadius: BorderRadius.circular(8),
+      child: Image.asset("${AppConsts.imagesPath}$gender-large.jpg", height: 80,)
   );
 }
 
@@ -89,6 +89,10 @@ Widget CoachMailButton (mail) {
     mini: true,
     child: const Icon(Icons.email_rounded, color: Colors.white,),
   );
+}
+
+Widget CoachesError(error) {
+  return (error != null) ? Text( error, style: AppStyles.titleStyle(color: Colors.red),) : const SizedBox();
 }
 
 Future LaunchUrl (url) async {

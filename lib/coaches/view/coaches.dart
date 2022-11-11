@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/coaches/controller/cubit.dart';
 import 'package:onboarding/coaches/view/coach_item.dart';
 import 'package:onboarding/shared/components/app_components.dart';
+import 'package:onboarding/shared/styles/AppStyles.dart';
 import '../controller/states.dart';
 import 'components/coaches_compnents.dart';
 
@@ -28,17 +29,8 @@ class CoachesScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Padding(
-                          padding: EdgeInsets.only(top:20),
-                          child: Text(
-                            "Find your coach",
-                            style: TextStyle(
-                                fontSize: 26,
-                                fontWeight: FontWeight.w700
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 25),
+                        AppComponents.PageTitle("Find your coach"),
+                        const SizedBox(height: 10),
                         CoachesSearchBar(cubit.searchChangeEvent),
                         const SizedBox(height: 15),
                         ListView.separated(
@@ -48,6 +40,7 @@ class CoachesScreen extends StatelessWidget {
                             separatorBuilder: (context, index) => const SizedBox(height: 25),
                             itemCount: cubit.viewCoaches.length
                         ),
+                        CoachesError(cubit.coachesErrorMessage),
                         const SizedBox(height: 20,)
                       ],
                     ),

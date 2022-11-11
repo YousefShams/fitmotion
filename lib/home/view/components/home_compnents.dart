@@ -10,23 +10,14 @@ Widget HomeTitle(String userName, context) {
   userName = userName[0].toUpperCase() + userName.substring(1);
   String firstName = userName.split(" ")[0];
 
-  return Padding(
-    padding: const EdgeInsets.only(top: 25, bottom: 15),
-    child: RichText(
-      textAlign: TextAlign.start,
-      text: TextSpan(
-        style: AppStyles.homeTitleStyle(),
-        children: [
-          const TextSpan(
-            text: "Hello, "
-          ),
-          TextSpan(
-              text: "$firstName",
-              style: AppStyles.homeTitleStyle(color : AppStyles.primaryColorDarker)
-          ),
-        ]
-      ),
-    ),
+  return Row(
+    crossAxisAlignment: CrossAxisAlignment.baseline,
+    textBaseline: TextBaseline.alphabetic,
+    children: [
+      AppComponents.PageTitle("Hello,"),
+      const SizedBox(width: 3,),
+      Text(firstName, style: AppStyles.titleStyle(color: AppStyles.primaryColorDarker),)
+    ],
   );
 }
 
