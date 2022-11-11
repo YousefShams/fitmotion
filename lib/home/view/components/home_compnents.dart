@@ -23,7 +23,7 @@ Widget HomeTitle(String userName, context) {
           TextSpan(
               text: "$firstName",
               style: AppStyles.homeTitleStyle(color : AppStyles.primaryColorDarker)
-          )
+          ),
         ]
       ),
     ),

@@ -22,21 +22,25 @@ class CoachesScreen extends StatelessWidget {
           if(state is! CoachesLoadingState) {
             return Scaffold(
               body: Padding(
-                  padding: const EdgeInsets.all(20.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
                   child: SingleChildScrollView(
                     physics: const BouncingScrollPhysics(),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          "Find your coach",
-                          style: TextStyle(
-                              fontSize: 26,
-                              fontWeight: FontWeight.w700
+                        const Padding(
+                          padding: EdgeInsets.only(top:20),
+                          child: Text(
+                            "Find your coach",
+                            style: TextStyle(
+                                fontSize: 26,
+                                fontWeight: FontWeight.w700
+                            ),
                           ),
                         ),
                         const SizedBox(height: 25),
                         CoachesSearchBar(cubit.searchChangeEvent),
+                        const SizedBox(height: 15),
                         ListView.separated(
                             physics: const NeverScrollableScrollPhysics() ,
                             shrinkWrap: true,
@@ -44,6 +48,7 @@ class CoachesScreen extends StatelessWidget {
                             separatorBuilder: (context, index) => const SizedBox(height: 25),
                             itemCount: cubit.viewCoaches.length
                         ),
+                        const SizedBox(height: 20,)
                       ],
                     ),
                   )

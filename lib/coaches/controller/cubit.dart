@@ -49,12 +49,12 @@ class CoachesCubit extends Cubit<CoachesStates> {
 
   }
 
-  void searchChangeEvent(text) {
+  void searchChangeEvent(String text) {
     if (text == "") {
       viewCoaches = coaches.toList();
     }
     else {
-      viewCoaches = coaches.where((coach) => coach.name.toLowerCase().contains(text)).toList();
+      viewCoaches = coaches.where((coach) => coach.name.toLowerCase().contains(text.toLowerCase())).toList();
     }
     emit(SearchChangeState());
   }

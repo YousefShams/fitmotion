@@ -41,7 +41,7 @@ Widget CoachPersonalData (name, type, city) {
         Text(
           city,
           style: const TextStyle(
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.w300
           ),
         ),

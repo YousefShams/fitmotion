@@ -168,10 +168,9 @@ class AppComponents {
     return Padding(
       padding: const EdgeInsets.fromLTRB(0,0,0,25),
       child: Container(
-        padding: const EdgeInsets.all(5),
         decoration: BoxDecoration(
             color: Colors.grey[200],
-            borderRadius: BorderRadius.circular(15),
+            borderRadius: BorderRadius.circular(19),
             boxShadow: [BoxShadow(
                 color: AppStyles.primaryColor.withOpacity(0.39),
                 offset: const Offset(0, 4),
@@ -193,8 +192,9 @@ class AppComponents {
             ),
           ),
           style: TextStyle(
-              color: Colors.grey[600],
-              fontSize: 13
+              color: Colors.grey[500],
+              fontSize: 14,
+              fontWeight: FontWeight.w500
           ),
         ),
       ),
