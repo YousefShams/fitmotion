@@ -11,7 +11,7 @@ Widget CoachesSearchBar(searchEvent) {
 
 Widget CoachPhoto (gender) {
   return ClipRRect(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(15),
       child: Image.asset("${AppConsts.imagesPath}$gender-large.jpg", height: 80,)
   );
 }
@@ -64,10 +64,11 @@ Widget CoachButtons({phone, mail}) {
   );
 }
 
-Widget CoachWhatsButton (phone) {
+Widget CoachWhatsButton (String phone) {
+  phone = phone.substring(1);
   return FloatingActionButton(
     backgroundColor: AppStyles.primaryColor,
-    onPressed: (){LaunchUrl("https://wa.me/$phone");},
+    onPressed: (){LaunchUrl("https://api.whatsapp.com/send/?phone=$phone");},
     mini: true,
     child: const Icon(Icons.whatsapp, color: Colors.white,),
   );
@@ -96,7 +97,10 @@ Widget CoachesError(error) {
 }
 
 Future LaunchUrl (url) async {
-  if (await canLaunchUrl(Uri.parse(url))) {
-    await launchUrl(Uri.parse(url));
-  }
+    if(await canLaunchUrl(Uri.parse(url))) {
+      await launchUrl(
+        Uri.parse(url),
+        mode: LaunchMode.externalApplication,
+      );
+    }
 }

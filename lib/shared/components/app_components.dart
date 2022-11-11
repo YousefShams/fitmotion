@@ -185,7 +185,7 @@ class AppComponents {
       child: Container(
         decoration: BoxDecoration(
             color: Colors.grey[200],
-            borderRadius: BorderRadius.circular(19),
+            borderRadius: BorderRadius.circular(26),
             boxShadow: [BoxShadow(
                 color: AppStyles.primaryColor.withOpacity(0.39),
                 offset: const Offset(0, 4),

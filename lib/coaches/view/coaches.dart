@@ -21,7 +21,7 @@ class CoachesScreen extends StatelessWidget {
               if(state is! CoachesLoadingState) {
                 return Scaffold(
                     body: RefreshIndicator(
-                      onRefresh: () async {cubit.GetCoachesData();},
+                      onRefresh: () async { if(cubit.coaches.isEmpty){cubit.GetCoachesData();}},
                       child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 20.0),
                           child: SingleChildScrollView(

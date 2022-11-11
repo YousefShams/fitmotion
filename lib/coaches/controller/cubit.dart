@@ -49,6 +49,7 @@ class CoachesCubit extends Cubit<CoachesStates> {
 
       coaches.addAll(countryCoaches);
       coaches.addAll(foreignersCoaches);
+      print(coaches.length);
       viewCoaches = coaches.toList();
       coachesErrorMessage = null;
       emit(CoachesSuccessState());

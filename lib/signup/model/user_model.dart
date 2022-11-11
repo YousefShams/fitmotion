@@ -16,14 +16,14 @@ class UserModel {
   late String countryCode;
   late String gender;
   late String type;
-  late double age;
-  late double weight;
-  int progressionNum = 0;
-  int level = 1;
-  int secondsSpent = 0;
+  late var age;
+  late var weight;
+  var progressionNum = 0;
+  var level = 1;
+  var secondsSpent = 0;
   List<Pose> previousPoses=[];
-  int totalScore =0;
-  int accuracy =-1;
+  var totalScore =0;
+  var accuracy =-1;
 
   UserModel({
     required this.name,
@@ -58,7 +58,6 @@ class UserModel {
       "totalScore" : totalScore,
       "accuracy" : accuracy,
       "level" : level,
-      "progressionNum": progressionNum,
       "secondsSpent" : secondsSpent,
       "previousPoses" : previousPoses.map((Pose pose) => {
         pose.toDatabase()
@@ -84,7 +83,6 @@ class UserModel {
     totalScore = json["totalScore"];
     accuracy = json["accuracy"];
     level = json["level"];
-    progressionNum = json["progressionNum"];
     secondsSpent = json["secondsSpent"];
     previousPoses = List<Pose>.from(json["previousPoses"].map((pose) => {
       Pose.fromDatabase(pose)
@@ -134,7 +132,7 @@ class UserModel {
 
 
     //Calculate Progression Number
-    progressionNum += 1;
+    int progressionNum = 1;
 
     for (var pose in previousPoses) {
       progressionNum += pose.difficulty;
