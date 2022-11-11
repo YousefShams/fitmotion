@@ -10,3 +10,5 @@ class CoachesSuccessState extends CoachesStates {}
 class CoachesErrorState extends CoachesStates {}
 
 class SearchChangeState extends CoachesStates {}
+
+class ConnectivityCheckState extends CoachesStates {}

@@ -18,7 +18,6 @@ class CoachesCubit extends Cubit<CoachesStates> {
 
   String? coachesErrorMessage;
 
-
   //EVENTS
   void GetCoachesData () async {
     emit(CoachesLoadingState());
@@ -61,7 +60,6 @@ class CoachesCubit extends Cubit<CoachesStates> {
     }
 
   }
-
   void searchChangeEvent(String text) {
     if (text == "") {
       viewCoaches = coaches.toList();

@@ -8,52 +8,53 @@ import '../controller/states.dart';
 import 'components/coaches_compnents.dart';
 
 
-
 class CoachesScreen extends StatelessWidget {
   const CoachesScreen({super.key});
-
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => CoachesCubit()..GetCoachesData(),
-      child: BlocConsumer<CoachesCubit,CoachesStates>(
-        listener: (context, state) => {},
-        builder: (context, state) {
-          CoachesCubit cubit = CoachesCubit.get(context);
-          if(state is! CoachesLoadingState) {
-            return Scaffold(
-              body: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                  child: SingleChildScrollView(
-                    physics: const BouncingScrollPhysics(),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        AppComponents.PageTitle("Find your coach"),
-                        const SizedBox(height: 10),
-                        CoachesSearchBar(cubit.searchChangeEvent),
-                        const SizedBox(height: 15),
-                        ListView.separated(
-                            physics: const NeverScrollableScrollPhysics() ,
-                            shrinkWrap: true,
-                            itemBuilder: (context, index) => CoachItem(cubit.viewCoaches[index]),
-                            separatorBuilder: (context, index) => const SizedBox(height: 25),
-                            itemCount: cubit.viewCoaches.length
-                        ),
-                        CoachesError(cubit.coachesErrorMessage),
-                        const SizedBox(height: 20,)
-                      ],
-                    ),
-                  )
-              ),
-            );
-          }
+        create: (context) => CoachesCubit()..GetCoachesData(),
+        child: BlocConsumer<CoachesCubit,CoachesStates>(
+            listener: (context, state) => {},
+            builder: (context, state) {
+              CoachesCubit cubit = CoachesCubit.get(context);
+              if(state is! CoachesLoadingState) {
+                return Scaffold(
+                    body: RefreshIndicator(
+                      onRefresh: () async {cubit.GetCoachesData();},
+                      child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                          child: SingleChildScrollView(
+                            physics: const BouncingScrollPhysics(),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                AppComponents.PageTitle("Find your coach"),
+                                const SizedBox(height: 10),
+                                CoachesSearchBar(cubit.searchChangeEvent),
+                                const SizedBox(height: 15),
+                                ListView.separated(
+                                    physics: const NeverScrollableScrollPhysics() ,
+                                    shrinkWrap: true,
+                                    itemBuilder: (context, index) => CoachItem(cubit.viewCoaches[index]),
+                                    separatorBuilder: (context, index) => const SizedBox(height: 25),
+                                    itemCount: cubit.viewCoaches.length
+                                ),
+                                CoachesError(cubit.coachesErrorMessage),
+                                const SizedBox(height: 20,)
+                              ],
+                            ),
+                          )
+                      ),
+                    )
+                );
+              }
 
-          else {
-            return AppComponents.LoadingScreen();
-          }
-        }
-      )
+              else {
+                return AppComponents.LoadingScreen();
+              }
+            }
+        )
     );
   }
 

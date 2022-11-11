@@ -22,7 +22,6 @@ Widget SignupLogo (size) {
                   shape: BoxShape.circle
               )
           ),
-
           Padding(
             padding: const EdgeInsets.fromLTRB(0,20,0,0),
             child: Image.asset('assets/images/signup.png', width: size.width*0.7),

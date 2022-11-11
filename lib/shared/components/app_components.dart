@@ -111,16 +111,24 @@ class AppComponents {
     );
   }
 
+  static Widget NoInternetScreen () {
+    return Container(
+      color: Colors.white,
+      child: Center(
+        child: Lottie.asset("${AppConsts.imagesPath}404.json"),
+      ),
+    );
+  }
+
   static Widget DefaultTextField ({
     required keyboardType,
     required placeholder,
     required icon,
-    controller,
-    pattern,
-    errorMessage,
-    autoValidate,
+    required controller,
+    required pattern,
+    required errorMessage,
+    required autoValidate,
     obscure = false,
-    onChanged
   }) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(0,0,0,25),
@@ -142,7 +150,6 @@ class AppComponents {
           textInputAction: TextInputAction.next,
           controller: controller,
           obscureText: obscure,
-          onChanged: (text){ onChanged(text); },
           decoration: InputDecoration(
             hintText: placeholder,
             labelStyle: TextStyle(
