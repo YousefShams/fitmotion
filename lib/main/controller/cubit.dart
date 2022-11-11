@@ -5,9 +5,10 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive/hive.dart';
-import 'package:onboarding/main/model/user_model.dart';
 import 'package:onboarding/main/controller/states.dart';
-import '../../main/model/pose_model.dart';
+
+import '../../signup/model/pose_model.dart';
+import '../../signup/model/user_model.dart';
 
 class MainCubit extends Cubit<MainState> {
   MainCubit() : super(MainInitialState());
@@ -17,7 +18,7 @@ class MainCubit extends Cubit<MainState> {
   // STATE VARIABLES
 
   UserModel? userData;
-  late List<Pose> recommendedPoses;
+  List<Pose> recommendedPoses = [];
   int navBarIndex = 2; //Home
   final navBarKey = GlobalKey<CurvedNavigationBarState>();
 

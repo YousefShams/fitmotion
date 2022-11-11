@@ -27,7 +27,7 @@ class MainScreen extends StatelessWidget {
             else {
               return Scaffold(
                 appBar: AppComponents.fitkitAppBar(),
-                extendBody: true,
+                //extendBody: true,
                 body: AppConsts.screens[cubit.navBarIndex],
                 bottomNavigationBar: AppComponents.BottomNavBar(
                     cubit.navBarIndex,

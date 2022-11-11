@@ -42,8 +42,9 @@ class SignupScreen extends StatelessWidget {
                                   SignupTextField("full name", cubit),
                                   SignupTextField("email", cubit),
                                   SignupTextField("password", cubit),
-                                  SignupTextField("phone", cubit),
+                                  SignupCountryPicker(context, cubit.country, cubit.updateCountry),
                                   SignupTextField("city", cubit),
+                                  SignupPhoneField(cubit),
                                   SignupGenderRadio(
                                       cubit.gender, cubit.genderToggleEvent),
                                   SignupTypeRadio(

@@ -1,8 +1,11 @@
 // ignore_for_file: non_constant_identifier_names
 import 'package:flutter/material.dart';
+import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
+import 'package:onboarding/signup/controller/cubit.dart';
 import '../../../shared/components/app_components.dart';
 import '../../../shared/constants/app_consts.dart';
+import 'package:country_picker/country_picker.dart';
 
 
 Widget SignupLogo (size) {
@@ -39,16 +42,14 @@ Widget SignupTitle () {
   );
 }
 
-Widget SignupTextField(String type, cubit) {
+Widget SignupTextField(String type, SignupCubit cubit) {
 
   TextInputType kt = TextInputType.text;
   String placeholder = "";
   IconData? icon = Icons.person;
   bool obscure = false;
   late TextEditingController controller;
-
   var pattern = RegExp(r"\w+(\s\w+)+");
-
   String errorMessage(type) {
     if(type == "Password") {
       return '''First Character Should be Uppercase.\nMinimum Password Length: 6 Chars.''';
@@ -57,7 +58,6 @@ Widget SignupTextField(String type, cubit) {
       return "Please Enter Your $type Correctly.";
     }
   }
-
 
     switch(type.toLowerCase()) {
       case "email": {
@@ -86,15 +86,6 @@ Widget SignupTextField(String type, cubit) {
       }
       break;
 
-      case "phone": {
-        kt = TextInputType.phone;
-        placeholder = "Phone Number";
-        icon = Icons.phone_rounded;
-        pattern = RegExp(r"\d{7,}");
-        controller = cubit.phoneController;
-      }
-      break;
-
       case "city": {
         kt = TextInputType.text;
         placeholder = "City";
@@ -103,7 +94,6 @@ Widget SignupTextField(String type, cubit) {
         controller = cubit.cityController;
       }
       break;
-
     }
 
 
@@ -115,9 +105,58 @@ Widget SignupTextField(String type, cubit) {
         controller: controller,
         pattern : pattern,
         errorMessage: errorMessage(placeholder),
-        autoValidate: cubit.autoValidate
+        autoValidate: cubit.autoValidate,
     );
   }
+
+Widget SignupPhoneField(SignupCubit cubit) {
+  return Padding(
+    padding: const EdgeInsets.fromLTRB(0,0,0,25),
+    child: Container(
+        padding: const EdgeInsets.all(5),
+        decoration: BoxDecoration(
+            color: Colors.grey[200],
+            borderRadius: BorderRadius.circular(15),
+            boxShadow: [
+              BoxShadow(
+                  color: AppStyles.primaryColor.withOpacity(0.39),
+                  offset: const Offset(0, 4),
+                  blurRadius: 10
+              )
+            ]
+        ),
+        child: IntlPhoneField(
+          controller: cubit.phoneController,
+          showCountryFlag: false,
+          decoration: InputDecoration(
+            hintText: "Phone Number",
+            labelStyle: TextStyle(
+                color: Colors.grey[600],
+                fontSize: 13
+            ),
+            prefixIcon: const Icon(Icons.phone_rounded),
+            border: const OutlineInputBorder(
+                borderSide: BorderSide.none
+            ),
+          ),
+          initialCountryCode: "EG",
+          textInputAction: TextInputAction.next,
+          style: TextStyle(
+              color: Colors.grey[600],
+              fontSize: 13
+          ),
+          dropdownTextStyle: TextStyle(
+              color: Colors.grey[600],
+              fontSize: 13
+          ),
+          dropdownIcon: const Icon(Icons.arrow_drop_down_rounded),
+          onChanged: (phone) {
+            cubit.phoneChangeEvent(phone.completeNumber);
+          },
+        )
+    ),
+  );
+}
 
 Widget SignupGenderRadio(groupValue, Function changeEvent) {
   return Align(
@@ -357,4 +396,49 @@ Widget SignupErrorMessage(signupErrorMessage) {
   else {
     return const SizedBox(width: 0, height: 0,);
   }
+}
+
+Widget SignupCountryPicker(context, placeholder, updateCountry) {
+  return Padding(
+    padding: const EdgeInsets.fromLTRB(0,0,0,25),
+    child: Container(
+      decoration: BoxDecoration(
+          color: Colors.grey[200],
+          borderRadius: BorderRadius.circular(15),
+          boxShadow: [BoxShadow(
+                color: AppStyles.primaryColor.withOpacity(0.39),
+                offset: const Offset(0, 4),
+                blurRadius: 10
+            )]
+      ),
+      child: TextFormField(
+          decoration: InputDecoration(
+            hintText: placeholder,
+            hintStyle: TextStyle(color: Colors.grey[600]),
+            labelStyle: TextStyle(
+                color: Colors.grey[600],
+                fontSize: 13
+            ),
+            prefixIcon: const Icon(Icons.flag),
+            border: const OutlineInputBorder(
+                borderSide: BorderSide.none
+            ),
+          ),
+          style: TextStyle(
+              color: Colors.grey[600],
+              fontSize: 13
+          ),
+          readOnly: true,
+          onTap: (){
+            showCountryPicker(
+              context: context,
+              showPhoneCode: true, // optional. Shows phone code before the country name.
+              onSelect: (Country country) {
+                updateCountry(country.name);
+              },
+            );
+          }
+      ),
+    ),
+  );
 }

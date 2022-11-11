@@ -1,9 +1,13 @@
 // ignore_for_file: non_constant_identifier_names
-
 import "package:flutter/material.dart";
+import 'package:onboarding/shared/components/app_components.dart';
 import '../../../shared/constants/app_consts.dart';
 import '../../../shared/styles/AppStyles.dart';
 import "package:url_launcher/url_launcher.dart";
+
+Widget CoachesSearchBar(searchEvent) {
+  return AppComponents.SearchBar(searchEvent);
+}
 
 Widget CoachPhoto (gender) {
   return ClipRRect(
@@ -12,31 +16,31 @@ Widget CoachPhoto (gender) {
   );
 }
 
-Widget CoachPersonalData () {
+Widget CoachPersonalData (name, type, city) {
   return Expanded(
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.start,
-      children: const[
+      children: [
         Text(
-          "Sarah Doe",
+          name,
           overflow: TextOverflow.ellipsis,
           maxLines: 1,
-          style: TextStyle(
+          style: const TextStyle(
               fontSize: 25,
               fontWeight: FontWeight.w700
           ),
         ),
         Text(
-          "Physical Therapist",
-          style: TextStyle(
+          type,
+          style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w500
           ),
         ),
         Text(
-          "Cairo",
-          style: TextStyle(
+          city,
+          style: const TextStyle(
               fontSize: 10,
               fontWeight: FontWeight.w300
           ),
@@ -86,7 +90,6 @@ Widget CoachMailButton (mail) {
     child: const Icon(Icons.email_rounded, color: Colors.white,),
   );
 }
-
 
 Future LaunchUrl (url) async {
   if (await canLaunchUrl(Uri.parse(url))) {

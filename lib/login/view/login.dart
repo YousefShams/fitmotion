@@ -9,8 +9,7 @@ import '../../shared/components/app_components.dart';
 
 class LoginScreen extends StatelessWidget {
 
-
-  LoginScreen({super.key});
+  const LoginScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +22,7 @@ class LoginScreen extends StatelessWidget {
           LoginCubit cubit = LoginCubit.get(context);
           return Scaffold(
             body: Padding(
-              padding: const EdgeInsets.all(20.0),
+              padding: const EdgeInsets.fromLTRB(20,20,20,0),
               child: Center(
                 child: SingleChildScrollView(
                   child: Column(
@@ -113,7 +112,7 @@ class LoginScreen extends StatelessWidget {
                           fontSize: 12.0,
                         ),
                       ) : const SizedBox(),
-                      //some widget :
+                      const SizedBox(height: 20,)
                     ],
                   ),
                 ),

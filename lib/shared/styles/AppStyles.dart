@@ -10,8 +10,8 @@ class AppStyles {
 
   //Colors
   static const appBarShadowColor = Color.fromARGB(50, 0, 255, 150);
-  static const navBarColor =  Color.fromARGB(120, 22, 210, 143);
-  static const navBarActiveColor = Colors.white; //Color.fromARGB(170, 22, 233, 143);
+  static const navBarColor =  Color.fromARGB(255, 100, 250, 173);
+  static const navBarActiveColor = Colors.transparent; //Color.fromARGB(170, 22, 233, 143);
   static const signupCircleColor = Color.fromARGB(255, 22, 255, 143);
 
 

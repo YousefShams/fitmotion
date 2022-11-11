@@ -103,20 +103,21 @@ class AppComponents {
   }
 
 
-  static DefaultTextField ({
+  static Widget DefaultTextField ({
     required keyboardType,
     required placeholder,
     required icon,
-    required controller,
-    required pattern,
-    required errorMessage,
-    required autoValidate,
+    controller,
+    pattern,
+    errorMessage,
+    autoValidate,
     obscure = false,
-  })
-  {
+    onChanged
+  }) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(0,0,0,25),
       child: Container(
+        padding: const EdgeInsets.all(5),
         decoration: BoxDecoration(
             color: Colors.grey[200],
             borderRadius: BorderRadius.circular(15),
@@ -130,9 +131,10 @@ class AppComponents {
         ),
         child: TextFormField(
           keyboardType: keyboardType ?? TextInputType.text,
+          textInputAction: TextInputAction.next,
           controller: controller,
           obscureText: obscure,
-          onEditingComplete: (){ },
+          onChanged: (text){ onChanged(text); },
           decoration: InputDecoration(
             hintText: placeholder,
             labelStyle: TextStyle(
@@ -162,6 +164,42 @@ class AppComponents {
     );
   }
 
+  static Widget SearchBar(searchEvent) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(0,0,0,25),
+      child: Container(
+        padding: const EdgeInsets.all(5),
+        decoration: BoxDecoration(
+            color: Colors.grey[200],
+            borderRadius: BorderRadius.circular(15),
+            boxShadow: [BoxShadow(
+                color: AppStyles.primaryColor.withOpacity(0.39),
+                offset: const Offset(0, 4),
+                blurRadius: 10
+            )]
+        ),
+        child: TextFormField(
+          keyboardType: TextInputType.text,
+          onChanged: (text) {searchEvent(text);},
+          decoration: InputDecoration(
+            hintText: "Search",
+            labelStyle: TextStyle(
+                color: Colors.grey[600],
+                fontSize: 13
+            ),
+            prefixIcon: const Icon(Icons.search_rounded),
+            border: const OutlineInputBorder(
+                borderSide: BorderSide.none
+            ),
+          ),
+          style: TextStyle(
+              color: Colors.grey[600],
+              fontSize: 13
+          ),
+        ),
+      ),
+    );
+  }
 
   static Widget defaultButton({ //Aliaa
     required double width,

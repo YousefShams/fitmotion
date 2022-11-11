@@ -30,9 +30,12 @@ class SignupCubit extends Cubit<SignupState> {
   String type = "trainee";
   double age = 25;
   double weight = 75;
+  String country = "Egypt";
   String? signupErrorMessage;
   bool autoValidate = false;
   bool isSignedUp = false;
+  String phoneNumber = "";
+
 
   // EVENTS
 
@@ -76,6 +79,15 @@ class SignupCubit extends Cubit<SignupState> {
     // }
   }
 
+  void updateCountry(name) {
+      country = name;
+      emit(CountryChangeState());
+  }
+
+  void phoneChangeEvent(number) {
+    phoneNumber = number;
+    emit(PhoneChangeState());
+  }
   // Event that runs whenever we press Signup button
   Future submitFormEvent() async{
 
@@ -88,12 +100,13 @@ class SignupCubit extends Cubit<SignupState> {
         email: emailController.text,
         id: emailController.text,
         password: passwordController.text,
-        phone: phoneController.text,
+        phone: phoneNumber,
         city: cityController.text,
         gender: gender,
         type: type,
         age: age,
         weight: weight,
+        country: country,
       );
 
       Map<String, dynamic> user = currentUserModel.toDatabase();
@@ -112,11 +125,9 @@ class SignupCubit extends Cubit<SignupState> {
 
 
         signupErrorMessage = null;
-        isSignedUp = true;
         //String? currUserEmail = FirebaseAuth.instance.currentUser?.email;
 
         Box userBox = await Hive.openBox("user");
-        await userBox.put("isSignedUp", true);
         await userBox.put("isSignedIn", true);
         await userBox.put("data", user);
 

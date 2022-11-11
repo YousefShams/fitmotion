@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/coaches/view/components/coaches_compnents.dart';
-import 'package:onboarding/shared/components/app_components.dart';
-import 'package:onboarding/shared/constants/app_consts.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 
+import '../../signup/model/user_model.dart';
+
 class CoachItem extends StatelessWidget {
-  const CoachItem({Key? key}) : super(key: key);
+
+  UserModel coach;
+
+  CoachItem(this.coach,{Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -26,16 +29,16 @@ class CoachItem extends StatelessWidget {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    CoachPhoto("female"),
+                    CoachPhoto(coach.gender),
                     const SizedBox(width: 15),
-                    CoachPersonalData(),
+                    CoachPersonalData(coach.name, coach.type, coach.city),
                   ],
                 ),
                 const SizedBox(height: 15,),
                 const Divider( color: AppStyles.primaryColorDarker, thickness: 2,),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20,2,20,0),
-                  child: CoachButtons(mail: "yousefshams232@gmail.com", phone: "201069972292")
+                  child: CoachButtons(mail: coach.email, phone: coach.phone)
                 ),
             ],
           ),
