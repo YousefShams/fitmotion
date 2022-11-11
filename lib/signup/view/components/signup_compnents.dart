@@ -1,5 +1,4 @@
 // ignore_for_file: non_constant_identifier_names
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import '../../../shared/components/app_components.dart';
@@ -7,7 +6,7 @@ import '../../../shared/constants/app_consts.dart';
 
 
 Widget SignupLogo (size) {
-  return Container(
+  return SizedBox(
     width: double.infinity,
     child: Stack(
         alignment: Alignment.topCenter,

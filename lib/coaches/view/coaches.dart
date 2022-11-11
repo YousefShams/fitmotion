@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/coaches/view/coach_item.dart';
 import 'package:onboarding/shared/components/app_components.dart';
-import 'package:onboarding/shared/constants/app_consts.dart';
 import 'components/coaches_compnents.dart';
 
 

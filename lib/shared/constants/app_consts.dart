@@ -10,7 +10,6 @@ import '../../main/view/main_app.dart';
 import '../../profile/view/profile.dart';
 import '../../signup/view/signup.dart';
 import '../../workout/view/workout.dart';
-import '../styles/AppStyles.dart';
 import 'string_consts.dart';
 
 class AppConsts {
@@ -36,7 +35,6 @@ class AppConsts {
     //Opening database and getting some data from it
     Box database = await Hive.openBox("user");
     bool? isOnBoard = database.get('isOnBoard');
-    bool? isSignedUp = database.get('isSignedUp');
     bool? isSignedIn = database.get('isSignedIn');
 
     if (isOnBoard==null) {

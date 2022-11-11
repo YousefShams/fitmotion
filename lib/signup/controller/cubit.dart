@@ -2,7 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive/hive.dart';
-import 'package:image_picker/image_picker.dart';
+//import 'package:image_picker/image_picker.dart';
 import 'package:onboarding/signup/controller/states.dart';
 import 'package:onboarding/signup/model/user_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -113,7 +113,7 @@ class SignupCubit extends Cubit<SignupState> {
 
         signupErrorMessage = null;
         isSignedUp = true;
-        String? currUserEmail = FirebaseAuth.instance.currentUser?.email;
+        //String? currUserEmail = FirebaseAuth.instance.currentUser?.email;
 
         Box userBox = await Hive.openBox("user");
         await userBox.put("isSignedUp", true);

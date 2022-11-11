@@ -93,7 +93,7 @@ class AppStyles {
   static boxShadow({Color? color}) {
 
     return [BoxShadow(
-        color: (color != null) ? color!.withOpacity(0.45) :
+        color: (color != null) ? color.withOpacity(0.45) :
         primaryColorDarker.withOpacity(0.45),
         blurRadius: 15,
         offset: const Offset(4, 8)

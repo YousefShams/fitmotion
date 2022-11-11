@@ -1,12 +1,9 @@
 // ignore_for_file: non_constant_identifier_names
-
-import 'dart:io';
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:lottie/lottie.dart';
 import 'package:onboarding/shared/constants/app_consts.dart';
-import '../constants/string_consts.dart';
 import '../styles/AppStyles.dart';
 
 class AppComponents {
