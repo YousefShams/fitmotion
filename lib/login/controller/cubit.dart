@@ -19,7 +19,7 @@ class LoginCubit extends Cubit<LoginStates> {
   String? errorMessage;
 
   Future LoginSubmitEvent(context) async {
-    if(formKey.currentState!.validate()) { //here
+    if(formKey.currentState!.validate()) {
       emit(AuthLoadingState());
       try{
         final userCredential = await  FirebaseAuth.instance.signInWithEmailAndPassword(

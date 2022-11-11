@@ -23,6 +23,7 @@ class HomeScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     HomeTitle("${cubit.userData?.name}", context),
+                    const SizedBox(height: 15),
                     HomeContinue(screenHeight),
                     HomeYoga(screenHeight, (){
                       cubit.navBarKey.currentState!.setPage(AppConsts.navBarRoutes.indexOf("/workout"));

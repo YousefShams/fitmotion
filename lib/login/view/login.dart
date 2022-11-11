@@ -20,106 +20,111 @@ class LoginScreen extends StatelessWidget {
         listener: (context,state) {},
         builder: (context,state) {
           LoginCubit cubit = LoginCubit.get(context);
-          return Scaffold(
-            body: Padding(
-              padding: const EdgeInsets.fromLTRB(20,20,20,0),
-              child: Center(
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      const SizedBox( height: 20,),
-                      Lottie.asset('assets/images/login.json',frameRate: FrameRate(45)),
-                      Center(
-                        child: Text(
-                          'Login',
-                          style: AppStyles.signupTitleStyle(),
+          if(state is! AuthLoadingState) {
+            return Scaffold(
+              body: Padding(
+                padding: const EdgeInsets.fromLTRB(20,20,20,0),
+                child: Center(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        const SizedBox( height: 20,),
+                        Lottie.asset('assets/images/login.json',frameRate: FrameRate(45)),
+                        Center(
+                          child: Text(
+                            'Login',
+                            style: AppStyles.signupTitleStyle(),
+                          ),
                         ),
-                      ),
-                      const SizedBox(
-                        height: 40.0,
-                      ),
-                      Form(
-                        key: cubit.formKey,
-                        child: Column(
+                        const SizedBox(
+                          height: 40.0,
+                        ),
+                        Form(
+                          key: cubit.formKey,
+                          child: Column(
+                            children: [
+                              AppComponents.DefaultTextField(
+                                  keyboardType: TextInputType.emailAddress,
+                                  placeholder: "Email",
+                                  icon: Icons.email,
+                                  controller: cubit.emailController ,
+                                  pattern: RegExp(r"\w+"),
+                                  errorMessage: "This Field is Required",
+                                  autoValidate: false
+                              ),
+                              const SizedBox(
+                                height: 15.0,
+                              ),
+                              AppComponents.DefaultTextField(
+                                  keyboardType: TextInputType.visiblePassword, //text?
+                                  placeholder: "Password",
+                                  icon: Icons.password,
+                                  controller: cubit.passwordController,
+                                  pattern: RegExp(r"\w+"),
+                                  obscure: true,
+                                  errorMessage: "This Field is Required",
+                                  autoValidate: false
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(
+                          height: 5,
+                        ),
+                        const SizedBox(
+                          height: 30.0,
+                        ),
+                        AppComponents.DefaultButton(text: "Login",
+                            onPressed: ()
+                            {
+                              cubit.LoginSubmitEvent(context);
+
+                            },
+                            size: 25),
+                        const SizedBox(
+                          height: 20.0,
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            AppComponents.DefaultTextField(
-                                keyboardType: TextInputType.emailAddress,
-                                placeholder: "Email",
-                                icon: Icons.email,
-                                controller: cubit.emailController ,
-                                pattern: RegExp(r"\w+"),
-                                errorMessage: "This Field is Required",
-                                autoValidate: false
+                            const Text(
+                              'Don\'t have an account?',
+                            ),
+                            TextButton(
+                              onPressed: () {
+                                Navigator.pushNamed(context, "/signup");
+                              },
+                              child: const Text(
+                                'Register Now',
+                                style: TextStyle(color: AppStyles.primaryColorDarker),
+                              ),
                             ),
                             const SizedBox(
-                              height: 15.0,
+                              height: 20,
                             ),
-                            AppComponents.DefaultTextField(
-                                keyboardType: TextInputType.visiblePassword, //text?
-                                placeholder: "Password",
-                                icon: Icons.password,
-                                controller: cubit.passwordController,
-                                pattern: RegExp(r"\w+"),
-                                obscure: true,
-                                errorMessage: "This Field is Required",
-                                autoValidate: false
-                            ),
+
                           ],
                         ),
-                      ),
-                      const SizedBox(
-                        height: 5,
-                      ),
-                      const SizedBox(
-                        height: 30.0,
-                      ),
-                      AppComponents.DefaultButton(text: "Login",
-                          onPressed: ()
-                          {
-                            cubit.LoginSubmitEvent(context);
-
-                          },
-                          size: 25),
-                      const SizedBox(
-                        height: 20.0,
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Text(
-                            'Don\'t have an account?',
+                        (cubit.errorMessage != null) ?
+                        Text('${cubit.errorMessage}',
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(color: Colors.red,
+                            fontSize: 12.0,
                           ),
-                          TextButton(
-                            onPressed: () {
-                              Navigator.pushNamed(context, "/signup");
-                            },
-                            child: const Text(
-                              'Register Now',
-                              style: TextStyle(color: AppStyles.primaryColorDarker),
-                            ),
-                          ),
-                          const SizedBox(
-                            height: 20,
-                          ),
-
-                        ],
-                      ),
-                      (cubit.errorMessage != null) ?
-                      Text('${cubit.errorMessage}',
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(color: Colors.red,
-                          fontSize: 12.0,
-                        ),
-                      ) : const SizedBox(),
-                      const SizedBox(height: 20,)
-                    ],
+                        ) : const SizedBox(),
+                        const SizedBox(height: 20,)
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-          );
-        } ,
+            );
+          }
+          else {
+            return AppComponents.LoadingScreen();
+          }
+        }
       ),
     );
 

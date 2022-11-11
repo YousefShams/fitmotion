@@ -68,7 +68,7 @@ Widget CoachWhatsButton (String phone) {
   phone = phone.substring(1);
   return FloatingActionButton(
     backgroundColor: AppStyles.primaryColor,
-    onPressed: (){LaunchUrl("https://api.whatsapp.com/send/?phone=$phone");},
+    onPressed: (){LaunchUrl("https://wa.me/$phone");},
     mini: true,
     child: const Icon(Icons.whatsapp, color: Colors.white,),
   );
@@ -97,10 +97,13 @@ Widget CoachesError(error) {
 }
 
 Future LaunchUrl (url) async {
-    if(await canLaunchUrl(Uri.parse(url))) {
-      await launchUrl(
+  if(await canLaunchUrl(Uri.parse(url))) {
+    await launchUrl(
         Uri.parse(url),
-        mode: LaunchMode.externalApplication,
-      );
-    }
+        webViewConfiguration: const WebViewConfiguration(
+          enableJavaScript: true
+        ),
+        mode: LaunchMode.externalApplication
+    );
+  }
 }

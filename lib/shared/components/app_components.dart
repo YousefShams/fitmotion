@@ -12,12 +12,12 @@ class AppComponents {
     return Container(
       color: Colors.white,
       child: Center(
-        child: Lottie.asset("${AppConsts.imagesPath}loading.json"),
+        child: Lottie.asset("${AppConsts.imagesPath}loading.json", frameRate: FrameRate(60)),
       ),
     );
   }
 
-  static AppBar fitkitAppBar() {
+  static AppBar FitkitAppBar() {
     return AppBar(
       title: AppComponents.BrandingImage(),
       shape: const RoundedRectangleBorder(
@@ -183,9 +183,10 @@ class AppComponents {
     return Padding(
       padding: const EdgeInsets.fromLTRB(0,0,0,25),
       child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 5),
         decoration: BoxDecoration(
             color: Colors.grey[200],
-            borderRadius: BorderRadius.circular(26),
+            borderRadius: BorderRadius.circular(14),
             boxShadow: [BoxShadow(
                 color: AppStyles.primaryColor.withOpacity(0.39),
                 offset: const Offset(0, 4),
