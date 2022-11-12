@@ -6,6 +6,7 @@ import 'package:onboarding/shared/observer/bloc_observer.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:tflite/tflite.dart';
+import 'coaches/view/coaches.dart';
 import 'firebase_options.dart';
 
 
@@ -42,9 +43,9 @@ class MyApp extends StatelessWidget {
       theme: AppStyles.lightTheme(context),
       darkTheme: AppStyles.darkTheme(context),
       themeMode: ThemeMode.light,
-      initialRoute: initialRoute,
+      //initialRoute: initialRoute,
       routes: AppConsts.routes(context),
-      //home: CoachesScreen()//MainScreen()//const OnboardScreen(),
+      home: CoachesScreen()//MainScreen()//const OnboardScreen(),
     );
   }
 }

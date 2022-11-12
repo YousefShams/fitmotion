@@ -19,35 +19,40 @@ class CoachesScreen extends StatelessWidget {
             builder: (context, state) {
               CoachesCubit cubit = CoachesCubit.get(context);
               if(state is! CoachesLoadingState) {
-                return Scaffold(
-                    body: RefreshIndicator(
-                      onRefresh: () async { if(cubit.coaches.isEmpty){cubit.GetCoachesData();}},
-                      child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                          child: SingleChildScrollView(
-                            physics: const BouncingScrollPhysics(),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                AppComponents.PageTitle("Find your coach"),
-                                const SizedBox(height: 10),
-                                CoachesSearchBar(cubit.searchChangeEvent),
-                                const SizedBox(height: 15),
-                                ListView.separated(
-                                    physics: const NeverScrollableScrollPhysics() ,
-                                    shrinkWrap: true,
-                                    itemBuilder: (context, index) => CoachItem(cubit.viewCoaches[index]),
-                                    separatorBuilder: (context, index) => const SizedBox(height: 25),
-                                    itemCount: cubit.viewCoaches.length
-                                ),
-                                CoachesError(cubit.coachesErrorMessage),
-                                const SizedBox(height: 20,)
-                              ],
-                            ),
-                          )
-                      ),
-                    )
-                );
+                if(cubit.isConnected) {
+                  return Scaffold(
+                      body: RefreshIndicator(
+                        onRefresh: cubit.GetCoachesData,
+                        child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                            child: SingleChildScrollView(
+                              physics: const BouncingScrollPhysics(),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  AppComponents.PageTitle("Find your coach"),
+                                  const SizedBox(height: 10),
+                                  CoachesSearchBar(cubit.searchChangeEvent),
+                                  const SizedBox(height: 15),
+                                  ListView.separated(
+                                      physics: const NeverScrollableScrollPhysics() ,
+                                      shrinkWrap: true,
+                                      itemBuilder: (context, index) => CoachItem(cubit.viewCoaches[index]),
+                                      separatorBuilder: (context, index) => const SizedBox(height: 25),
+                                      itemCount: cubit.viewCoaches.length
+                                  ),
+                                  CoachesError(cubit.coachesErrorMessage),
+                                  const SizedBox(height: 20,)
+                                ],
+                              ),
+                            )
+                        ),
+                      )
+                  );
+                }
+                else {
+                  return AppComponents.NoInternetScreen(cubit.GetCoachesData);
+                }
               }
 
               else {

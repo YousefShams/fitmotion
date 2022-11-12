@@ -2,6 +2,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive/hive.dart';
+import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:onboarding/coaches/controller/states.dart';
 import '../../signup/model/user_model.dart';
 
@@ -18,49 +19,62 @@ class CoachesCubit extends Cubit<CoachesStates> {
 
   String? coachesErrorMessage;
 
+  bool isConnected = true;
+
   //EVENTS
-  void GetCoachesData () async {
+  Future GetCoachesData () async {
+
     emit(CoachesLoadingState());
-    try {
-      Box userBox = await Hive.openBox("user");
-      String userCountry = userBox.get("data")["country"].toLowerCase();
-      String userCity = userBox.get("data")["city"].toLowerCase();
+    isConnected = await InternetConnectionChecker().hasConnection;
 
-      final coachesCollection = await FirebaseFirestore.instance.collection("coaches").get();
-      List<UserModel> foreignersCoaches =[];
-      List<UserModel> countryCoaches =[];
 
-      for (var coachDoc in coachesCollection.docs) {
-        String coachCountry = coachDoc.data()["country"].toLowerCase();
-        String coachCity = coachDoc.data()["city"].toLowerCase();
+    if(isConnected) {
+      try {
+        Box userBox = await Hive.openBox("user");
+        String userCountry = userBox.get("data")["country"].toLowerCase();
+        String userCity = userBox.get("data")["city"].toLowerCase();
 
-        if (coachCity == userCity) {
-          coaches.add(UserModel.fromDatabase(coachDoc.data()));
+        final coachesCollection = await FirebaseFirestore.instance.collection("coaches").get();
+        List<UserModel> foreignersCoaches =[];
+        List<UserModel> countryCoaches =[];
+
+        for (var coachDoc in coachesCollection.docs) {
+          String coachCountry = coachDoc.data()["country"].toLowerCase();
+          String coachCity = coachDoc.data()["city"].toLowerCase();
+
+          if (coachCity == userCity) {
+            coaches.add(UserModel.fromDatabase(coachDoc.data()));
+          }
+
+          else if (coachCountry == userCountry) {
+            countryCoaches.add(UserModel.fromDatabase(coachDoc.data()));
+          }
+
+          else {
+            foreignersCoaches.add(UserModel.fromDatabase(coachDoc.data()));
+          }
         }
 
-        else if (coachCountry == userCountry) {
-          countryCoaches.add(UserModel.fromDatabase(coachDoc.data()));
-        }
-
-        else {
-          foreignersCoaches.add(UserModel.fromDatabase(coachDoc.data()));
-        }
+        coaches.addAll(countryCoaches);
+        coaches.addAll(foreignersCoaches);
+        print(coaches.length);
+        viewCoaches = coaches.toList();
+        coachesErrorMessage = null;
+        emit(CoachesSuccessState());
       }
 
-      coaches.addAll(countryCoaches);
-      coaches.addAll(foreignersCoaches);
-      print(coaches.length);
-      viewCoaches = coaches.toList();
-      coachesErrorMessage = null;
-      emit(CoachesSuccessState());
+      on FirebaseFirestore catch(error) {
+        coachesErrorMessage = error.toString();
+        emit(CoachesErrorState());
+      }
     }
 
-    on FirebaseFirestore catch(error) {
-      coachesErrorMessage = error.toString();
-      emit(CoachesErrorState());
+    else {
+      emit(NoInternetState());
     }
 
   }
+
   void searchChangeEvent(String text) {
     if (text == "") {
       viewCoaches = coaches.toList();

@@ -111,11 +111,34 @@ class AppComponents {
     );
   }
 
-  static Widget NoInternetScreen () {
-    return Container(
-      color: Colors.white,
-      child: Center(
-        child: Lottie.asset("${AppConsts.imagesPath}404.json"),
+  static Widget NoInternetScreen (onPressed) {
+    double stackHeight = 400;
+    return Scaffold(
+      body: Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Stack(
+              children: [
+                Container(height: stackHeight),
+                Lottie.asset(
+                  "${AppConsts.imagesPath}404.json",
+                  height: stackHeight,
+                  frameRate: FrameRate(45),
+                ),
+              ],
+            ),
+            const SizedBox(width: double.infinity,),
+            AppComponents.PageTitle("No Internet Connection"),
+            const SizedBox(height: 15),
+            AppComponents.DefaultButton(
+              text: "Try Again",
+              onPressed: onPressed,
+            )
+          ],
+        ),
       ),
     );
   }
