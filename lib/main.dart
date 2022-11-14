@@ -43,9 +43,9 @@ class MyApp extends StatelessWidget {
       theme: AppStyles.lightTheme(context),
       darkTheme: AppStyles.darkTheme(context),
       themeMode: ThemeMode.light,
-      //initialRoute: initialRoute,
+      initialRoute: initialRoute,
       routes: AppConsts.routes(context),
-      home: CoachesScreen()//MainScreen()//const OnboardScreen(),
+      //home: CoachesScreen()//MainScreen()//const OnboardScreen(),
     );
   }
 }

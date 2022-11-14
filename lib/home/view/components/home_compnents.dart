@@ -14,7 +14,7 @@ Widget HomeTitle(String userName, context) {
     crossAxisAlignment: CrossAxisAlignment.baseline,
     textBaseline: TextBaseline.alphabetic,
     children: [
-      AppComponents.PageTitle("Hello,"),
+      const PageTitle("Hello,"),
       const SizedBox(width: 3,),
       Text(firstName, style: AppStyles.titleStyle(color: AppStyles.primaryColorDarker),)
     ],

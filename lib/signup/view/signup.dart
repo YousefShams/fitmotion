@@ -71,7 +71,7 @@ class SignupScreen extends StatelessWidget {
           }
 
           else {
-            return AppComponents.LoadingScreen();
+            return const LoadingScreen();
           }
         },
       ),

@@ -30,7 +30,7 @@ class CoachesScreen extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  AppComponents.PageTitle("Find your coach"),
+                                  const PageTitle("Find your coach"),
                                   const SizedBox(height: 10),
                                   CoachesSearchBar(cubit.searchChangeEvent),
                                   const SizedBox(height: 15),
@@ -51,12 +51,12 @@ class CoachesScreen extends StatelessWidget {
                   );
                 }
                 else {
-                  return AppComponents.NoInternetScreen(cubit.GetCoachesData);
+                  return NoInternetScreen(cubit.GetCoachesData);
                 }
               }
 
               else {
-                return AppComponents.LoadingScreen();
+                return const LoadingScreen();
               }
             }
         )

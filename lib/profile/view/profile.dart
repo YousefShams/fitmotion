@@ -17,7 +17,7 @@ class ProfileScreen extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text("Profile Screen"),
-          AppComponents.DefaultButton(
+          DefaultButton(
             text: "Logout",
             onPressed: () {
               FirebaseAuth.instance.signOut().then(

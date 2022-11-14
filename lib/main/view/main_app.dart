@@ -21,15 +21,24 @@ class MainScreen extends StatelessWidget {
         builder: (context, state) {
             MainCubit cubit = MainCubit.get(context);
             if (state is DatabaseLoadingState) {
-              return AppComponents.LoadingScreen();
+              return const LoadingScreen();
             }
 
             else {
               return Scaffold(
-                appBar: AppComponents.FitkitAppBar(),
+                appBar: AppBar(
+                  title: const BrandingImage(),
+                  shape: const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.only(
+                        bottomLeft: Radius.circular(24),
+                        bottomRight: Radius.circular(24),
+                      )
+                  ),
+                  toolbarHeight: 65,
+                ),
                 extendBody: true,
                 body: AppConsts.screens[cubit.navBarIndex],
-                bottomNavigationBar: AppComponents.BottomNavBar(
+                bottomNavigationBar: BottomNavBar(
                     cubit.navBarIndex,
                     cubit.ToggleNavBar,
                     cubit.navBarKey,

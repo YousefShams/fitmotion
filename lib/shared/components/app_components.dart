@@ -6,9 +6,11 @@ import 'package:lottie/lottie.dart';
 import 'package:onboarding/shared/constants/app_consts.dart';
 import '../styles/AppStyles.dart';
 
-class AppComponents {
+class LoadingScreen extends StatelessWidget {
+  const LoadingScreen({Key? key}) : super(key: key);
 
-  static Widget LoadingScreen() {
+  @override
+  Widget build(BuildContext context) {
     return Container(
       color: Colors.white,
       child: Center(
@@ -16,21 +18,19 @@ class AppComponents {
       ),
     );
   }
+}
 
-  static AppBar FitkitAppBar() {
-    return AppBar(
-      title: AppComponents.BrandingImage(),
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(24),
-          bottomRight: Radius.circular(24),
-        )
-      ),
-      toolbarHeight: 65,
-    );
-  }
+class BottomNavBar extends StatelessWidget {
 
-  static Widget BottomNavBar(index, function, key, context) {
+  final int index;
+  final Function function;
+  final GlobalKey navKey;
+  final BuildContext context;
+
+  const BottomNavBar(this.index, this.function, this.navKey, this.context, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
     return CurvedNavigationBar(
       key: key,
       color: AppStyles.navBarColor,
@@ -73,12 +73,29 @@ class AppComponents {
       ],
     );
   }
+}
 
-  static Widget BrandingImage() {
+class BrandingImage extends StatelessWidget {
+  const BrandingImage({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
     return Image.asset("${AppConsts.imagesPath}branding.png", height: 38,);
   }
+}
 
-  static Widget DefaultButton({required text, required onPressed,double size= 15, double elevation =0}) {
+class DefaultButton extends StatelessWidget {
+
+  final String text;
+  final VoidCallback onPressed;
+  final double size ;
+  final double elevation;
+
+
+  const DefaultButton({required this.text, required this.onPressed, this.size = 15, this.elevation =0, super.key});
+
+  @override
+  Widget build(BuildContext context) {
     return MaterialButton(
       onPressed: onPressed,
       shape: RoundedRectangleBorder(
@@ -100,8 +117,16 @@ class AppComponents {
       ),
     );
   }
+}
 
-  static Widget PageTitle(text) {
+class PageTitle extends StatelessWidget {
+
+  final String text;
+
+  const PageTitle(this.text,{Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(top:20, bottom: 10),
       child: Text(
@@ -110,8 +135,14 @@ class AppComponents {
       ),
     );
   }
+}
 
-  static Widget NoInternetScreen (onPressed) {
+class NoInternetScreen extends StatelessWidget {
+  final VoidCallback onPressed;
+  const NoInternetScreen(this.onPressed,{Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
     double stackHeight = 400;
     return Scaffold(
       body: Padding(
@@ -131,9 +162,9 @@ class AppComponents {
               ],
             ),
             const SizedBox(width: double.infinity,),
-            AppComponents.PageTitle("No Internet Connection"),
+            const PageTitle("No Internet Connection"),
             const SizedBox(height: 15),
-            AppComponents.DefaultButton(
+            DefaultButton(
               text: "Try Again",
               onPressed: onPressed,
             )
@@ -142,17 +173,32 @@ class AppComponents {
       ),
     );
   }
+}
 
-  static Widget DefaultTextField ({
-    required keyboardType,
-    required placeholder,
-    required icon,
-    required controller,
-    required pattern,
-    required errorMessage,
-    required autoValidate,
-    obscure = false,
-  }) {
+class DefaultTextField extends StatelessWidget {
+
+  final TextInputType keyboardType;
+  final String placeholder;
+  final IconData icon;
+  final TextEditingController controller;
+  final RegExp pattern;
+  final String errorMessage;
+  final bool autoValidate;
+  final bool obscure;
+
+  const DefaultTextField ( {
+      required this.keyboardType,
+      required this.placeholder,
+      required this.icon,
+      required this.controller,
+      required this.pattern,
+      required this.errorMessage,
+      required this.autoValidate,
+      this.obscure = false,
+      Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(0,0,0,25),
       child: Container(
@@ -190,7 +236,7 @@ class AppComponents {
           ),
           autovalidateMode: autoValidate ? AutovalidateMode.always : AutovalidateMode.disabled ,
           validator: (text) {
-            if(pattern.hasMatch(text)) {
+            if(pattern.hasMatch(text!)) {
               return null;
             }
             else {
@@ -201,8 +247,16 @@ class AppComponents {
       ),
     );
   }
+}
 
-  static Widget SearchBar(searchEvent) {
+class SearchBar extends StatelessWidget {
+
+  final Function searchEvent;
+
+  const SearchBar(this.searchEvent, {Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(0,0,0,25),
       child: Container(
@@ -239,6 +293,10 @@ class AppComponents {
       ),
     );
   }
+}
+
+
+class AppComponents {
 
   static Widget defaultButton({ //Aliaa
     required double width,

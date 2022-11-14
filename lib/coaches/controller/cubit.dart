@@ -25,7 +25,7 @@ class CoachesCubit extends Cubit<CoachesStates> {
   Future GetCoachesData () async {
 
     emit(CoachesLoadingState());
-    isConnected = await InternetConnectionChecker().hasConnection;
+    isConnected = true;
 
 
     if(isConnected) {

@@ -44,7 +44,7 @@ Widget ProviderConsumer (screenContainer) {
             }
 
             else {
-              return AppComponents.LoadingScreen();
+              return const LoadingScreen();
             }
           }));
 }

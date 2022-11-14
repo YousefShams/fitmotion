@@ -6,7 +6,7 @@ import '../../../shared/styles/AppStyles.dart';
 import "package:url_launcher/url_launcher.dart";
 
 Widget CoachesSearchBar(searchEvent) {
-  return AppComponents.SearchBar(searchEvent);
+  return SearchBar(searchEvent);
 }
 
 Widget CoachPhoto (gender) {

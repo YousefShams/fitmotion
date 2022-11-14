@@ -96,7 +96,7 @@ Widget SignupTextField(String type, SignupCubit cubit) {
     }
 
 
-    return AppComponents.DefaultTextField(
+    return DefaultTextField(
         keyboardType: kt,
         placeholder: placeholder,
         icon: icon,
@@ -345,7 +345,7 @@ Widget SignupUploadImageButton(imagePickerEvent) {
     padding: const EdgeInsets.fromLTRB(0,25,0,25),
     child: Align(
       alignment: Alignment.topLeft,
-      child: AppComponents.DefaultButton(text: "Upload Profile Photo", size: 10, elevation: 0, onPressed: imagePickerEvent),
+      child: DefaultButton(text: "Upload Profile Photo", size: 10, elevation: 0, onPressed: imagePickerEvent),
     ),
   );
 }
@@ -380,7 +380,7 @@ Widget SignupUploadImageRow(cubit) {
 }
 
 Widget SignupButton(pressedEvent) {
-  return AppComponents.DefaultButton(text: "Signup", size: 23, elevation: 9, onPressed:pressedEvent );
+  return DefaultButton(text: "Signup", size: 23, elevation: 9, onPressed:pressedEvent );
 }
 
 Widget SignupErrorMessage(signupErrorMessage) {

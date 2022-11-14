@@ -44,7 +44,7 @@ class LoginScreen extends StatelessWidget {
                           key: cubit.formKey,
                           child: Column(
                             children: [
-                              AppComponents.DefaultTextField(
+                              DefaultTextField(
                                   keyboardType: TextInputType.emailAddress,
                                   placeholder: "Email",
                                   icon: Icons.email,
@@ -56,7 +56,7 @@ class LoginScreen extends StatelessWidget {
                               const SizedBox(
                                 height: 15.0,
                               ),
-                              AppComponents.DefaultTextField(
+                              DefaultTextField(
                                   keyboardType: TextInputType.visiblePassword, //text?
                                   placeholder: "Password",
                                   icon: Icons.password,
@@ -75,7 +75,7 @@ class LoginScreen extends StatelessWidget {
                         const SizedBox(
                           height: 30.0,
                         ),
-                        AppComponents.DefaultButton(text: "Login",
+                        DefaultButton(text: "Login",
                             onPressed: ()
                             {
                               cubit.LoginSubmitEvent(context);
@@ -122,7 +122,7 @@ class LoginScreen extends StatelessWidget {
             );
           }
           else {
-            return AppComponents.LoadingScreen();
+            return const LoadingScreen();
           }
         }
       ),
