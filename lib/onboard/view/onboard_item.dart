@@ -16,11 +16,11 @@ class OnboardItem extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Expanded(child: SizedBox()),
-          onBoardImage(index, cubit),
+          OnBoardImage(index, cubit),
           const Spacer(),
-          onBoardTitle(context, index),
+          OnBoardTitle(context, index),
           const SizedBox(height: 15),
-          onBoardCaption(context, index),
+          OnBoardCaption(context, index),
           const Expanded(child: SizedBox()),
         ]);
   }

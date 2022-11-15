@@ -4,104 +4,147 @@ import 'package:onboarding/shared/components/app_components.dart';
 import 'package:onboarding/shared/constants/app_consts.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 
+class HomeTitle extends StatelessWidget {
+  final String userName;
+  final BuildContext context;
 
-Widget HomeTitle(String userName, context) {
+  const HomeTitle(this.userName, this.context, {super.key});
 
-  userName = userName[0].toUpperCase() + userName.substring(1);
-  String firstName = userName.split(" ")[0];
-
-  return Row(
-    crossAxisAlignment: CrossAxisAlignment.baseline,
-    textBaseline: TextBaseline.alphabetic,
-    children: [
-      const PageTitle("Hello,"),
-      const SizedBox(width: 3,),
-      Text(firstName, style: AppStyles.titleStyle(color: AppStyles.primaryColorDarker),)
-    ],
-  );
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.baseline,
+      textBaseline: TextBaseline.alphabetic,
+      children: [
+        const PageTitle("Hello,"),
+        const SizedBox(width: 3,),
+        Text(userName[0].toUpperCase() + userName.substring(1).split(" ")[0],
+          style: AppStyles.titleStyle(color: AppStyles.primaryColorDarker),)
+      ],
+    );
+  }
 }
 
-Widget HomeBigButton({color, x , text, image, textStart, height, shadow, onPressed}) {
-  double imageHeight = height * (22/100);
-  return MaterialButton(
-    onPressed: onPressed,
-    padding: EdgeInsets.zero,
-    splashColor: Colors.transparent,
-    highlightColor: Colors.transparent,
-    hoverColor: Colors.transparent,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(20)
-    ),
-    child: Stack(
-        alignment: Alignment(x,1),
-        children: [
-          Container(
-            height: imageHeight-32,
-            width: double.infinity,
-            padding: const EdgeInsets.fromLTRB(30, 7, 30, 7),
-            decoration: BoxDecoration(
-                color: color,
-                borderRadius: BorderRadius.circular(20),
-                boxShadow: AppStyles.boxShadow(color:shadow),
-            ),
-            child: Row(
-              mainAxisAlignment: (textStart) ? MainAxisAlignment.start : MainAxisAlignment.end,
-              children: [
-                Text(
-                  text,
-                  style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w500,
-                      fontSize: height * (3.2/100),
-                  ),
+class HomeBigButton extends StatelessWidget {
+
+  final Color color;
+  final double x;
+  final String text;
+  final dynamic image;
+  final bool textStart;
+  final double height;
+  final Color? shadow;
+  final VoidCallback onPressed;
+
+
+  const HomeBigButton({required this.color, required this.x,
+    required this.text, required this.image, required this.textStart,
+    required this.height, required this.shadow, required this.onPressed,super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    double imageHeight = height * (22/100);
+    return MaterialButton(
+        onPressed: onPressed,
+        padding: EdgeInsets.zero,
+        splashColor: Colors.transparent,
+        highlightColor: Colors.transparent,
+        hoverColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20)
+        ),
+        child: Stack(
+            alignment: Alignment(x,1),
+            children: [
+              Container(
+                height: imageHeight-32,
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(30, 7, 30, 7),
+                decoration: BoxDecoration(
+                  color: color,
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: AppStyles.boxShadow(color:shadow),
                 ),
-              ],
-            ),
-          ),
-          Image.asset(
-            "${AppConsts.imagesPath}$image", height: imageHeight,
-          ),
-        ]
-          )
-  );
+                child: Row(
+                  mainAxisAlignment: (textStart) ? MainAxisAlignment.start : MainAxisAlignment.end,
+                  children: [
+                    Text(
+                      text,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w500,
+                        fontSize: height * (3.2/100),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Image.asset(
+                "${AppConsts.imagesPath}$image", height: imageHeight,
+              ),
+            ]
+        )
+    );
+  }
 }
 
-Widget HomeContinue(height) {
-  return HomeBigButton(
-    color: const Color.fromARGB(255, 205, 99, 169),
-    x: -0.8,
-    text: "Continue\nJourney",
-    image: "running.png",
-    textStart: false,
-    height: height,
-    shadow: Colors.pink[600],
-    onPressed: (){}
-  );
+class HomeContinue extends StatelessWidget {
+  final double height;
+  const HomeContinue(this.height, {Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return HomeBigButton(
+        color: const Color.fromARGB(255, 205, 99, 169),
+        x: -0.8,
+        text: "Continue\nJourney",
+        image: "running.png",
+        textStart: false,
+        height: height,
+        shadow: Colors.pink[600],
+        onPressed: (){}
+    );
+  }
 }
 
-Widget HomeYoga(height, pressEvent) {
-  return HomeBigButton(
-      color: const Color.fromARGB(255, 99, 205, 129),
-      x: 1.0,
-      text: "Yoga\nCenter",
-      image: "yoga.png",
-      textStart: true,
-      height: height,
-      shadow: Colors.green[600],
-      onPressed: pressEvent
-  );
+class HomeYoga extends StatelessWidget {
+  final double height;
+  final VoidCallback changeEvent;
+  const HomeYoga(this.height, this.changeEvent,  {Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return HomeBigButton(
+        color: const Color.fromARGB(255, 99, 205, 129),
+        x: 1.0,
+        text: "Yoga\nCenter",
+        image: "yoga.png",
+        textStart: true,
+        height: height,
+        shadow: Colors.green[600],
+        onPressed: changeEvent
+    );
+  }
 }
 
-Widget HomeFitness(height, pressEvent) {
-  return HomeBigButton(
-      color: const Color.fromARGB(255, 97, 157, 200),
-      x: -0.8,
-      text: "Fitness\nCenter",
-      image: "fitness.png",
-      textStart: false,
-      height: height,
-      shadow: Colors.blue[800],
-      onPressed: pressEvent
+class HomeFitness extends StatelessWidget {
+  final double height;
+  final VoidCallback changeEvent;
+  const HomeFitness(this.height, this.changeEvent, {Key? key}) : super(key: key);
 
-  );
+  @override
+  Widget build(BuildContext context) {
+    return HomeBigButton(
+        color: const Color.fromARGB(255, 97, 157, 200),
+        x: -0.8,
+        text: "Fitness\nCenter",
+        image: "fitness.png",
+        textStart: false,
+        height: height,
+        shadow: Colors.blue[800],
+        onPressed: changeEvent
+
+    );
+  }
 }
+

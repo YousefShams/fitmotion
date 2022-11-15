@@ -1,5 +1,6 @@
 // ignore_for_file: non_constant_identifier_names
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive/hive.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
@@ -25,7 +26,7 @@ class CoachesCubit extends Cubit<CoachesStates> {
   Future GetCoachesData () async {
 
     emit(CoachesLoadingState());
-    isConnected = true;
+    //isConnected = await InternetConnectionChecker().hasConnection;
 
 
     if(isConnected) {
@@ -57,7 +58,7 @@ class CoachesCubit extends Cubit<CoachesStates> {
 
         coaches.addAll(countryCoaches);
         coaches.addAll(foreignersCoaches);
-        print(coaches.length);
+        debugPrint("${coaches.length}");
         viewCoaches = coaches.toList();
         coachesErrorMessage = null;
         emit(CoachesSuccessState());

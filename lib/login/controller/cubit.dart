@@ -1,3 +1,5 @@
+// ignore_for_file: non_constant_identifier_names
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -7,7 +9,7 @@ import 'package:onboarding/login/controller/states.dart';
 
 class LoginCubit extends Cubit<LoginStates> {
 
-  LoginCubit(): super(onPressedButton());
+  LoginCubit(): super(OnPressedButton());
   static  LoginCubit get(context)=>BlocProvider.of(context);
 
   //Variables
@@ -50,7 +52,7 @@ class LoginCubit extends Cubit<LoginStates> {
 
   void rememberMeButtonIsTrue () {
     value=!value;
-    emit(rememberMeButtonIsTrue_State()); //here
+    emit(RememberMeButtonIsTrueState()); //here
   }
 
 }

@@ -1,7 +1,7 @@
 // ignore_for_file: file_names, depend_on_referenced_packages, non_constant_identifier_names
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
-import 'package:onboarding/Onboard/View/onboard.dart';
+import 'package:onboarding/Onboard/View/Onboard.dart';
 import 'package:onboarding/login/view/login.dart';
 import '../../coaches/view/coaches.dart';
 import '../../home/view/home.dart';
@@ -20,7 +20,7 @@ class AppConsts {
   //routes
   static dynamic routes(context) => {
     "/onboard" : (context) => const OnboardScreen(),
-    "/login" : (context) =>   LoginScreen(),
+    "/login" : (context) =>   const LoginScreen(),
     "/signup" : (context) =>  const SignupScreen(),
     "/main" : (context) =>  const MainScreen(),
     "/home" : (context) =>  const HomeScreen(),

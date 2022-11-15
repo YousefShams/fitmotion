@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/coaches/controller/cubit.dart';
 import 'package:onboarding/coaches/view/coach_item.dart';
 import 'package:onboarding/shared/components/app_components.dart';
-import 'package:onboarding/shared/styles/AppStyles.dart';
 import '../controller/states.dart';
 import 'components/coaches_compnents.dart';
 

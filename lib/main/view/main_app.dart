@@ -26,16 +26,7 @@ class MainScreen extends StatelessWidget {
 
             else {
               return Scaffold(
-                appBar: AppBar(
-                  title: const BrandingImage(),
-                  shape: const RoundedRectangleBorder(
-                      borderRadius: BorderRadius.only(
-                        bottomLeft: Radius.circular(24),
-                        bottomRight: Radius.circular(24),
-                      )
-                  ),
-                  toolbarHeight: 65,
-                ),
+                appBar: FitkitAppBar(),
                 extendBody: true,
                 body: AppConsts.screens[cubit.navBarIndex],
                 bottomNavigationBar: BottomNavBar(

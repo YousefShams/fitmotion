@@ -1,8 +1,8 @@
 abstract class LoginStates {}
 
-class onPressedButton extends LoginStates{}
+class OnPressedButton extends LoginStates{}
 
-class rememberMeButtonIsTrue_State extends LoginStates{}
+class RememberMeButtonIsTrueState extends LoginStates{}
 
 class AuthLoadingState extends LoginStates{}
 class AuthSuccessState extends LoginStates{}

@@ -2,7 +2,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:onboarding/onboard/controller/onboard_states.dart';
-//import 'package:onboarding/Onboard/Repository/onboard_repository.dart';
 
 class OnboardCubit extends Cubit<OnboardStates> {
 
@@ -12,7 +11,7 @@ class OnboardCubit extends Cubit<OnboardStates> {
 
 
   //STATE VARIABLES
-  var database;
+  Box? database;
   int counter = 0;
   List<double> currentOpacity = [1,1,1];
   String rightButtonText= "Next";
@@ -64,12 +63,12 @@ class OnboardCubit extends Cubit<OnboardStates> {
 
     // if the page number is 2 (last page) then we go to the login page
     else {
-        //Navigate to Login Page
-        Navigator.pushReplacementNamed(context, "/login");
+      //Navigate to Login Page
+      Navigator.pushReplacementNamed(context, "/login");
 
-        //Saving a false boolean in the local database, it represents that user
-        //shouldn't see the onboard page anymore when the user restart the app
-        database?.put("isOnBoard", false);
+      //Saving a false boolean in the local database, it represents that user
+      //shouldn't see the onboard page anymore when the user restart the app
+      database?.put("isOnBoard", false);
     }
   }
 

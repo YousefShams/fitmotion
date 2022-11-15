@@ -16,8 +16,8 @@ class UserModel {
   late String countryCode;
   late String gender;
   late String type;
-  late var age;
-  late var weight;
+  late dynamic age;
+  late dynamic weight;
   var progressionNum = 0;
   var level = 1;
   var secondsSpent = 0;

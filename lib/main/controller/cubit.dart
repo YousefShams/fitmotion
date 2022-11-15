@@ -41,8 +41,8 @@ class MainCubit extends Cubit<MainState> {
 
     userData = UserModel.fromDatabase(userBox.get("data"));
     recommendedPoses = userData!.calculateProgression();
-    print(userData?.name);
-    print(recommendedPoses.length);
+    debugPrint(userData?.name);
+    debugPrint("${recommendedPoses.length}");
     emit(DatabaseSuccessState());
 
   }

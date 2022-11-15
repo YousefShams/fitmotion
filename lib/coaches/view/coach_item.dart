@@ -4,6 +4,7 @@ import 'package:onboarding/shared/styles/AppStyles.dart';
 
 import '../../signup/model/user_model.dart';
 
+// ignore: must_be_immutable
 class CoachItem extends StatelessWidget {
 
   UserModel coach;

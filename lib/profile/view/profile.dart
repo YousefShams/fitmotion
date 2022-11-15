@@ -1,9 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive/hive.dart';
 import 'package:onboarding/shared/components/app_components.dart';
-import 'components/profile_compnents.dart';
 
 
 
@@ -16,7 +14,7 @@ class ProfileScreen extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text("Profile Screen"),
+          const Text("Profile Screen"),
           DefaultButton(
             text: "Logout",
             onPressed: () {

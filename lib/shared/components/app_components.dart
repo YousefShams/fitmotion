@@ -215,7 +215,7 @@ class DefaultTextField extends StatelessWidget {
             ]
         ),
         child: TextFormField(
-          keyboardType: keyboardType ?? TextInputType.text,
+          keyboardType: keyboardType,
           textInputAction: TextInputAction.next,
           controller: controller,
           obscureText: obscure,
@@ -293,6 +293,19 @@ class SearchBar extends StatelessWidget {
       ),
     );
   }
+}
+
+AppBar FitkitAppBar () {
+  return AppBar(
+    title: const BrandingImage(),
+    shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          bottomLeft: Radius.circular(24),
+          bottomRight: Radius.circular(24),
+        )
+    ),
+    toolbarHeight: 65,
+  );
 }
 
 

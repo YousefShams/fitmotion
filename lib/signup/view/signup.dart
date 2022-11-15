@@ -34,7 +34,7 @@ class SignupScreen extends StatelessWidget {
                         children: [
                           const SizedBox(height: 30),
                           SignupLogo(screenSize),
-                          SignupTitle(),
+                          const SignupTitle(),
                           Form(
                               key: cubit.formKey,
                               child: Column(

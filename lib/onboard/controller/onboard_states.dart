@@ -1,5 +1,3 @@
-import 'package:onboarding/onboard/Controller/onboard_states.dart';
-
 abstract class OnboardStates {}
 
 class OnboardInitialState extends OnboardStates {}
