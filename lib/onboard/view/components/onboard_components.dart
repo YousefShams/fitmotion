@@ -1,10 +1,7 @@
 // ignore_for_file: non_constant_identifier_names
-
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lottie/lottie.dart';
 import 'package:onboarding/onboard/controller/cubit.dart';
-import 'package:onboarding/shared/constants/app_consts.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../onboard_item.dart';
@@ -44,7 +41,7 @@ class OnBoardImage extends StatelessWidget {
           Align(
             alignment: Alignment.center,
             child: Lottie.asset(
-                AppConsts.onBoard[index]["image"].toString(),
+                cubit.onBoard[index]["image"].toString(),
                 frameRate: FrameRate(45),
                 fit: BoxFit.cover,
                 onLoaded: (_) {
@@ -71,13 +68,14 @@ class OnBoardImage extends StatelessWidget {
 class OnBoardCaption extends StatelessWidget {
   final int index;
   final BuildContext context;
+  final OnboardCubit cubit;
 
-  const OnBoardCaption(this.context, this.index, {Key? key}) : super(key: key);
+  const OnBoardCaption(this.context, this.index, this.cubit, {Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Text(
-        AppConsts.onBoard[index]["caption"].toString(),
+        cubit.onBoard[index]["caption"].toString(),
         style: AppStyles.onboardCaptionStyle(context)
     );
   }
@@ -86,13 +84,14 @@ class OnBoardCaption extends StatelessWidget {
 class OnBoardTitle extends StatelessWidget {
   final int index;
   final BuildContext context;
+  final OnboardCubit cubit;
 
-  const OnBoardTitle(this.context, this.index, {Key? key}) : super(key: key);
+  const OnBoardTitle(this.context, this.index, this.cubit, {Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Text(
-        AppConsts.onBoard[index]["title"].toString(),
+        cubit.onBoard[index]["title"].toString(),
         style: AppStyles.onboardTitleStyle(context)
     );
   }

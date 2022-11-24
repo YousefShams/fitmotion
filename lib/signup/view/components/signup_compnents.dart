@@ -1,10 +1,11 @@
 // ignore_for_file: non_constant_identifier_names
 import 'package:flutter/material.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
+import 'package:onboarding/shared/components/default_button.dart';
+import 'package:onboarding/shared/components/default_text_field.dart';
+import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:onboarding/signup/controller/cubit.dart';
-import '../../../shared/components/app_components.dart';
-import '../../../shared/constants/app_consts.dart';
 import 'package:country_picker/country_picker.dart';
 
 class SignupLogo extends StatelessWidget {
@@ -443,7 +444,7 @@ class SignupUploadImageRow extends StatelessWidget {
         ClipRRect(
           borderRadius: BorderRadius.circular(3),
           child: Image.asset(
-            AppConsts.signupImageUrls[cubit.gender]["small"],
+            AssetsData.profileImageUrls[cubit.gender]["small"],
             width: 40,
             height:40,
           ),
@@ -465,25 +466,6 @@ class SignupButton extends StatelessWidget {
   }
 }
 
-class SignupErrorMessage extends StatelessWidget {
-  final dynamic signupErrorMessage;
-  const SignupErrorMessage(this.signupErrorMessage,{Key? key}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    if (signupErrorMessage != null) {
-      return Text(
-        "$signupErrorMessage",
-        textAlign: TextAlign.center,
-        style: const TextStyle(
-          color: Colors.red,
-        ),);
-    }
-    else {
-      return const SizedBox(width: 0, height: 0,);
-    }
-  }
-}
 
 class SignupCountryPicker extends StatelessWidget {
 

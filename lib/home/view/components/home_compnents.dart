@@ -1,8 +1,9 @@
 // ignore_for_file: non_constant_identifier_names
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/components/app_components.dart';
-import 'package:onboarding/shared/constants/app_consts.dart';
+import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
+
+import '../../../shared/components/page_title.dart';
 
 class HomeTitle extends StatelessWidget {
   final String userName;
@@ -80,7 +81,7 @@ class HomeBigButton extends StatelessWidget {
                 ),
               ),
               Image.asset(
-                "${AppConsts.imagesPath}$image", height: imageHeight,
+                image, height: imageHeight,
               ),
             ]
         )
@@ -98,7 +99,7 @@ class HomeContinue extends StatelessWidget {
         color: const Color.fromARGB(255, 205, 99, 169),
         x: -0.8,
         text: "Continue\nJourney",
-        image: "running.png",
+        image: AssetsData.homeContinueImage,
         textStart: false,
         height: height,
         shadow: Colors.pink[600],
@@ -118,7 +119,7 @@ class HomeYoga extends StatelessWidget {
         color: const Color.fromARGB(255, 99, 205, 129),
         x: 1.0,
         text: "Yoga\nCenter",
-        image: "yoga.png",
+        image: AssetsData.homeYogaImage,
         textStart: true,
         height: height,
         shadow: Colors.green[600],
@@ -138,7 +139,7 @@ class HomeFitness extends StatelessWidget {
         color: const Color.fromARGB(255, 97, 157, 200),
         x: -0.8,
         text: "Fitness\nCenter",
-        image: "fitness.png",
+        image: AssetsData.homeFitnessImage,
         textStart: false,
         height: height,
         shadow: Colors.blue[800],

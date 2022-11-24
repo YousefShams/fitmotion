@@ -1,11 +1,8 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hive/hive.dart';
 //import 'package:image_picker/image_picker.dart';
 import 'package:onboarding/signup/controller/states.dart';
 import 'package:onboarding/signup/model/user_model.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 
 class SignupCubit extends Cubit<SignupState> {
 
@@ -31,7 +28,6 @@ class SignupCubit extends Cubit<SignupState> {
   double age = 25;
   double weight = 75;
   String country = "Egypt";
-  String? signupErrorMessage;
   bool autoValidate = false;
   bool isSignedUp = false;
   String phoneNumber = "";
@@ -95,7 +91,7 @@ class SignupCubit extends Cubit<SignupState> {
 
       emit(SignUpLoadingState());
 
-      UserModel currentUserModel = UserModel(
+      UserModel user = UserModel(
         name: nameController.text,
         email: emailController.text,
         id: emailController.text,
@@ -109,40 +105,18 @@ class SignupCubit extends Cubit<SignupState> {
         country: country,
       );
 
-      Map<String, dynamic> user = currentUserModel.toDatabase();
+      String? errorMessage = await user.signUpUser();
 
-      try {
-        await FirebaseAuth.instance.createUserWithEmailAndPassword(
-          email: currentUserModel.email,
-          password: currentUserModel.password,
-        );
-
-        if(user["type"] != "trainee") {
-          await FirebaseFirestore.instance.collection("coaches").doc(user["id"]).set(user);
-        }
-
-        await FirebaseFirestore.instance.collection("users").doc(user["id"]).set(user);
-
-
-        signupErrorMessage = null;
-        //String? currUserEmail = FirebaseAuth.instance.currentUser?.email;
-
-        Box userBox = await Hive.openBox("user");
-        await userBox.put("isSignedIn", true);
-        await userBox.put("data", user);
-
+      if(errorMessage == null) {
         emit(SignUpSuccessState());
       }
-      
-      on FirebaseException catch(error) {
-        signupErrorMessage = error.message;
-        emit(SignUpErrorState());
+      else {
+        emit(SignUpErrorState(errorMessage.toString()));
       }
     }
 
     else {
         autoValidate = true;
-        signupErrorMessage = "Please Enter Your Data Correctly";
         emit(ValidationErrorState());
     }
   }

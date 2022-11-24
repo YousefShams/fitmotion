@@ -1,0 +1,73 @@
+
+class AssetsData {
+
+  static const imagesPath = "assets/images/";
+
+  static const noInternetAnimation = "${imagesPath}404.json";
+
+  static const loadingAnimation = "${imagesPath}loading.json";
+
+  static const brandingImage = "${imagesPath}branding.png";
+
+
+  //Onboard
+  static const onBoardImages = ["${imagesPath}onboard1.json", "${imagesPath}onboard5.json","${imagesPath}onboard4.json"];
+
+
+  //Signup
+  static const signupImage = "${imagesPath}signup.png";
+
+
+  //Login
+  static const loginImage = "${imagesPath}login.json";
+
+
+  //Home
+  static const homeContinueImage = "${imagesPath}running.png";
+
+  static const homeYogaImage = "${imagesPath}yoga.png";
+
+  static const homeFitnessImage = "${imagesPath}fitness.png";
+
+
+
+  //Yoga Poses
+  static const chairImage = "${imagesPath}chair0.png";
+
+  static const boatImage = "${imagesPath}boat1.png";
+
+  static const cobraImage = "${imagesPath}cobra1.png";
+
+  static const downdogImage = "${imagesPath}downdog0.png";
+
+  static const goddessImage = "${imagesPath}goddess0.png";
+
+  static const halfMoonImage = "${imagesPath}half_moon1.png";
+
+  static const mountainImage = "${imagesPath}mountain0.png";
+
+  static const plankImage = "${imagesPath}plank1.png";
+
+  static const revolvedTriangleImage = "${imagesPath}revolved_triangle_1.png";
+
+  static const sidePlankImage = "${imagesPath}side_plank1.png";
+
+  static const treeImage = "${imagesPath}tree1.png";
+
+  static const warrior2Image = "${imagesPath}warrior2_1.png";
+
+  static const warrior3Image = "${imagesPath}warrior3_2.png";
+
+
+  //Male Female
+  static const Map profileImageUrls = {
+    "female" : {
+      "small" :"${imagesPath}female-small.jpg",
+      "large" :"${imagesPath}female-large.jpg"
+    },
+    "male" : {
+      "small" :"${imagesPath}male-small.jpg",
+      "large" :"${imagesPath}male-large.jpg"
+    },
+  };
+}

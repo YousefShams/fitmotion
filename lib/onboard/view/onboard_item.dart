@@ -1,5 +1,4 @@
 // ignore_for_file: file_names
-
 import 'package:flutter/material.dart';
 import 'package:onboarding/onboard/view/components/onboard_components.dart';
 import 'dart:core';
@@ -18,9 +17,9 @@ class OnboardItem extends StatelessWidget {
           const Expanded(child: SizedBox()),
           OnBoardImage(index, cubit),
           const Spacer(),
-          OnBoardTitle(context, index),
+          OnBoardTitle(context, index, cubit),
           const SizedBox(height: 15),
-          OnBoardCaption(context, index),
+          OnBoardCaption(context, index, cubit),
           const Expanded(child: SizedBox()),
         ]);
   }

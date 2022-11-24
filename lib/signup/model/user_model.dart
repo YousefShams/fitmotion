@@ -1,5 +1,8 @@
 import 'dart:math';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:hive/hive.dart';
 import 'package:onboarding/signup/model/pose_model.dart';
 
 import '../../shared/constants/poses_data.dart';
@@ -35,12 +38,11 @@ class UserModel {
     required this.country,
     required this.gender,
     required this.type,
-    required this.age,
-    required this.weight,
+    this.age,
+    this.weight,
   });
 
-  //Method that transforms the User object to a Map, this is required before
-  //sending data to db, because the db requires sending data to it as a Map
+
   Map<String, dynamic> toDatabase() {
 
     return {
@@ -67,7 +69,6 @@ class UserModel {
 
   }
 
-  //Constructor that creates new user object from a Map that came from the db
   UserModel.fromDatabase(json){
     name = json["name"];
     email= json["email"];
@@ -88,6 +89,63 @@ class UserModel {
       Pose.fromDatabase(pose)
     }).toList());
   }
+
+
+
+  Future<String?> signUpUser() async {
+
+    Map<String, dynamic> user = toDatabase();
+
+    try {
+      await FirebaseAuth.instance.createUserWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+
+      if(user["type"] != "trainee") {
+        await FirebaseFirestore.instance.collection("coaches").doc(user["id"]).set(user);
+      }
+
+      await FirebaseFirestore.instance.collection("users").doc(user["id"]).set(user);
+
+
+      //String? currUserEmail = FirebaseAuth.instance.currentUser?.email;
+
+      Box userBox = await Hive.openBox("user");
+      await userBox.put("isSignedIn", true);
+      await userBox.put("data", user);
+
+      return null;
+    }
+
+    on FirebaseException catch(error) {
+      return error.message.toString();
+    }
+  }
+
+  static Future<String?> loginUser({email, password}) async {
+
+    try {
+
+      final userCredential = await  FirebaseAuth.instance.signInWithEmailAndPassword(
+          email: email,
+          password: password
+      );
+
+      Box user = await Hive.openBox("user");
+      String? userId =  userCredential.user?.email;
+      final userData = await FirebaseFirestore.instance.collection("users").doc(userId).get();
+      user.put("data", userData.data());
+      user.put("isSignedIn", true);
+      return null;
+    }
+
+    on FirebaseAuthException catch (error) {
+      return "${error.message}";
+    }
+
+  }
+
 
   List<Pose> calculateProgression() {
 
@@ -159,13 +217,16 @@ class UserModel {
     return recommendedPoses;
   }
 
+
   void addPoseToPreviousPoses(Pose chosenPose) {
     previousPoses.add(chosenPose);
   }
 
+
   void addScore(int newScore) {
     totalScore += newScore;
   }
+
 
   void calculateAccuracy (List<bool> detections) {
     int numOfRightPoses =0;
@@ -187,6 +248,7 @@ class UserModel {
       accuracy = newAccuracy.toInt();
     }
   }
+
 
   void calculateSecondsSpent() {
     secondsSpent = 20 * previousPoses.length;

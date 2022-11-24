@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lottie/lottie.dart';
+import 'package:onboarding/shared/components/default_button.dart';
+import 'package:onboarding/shared/components/default_text_field.dart';
+import 'package:onboarding/shared/components/error_snackbar.dart';
+import 'package:onboarding/shared/components/loading_screen.dart';
+import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import '../controller/cubit.dart';
 import '../controller/states.dart';
-import '../../shared/components/app_components.dart';
 
 class LoginScreen extends StatelessWidget {
 
@@ -16,7 +20,11 @@ class LoginScreen extends StatelessWidget {
     return BlocProvider(
       create: (BuildContext context)=>  LoginCubit(),
       child: BlocConsumer<LoginCubit,LoginStates>(
-        listener: (context,state) {},
+        listener: (context,state) {
+          if (state is AuthErrorState) {
+            ShowErrorMessage(state.error.toString());
+          }
+        },
         builder: (context,state) {
           LoginCubit cubit = LoginCubit.get(context);
           if(state is! AuthLoadingState) {
@@ -29,7 +37,7 @@ class LoginScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         const SizedBox( height: 20,),
-                        Lottie.asset('assets/images/login.json',frameRate: FrameRate(45)),
+                        Lottie.asset(AssetsData.loginImage,frameRate: FrameRate(45)),
                         Center(
                           child: Text(
                             'Login',
@@ -75,10 +83,8 @@ class LoginScreen extends StatelessWidget {
                           height: 30.0,
                         ),
                         DefaultButton(text: "Login",
-                            onPressed: ()
-                            {
+                            onPressed: () {
                               cubit.LoginSubmitEvent(context);
-
                             },
                             size: 25),
                         const SizedBox(
@@ -105,13 +111,6 @@ class LoginScreen extends StatelessWidget {
 
                           ],
                         ),
-                        (cubit.errorMessage != null) ?
-                        Text('${cubit.errorMessage}',
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(color: Colors.red,
-                            fontSize: 12.0,
-                          ),
-                        ) : const SizedBox(),
                         const SizedBox(height: 20,)
                       ],
                     ),

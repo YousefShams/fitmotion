@@ -1,7 +1,7 @@
 // ignore_for_file: non_constant_identifier_names
 import "package:flutter/material.dart";
-import 'package:onboarding/shared/components/app_components.dart';
-import '../../../shared/constants/app_consts.dart';
+import 'package:onboarding/shared/constants/assets_data.dart';
+import '../../../shared/components/search_bar.dart';
 import '../../../shared/styles/AppStyles.dart';
 import "package:url_launcher/url_launcher.dart";
 
@@ -12,7 +12,7 @@ Widget CoachesSearchBar(searchEvent) {
 Widget CoachPhoto (gender) {
   return ClipRRect(
       borderRadius: BorderRadius.circular(15),
-      child: Image.asset("${AppConsts.imagesPath}$gender-large.jpg", height: 80,)
+      child: Image.asset(AssetsData.profileImageUrls[gender]["large"], height: 80,)
   );
 }
 

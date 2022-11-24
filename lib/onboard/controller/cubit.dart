@@ -3,6 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:onboarding/onboard/controller/onboard_states.dart';
 
+import '../../shared/constants/assets_data.dart';
+import '../../shared/constants/string_consts.dart';
+
 class OnboardCubit extends Cubit<OnboardStates> {
 
   //Initialization Steps
@@ -11,6 +14,13 @@ class OnboardCubit extends Cubit<OnboardStates> {
 
 
   //STATE VARIABLES
+  final onBoard = List.generate(3, (index) =>
+      {
+        "image": AssetsData.onBoardImages[index],
+        "title": StringConsts.onBoardTitles[index],
+        "caption": StringConsts.onBoardCaptions[index]
+      }
+  );
   Box? database;
   int counter = 0;
   List<double> currentOpacity = [1,1,1];

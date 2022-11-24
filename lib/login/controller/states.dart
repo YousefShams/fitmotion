@@ -6,6 +6,9 @@ class RememberMeButtonIsTrueState extends LoginStates{}
 
 class AuthLoadingState extends LoginStates{}
 class AuthSuccessState extends LoginStates{}
-class AuthErrorState extends LoginStates{}
+class AuthErrorState extends LoginStates{
+  String? error;
+  AuthErrorState(this.error);
+}
 
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/shared/components/app_components.dart';
+import 'package:onboarding/shared/components/error_snackbar.dart';
+import 'package:onboarding/shared/components/loading_screen.dart';
 import 'package:onboarding/signup/view/components/signup_compnents.dart';
 import '../controller/cubit.dart';
 import '../controller/states.dart';
@@ -16,8 +17,14 @@ class SignupScreen extends StatelessWidget {
       create: (context) => SignupCubit(),
       child: BlocConsumer<SignupCubit, SignupState>(
         listener: (context, state) {
-          if(state is SignUpSuccessState) {
+          if (state is SignUpSuccessState) {
             Navigator.pushReplacementNamed(context, "/main");
+          }
+          else if (state is SignUpErrorState) {
+            ShowErrorMessage(state.error);
+          }
+          else if (state is ValidationErrorState) {
+            ShowErrorMessage("Please Enter Your Data Correctly");
           }
         },
         builder: (context, state) {
@@ -57,8 +64,6 @@ class SignupScreen extends StatelessWidget {
                                   const SizedBox(height: 50),
                                   SignupButton(cubit.submitFormEvent),
                                   const SizedBox(height: 30),
-                                  SignupErrorMessage(cubit.signupErrorMessage),
-                                  const SizedBox(height: 20),
                                 ],
                               )
                           ),

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../main/controller/cubit.dart';
 import '../../main/controller/states.dart';
-import '../../shared/constants/app_consts.dart';
+import '../../shared/constants/app_routes.dart';
 import 'components/home_compnents.dart';
 
 
@@ -26,10 +26,10 @@ class HomeScreen extends StatelessWidget {
                     const SizedBox(height: 15),
                     HomeContinue(screenHeight),
                     HomeYoga(screenHeight, (){
-                      cubit.navBarKey.currentState!.setPage(AppConsts.navBarRoutes.indexOf("/workout"));
+                      cubit.navBarKey.currentState!.setPage(AppRoutes.navBarRoutes.indexOf("/workout"));
                     }),
                     HomeFitness(screenHeight, (){
-                      cubit.navBarKey.currentState!.setPage(AppConsts.navBarRoutes.indexOf("/workout"));
+                      cubit.navBarKey.currentState!.setPage(AppRoutes.navBarRoutes.indexOf("/workout"));
                     })
                   ],
                 ),
