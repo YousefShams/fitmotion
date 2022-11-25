@@ -85,6 +85,7 @@ class SignupCubit extends Cubit<SignupState> {
     phoneNumber = number;
     emit(PhoneChangeState());
   }
+
   // Event that runs whenever we press Signup button
   Future submitFormEvent() async{
 

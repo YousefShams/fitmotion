@@ -5,8 +5,18 @@ class CoachPersonalData extends StatelessWidget {
   final String type;
   final String city;
 
-
   const CoachPersonalData(this.name, this.type, this.city, {super.key});
+
+  String capitalizeText(String text) {
+    final String result;
+
+    List<String> textArray = text.split(" ").map((word) {
+      return word[0].toUpperCase() + word.substring(1);
+    }).toList();
+
+    result = textArray.join(" ");
+    return result;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +26,7 @@ class CoachPersonalData extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Text(
-            name,
+            capitalizeText(name),
             overflow: TextOverflow.ellipsis,
             maxLines: 1,
             style: const TextStyle(
@@ -25,14 +35,14 @@ class CoachPersonalData extends StatelessWidget {
             ),
           ),
           Text(
-            type,
+            capitalizeText(type),
             style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w500
             ),
           ),
           Text(
-            city,
+            capitalizeText(city),
             style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w300

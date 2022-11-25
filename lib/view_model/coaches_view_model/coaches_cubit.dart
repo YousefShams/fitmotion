@@ -1,9 +1,8 @@
 // ignore_for_file: non_constant_identifier_names
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hive/hive.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
+import 'package:onboarding/repository/user_repository.dart';
 import '../../model/user_model.dart';
 import 'coaches_states.dart';
 
@@ -22,6 +21,8 @@ class CoachesCubit extends Cubit<CoachesStates> {
 
   bool isConnected = true;
 
+  final userRepo = UserRepository();
+
   //EVENTS
   Future GetCoachesData () async {
 
@@ -31,41 +32,15 @@ class CoachesCubit extends Cubit<CoachesStates> {
 
     if(isConnected) {
       try {
-        Box userBox = await Hive.openBox("user");
-        String userCountry = userBox.get("data")["country"].toLowerCase();
-        String userCity = userBox.get("data")["city"].toLowerCase();
-
-        final coachesCollection = await FirebaseFirestore.instance.collection("coaches").get();
-        List<UserModel> foreignersCoaches =[];
-        List<UserModel> countryCoaches =[];
-
-        for (var coachDoc in coachesCollection.docs) {
-          String coachCountry = coachDoc.data()["country"].toLowerCase();
-          String coachCity = coachDoc.data()["city"].toLowerCase();
-
-          if (coachCity == userCity) {
-            coaches.add(UserModel.fromDatabase(coachDoc.data()));
-          }
-
-          else if (coachCountry == userCountry) {
-            countryCoaches.add(UserModel.fromDatabase(coachDoc.data()));
-          }
-
-          else {
-            foreignersCoaches.add(UserModel.fromDatabase(coachDoc.data()));
-          }
-        }
-
-        coaches.addAll(countryCoaches);
-        coaches.addAll(foreignersCoaches);
-        debugPrint("${coaches.length}");
+        final userData = await userRepo.getCurrentUser();
+        coaches = await userRepo.getAllCoaches(userData);
         viewCoaches = coaches.toList();
         coachesErrorMessage = null;
         emit(CoachesSuccessState());
       }
 
-      on FirebaseFirestore catch(error) {
-        coachesErrorMessage = error.toString();
+      on FirebaseException catch(error) {
+        coachesErrorMessage = error.message;
         emit(CoachesErrorState());
       }
     }

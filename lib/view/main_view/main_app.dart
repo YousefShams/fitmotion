@@ -18,13 +18,12 @@ class MainScreen extends StatelessWidget {
         BlocProvider(create: (_) => MainCubit()..GetUserLocalData()),
       ],
 
-      child: BlocBuilder<MainCubit, MainState>(
+      child: BlocConsumer<MainCubit, MainState>(
+        listener: (context, state) {},
         builder: (context, state) {
             MainCubit cubit = MainCubit.get(context);
 
-            if (state is DatabaseLoadingState) {
-              return const LoadingScreen();
-            }
+            if (state is DatabaseLoadingState) {return const LoadingScreen();}
 
             else {
               return Scaffold(

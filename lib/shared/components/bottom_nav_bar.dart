@@ -8,20 +8,20 @@ class BottomNavBar extends StatelessWidget {
   final int index;
   final Function function;
   final GlobalKey navKey;
-  final BuildContext context;
+  final BuildContext mainContext;
 
-  const BottomNavBar(this.index, this.function, this.navKey, this.context, {super.key});
+  const BottomNavBar(this.index, this.function, this.navKey, this.mainContext, {super.key});
 
   @override
   Widget build(BuildContext context) {
     return CurvedNavigationBar(
-      key: key,
+      key: navKey,
       color: AppStyles.navBarColor,
       buttonBackgroundColor: AppStyles.navBarActiveColor,
       backgroundColor: Colors.transparent,
       index: index,
       height: 55,
-      onTap: (index){ function(index, context); },
+      onTap: (index){ function(index, mainContext); },
       items: const [
         CircleAvatar(
             radius: 15,

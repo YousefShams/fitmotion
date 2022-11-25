@@ -17,7 +17,6 @@ import 'components/signup_type_radio.dart';
 import 'components/signup_upload_row.dart';
 import 'components/signup_weight_slider.dart';
 
-
 class SignupScreen extends StatelessWidget {
   const SignupScreen({super.key});
 
@@ -88,7 +87,5 @@ class SignupScreen extends StatelessWidget {
         },
       ),
     );
-
   }
-
 }

@@ -1,11 +1,12 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
-
 import '../../shared/constants/assets_data.dart';
 import '../../shared/constants/string_consts.dart';
 import 'onboard_states.dart';
+final userRepo = UserRepository();
 
 
 class OnboardCubit extends Cubit<OnboardStates> {
@@ -23,7 +24,6 @@ class OnboardCubit extends Cubit<OnboardStates> {
         "caption": StringConsts.onBoardCaptions[index]
       }
   );
-  Box? database;
   int counter = 0;
   List<double> currentOpacity = [1,1,1];
   String rightButtonText= "Next";
@@ -31,16 +31,6 @@ class OnboardCubit extends Cubit<OnboardStates> {
 
 
   //EVENTS
-
-
-  //This event is responsible for creating the onboard local database
-  // or opening it if it actually exists and save the database to the var database
-  void initDatabase() async {
-    emit(DatabaseLoadingState());
-    database = await Hive.openBox("user");
-    emit(DatabaseSuccessState());
-  }
-
 
   // This event is runs whenever the onboard page changes
   void pageChangeEvent(newCounter) {
@@ -67,7 +57,6 @@ class OnboardCubit extends Cubit<OnboardStates> {
 
   // This event is responsible for handling the press of the right button
   void rightButtonEvent(PageController controller, BuildContext context) {
-
     // if the counter (page number) is not the last, then we go to next page
     if (counter != 2) {
       controller.nextPage(duration: const Duration(seconds: 1), curve: Curves.easeInOut);
@@ -76,11 +65,9 @@ class OnboardCubit extends Cubit<OnboardStates> {
     // if the page number is 2 (last page) then we go to the login page
     else {
       //Navigate to Login Page
+      userRepo.updateCurrentUser(key: "isOnBoard", value: false);
       Navigator.pushReplacementNamed(context, AppRoutes.loginRoute);
 
-      //Saving a false boolean in the local database, it represents that user
-      //shouldn't see the onboard page anymore when the user restart the app
-      database?.put("isOnBoard", false);
     }
   }
 
@@ -95,7 +82,7 @@ class OnboardCubit extends Cubit<OnboardStates> {
 
     // if the page number is 2 (last page) then we go to the signup page
     else if ( counter == 2 ) {
-      database?.put("isOnBoard", false);
+      userRepo.updateCurrentUser(key: "isOnBoard", value: false);
       Navigator.pushReplacementNamed(context, AppRoutes.signupRoute);
     }
 

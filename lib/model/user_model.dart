@@ -2,8 +2,10 @@ import 'dart:math';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:hive/hive.dart';
 import 'package:onboarding/model/pose_model.dart';
+import 'package:onboarding/repository/user_repository.dart';
 
 import '../shared/constants/poses_data.dart';
 
@@ -94,28 +96,19 @@ class UserModel {
 
 
   Future<String?> signUpUser() async {
-
-    Map<String, dynamic> user = toDatabase();
+    final json = toDatabase();
+    final userRepo = UserRepository();
 
     try {
       await FirebaseAuth.instance.createUserWithEmailAndPassword(
         email: email,
         password: password,
       );
-
-      if(user["type"] != "trainee") {
-        await FirebaseFirestore.instance.collection("coaches").doc(user["id"]).set(user);
-      }
-
-      await FirebaseFirestore.instance.collection("users").doc(user["id"]).set(user);
-
-
-      //String? currUserEmail = FirebaseAuth.instance.currentUser?.email;
-
-      Box userBox = await Hive.openBox("user");
-      await userBox.put("isSignedIn", true);
-      await userBox.put("data", user);
-
+      await FirebaseAuth.instance.signInWithEmailAndPassword(
+          email: email,
+          password: password
+      );
+      userRepo.saveCurrentUser(json);
       return null;
     }
 
@@ -124,20 +117,17 @@ class UserModel {
     }
   }
 
+
   static Future<String?> loginUser({email, password}) async {
+    final userRepo = UserRepository();
 
     try {
-
-      final userCredential = await  FirebaseAuth.instance.signInWithEmailAndPassword(
+      await FirebaseAuth.instance.signInWithEmailAndPassword(
           email: email,
           password: password
       );
-
-      Box user = await Hive.openBox("user");
-      String? userId =  userCredential.user?.email;
-      final userData = await FirebaseFirestore.instance.collection("users").doc(userId).get();
-      user.put("data", userData.data());
-      user.put("isSignedIn", true);
+      final userJson = await userRepo.getCurrentUser();
+      await userRepo.saveCurrentUser(userJson);
       return null;
     }
 
