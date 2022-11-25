@@ -1,55 +1,63 @@
 // ignore_for_file: file_names, depend_on_referenced_packages, non_constant_identifier_names
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
-import 'package:onboarding/login/view/login.dart';
-import 'package:onboarding/onboard/view/onboard.dart';
-import '../../coaches/view/coaches.dart';
-import '../../home/view/home.dart';
-import '../../leaderboards/view/leaderboards.dart';
-import '../../main/view/main_app.dart';
-import '../../profile/view/profile.dart';
-import '../../signup/view/signup.dart';
-import '../../workout/view/workout.dart';
+import '../../view/coaches_view/coaches.dart';
+import '../../view/home_view/home.dart';
+import '../../view/leaderboards_view/leaderboards.dart';
+import '../../view/login_view/login.dart';
+import '../../view/main_view/main_app.dart';
+import '../../view/onboard_view/onboard.dart';
+import '../../view/profile_view/profile.dart';
+import '../../view/signup_view/signup.dart';
+import '../../view/workout_view/workout.dart';
+
 
 class AppRoutes {
 
+  //route names
+  static String onBoardRoute = "/onboard";
+  static String loginRoute  = "/login";
+  static String signupRoute = "/signup";
+  static String mainRoute = "/main";
+  static String homeRoute = "/home";
+  static String workoutRoute = "/workout";
+  static String profileRoute = "/profile";
+  static String coachesRoute = "/coaches";
+  static String leaderboardsRoute = "/leaderboards";
 
   //routes
   static dynamic routes(context) => {
-    "/onboard" : (context) => const OnboardScreen(),
-    "/login" : (context) =>   const LoginScreen(),
-    "/signup" : (context) =>  const SignupScreen(),
-    "/main" : (context) =>  const MainScreen(),
-    "/home" : (context) =>  const HomeScreen(),
-    "/workout" : (context) =>  const WorkoutScreen(),
-    "/profile" : (context) =>  const ProfileScreen(),
-    "/coaches" : (context) =>  const CoachesScreen(),
-    "/leaderboards" : (context) =>  const LeaderboardsScreen(),
+    onBoardRoute : (context) => const OnboardScreen(),
+    loginRoute : (context) =>   const LoginScreen(),
+    signupRoute : (context) =>  const SignupScreen(),
+    mainRoute : (context) =>  const MainScreen(),
+    homeRoute : (context) =>  const HomeScreen(),
+    workoutRoute : (context) =>  const WorkoutScreen(),
+    profileRoute : (context) =>  const ProfileScreen(),
+    coachesRoute : (context) =>  const CoachesScreen(),
+    leaderboardsRoute : (context) =>  const LeaderboardsScreen(),
   };
 
   static Future<String> initialRoute() async {
-
-    //Opening database and getting some data from it
     Box database = await Hive.openBox("user");
     bool? isOnBoard = database.get('isOnBoard');
     bool? isSignedIn = database.get('isSignedIn');
 
     if (isOnBoard==null) {
-      return "/onboard";
+      return onBoardRoute;
     }
 
     else if (isSignedIn == true) {
-      return "/main";
+      return mainRoute;
     }
 
     else {
-      return "/login";
+      return loginRoute;
     }
 
   }
 
-  static var navBarRoutes = ["/leaderboards", "/coaches", "/home", "/workout", "/profile"];
+  static var navBarRoutes = [leaderboardsRoute, coachesRoute, homeRoute, workoutRoute, profileRoute];
 
   static List<Widget> screens = const [LeaderboardsScreen(), CoachesScreen(), HomeScreen(), WorkoutScreen(), ProfileScreen()];
-
 }
