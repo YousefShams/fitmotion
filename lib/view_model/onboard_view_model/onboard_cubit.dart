@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hive_flutter/hive_flutter.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
 import '../../shared/constants/assets_data.dart';
@@ -65,7 +64,7 @@ class OnboardCubit extends Cubit<OnboardStates> {
     // if the page number is 2 (last page) then we go to the login page
     else {
       //Navigate to Login Page
-      userRepo.updateCurrentUser(key: "isOnBoard", value: false);
+      userRepo.updateCurrentUserInLocal(key: "isOnBoard", value: false);
       Navigator.pushReplacementNamed(context, AppRoutes.loginRoute);
 
     }
@@ -82,7 +81,7 @@ class OnboardCubit extends Cubit<OnboardStates> {
 
     // if the page number is 2 (last page) then we go to the signup page
     else if ( counter == 2 ) {
-      userRepo.updateCurrentUser(key: "isOnBoard", value: false);
+      userRepo.updateCurrentUserInLocal(key: "isOnBoard", value: false);
       Navigator.pushReplacementNamed(context, AppRoutes.signupRoute);
     }
 

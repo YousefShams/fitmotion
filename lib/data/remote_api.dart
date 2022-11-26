@@ -1,5 +1,4 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:onboarding/data/base_api.dart';
 
 class RemoteApi extends BaseApi {
@@ -8,7 +7,6 @@ class RemoteApi extends BaseApi {
   @override
   Future<Map<String,dynamic>?> getData({collectionId, docId}) async {
     final doc = await FirebaseFirestore.instance.collection(collectionId).doc(docId).get();
-    debugPrint(doc.data().toString());
     return doc.data();
   }
 
@@ -25,11 +23,16 @@ class RemoteApi extends BaseApi {
 
 
   Future<List<Map<String,dynamic>>> getAllData(collectionId) async {
+
     final collection = await FirebaseFirestore.instance.collection(collectionId).get();
+
     List<Map<String,dynamic>> data = [];
-    for (var doc in collection.docs) {
+    final docs = collection.docs;
+
+    for (var doc in docs) {
       data.add(doc.data());
     }
+
     return data;
   }
 }

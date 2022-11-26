@@ -1,6 +1,7 @@
 // ignore_for_file: file_names, depend_on_referenced_packages, non_constant_identifier_names
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
+import 'package:onboarding/repository/user_repository.dart';
 import '../../view/coaches_view/coaches.dart';
 import '../../view/home_view/home.dart';
 import '../../view/leaderboards_view/leaderboards.dart';
@@ -39,9 +40,11 @@ class AppRoutes {
   };
 
   static Future<String> initialRoute() async {
-    Box database = await Hive.openBox("user");
-    bool? isOnBoard = database.get('isOnBoard');
-    bool? isSignedIn = database.get('isSignedIn');
+    final userRepo = UserRepository();
+
+    final Map user = await userRepo.getDataFromLocal();
+    final isOnBoard = user!["isOnBoard"];
+    final isSignedIn = user!["isSignedIn"];
 
     if (isOnBoard==null) {
       return onBoardRoute;

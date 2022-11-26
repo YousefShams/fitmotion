@@ -32,7 +32,7 @@ class CoachesCubit extends Cubit<CoachesStates> {
 
     if(isConnected) {
       try {
-        final userData = await userRepo.getCurrentUser();
+        final userData = await userRepo.getCurrentUserFromLocal();
         coaches = await userRepo.getAllCoaches(userData);
         viewCoaches = coaches.toList();
         coachesErrorMessage = null;

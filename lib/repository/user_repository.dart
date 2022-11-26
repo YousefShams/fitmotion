@@ -9,32 +9,31 @@ class UserRepository {
   final localApi = LocalApi();
   final remoteApi = RemoteApi();
 
-  Future<UserModel> getCurrentUser() async {
-    Map<String,dynamic>? localUserData = await localApi.getData();
 
-    final currentUserId = FirebaseAuth.instance.currentUser?.email;
-    print(currentUserId);
-    final Map<String,dynamic>? userData;
-
-    if(localUserData!["id"] != currentUserId ) {
-      userData = await remoteApi.getData(collectionId: "users", docId: "$currentUserId");
-      debugPrint("Remote user" + userData.toString());
-      return UserModel.fromDatabase(userData);
-    }
-
-    else {
-      userData = localUserData;
-      debugPrint("Local user");
-      return UserModel.fromDatabase(userData);
-    }
-
-
+  Future<UserModel> getCurrentUserFromLocal() async {
+    Map userData = await localApi.getData();
+    return UserModel.fromDatabase(userData);
   }
 
-  Future saveCurrentUser(json) async {
+  Future<Map> getDataFromLocal() async {
+    Map userData = await localApi.getData();
+    return userData;
+  }
+
+  Future<UserModel> getCurrentUserFromRemote() async {
+    final currentUserId = FirebaseAuth.instance.currentUser?.email;
+    final userData = await remoteApi.getData(collectionId: "users", docId: "$currentUserId");
+    return UserModel.fromDatabase(userData);
+  }
+
+  Future saveCurrentUserInLocal(json) async {
+    json["isSignedIn"] = true;
+    json["isOnBoard"] = false;
+    await localApi.postData(json: json);
+  }
+
+  Future saveCurrentUserInRemote(json) async {
     try {
-      await localApi.postData(json: json);
-      await localApi.updateData(key: "isSignedIn", value: true);
       await remoteApi.postData(collectionId: "users", docId: json["id"], json: json);
       if(json["type"] != "trainee") {
         await remoteApi.postData(collectionId: "coaches", docId: json["id"], json: json);
@@ -47,17 +46,15 @@ class UserRepository {
 
   }
 
-  Future updateCurrentUser({key,value}) async {
-    try {
-      await localApi.updateData(key: key, value: value);
+  Future updateCurrentUserInLocal({key,value}) async {
+    await localApi.updateData(key: key, value: value);
+  }
 
-      final userData = await localApi.getData();
-      final userId = userData!["id"];
-      final userType = userData["type"];
-      await remoteApi.updateData(collectionId: "users", docId: userId, key: key, value: value);
-      if(userType != "trainee") {
-        await remoteApi.updateData(collectionId: "coaches", docId: userId, key: key, value: value);
-      }
+  Future updateCurrentUserInRemote({key,value}) async {
+
+    try {
+      final currentUserId = FirebaseAuth.instance.currentUser?.email;
+      await remoteApi.updateData(collectionId: "users", docId: currentUserId, key: key, value: value);
     }
 
     on FirebaseException catch (error) {

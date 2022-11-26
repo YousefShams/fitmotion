@@ -4,21 +4,19 @@ import 'package:onboarding/data/base_api.dart';
 class LocalApi extends BaseApi {
   
   @override
-  Future<Map<String, dynamic>?> getData() async {
+  Future<Map> getData() async {
 
     Box box = await Hive.openBox('users');
 
-    final userKeys = box.keys.toList();
-    final userValues = box.values.toList();
-    Map<String,dynamic> userData ={};
+    final keys = box.keys.toList();
+    final values = box.values.toList();
+    Map data = {};
 
 
-    for (int i=0 ; i<userKeys.length ; i++) {
-      userData["${userKeys[i]}"]= userValues[i];
+    for (int i=0 ; i<keys.length ; i++) {
+      data["${keys[i]}"]= values[i];
     }
-
-    if(userKeys.isEmpty) return null;
-    return userData;
+    return data;
   }
 
 

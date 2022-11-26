@@ -8,13 +8,12 @@ class SignupLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: double.infinity,
       child: Stack(
           alignment: Alignment.topCenter,
           children: [
             Container(
-                height: size.width * 0.4,
-                width: size.width * 0.4,
+                height: 150,
+                width: 150,
                 decoration: const BoxDecoration(
                     color: AppStyles.signupCircleColor,//AppStyles.primaryColor,
                     shape: BoxShape.circle
@@ -22,7 +21,7 @@ class SignupLogo extends StatelessWidget {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(0,20,0,0),
-              child: Image.asset('assets/images/signup.png', width: size.width*0.7),
+              child: Image.asset('assets/images/signup.png', width: 250),
             ),
           ]
       ),

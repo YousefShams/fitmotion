@@ -30,7 +30,7 @@ class MainCubit extends Cubit<MainState> {
   void GetUserLocalData() async {
     emit(DatabaseLoadingState());
 
-    userData = await userRepo.getCurrentUser();
+    userData = await userRepo.getCurrentUserFromLocal();
     recommendedPoses = userData!.calculateProgression();
     debugPrint(userData?.name);
     debugPrint("${recommendedPoses.length}");

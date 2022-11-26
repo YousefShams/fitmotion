@@ -112,7 +112,8 @@ class UserModel {
           email: email,
           password: password
       );
-      userRepo.saveCurrentUser(json);
+      await userRepo.saveCurrentUserInLocal(json);
+      await userRepo.saveCurrentUserInRemote(json);
       return null;
     }
 
@@ -120,7 +121,6 @@ class UserModel {
       return error.message.toString();
     }
   }
-
 
   static Future<String?> loginUser({email, password}) async {
     final userRepo = UserRepository();
@@ -130,17 +130,15 @@ class UserModel {
           email: email,
           password: password
       );
-      final userJson = await userRepo.getCurrentUser();
-      await userRepo.saveCurrentUser(userJson.toDatabase());
+      final userJson = await userRepo.getCurrentUserFromRemote();
+      await userRepo.saveCurrentUserInLocal(userJson.toDatabase());
       return null;
     }
 
     on FirebaseAuthException catch (error) {
       return "${error.message}";
     }
-
   }
-
 
   List<Pose> calculateProgression() {
 
@@ -212,16 +210,13 @@ class UserModel {
     return recommendedPoses;
   }
 
-
   void addPoseToPreviousPoses(Pose chosenPose) {
     previousPoses.add(chosenPose);
   }
 
-
   void addScore(int newScore) {
     totalScore += newScore;
   }
-
 
   void calculateAccuracy (List<bool> detections) {
     int numOfRightPoses =0;
@@ -243,7 +238,6 @@ class UserModel {
       accuracy = newAccuracy.toInt();
     }
   }
-
 
   void calculateSecondsSpent() {
     secondsSpent = 20 * previousPoses.length;
