@@ -15,23 +15,14 @@ class SignupUploadImageRow extends StatelessWidget {
       children: [
         SignupUploadImageButton(cubit.uploadProfilePhotoEvent),
         const Spacer(),
-        //(cubit.imgUrl != "") ?
-        //ClipRRect(
-        //   borderRadius: BorderRadius.circular(7),
-        //   child: Image.file(
-        //     File(cubit.imgUrl.toString()),
-        //     width: 40,
-        //     height:40,
-        //   ),
-        // ) :
         ClipRRect(
           borderRadius: BorderRadius.circular(3),
-          child: Image.asset(
+          child: (cubit.imgUrl == null) ? Image.asset(
             AssetsData.profileImageUrls[cubit.gender]["small"],
             width: 40,
             height:40,
-          ),
-
+          )
+              : Image.network(cubit.imgUrl.toString() , height: 40,),
         ),
         const SizedBox(width: 40)
       ],

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
-
 import '../../model/user_model.dart';
 import 'components/coaches_buttons.dart';
 import 'components/coaches_personal_data.dart';
@@ -33,7 +32,7 @@ class CoachItem extends StatelessWidget {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    CoachPhoto(coach.gender),
+                    CoachPhoto(coach.gender, coach.imgUrl),
                     const SizedBox(width: 15),
                     CoachPersonalData(coach.name, coach.type, coach.city),
                   ],

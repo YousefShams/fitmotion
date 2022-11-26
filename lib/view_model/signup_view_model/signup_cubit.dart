@@ -1,8 +1,10 @@
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../model/user_model.dart';
 import 'signup_states.dart';
-//import 'package:image_picker/image_picker.dart';
+import 'package:image_picker/image_picker.dart';
+import 'dart:io';
 
 
 class SignupCubit extends Cubit<SignupState> {
@@ -32,6 +34,7 @@ class SignupCubit extends Cubit<SignupState> {
   bool autoValidate = false;
   bool isSignedUp = false;
   String phoneNumber = "";
+  String? imgUrl;
 
 
   // EVENTS
@@ -62,18 +65,22 @@ class SignupCubit extends Cubit<SignupState> {
 
   // Event that runs whenever we press the upload profile photo button
   void uploadProfilePhotoEvent() async {
-    //emit(ImageUploadLoadingState());
+    emit(ImageUploadLoadingState());
 
-    // try {
-    //   XFile? image = await ImagePicker().pickImage(source: ImageSource.gallery);
-    //   imgUrl = image!.path;
-    //   emit(ImageUploadSuccessState());
-    // }
-    //
-    // catch(error) {
-    //   imgUrl = "";
-    //   emit(ImageUploadErrorState());
-    // }
+    try {
+      XFile? image = await ImagePicker().pickImage(source: ImageSource.gallery);
+      final ref = FirebaseStorage.instance.ref().child(image!.name);
+      print(image!.path);
+      final upload = ref.putFile(File(image!.path));
+      final snapshot = await upload.whenComplete((){});
+      imgUrl = await snapshot.ref.getDownloadURL();
+      print(imgUrl);
+      emit(ImageUploadSuccessState());
+    }
+
+    catch(error) {
+      emit(ImageUploadErrorState());
+    }
   }
 
   void updateCountry(name) {
@@ -105,6 +112,7 @@ class SignupCubit extends Cubit<SignupState> {
         age: age,
         weight: weight,
         country: country,
+        imgUrl: imgUrl
       );
 
       String? errorMessage = await user.signUpUser();

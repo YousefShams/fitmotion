@@ -10,9 +10,9 @@ class CoachPersonalData extends StatelessWidget {
   String capitalizeText(String text) {
     final String result;
 
-    List<String> textArray = text.split(" ").map((word) {
-      return word[0].toUpperCase() + word.substring(1);
-    }).toList();
+     List<String> textArray = text.trim().split(" ").map((word) {
+         return word.replaceRange(0, 1, word[0].toUpperCase());
+     }).toList();
 
     result = textArray.join(" ");
     return result;
@@ -30,22 +30,24 @@ class CoachPersonalData extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             maxLines: 1,
             style: const TextStyle(
-                fontSize: 25,
+                fontSize: 21,
                 fontWeight: FontWeight.w700
             ),
           ),
           Text(
             capitalizeText(type),
-            style: const TextStyle(
+            style: TextStyle(
                 fontSize: 12,
-                fontWeight: FontWeight.w500
+                fontWeight: FontWeight.w500,
+                color:  Colors.blueGrey[700]
             ),
           ),
           Text(
             capitalizeText(city),
             style: const TextStyle(
                 fontSize: 12,
-                fontWeight: FontWeight.w300
+                fontWeight: FontWeight.w300,
+                color: Colors.blueGrey
             ),
           ),
         ],

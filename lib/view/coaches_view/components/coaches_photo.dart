@@ -3,15 +3,17 @@ import '../../../shared/constants/assets_data.dart';
 
 class CoachPhoto extends StatelessWidget {
   final String gender;
+  final String? imgUrl;
 
 
-  const CoachPhoto(this.gender, {super.key});
+  const CoachPhoto(this.gender, this.imgUrl, {super.key});
 
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
         borderRadius: BorderRadius.circular(15),
-        child: Image.asset(AssetsData.profileImageUrls[gender]["large"], height: 80,)
+        child: (imgUrl == null) ?  Image.asset(AssetsData.profileImageUrls[gender]["large"], height: 80,)
+            : Image.network(imgUrl.toString(), height: 80,)
     );
   }
 }

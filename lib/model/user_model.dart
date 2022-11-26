@@ -22,6 +22,7 @@ class UserModel {
   late String countryCode;
   late String gender;
   late String type;
+  String? imgUrl;
   late dynamic age;
   late dynamic weight;
   var progressionNum = 0;
@@ -43,6 +44,7 @@ class UserModel {
     required this.type,
     this.age,
     this.weight,
+    this.imgUrl
   });
 
 
@@ -57,6 +59,7 @@ class UserModel {
       'city': city,
       'country' : country,
       'gender': gender,
+      'imgUrl': imgUrl,
       'type': type,
       'age': age,
       'weight': weight,
@@ -79,6 +82,7 @@ class UserModel {
     password= json["password"];
     phone= json["phone"];
     city= json["city"];
+    imgUrl = json["imgUrl"];
     country= json["country"];
     gender= json["gender"];
     type= json["type"];
@@ -127,7 +131,7 @@ class UserModel {
           password: password
       );
       final userJson = await userRepo.getCurrentUser();
-      await userRepo.saveCurrentUser(userJson);
+      await userRepo.saveCurrentUser(userJson.toDatabase());
       return null;
     }
 
