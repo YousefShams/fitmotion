@@ -112,8 +112,8 @@ class UserModel {
           email: email,
           password: password
       );
-      await userRepo.saveCurrentUserInLocal(json);
       await userRepo.saveCurrentUserInRemote(json);
+      await userRepo.saveCurrentUserInLocal(json);
       return null;
     }
 

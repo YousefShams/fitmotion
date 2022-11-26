@@ -23,7 +23,9 @@ void main() async {
   Bloc.observer = MyBlocObserver();
 
   String initialRoute = await AppRoutes.initialRoute();
+
   //String? result =await Tflite.loadModel(model: "assets/posenet_mv1_075_float_from_checkpoints.tflite");
+
   runApp(MyApp(initialRoute));
 }
 
@@ -43,7 +45,6 @@ class MyApp extends StatelessWidget {
       themeMode: ThemeMode.light,
       initialRoute: initialRoute,
       routes: AppRoutes.routes(context),
-      //home: CoachesScreen()//MainScreen()//const OnboardScreen(),
     );
   }
 }
