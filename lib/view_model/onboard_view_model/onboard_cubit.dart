@@ -1,7 +1,10 @@
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/repository/user_repository.dart';
+import 'package:onboarding/shared/components/fade_page_transition.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
+import 'package:onboarding/view/login_view/login.dart';
 import '../../shared/constants/assets_data.dart';
 import '../../shared/constants/string_consts.dart';
 import 'onboard_states.dart';
@@ -24,7 +27,7 @@ class OnboardCubit extends Cubit<OnboardStates> {
       }
   );
   int counter = 0;
-  List<double> currentOpacity = [1,1,1];
+  List<bool> isLoaded = [false,false,false];
   String rightButtonText= "Next";
   String leftButtonText= "Skip";
 
@@ -89,7 +92,8 @@ class OnboardCubit extends Cubit<OnboardStates> {
 
 
   void animationOnLoadedEvent(i) {
-    currentOpacity[i]=0;
+    isLoaded[i] = true;
     emit(AnimationLoadedState());
   }
+
 }

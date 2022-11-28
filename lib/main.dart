@@ -1,6 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/adapters.dart';
+import 'package:onboarding/shared/components/fade_page_transition.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
 import 'package:onboarding/shared/observer/bloc_observer.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
@@ -43,8 +44,8 @@ class MyApp extends StatelessWidget {
       theme: AppStyles.lightTheme(context),
       darkTheme: AppStyles.darkTheme(context),
       themeMode: ThemeMode.light,
-      initialRoute: initialRoute,
-      routes: AppRoutes.routes(context),
+      onGenerateRoute: AppRoutes.onGenerateRoute,
+      onGenerateInitialRoutes: (_)=> [FadeSlideTransition(AppRoutes.routes[initialRoute]!)] ,
     );
   }
 }

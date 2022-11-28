@@ -11,4 +11,5 @@ class AuthErrorState extends LoginStates{
   AuthErrorState(this.error);
 }
 
+class AnimationLoadedState extends LoginStates{}
 

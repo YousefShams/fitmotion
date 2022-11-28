@@ -35,7 +35,7 @@ class LoginScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        const LoginLogo(),
+                        LoginLogo(cubit),
                         const LoginTitle(),
                         LoginForm(cubit),
                         LoginButton(cubit : cubit, loginContext: context,),

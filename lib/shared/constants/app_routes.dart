@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
 import 'package:onboarding/repository/user_repository.dart';
+import 'package:onboarding/shared/components/fade_page_transition.dart';
 import '../../view/coaches_view/coaches.dart';
 import '../../view/home_view/home.dart';
 import '../../view/leaderboards_view/leaderboards.dart';
@@ -25,19 +26,33 @@ class AppRoutes {
   static String profileRoute = "/profile";
   static String coachesRoute = "/coaches";
   static String leaderboardsRoute = "/leaderboards";
+  static final Map<String,Widget> routes = {
+    onBoardRoute : const OnboardScreen(),
+    loginRoute :     const LoginScreen(),
+    signupRoute :   const SignupScreen(),
+    mainRoute :     const MainScreen(),
+    homeRoute :     const HomeScreen(),
+    workoutRoute :  const WorkoutScreen(),
+    profileRoute :  const ProfileScreen(),
+    coachesRoute :  const CoachesScreen(),
+    leaderboardsRoute : const LeaderboardsScreen(),
+  };
 
   //routes
-  static dynamic routes(context) => {
-    onBoardRoute : (context) => const OnboardScreen(),
-    loginRoute : (context) =>   const LoginScreen(),
-    signupRoute : (context) =>  const SignupScreen(),
-    mainRoute : (context) =>  const MainScreen(),
-    homeRoute : (context) =>  const HomeScreen(),
-    workoutRoute : (context) =>  const WorkoutScreen(),
-    profileRoute : (context) =>  const ProfileScreen(),
-    coachesRoute : (context) =>  const CoachesScreen(),
-    leaderboardsRoute : (context) =>  const LeaderboardsScreen(),
-  };
+  static Route? onGenerateRoute(RouteSettings currentRoute) {
+
+    for (String routeName in routes.keys) {
+
+      if(currentRoute.name == routeName) {
+        return FadeSlideTransition(routes[routeName]!);
+      }
+
+    }
+    throw UnsupportedError('Unknown route: ${currentRoute.name}');
+  }
+
+
+
 
   static Future<String> initialRoute() async {
     final userRepo = UserRepository();

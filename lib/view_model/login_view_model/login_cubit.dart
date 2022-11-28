@@ -13,9 +13,10 @@ class LoginCubit extends Cubit<LoginStates> {
 
   //Variables
   bool value=false;
-  var formKey = GlobalKey<FormState>(); //here
-  var emailController = TextEditingController();
-  var passwordController = TextEditingController();
+  final formKey = GlobalKey<FormState>(); //here
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
+  bool isLoaded = false;
 
   Future LoginSubmitEvent(context) async {
     if(formKey.currentState!.validate()) {
@@ -37,6 +38,11 @@ class LoginCubit extends Cubit<LoginStates> {
   void rememberMeButtonIsTrue () {
     value=!value;
     emit(RememberMeButtonIsTrueState()); //here
+  }
+
+  void OnAnimationLoaded() {
+    isLoaded = true;
+    emit(AnimationLoadedState());
   }
 
 }
