@@ -49,7 +49,7 @@ class SignupScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          const SizedBox(height: 30),
+                          const SizedBox(height: 10),
                           SignupLogo(screenSize),
                           const SignupTitle(),
                           Form(

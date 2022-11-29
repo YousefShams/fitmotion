@@ -15,7 +15,7 @@ class LeftButton extends StatelessWidget {
     return MaterialButton(
         color: AppStyles.primaryColorDarker,
         splashColor: Colors.cyan,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 25),
+        padding: const EdgeInsets.symmetric(horizontal: 19, vertical: 19),
         elevation: 20,
         minWidth: 0,
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(15))),

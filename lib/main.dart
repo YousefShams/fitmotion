@@ -7,6 +7,7 @@ import 'package:onboarding/shared/observer/bloc_observer.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:onboarding/view/onboard_view/onboard.dart';
+import 'package:onboarding/view/signup_view/signup.dart';
 import 'firebase_options.dart';
 // ignore: unused_import
 import 'package:tflite/tflite.dart';
@@ -46,7 +47,7 @@ class MyApp extends StatelessWidget {
       darkTheme: AppStyles.darkTheme(context),
       themeMode: ThemeMode.light,
       onGenerateRoute: AppRoutes.onGenerateRoute,
-      home: OnboardScreen(),
+      home: SignupScreen(),
       //onGenerateInitialRoutes: (_)=> [FadeSlideTransition(AppRoutes.routes[initialRoute]!)] ,
     );
   }

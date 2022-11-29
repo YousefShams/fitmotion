@@ -7,7 +7,7 @@ class SignupTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(0,20,0,40),
+      padding: const EdgeInsets.fromLTRB(0,0,0,30),
       child: Text(
         "Register",
         style: AppStyles.signupTitleStyle(),
