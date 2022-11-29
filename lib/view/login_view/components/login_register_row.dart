@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:onboarding/shared/constants/app_routes.dart';
 
 import '../../../shared/styles/AppStyles.dart';
 
@@ -16,7 +17,7 @@ class LoginRegisterRow extends StatelessWidget {
             'Don\'t have an account?',
           ),
           TextButton(
-            onPressed: () { Navigator.pushNamed(context, "/signup"); },
+            onPressed: () { Navigator.pushNamed(context, AppRoutes.signupRoute); },
             child: const Text(
               'Register Now',
               style: TextStyle(color: AppStyles.primaryColorDarker),

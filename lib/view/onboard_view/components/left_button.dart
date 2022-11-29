@@ -12,20 +12,18 @@ class LeftButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FloatingActionButton(
-        backgroundColor: AppStyles.primaryColorDarker,
+    return MaterialButton(
+        color: AppStyles.primaryColorDarker,
         splashColor: Colors.cyan,
-        heroTag: "left",
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 25),
+        elevation: 20,
+        minWidth: 0,
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(15))),
-        onPressed: () {
-          cubit.leftButtonEvent(controller, context);
-        },
-
+        onPressed: () { cubit.leftButtonEvent(controller, context); },
         child: Text(
           cubit.leftButtonText,
-          textScaleFactor: 0.9,
           style: AppStyles.textButtonStyle(),
-        ) //,
+        )
     );
   }
 }

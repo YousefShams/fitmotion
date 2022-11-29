@@ -59,7 +59,7 @@ class AppStyles {
   }
 
   static textButtonStyle() {
-    return const TextStyle(fontSize: 13, fontWeight: FontWeight.w500);
+    return const TextStyle(fontSize: 16, fontWeight: FontWeight.w500, color: Colors.white);
   }
 
 
