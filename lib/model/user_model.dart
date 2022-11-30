@@ -1,9 +1,5 @@
 import 'dart:math';
-
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:hive/hive.dart';
 import 'package:onboarding/model/pose_model.dart';
 import 'package:onboarding/repository/user_repository.dart';
 

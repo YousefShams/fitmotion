@@ -27,11 +27,9 @@ class CoachesTop extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(25,5,25,0),
             child: title,
           ),
-          Positioned.fill(
-            child: Align(
-              alignment: Alignment.bottomLeft,
-              child: searchBar,
-            ),
+          Align(
+            alignment: Alignment.bottomLeft,
+            child: searchBar,
           ),
         ],
       ),

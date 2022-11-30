@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/shared/components/branding_image.dart';
+import 'package:onboarding/shared/components/app_bar.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
 import '../../shared/components/bottom_nav_bar.dart';
 import '../../shared/components/loading_screen.dart';
@@ -27,16 +27,7 @@ class MainScreen extends StatelessWidget {
 
             else {
               return Scaffold(
-                appBar: AppBar(
-                  title: const BrandingImage(),
-                  shape: const RoundedRectangleBorder(
-                      borderRadius: BorderRadius.only(
-                        bottomLeft: Radius.circular(24),
-                        bottomRight: Radius.circular(24),
-                      )
-                  ),
-                  toolbarHeight: 65,
-                ),
+                appBar: FitkitAppBar(),
                 extendBody: false,
                 body: AppRoutes.screens[cubit.navBarIndex],
                 bottomNavigationBar: BottomNavBar(

@@ -1,6 +1,5 @@
 // ignore_for_file: file_names, depend_on_referenced_packages, non_constant_identifier_names
 import 'package:flutter/material.dart';
-import 'package:hive/hive.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/components/fade_page_transition.dart';
 import '../../view/coaches_view/coaches.dart';
