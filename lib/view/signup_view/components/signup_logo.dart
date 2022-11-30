@@ -44,10 +44,7 @@ class _SignupLogoState extends State<SignupLogo> with SingleTickerProviderStateM
           ),
           Transform.translate(
             offset: Offset(0, animVal*-50),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(0,0,0,0),
-              child: Image.asset('assets/images/signup.png', width: 250),
-            ),
+            child: Image.asset('assets/images/signup.png', width: 250),
           ),
         ]
     );

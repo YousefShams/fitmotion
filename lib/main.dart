@@ -47,8 +47,7 @@ class MyApp extends StatelessWidget {
       darkTheme: AppStyles.darkTheme(context),
       themeMode: ThemeMode.light,
       onGenerateRoute: AppRoutes.onGenerateRoute,
-      home: SignupScreen(),
-      //onGenerateInitialRoutes: (_)=> [FadeSlideTransition(AppRoutes.routes[initialRoute]!)] ,
+      onGenerateInitialRoutes: (_)=> [FadeSlideTransition(AppRoutes.routes[initialRoute]!)] ,
     );
   }
 }

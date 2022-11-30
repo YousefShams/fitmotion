@@ -37,7 +37,7 @@ class MainScreen extends StatelessWidget {
                   ),
                   toolbarHeight: 65,
                 ),
-                extendBody: true,
+                extendBody: false,
                 body: AppRoutes.screens[cubit.navBarIndex],
                 bottomNavigationBar: BottomNavBar(
                     cubit.navBarIndex,

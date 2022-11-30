@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/shared/components/loading_screen.dart';
-
+import 'package:onboarding/shared/styles/AppStyles.dart';
+import 'package:onboarding/view/coaches_view/components/coaches_items.dart';
+import 'package:onboarding/view/coaches_view/components/coaches_top.dart';
 import '../../shared/components/no_internet.dart';
 import '../../shared/components/page_title.dart';
 import '../../shared/components/search_bar.dart';
@@ -26,29 +28,24 @@ class CoachesScreen extends StatelessWidget {
                   return Scaffold(
                       body: RefreshIndicator(
                         onRefresh: cubit.GetCoachesData,
-                        child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                            child: SingleChildScrollView(
-                              physics: const BouncingScrollPhysics(),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  const PageTitle("Find your coach"),
-                                  const SizedBox(height: 10),
-                                  SearchBar(cubit.searchChangeEvent),
-                                  const SizedBox(height: 15),
-                                  ListView.separated(
-                                      physics: const NeverScrollableScrollPhysics() ,
-                                      shrinkWrap: true,
-                                      itemBuilder: (context, index) => CoachItem(cubit.viewCoaches[index]),
-                                      separatorBuilder: (context, index) => const SizedBox(height: 25),
-                                      itemCount: cubit.viewCoaches.length
+                        child: SingleChildScrollView(
+                          physics: const BouncingScrollPhysics(),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              CoachesTop(
+                                  title: const PageTitle(
+                                      "Find your coach"
                                   ),
-                                  CoachesError(cubit.coachesErrorMessage),
-                                  const SizedBox(height: 20,)
-                                ],
+                                  searchBar: SearchBar(cubit.searchChangeEvent)
                               ),
-                            )
+                              CoachesItems(
+                                  coaches: cubit.viewCoaches,
+                                  count: cubit.viewCoaches.length,
+                              ),
+                              CoachesError(cubit.coachesErrorMessage),
+                            ],
+                          ),
                         ),
                       )
                   );

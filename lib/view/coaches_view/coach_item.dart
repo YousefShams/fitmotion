@@ -20,7 +20,7 @@ class CoachItem extends StatelessWidget {
             color: Colors.white,
             border: Border.all(
               color: AppStyles.primaryColor,
-              width: 3
+              width: 1
             ),
             borderRadius: BorderRadius.circular(18),
             boxShadow: AppStyles.boxShadow()
