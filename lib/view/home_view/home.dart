@@ -27,10 +27,10 @@ class HomeScreen extends StatelessWidget {
                     const SizedBox(height: 15),
                     HomeContinue(screenHeight),
                     HomeYoga(screenHeight, (){
-                      cubit.navBarKey.currentState!.setPage(AppRoutes.navBarRoutes.indexOf("/workout"));
+                      cubit.navBarKey.currentState!.setPage(AppRoutes.navBarRoutes.indexOf(AppRoutes.workoutYogaRoute));
                     }),
                     HomeFitness(screenHeight, (){
-                      cubit.navBarKey.currentState!.setPage(AppRoutes.navBarRoutes.indexOf("/workout"));
+                      cubit.navBarKey.currentState!.setPage(AppRoutes.navBarRoutes.indexOf(AppRoutes.workoutFitnessRoute));
                     })
                   ],
                 ),

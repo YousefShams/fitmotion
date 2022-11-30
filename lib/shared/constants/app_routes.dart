@@ -21,17 +21,20 @@ class AppRoutes {
   static String signupRoute = "/signup";
   static String mainRoute = "/main";
   static String homeRoute = "/home";
-  static String workoutRoute = "/workout";
+  static String workoutYogaRoute = "/workout-yoga";
+  static String workoutFitnessRoute = "/workout-fitness";
   static String profileRoute = "/profile";
   static String coachesRoute = "/coaches";
   static String leaderboardsRoute = "/leaderboards";
+
   static final Map<String,Widget> routes = {
     onBoardRoute : const OnboardScreen(),
     loginRoute :     const LoginScreen(),
     signupRoute :   const SignupScreen(),
     mainRoute :     const MainScreen(),
     homeRoute :     const HomeScreen(),
-    workoutRoute :  const WorkoutScreen(),
+    workoutYogaRoute :  const WorkoutScreen(0),
+    workoutFitnessRoute :  const WorkoutScreen(1),
     profileRoute :  const ProfileScreen(),
     coachesRoute :  const CoachesScreen(),
     leaderboardsRoute : const LeaderboardsScreen(),
@@ -57,8 +60,8 @@ class AppRoutes {
     final userRepo = UserRepository();
 
     final Map user = await userRepo.getDataFromLocal();
-    final isOnBoard = user!["isOnBoard"];
-    final isSignedIn = user!["isSignedIn"];
+    final isOnBoard = user["isOnBoard"];
+    final isSignedIn = user["isSignedIn"];
 
     if (isOnBoard==null) {
       return onBoardRoute;
@@ -74,7 +77,7 @@ class AppRoutes {
 
   }
 
-  static var navBarRoutes = [leaderboardsRoute, coachesRoute, homeRoute, workoutRoute, profileRoute];
+  static var navBarRoutes = [leaderboardsRoute, coachesRoute, homeRoute, workoutYogaRoute,workoutFitnessRoute, profileRoute];
 
-  static List<Widget> screens = const [LeaderboardsScreen(), CoachesScreen(), HomeScreen(), WorkoutScreen(), ProfileScreen()];
+  static List<Widget> screens = const [LeaderboardsScreen(), CoachesScreen(), HomeScreen(), WorkoutScreen(0), WorkoutScreen(1), ProfileScreen()];
 }

@@ -15,9 +15,9 @@ class CoachesTop extends StatelessWidget {
         alignment: Alignment.topLeft,
         children: [
           Container(
-            decoration: BoxDecoration(
-                color: AppStyles.navBarColor.withOpacity(0.7),
-                borderRadius: const BorderRadius.only(
+            decoration: const BoxDecoration(
+                color: AppStyles.navBarColor,
+                borderRadius: BorderRadius.only(
                   bottomLeft: Radius.circular(30),
                   bottomRight: Radius.circular(30),
                 ),
@@ -29,7 +29,10 @@ class CoachesTop extends StatelessWidget {
           ),
           Align(
             alignment: Alignment.bottomLeft,
-            child: searchBar,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: searchBar,
+            ),
           ),
         ],
       ),

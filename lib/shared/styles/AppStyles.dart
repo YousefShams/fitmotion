@@ -5,12 +5,14 @@ import 'package:flutter/material.dart';
 class AppStyles {
 
   //Primary Color
-  static const primaryColor = Color.fromARGB(255, 22, 233, 143);
-  static const primaryColorDarker = Color.fromARGB(255, 22, 210, 143);
+  //static const primaryColor = Color.fromARGB(255, 22, 233, 143);
+  static const primaryColor = Color.fromARGB(235, 36, 255, 162);
+  //static const primaryColorDarker = Color.fromARGB(255, 22, 210, 143);
+  static const primaryColorDarker = Color.fromARGB(235, 36, 215, 162);
 
   //Colors
   static const appBarShadowColor = Color.fromARGB(50, 0, 255, 150);
-  static const navBarColor =  Color.fromARGB(255, 100, 250, 173);
+  static const navBarColor =  Color.fromARGB(235, 129, 253, 200);
   static const navBarActiveColor = Colors.transparent; //Color.fromARGB(170, 22, 233, 143);
   static const signupCircleColor = Color.fromARGB(255, 22, 255, 143);
 
@@ -24,6 +26,17 @@ class AppStyles {
         shadowColor: appBarShadowColor,
         backgroundColor: Colors.white,
         elevation: 20,
+      ),
+      tabBarTheme: TabBarTheme(
+        indicator: const BoxDecoration(
+          color: primaryColor,
+          borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(10),
+              bottomRight: Radius.circular(10)
+          ),
+          boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 5)]
+        ),
+        unselectedLabelColor: Colors.black.withOpacity(0.65),
       ),
       colorScheme: ThemeData().colorScheme.copyWith(primary: primaryColorDarker),
       backgroundColor: Colors.white,
@@ -65,7 +78,6 @@ class AppStyles {
 
 
   //Signup
-
   static signupTitleStyle() {
     return const TextStyle(
       fontSize: 42,
@@ -99,4 +111,15 @@ class AppStyles {
         offset: const Offset(4, 8)
     )];
   }
+
+
+  //Workout
+  static TextStyle tabBarTextStyle() {
+    return const TextStyle(
+        fontSize: 17,
+        fontWeight: FontWeight.w700
+    );
+  }
+
+
 }

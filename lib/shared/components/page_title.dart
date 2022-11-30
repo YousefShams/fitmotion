@@ -5,13 +5,14 @@ import '../styles/AppStyles.dart';
 class PageTitle extends StatelessWidget {
 
   final String text;
+  final topPadding;
 
-  const PageTitle(this.text,{Key? key}) : super(key: key);
+  const PageTitle(this.text,{this.topPadding = 20,Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top:20, bottom: 10),
+      padding: EdgeInsets.only(top: topPadding, bottom: 10),
       child: Text(
           text,
           style: AppStyles.titleStyle()
