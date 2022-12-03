@@ -5,7 +5,7 @@ import '../styles/AppStyles.dart';
 class PageTitle extends StatelessWidget {
 
   final String text;
-  final topPadding;
+  final double topPadding;
 
   const PageTitle(this.text,{this.topPadding = 20,Key? key}) : super(key: key);
 

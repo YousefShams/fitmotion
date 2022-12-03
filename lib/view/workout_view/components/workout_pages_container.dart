@@ -1,17 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:onboarding/model/pose_model.dart';
 import 'package:onboarding/view/workout_view/components/workout_fitness.dart';
 import 'package:onboarding/view/workout_view/components/workout_yoga.dart';
 
-class WorkoutTabView extends StatelessWidget {
-  const WorkoutTabView({Key? key}) : super(key: key);
+class WorkoutPagesContainer extends StatelessWidget {
+  final List<Pose> yogaData;
+  final List<Pose> fitnessData;
+  const WorkoutPagesContainer({required this.yogaData, required this.fitnessData, Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Expanded(
       child: TabBarView(
           children: [
-            WorkoutYoga(),
-            WorkoutFitness()
+            WorkoutYoga(yogaData),
+            const WorkoutFitness([])
           ]
       ),
     );

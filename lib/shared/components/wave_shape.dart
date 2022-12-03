@@ -1,11 +1,26 @@
 import 'package:flutter/material.dart';
 
+class WavyConatiner extends StatelessWidget {
+  final Widget child;
+
+  const WavyConatiner({required this.child, Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipPath(
+      clipper: WaveShape(),
+      clipBehavior: Clip.antiAlias,
+      child: child,
+    );
+  }
+}
+
+
+
+
 class WaveShape extends CustomClipper<Path> {
   @override
   Path getClip(Size size) {
-
-    final w = size.width;
-    final h = size.height;
 
     Path path_0 = Path();
     path_0.moveTo(size.width*1.013889,0);

@@ -3,9 +3,11 @@ import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/repository/user_repository.dart';
+import 'package:onboarding/view/home_view/home.dart';
 import 'package:onboarding/view_model/main_view_model/main_states.dart';
 import '../../model/pose_model.dart';
 import '../../model/user_model.dart';
+import '../../shared/constants/app_routes.dart';
 
 
 class MainCubit extends Cubit<MainState> {
@@ -18,13 +20,21 @@ class MainCubit extends Cubit<MainState> {
   UserModel? userData;
   List<Pose> recommendedPoses = [];
   int navBarIndex = 2; //Home
+  int workoutCurrentTapIndex = 0;
+  dynamic body = const HomeScreen();
   final navBarKey = GlobalKey<CurvedNavigationBarState>();
   final userRepo = UserRepository();
 
   // EVENTS
   void ToggleNavBar(index, context) {
     navBarIndex = index;
+    body = AppRoutes.navBarScreens(workoutCurrentTapIndex).values.toList()[navBarIndex];
     emit(PageChangeState());
+  }
+
+  void ChangeWorkoutTab(index) {
+    workoutCurrentTapIndex = index;
+    emit(WorkoutChangeState());
   }
 
   void GetUserLocalData() async {

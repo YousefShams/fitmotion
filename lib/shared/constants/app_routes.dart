@@ -77,7 +77,24 @@ class AppRoutes {
 
   }
 
-  static var navBarRoutes = [leaderboardsRoute, coachesRoute, homeRoute, workoutYogaRoute,workoutFitnessRoute, profileRoute];
-
-  static List<Widget> screens = const [LeaderboardsScreen(), CoachesScreen(), HomeScreen(), WorkoutScreen(0), WorkoutScreen(1), ProfileScreen()];
+  static Map <String,Widget> navBarScreens(index) {
+   if(index == 0) {
+     return {
+       "leaderboards" :  const LeaderboardsScreen(),
+       "coaches" :  const CoachesScreen(),
+       "home" :  const HomeScreen(),
+       "workout" : const WorkoutScreen(0),
+       "profile" :  const ProfileScreen(),
+     };
+   }
+   else {
+     return {
+       "leaderboards" :  const LeaderboardsScreen(),
+       "coaches" :  const CoachesScreen(),
+       "home" :  const HomeScreen(),
+       "workout" : const WorkoutScreen(1),
+       "profile" :  const ProfileScreen(),
+     };
+   }
+  }
 }

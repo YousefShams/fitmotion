@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
-import 'package:onboarding/shared/constants/app_routes.dart';
 import '../../shared/components/bottom_nav_bar.dart';
 import '../../shared/components/loading_screen.dart';
 import '../../view_model/main_view_model/main_cubit.dart';
@@ -29,7 +28,7 @@ class MainScreen extends StatelessWidget {
               return Scaffold(
                 appBar: FitkitAppBar(),
                 extendBody: false,
-                body: AppRoutes.screens[cubit.navBarIndex],
+                body: cubit.body,
                 bottomNavigationBar: BottomNavBar(
                     cubit.navBarIndex,
                     cubit.ToggleNavBar,

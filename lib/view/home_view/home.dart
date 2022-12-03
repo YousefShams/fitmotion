@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/shared/constants/app_routes.dart';
 import 'package:onboarding/view_model/main_view_model/main_cubit.dart';
 import 'package:onboarding/view_model/main_view_model/main_states.dart';
 import 'components/home_compnents.dart';
-
-
 
 
 class HomeScreen extends StatelessWidget {
@@ -26,11 +23,11 @@ class HomeScreen extends StatelessWidget {
                     HomeTitle("${cubit.userData?.name}", context),
                     const SizedBox(height: 15),
                     HomeContinue(screenHeight),
-                    HomeYoga(screenHeight, (){
-                      cubit.navBarKey.currentState!.setPage(AppRoutes.navBarRoutes.indexOf(AppRoutes.workoutYogaRoute));
+                    HomeYoga(screenHeight, ()async{
+                      goToWorkoutPage(0, cubit);
                     }),
                     HomeFitness(screenHeight, (){
-                      cubit.navBarKey.currentState!.setPage(AppRoutes.navBarRoutes.indexOf(AppRoutes.workoutFitnessRoute));
+                      goToWorkoutPage(1, cubit);
                     })
                   ],
                 ),
@@ -38,16 +35,11 @@ class HomeScreen extends StatelessWidget {
             );
         });
 
-
-
-
-
-
-
-
-
-
-
   }
 
+}
+
+void goToWorkoutPage(index, cubit) {
+  cubit.ChangeWorkoutTab(index);
+  cubit.navBarKey.currentState!.setPage(3);
 }
