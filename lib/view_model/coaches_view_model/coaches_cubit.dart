@@ -19,6 +19,8 @@ class CoachesCubit extends Cubit<CoachesStates> {
 
   String? coachesErrorMessage;
 
+  bool isCoachesFound = true;
+
   bool isConnected = true;
 
   final userRepo = UserRepository();
@@ -52,12 +54,20 @@ class CoachesCubit extends Cubit<CoachesStates> {
   }
 
   void searchChangeEvent(String text) {
-    if (text == "") {
-      viewCoaches = coaches.toList();
+
+    List<UserModel> searchedCoaches = coaches.where((coach) => coach.name.toLowerCase().contains(text.toLowerCase())).toList();
+    isCoachesFound = true;
+
+    if (text.isNotEmpty && searchedCoaches.isEmpty) {
+      isCoachesFound = false;
+    }
+    else if (text.isNotEmpty && searchedCoaches.isNotEmpty) {
+      viewCoaches = searchedCoaches.toList();
     }
     else {
-      viewCoaches = coaches.where((coach) => coach.name.toLowerCase().contains(text.toLowerCase())).toList();
+      viewCoaches = coaches.toList();
     }
+
     emit(SearchChangeState());
   }
 

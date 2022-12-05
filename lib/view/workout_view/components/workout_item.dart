@@ -20,7 +20,7 @@ class WorkoutItem extends StatelessWidget {
         image:  WorkoutItemImage(image),
         details: WorkoutItemDetails(time: details["time"]!, cals:details["cals"]!, difficulty:details["difficulty"]!),
         width: 140,
-        height: 200,
+        height: 210,
       ),
     );
   }

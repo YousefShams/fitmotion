@@ -10,6 +10,16 @@ class WorkoutItemDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text("$time secs   $cals cals   $difficulty", style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 10));
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 5, top: 7),
+      child: Text(
+          "$time secs   $cals cals   $difficulty",
+          style: TextStyle(
+              fontWeight: FontWeight.w700,
+              fontSize: 10,
+              color: Colors.blueGrey[800],
+          )
+      ),
+    );
   }
 }

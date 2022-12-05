@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:onboarding/shared/styles/AppStyles.dart';
 
 class WorkoutItemTitle extends StatelessWidget {
   final String title;
@@ -7,8 +8,15 @@ class WorkoutItemTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top:15, bottom: 8.0),
-      child: Text(title, style: const TextStyle(fontWeight: FontWeight.w500)),
+      padding: const EdgeInsets.only(bottom: 8.0),
+      child: Text(
+          title,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+              fontWeight: FontWeight.w700,
+              color: Colors.blueGrey[900],
+              shadows: const [Shadow(color: Color.fromARGB(255, 22, 233, 143), offset: Offset(1, 2))]
+          )),
     );
   }
 }

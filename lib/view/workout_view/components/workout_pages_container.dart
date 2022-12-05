@@ -14,7 +14,7 @@ class WorkoutPagesContainer extends StatelessWidget {
       child: TabBarView(
           children: [
             WorkoutYoga(yogaData),
-            const WorkoutFitness([])
+            WorkoutFitness(fitnessData)
           ]
       ),
     );

@@ -6,9 +6,11 @@ class WorkoutItemImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10.0),
-      child: Image.asset(path, height: 112, isAntiAlias: true,),
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 10.0),
+        child: Image.asset(path, isAntiAlias: true,),
+      ),
     );
 
   }

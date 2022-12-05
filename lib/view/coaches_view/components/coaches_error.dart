@@ -11,6 +11,6 @@ class CoachesError extends StatelessWidget {
   Widget build(BuildContext context) {
     return (error != null) ?
     Text( error.toString(), style: AppStyles.titleStyle(color: Colors.red),) :
-    const SizedBox();
+    const SizedBox(width: 0, height: 0,);
   }
 }

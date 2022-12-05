@@ -25,6 +25,7 @@ class CoachItem extends StatelessWidget {
             borderRadius: BorderRadius.circular(18),
             boxShadow: AppStyles.boxShadow()
           ),
+          margin: const EdgeInsets.symmetric(horizontal: 20),
           padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 18),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

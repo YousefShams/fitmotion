@@ -102,7 +102,7 @@ class AppStyles {
     );
   }
 
-  static boxShadow({Color? color}) {
+  static boxShadow({Color? color = primaryColor}) {
 
     return [BoxShadow(
         color: (color != null) ? color.withOpacity(0.45) :
@@ -119,6 +119,9 @@ class AppStyles {
         fontSize: 17,
         fontWeight: FontWeight.w700
     );
+  }
+  static TextStyle infoMessageStyle() {
+    return TextStyle(fontSize: 25, fontWeight: FontWeight.w700, color: Colors.blueGrey[800]);
   }
 
 
