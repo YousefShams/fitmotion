@@ -26,19 +26,21 @@ class CoachesScreen extends StatelessWidget {
                   return Scaffold(
                       body: RefreshIndicator(
                         onRefresh: cubit.GetCoachesData,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            CoachesTop(
-                                title: const PageTitle("Find your coach"),
-                                searchBar: SearchBar(cubit.searchChangeEvent)
-                            ),
-                            CoachesItems(
-                                coaches: cubit.viewCoaches,
-                                count: cubit.viewCoaches.length,
-                            ),
-                            CoachesError(cubit.coachesErrorMessage),
-                          ],
+                        child: SingleChildScrollView(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              CoachesTop(
+                                  title: const PageTitle("Find your coach"),
+                                  searchBar: SearchBar(cubit.searchChangeEvent)
+                              ),
+                              CoachesItems(
+                                  coaches: cubit.viewCoaches,
+                                  count: cubit.viewCoaches.length,
+                              ),
+                              CoachesError(cubit.coachesErrorMessage),
+                            ],
+                          ),
                         ),
                       )
                   );

@@ -8,7 +8,7 @@ class WavyConatiner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipPath(
-      clipper: WaveShape(),
+      clipper: WaveClipper(),
       clipBehavior: Clip.antiAlias,
       child: child,
     );
@@ -18,7 +18,7 @@ class WavyConatiner extends StatelessWidget {
 
 
 
-class WaveShape extends CustomClipper<Path> {
+class WaveClipper extends CustomClipper<Path> {
   @override
   Path getClip(Size size) {
 
@@ -50,3 +50,4 @@ class WaveShape extends CustomClipper<Path> {
 
 
 }
+

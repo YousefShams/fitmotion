@@ -6,12 +6,15 @@ class CoachesNotFound extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-        child: Text(
-          "Sorry, this coach is not found..\nTry searching for another coach.",
-          style: AppStyles.infoMessageStyle(),
-          textAlign: TextAlign.center,
-        )
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Center(
+          child: Text(
+            "Sorry, this coach is not found..",
+            style: AppStyles.infoMessageStyle(),
+            textAlign: TextAlign.center,
+          )
+      ),
     );
   }
 }

@@ -1,20 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:onboarding/view/pose_details_view/pose_details.dart';
+import 'package:onboarding/view_model/workout_view_model/workout_cubit.dart';
+import '../../../model/pose_model.dart';
 import '../../../shared/styles/AppStyles.dart';
-const borderRadius = BorderRadius.only(bottomRight: Radius.circular(25), bottomLeft: Radius.circular(25), topLeft: Radius.circular(75), topRight: Radius.circular(75)
+
+const borderRadius = BorderRadius.only(bottomRight: Radius.circular(25), bottomLeft: Radius.circular(25), topLeft: Radius.circular(100), topRight: Radius.circular(100)
 );
 
 class WorkoutItemContainer extends StatelessWidget {
+  final Pose pose;
   final Widget title;
   final Widget image;
   final Widget details;
   final double height;
   final double width;
-  const WorkoutItemContainer({required this.title, required this.image, required this.details, required this.width, required this.height, Key? key}) : super(key: key);
+  const WorkoutItemContainer({required this.pose,required this.title, required this.image, required this.details, required this.width, required this.height, Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: (){},
+      onTap: (){ WorkoutCubit.get(context).onPosePressed(context,pose); },
       borderRadius: borderRadius,
       child: Container(
         decoration: BoxDecoration(

@@ -12,3 +12,19 @@ AppBar FitkitAppBar () => AppBar(
   ),
   toolbarHeight: 65,
 );
+
+// ignore: non_constant_identifier_names
+AppBar FitkitAppBarWithBack (context) => AppBar(
+  leading: IconButton(
+    icon: const Icon(Icons.arrow_left_rounded, color: Colors.black, size: 40,),
+    onPressed: (){ Navigator.pop(context); }
+    ),
+  title: const BrandingImage(),
+  shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.only(
+        bottomLeft: Radius.circular(24),
+        bottomRight: Radius.circular(24),
+      )
+  ),
+  toolbarHeight: 65,
+);

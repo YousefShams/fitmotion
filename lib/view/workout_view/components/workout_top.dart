@@ -6,7 +6,8 @@ import 'package:onboarding/shared/components/wave_shape.dart';
 import 'package:onboarding/view_model/workout_view_model/workout_cubit.dart';
 
 class WorkoutTitleAndSearch extends StatelessWidget {
-  const WorkoutTitleAndSearch({Key? key}) : super(key: key);
+  final bool isYoga;
+  const WorkoutTitleAndSearch(this.isYoga, {Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -19,8 +20,11 @@ class WorkoutTitleAndSearch extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const PageTitle("Exercises", topPadding: 10,),
-              SearchBar(WorkoutCubit.get(context).searchEvent),
+               PageTitle(
+                (isYoga) ? "Yoga Exercises" : "Fitness Exercises",
+                topPadding: 10,
+              ),
+              SearchBar((isYoga) ? WorkoutCubit.get(context).yogaSearchEvent : WorkoutCubit.get(context).fitnessSearchEvent),
               const SizedBox(height: 8,)
             ],
           ),

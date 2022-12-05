@@ -6,12 +6,15 @@ class WorkoutPoseNotFound extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-        child: Text(
-          "Sorry, this pose is not found..\nTry searching for another pose.",
-          style: AppStyles.infoMessageStyle(),
-          textAlign: TextAlign.center,
-        )
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 180, horizontal: 8),
+      child: Center(
+          child: Text(
+            "Sorry, this pose is not found..",
+            style: AppStyles.infoMessageStyle(),
+            textAlign: TextAlign.center,
+          )
+      ),
     );
   }
 }

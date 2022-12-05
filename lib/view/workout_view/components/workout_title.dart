@@ -8,10 +8,11 @@ class WorkoutItemTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8.0),
+      padding: const EdgeInsets.fromLTRB(3,0,3,8),
       child: Text(
           title,
           textAlign: TextAlign.center,
+          maxLines: 2,
           style: TextStyle(
               fontWeight: FontWeight.w700,
               color: Colors.blueGrey[900],

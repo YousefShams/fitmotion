@@ -4,7 +4,6 @@ import 'package:onboarding/view/workout_view/components/workout_pages_container.
 import 'package:onboarding/view/workout_view/components/workout_tap_bar.dart';
 import '../../view_model/workout_view_model/workout_cubit.dart';
 import '../../view_model/workout_view_model/workout_states.dart';
-import 'components/workout_top.dart';
 
 class WorkoutScreen extends StatelessWidget {
   final int selectedPage;
@@ -23,7 +22,6 @@ class WorkoutScreen extends StatelessWidget {
               child: Column(
                 children: [
                   const WorkoutTapBar(),
-                  const WorkoutTitleAndSearch(),
                   WorkoutPagesContainer(yogaData: cubit.yogaDataView, fitnessData: cubit.fitnessData,),
                 ],
               ),

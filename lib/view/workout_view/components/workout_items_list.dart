@@ -1,0 +1,44 @@
+import 'package:flutter/material.dart';
+import 'package:onboarding/shared/styles/AppStyles.dart';
+import 'package:onboarding/view/workout_view/components/workout_item.dart';
+import 'package:onboarding/view/workout_view/components/workout_pose_not_found.dart';
+import '../../../model/pose_model.dart';
+import '../../../view_model/workout_view_model/workout_cubit.dart';
+
+class WorkoutItems extends StatelessWidget {
+
+  final List<Pose> posesData;
+  final bool isFound;
+  const WorkoutItems({Key? key, required this.posesData, required this.isFound}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    final double screenWidth = MediaQuery.of(context).size.width;
+
+    if(!isFound) {
+      return const WorkoutPoseNotFound();
+    }
+
+    else if(posesData.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 180 ,horizontal: 8.0),
+        child: Text("Coming Soon..", style: AppStyles.infoMessageStyle(),),
+      );
+    }
+
+    else {
+      return GridView.builder(
+        shrinkWrap: true,
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            crossAxisSpacing: screenWidth/15,
+            mainAxisSpacing: 20,
+            mainAxisExtent: 220
+        ),
+        itemBuilder: (_, i) => WorkoutItem(posesData[i]),
+        itemCount: posesData.length,
+      );
+    }
+  }
+}

@@ -10,31 +10,29 @@ class CoachesItems extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: (!CoachesCubit.get(context).isCoachesFound) ? const CoachesNotFound() :
-      ListView.separated(
-          shrinkWrap: true,
-          itemBuilder: (context, index)  {
-            if(index == 0) {
-              return Padding(
-                padding: const EdgeInsets.only(top: 40),
-                child: CoachItem(coaches[index]),
-              );
-            }
-            if(index == count-1) {
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 40),
-                child: CoachItem(coaches[index]),
-              );
-            }
-            else {
-              return CoachItem(coaches[index]);
-            }
-          },
-          separatorBuilder: (context, index) => const SizedBox(height: 25),
-          itemCount: count
-      ),
-
+    return (!CoachesCubit.get(context).isCoachesFound) ? const CoachesNotFound() :
+    ListView.separated(
+        physics:  const NeverScrollableScrollPhysics(),
+        shrinkWrap: true,
+        itemBuilder: (context, index)  {
+          if(index == 0) {
+            return Padding(
+              padding: const EdgeInsets.only(top: 40),
+              child: CoachItem(coaches[index]),
+            );
+          }
+          if(index == count-1) {
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 40),
+              child: CoachItem(coaches[index]),
+            );
+          }
+          else {
+            return CoachItem(coaches[index]);
+          }
+        },
+        separatorBuilder: (context, index) => const SizedBox(height: 25),
+        itemCount: count
     );
   }
 }
