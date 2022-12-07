@@ -19,6 +19,7 @@ class AppStyles {
 
   //App Light and Dark Modes
   static lightTheme(context) => ThemeData(
+      primarySwatch: Colors.lightGreen,
       primaryColor: primaryColor,
       errorColor: Colors.red,
       appBarTheme: const AppBarTheme(
@@ -38,7 +39,11 @@ class AppStyles {
         ),
         unselectedLabelColor: Colors.black.withOpacity(0.65),
       ),
-      colorScheme: ThemeData().colorScheme.copyWith(primary: primaryColorDarker),
+      colorScheme: ColorScheme.fromSwatch(
+        primarySwatch: Colors.lightGreen,
+        accentColor: primaryColor,
+        errorColor: Colors.red
+      ),
       backgroundColor: Colors.white,
       shadowColor: primaryColor,
       scaffoldBackgroundColor: Colors.white,

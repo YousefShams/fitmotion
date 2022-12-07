@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:onboarding/view_model/signup_view_model/signup_cubit.dart';
 import '../../../shared/styles/AppStyles.dart';
 
 class SignupLogo extends StatefulWidget {
@@ -13,6 +14,8 @@ class _SignupLogoState extends State<SignupLogo> with SingleTickerProviderStateM
 
   late AnimationController controller ;
   late Animation animation;
+  late CurvedAnimation curve;
+
 
   @override
   void initState() {
@@ -22,7 +25,8 @@ class _SignupLogoState extends State<SignupLogo> with SingleTickerProviderStateM
       vsync: this,
       duration: const Duration(seconds: 6),
     )..repeat(reverse: true)..addListener(() {setState(() {});});
-    animation = Tween<double>(begin: 0, end: 1).animate(CurvedAnimation(parent: controller, curve: Curves.slowMiddle));
+    curve = CurvedAnimation(parent: controller, curve: Curves.slowMiddle);
+    animation = Tween<double>(begin: 0, end: 1).animate(curve);
   }
 
   @override
@@ -49,4 +53,13 @@ class _SignupLogoState extends State<SignupLogo> with SingleTickerProviderStateM
         ]
     );
   }
+
+
+  @override
+  void dispose() {
+    controller.stop();
+    controller.dispose();
+    super.dispose();
+  }
+
 }

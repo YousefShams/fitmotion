@@ -29,7 +29,8 @@ class WorkoutItems extends StatelessWidget {
     else {
       return GridView.builder(
         shrinkWrap: true,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+        physics: const NeverScrollableScrollPhysics(),
+        padding: const EdgeInsets.fromLTRB(20,10,20,20),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
             crossAxisSpacing: screenWidth/15,

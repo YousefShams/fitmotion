@@ -72,3 +72,14 @@ class CoachesCubit extends Cubit<CoachesStates> {
   }
 
 }
+
+String capitalizeText(String text) {
+  final String result;
+
+  List<String> textArray = text.trim().split(" ").map((word) {
+    return word.replaceRange(0, 1, word[0].toUpperCase());
+  }).toList();
+
+  result = textArray.join(" ");
+  return result;
+}

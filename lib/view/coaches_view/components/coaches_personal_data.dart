@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../view_model/coaches_view_model/coaches_cubit.dart';
 
 class CoachPersonalData extends StatelessWidget {
   final String name;
@@ -6,17 +7,6 @@ class CoachPersonalData extends StatelessWidget {
   final String city;
 
   const CoachPersonalData(this.name, this.type, this.city, {super.key});
-
-  String capitalizeText(String text) {
-    final String result;
-
-     List<String> textArray = text.trim().split(" ").map((word) {
-         return word.replaceRange(0, 1, word[0].toUpperCase());
-     }).toList();
-
-    result = textArray.join(" ");
-    return result;
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +20,7 @@ class CoachPersonalData extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             maxLines: 1,
             style: const TextStyle(
-                fontSize: 21,
+                fontSize: 20,
                 fontWeight: FontWeight.w700
             ),
           ),

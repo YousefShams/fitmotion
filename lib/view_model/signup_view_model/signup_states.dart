@@ -27,3 +27,4 @@ class SignUpErrorState extends SignupState {
   final String error;
   SignUpErrorState(this.error);
 }
+

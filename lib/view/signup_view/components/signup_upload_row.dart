@@ -21,6 +21,7 @@ class SignupUploadImageRow extends StatelessWidget {
             AssetsData.profileImageUrls[cubit.gender]["small"],
             width: 40,
             height:40,
+            fit: BoxFit.cover,
           )
               : Image.network(cubit.imgUrl.toString() , height: 40,),
         ),

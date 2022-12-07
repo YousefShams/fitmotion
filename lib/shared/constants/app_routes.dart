@@ -78,23 +78,13 @@ class AppRoutes {
   }
 
   static Map <String,Widget> navBarScreens(index) {
-   if(index == 0) {
      return {
        "leaderboards" :  const LeaderboardsScreen(),
        "coaches" :  const CoachesScreen(),
        "home" :  const HomeScreen(),
-       "workout" : const WorkoutScreen(0),
+       "workout" : (index==0) ? const WorkoutScreen(0) :const WorkoutScreen(1),
        "profile" :  const ProfileScreen(),
      };
-   }
-   else {
-     return {
-       "leaderboards" :  const LeaderboardsScreen(),
-       "coaches" :  const CoachesScreen(),
-       "home" :  const HomeScreen(),
-       "workout" : const WorkoutScreen(1),
-       "profile" :  const ProfileScreen(),
-     };
-   }
+
   }
 }

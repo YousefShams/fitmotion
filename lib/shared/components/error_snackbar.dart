@@ -8,8 +8,8 @@ Future ShowErrorMessage (String error) async {
       toastLength: Toast.LENGTH_SHORT,
       gravity: ToastGravity.BOTTOM,
       timeInSecForIosWeb: 3,
-      backgroundColor: Colors.red,
+      backgroundColor: Colors.red.withOpacity(0.92),
       textColor: Colors.white,
-      fontSize: 16.0
+      fontSize: 13.0
   );
 }

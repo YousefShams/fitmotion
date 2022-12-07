@@ -10,7 +10,6 @@ import '../../view_model/coaches_view_model/coaches_cubit.dart';
 import '../../view_model/coaches_view_model/coaches_states.dart';
 import 'components/coaches_error.dart';
 
-
 class CoachesScreen extends StatelessWidget {
   const CoachesScreen({super.key});
   @override
@@ -21,9 +20,9 @@ class CoachesScreen extends StatelessWidget {
             listener: (context, state) => {},
             builder: (context, state) {
               CoachesCubit cubit = CoachesCubit.get(context);
-              if(state is! CoachesLoadingState) {
-                if(cubit.isConnected) {
-                  return Scaffold(
+
+              if(state is! CoachesLoadingState && cubit.isConnected) {
+                return Scaffold(
                       body: RefreshIndicator(
                         onRefresh: cubit.GetCoachesData,
                         child: SingleChildScrollView(
@@ -44,15 +43,12 @@ class CoachesScreen extends StatelessWidget {
                         ),
                       )
                   );
-                }
-                else {
-                  return NoInternetScreen(cubit.GetCoachesData);
-                }
               }
+              else if (state is! CoachesLoadingState && !cubit.isConnected) {
+                return NoInternetScreen(cubit.GetCoachesData);
+              }
+              else { return const LoadingScreen(); }
 
-              else {
-                return const LoadingScreen();
-              }
             }
         )
     );

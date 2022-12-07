@@ -1,6 +1,7 @@
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:onboarding/shared/components/error_snackbar.dart';
 import '../../model/user_model.dart';
 import 'signup_states.dart';
 import 'package:image_picker/image_picker.dart';
@@ -23,6 +24,7 @@ class SignupCubit extends Cubit<SignupState> {
   TextEditingController passwordController = TextEditingController();
   TextEditingController phoneController = TextEditingController();
   TextEditingController cityController = TextEditingController();
+
 
 
   //Initial values to the radios and sliders
@@ -79,6 +81,7 @@ class SignupCubit extends Cubit<SignupState> {
     }
 
     catch(error) {
+      ShowErrorMessage(error.toString());
       emit(ImageUploadErrorState());
     }
   }
@@ -131,4 +134,14 @@ class SignupCubit extends Cubit<SignupState> {
     }
   }
 
+
+  @override
+  Future<void> close() {
+    nameController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
+    phoneController.dispose();
+    cityController.dispose();
+    return super.close();
+  }
 }
