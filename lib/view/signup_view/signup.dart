@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/shared/components/error_snackbar.dart';
 import 'package:onboarding/shared/components/loading_screen.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
+import 'package:onboarding/view/signup_view/components/signup_wokplace_loaction_button.dart';
 import '../../view_model/signup_view_model/signup_cubit.dart';
 import '../../view_model/signup_view_model/signup_states.dart';
 import 'components/signup_age_slider.dart';
@@ -10,6 +11,7 @@ import 'components/signup_button.dart';
 import 'components/signup_country_picker.dart';
 import 'components/signup_gender_radio.dart';
 import 'components/signup_logo.dart';
+import 'components/signup_map_screen.dart';
 import 'components/signup_phone_field.dart';
 import 'components/signup_text_field.dart';
 import 'components/signup_title.dart';
@@ -39,6 +41,7 @@ class SignupScreen extends StatelessWidget {
         },
         builder: (context, state) {
           var cubit = SignupCubit.get(context);
+
           if(state is! SignUpLoadingState && !cubit.isSignedUp) {
             return Scaffold(
                 body: SafeArea(
@@ -67,6 +70,7 @@ class SignupScreen extends StatelessWidget {
                                   SignupAgeSlider(cubit.age, cubit.ageChangeEvent),
                                   SignupWeightSlider(cubit.weight, cubit.weightChangeEvent),
                                   SignupUploadImageRow(cubit),
+                                  SignupLocationButton(location: cubit.location, userType: cubit.type, mainContext: context, changeViewEvent: cubit.changeViewEvent ,),
                                   const SizedBox(height: 50),
                                   SignupButton(cubit.submitFormEvent),
                                   const SizedBox(height: 30),
@@ -84,6 +88,7 @@ class SignupScreen extends StatelessWidget {
           else {
             return const LoadingScreen();
           }
+
         },
       ),
     );

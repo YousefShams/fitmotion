@@ -12,29 +12,21 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var screenHeight = MediaQuery.of(context).size.height;
-    return BlocBuilder<MainCubit, MainState>(
-        builder: (context,state) {
-          var cubit = MainCubit.get(context);
-            return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    HomeTitle("${cubit.userData?.name}", context),
-                    const SizedBox(height: 15),
-                    HomeContinue(screenHeight),
-                    HomeYoga(screenHeight, ()async{
-                      goToWorkoutPage(0, cubit);
-                    }),
-                    HomeFitness(screenHeight, (){
-                      goToWorkoutPage(1, cubit);
-                    })
-                  ],
-                ),
-              ),
-            );
-        });
+    var cubit = MainCubit.get(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            HomeTitle("${cubit.userData?.name}", context),
+            HomeContinue(screenHeight),
+            HomeYoga(screenHeight, () { goToWorkoutPage(0, cubit);} ),
+            HomeFitness(screenHeight, () { goToWorkoutPage(1, cubit); } )
+          ],
+        ),
+      ),
+    );
 
   }
 

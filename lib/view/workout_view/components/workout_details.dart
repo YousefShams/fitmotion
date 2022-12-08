@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+final boldStyle = TextStyle(fontWeight: FontWeight.w700, fontSize: 10, color: Colors.blueGrey[800]);
+final lightStyle = TextStyle(fontWeight: FontWeight.w500, fontSize: 10, color: Colors.blueGrey[700]);
+
 
 class WorkoutItemDetails extends StatelessWidget {
   final String time;
@@ -21,50 +24,17 @@ class WorkoutItemDetails extends StatelessWidget {
             textBaseline: TextBaseline.alphabetic,
             crossAxisAlignment: CrossAxisAlignment.baseline,
             children: [
-              Text(
-                  "$time ",
-                  style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 10,
-                    color: Colors.blueGrey[800],
-                  )
-              ) , Text(
-                  "secs",
-                  style: TextStyle(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 10,
-                    color: Colors.blueGrey[700],
-                  )
-              )
+              Text("$time ", style: boldStyle),
+              Text("secs", style: lightStyle)
             ],),
           Row(
             textBaseline: TextBaseline.alphabetic,
             crossAxisAlignment: CrossAxisAlignment.baseline,
             children: [
-              Text(
-                  "$cals ",
-                  style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 10,
-                    color: Colors.blueGrey[800],
-                  )
-              ) , Text(
-                  "cals",
-                  style: TextStyle(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 10,
-                    color: Colors.blueGrey[700],
-                  )
-              )
+              Text("$cals ", style: boldStyle),
+              Text("cals", style: lightStyle)
             ],),
-          Text(
-              "$difficulty ",
-              style: TextStyle(
-                fontWeight: FontWeight.w700,
-                fontSize: 10,
-                color: Colors.blueGrey[800],
-              )
-          ),
+          Text("$difficulty ", style: boldStyle),
         ],
       ),
     );

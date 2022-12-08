@@ -1,5 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:onboarding/shared/components/fade_page_transition.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
@@ -36,9 +37,9 @@ class MyApp extends StatelessWidget {
   final String initialRoute;
   const MyApp(this.initialRoute,{Key? key,}) : super(key: key);
 
-
   @override
   Widget build(BuildContext context) {
+
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: AppStyles.lightTheme(context),

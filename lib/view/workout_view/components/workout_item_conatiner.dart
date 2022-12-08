@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/view/pose_details_view/pose_details.dart';
 import 'package:onboarding/view_model/workout_view_model/workout_cubit.dart';
 import '../../../model/pose_model.dart';
 import '../../../shared/styles/AppStyles.dart';

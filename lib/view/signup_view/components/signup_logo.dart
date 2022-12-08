@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/view_model/signup_view_model/signup_cubit.dart';
 import '../../../shared/styles/AppStyles.dart';
 
 class SignupLogo extends StatefulWidget {

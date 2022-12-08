@@ -40,7 +40,7 @@ class AppStyles {
         unselectedLabelColor: Colors.black.withOpacity(0.65),
       ),
       colorScheme: ColorScheme.fromSwatch(
-        primarySwatch: Colors.lightGreen,
+        primarySwatch: Colors.green,
         accentColor: primaryColor,
         errorColor: Colors.red
       ),

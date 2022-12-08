@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../view_model/coaches_view_model/coaches_cubit.dart';
+import '../../../view_model/main_view_model/main_cubit.dart';
 
 class CoachPersonalData extends StatelessWidget {
   final String name;

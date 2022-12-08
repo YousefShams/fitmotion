@@ -15,7 +15,6 @@ class UserModel {
   late String phone;
   late String city;
   late String country;
-  late String countryCode;
   late String gender;
   late String type;
   String? imgUrl;
@@ -27,6 +26,8 @@ class UserModel {
   List<Pose> previousPoses=[];
   var totalScore =0;
   var accuracy =-1;
+  double lat = 0;
+  double lng = 0;
 
   UserModel({
     required this.name,
@@ -38,6 +39,8 @@ class UserModel {
     required this.country,
     required this.gender,
     required this.type,
+    this.lat = 0,
+    this.lng = 0,
     this.age,
     this.weight,
     this.imgUrl
@@ -59,6 +62,8 @@ class UserModel {
       'type': type,
       'age': age,
       'weight': weight,
+      "lat": lat,
+      "lng": lng,
       "totalScore" : totalScore,
       "accuracy" : accuracy,
       "level" : level,
@@ -84,6 +89,8 @@ class UserModel {
     type= json["type"];
     age= json["age"];
     weight= json["weight"];
+    lat= json["lat"];
+    lng= json["lng"];
     totalScore = json["totalScore"];
     accuracy = json["accuracy"];
     level = json["level"];

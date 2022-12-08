@@ -3,7 +3,6 @@ import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:onboarding/view/workout_view/components/workout_item.dart';
 import 'package:onboarding/view/workout_view/components/workout_pose_not_found.dart';
 import '../../../model/pose_model.dart';
-import '../../../view_model/workout_view_model/workout_cubit.dart';
 
 class WorkoutItems extends StatelessWidget {
 

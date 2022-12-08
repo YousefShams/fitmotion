@@ -30,6 +30,10 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+
+       <meta-data
+           android:name="com.google.android.geo.API_KEY"
+           android:value="AIzaSyCXlwN9f8pX1rT251zN8xBdbT790yjvgBw" />
     </application>
     <queries>
         <!-- If your app opens https URLs -->

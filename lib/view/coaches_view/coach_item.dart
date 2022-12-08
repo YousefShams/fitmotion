@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import '../../model/user_model.dart';
 import 'components/coaches_buttons.dart';
@@ -42,7 +43,7 @@ class CoachItem extends StatelessWidget {
                 const Divider( color: AppStyles.primaryColorDarker, thickness: 2,),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20,2,20,0),
-                  child: CoachButtons(mail: coach.email, phone: coach.phone)
+                  child: CoachButtons(mail: coach.email, phone: coach.phone, location: LatLng(coach.lat, coach.lng),)
                 ),
             ],
           ),

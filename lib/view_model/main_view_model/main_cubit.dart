@@ -50,3 +50,15 @@ class MainCubit extends Cubit<MainState> {
   }
 
 }
+
+String capitalizeText(String text, {getFirst = false}) {
+  final String result;
+
+  List<String> textArray = text.trim().split(" ").map((word) {
+    return word.replaceRange(0, 1, word[0].toUpperCase());
+  }).toList();
+
+  result = textArray.join(" ");
+
+  return (getFirst) ? textArray[0] : result;
+}

@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
+import 'package:onboarding/view_model/main_view_model/main_cubit.dart';
 
 import '../../../shared/components/page_title.dart';
 
@@ -13,15 +14,18 @@ class HomeTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.baseline,
-      textBaseline: TextBaseline.alphabetic,
-      children: [
-        const PageTitle("Hello,"),
-        const SizedBox(width: 3,),
-        Text(userName[0].toUpperCase() + userName.substring(1).split(" ")[0],
-          style: AppStyles.titleStyle(color: AppStyles.primaryColorDarker),)
-      ],
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 15),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.baseline,
+        textBaseline: TextBaseline.alphabetic,
+        children: [
+          const PageTitle("Hello,"),
+          const SizedBox(width: 3,),
+          Text(capitalizeText(userName, getFirst: true),
+            style: AppStyles.titleStyle(color: AppStyles.primaryColorDarker),)
+        ],
+      ),
     );
   }
 }

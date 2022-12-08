@@ -1,6 +1,7 @@
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:onboarding/shared/components/error_snackbar.dart';
 import '../../model/user_model.dart';
 import 'signup_states.dart';
@@ -37,7 +38,8 @@ class SignupCubit extends Cubit<SignupState> {
   bool isSignedUp = false;
   String phoneNumber = "";
   String? imgUrl;
-
+  LatLng location = const LatLng(0, 0);
+  bool isOnMap = false;
 
   // EVENTS
 
@@ -96,10 +98,20 @@ class SignupCubit extends Cubit<SignupState> {
     emit(PhoneChangeState());
   }
 
+  void locationChangeEvent(newLocation) {
+    location = newLocation;
+    emit(LocationChangeState());
+  }
+
+  void changeViewEvent() {
+    isOnMap = !isOnMap;
+    emit(ViewChangeState());
+  }
+
   // Event that runs whenever we press Signup button
   Future submitFormEvent() async{
 
-    if(formKey.currentState!.validate()) {
+    if((formKey.currentState!.validate() && type=="trainee") || (formKey.currentState!.validate() && type!="trainee" && location.latitude!=0)) {
 
       emit(SignUpLoadingState());
 
@@ -115,7 +127,9 @@ class SignupCubit extends Cubit<SignupState> {
         age: age,
         weight: weight,
         country: country,
-        imgUrl: imgUrl
+        imgUrl: imgUrl,
+        lat: location.latitude,
+        lng: location.longitude
       );
 
       String? errorMessage = await user.signUpUser();
