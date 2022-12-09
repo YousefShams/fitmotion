@@ -140,4 +140,11 @@ class AppStyles {
   }
 
 
+  static text(context) {
+    return const TextStyle(
+      fontSize: 22,
+      fontWeight: FontWeight.w200,
+      color:Colors.black,
+    );
+  }
 }
