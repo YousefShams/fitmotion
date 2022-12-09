@@ -4,9 +4,9 @@ import 'package:onboarding/data/base_api.dart';
 class LocalApi extends BaseApi {
   
   @override
-  Future<Map> getData() async {
+  Future<Map> getData({boxName = "users"}) async {
 
-    Box box = await Hive.openBox('users');
+    Box box = await Hive.openBox(boxName);
 
     final keys = box.keys.toList();
     final values = box.values.toList();
@@ -21,14 +21,14 @@ class LocalApi extends BaseApi {
 
 
   @override
-  Future updateData({key,value}) async {
-    Box box = await Hive.openBox('users');
+  Future updateData({key,value, boxName = "users"}) async {
+    Box box = await Hive.openBox(boxName);
     await box.put(key, value);
   }
 
   @override
-  Future postData({json}) async {
-    Box box = await Hive.openBox('users');
+  Future postData({json, boxName = "users"}) async {
+    Box box = await Hive.openBox(boxName);
     await box.putAll(json);
   }
 

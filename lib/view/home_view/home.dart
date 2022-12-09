@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:onboarding/shared/components/animated_opacity_widget.dart';
 import 'package:onboarding/view_model/main_view_model/main_cubit.dart';
-import 'package:onboarding/view_model/main_view_model/main_states.dart';
 import '../../view_model/home_view_model/home_cubit.dart';
 import 'components/home_compnents.dart';
 
@@ -16,14 +15,16 @@ class HomeScreen extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            HomeTitle("${cubit.userData?.name}", context),
-            HomeContinue(screenHeight),
-            HomeYoga(screenHeight, () { goToWorkoutPage(0, cubit);} ),
-            HomeFitness(screenHeight, () { goToWorkoutPage(1, cubit); } )
-          ],
+        child: AnimatedOpacityWidget(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                HomeTitle("${cubit.userData?.name}", context),
+                HomeContinue(screenHeight),
+                HomeYoga(screenHeight, () { goToWorkoutPage(0, cubit);} ),
+                HomeFitness(screenHeight, () { goToWorkoutPage(1, cubit); } )
+              ],
+            ),
         ),
       ),
     );

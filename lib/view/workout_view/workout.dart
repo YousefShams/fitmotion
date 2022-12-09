@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:onboarding/shared/components/animated_opacity_widget.dart';
 import 'package:onboarding/view/workout_view/components/workout_pages_container.dart';
 import 'package:onboarding/view/workout_view/components/workout_tap_bar.dart';
 import '../../view_model/workout_view_model/workout_cubit.dart';
@@ -19,12 +20,13 @@ class WorkoutScreen extends StatelessWidget {
             return DefaultTabController(
               initialIndex: selectedPage,
               length: 2,
-              child: Column(
-                children: [
-                  const WorkoutTapBar(),
-                  WorkoutPagesContainer(yogaData: cubit.yogaDataView, fitnessData: cubit.fitnessData,),
-                ],
-              ),
+              child: AnimatedOpacityWidget(
+                  Column(
+                    children: [
+                      const WorkoutTapBar(),
+                      WorkoutPagesContainer(yogaData: cubit.yogaDataView, fitnessData: cubit.fitnessData,),
+                    ],
+                  )),
             );
           }
       ),

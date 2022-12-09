@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:onboarding/repository/user_repository.dart';
+import 'package:onboarding/view_model/main_view_model/main_cubit.dart';
 import '../../model/user_model.dart';
 import 'coaches_states.dart';
 
@@ -15,61 +16,81 @@ class CoachesCubit extends Cubit<CoachesStates> {
   //STATES
   List<UserModel> coaches = [];
 
-  List<UserModel> viewCoaches = [];
-
   String? coachesErrorMessage;
 
-  bool isCoachesFound = true;
+  bool isSearchedCoachesFound = true;
 
   bool isConnected = true;
+
 
   final userRepo = UserRepository();
 
   //EVENTS
-  Future GetCoachesData () async {
+  Future GetCoachesData (context, {refresh = false}) async {
+    var mainCubit = MainCubit.get(context);
 
-    emit(CoachesLoadingState());
-    //isConnected = await InternetConnectionChecker().hasConnection;
+    if(mainCubit.allCoaches.isEmpty && !refresh) {
 
+      emit(CoachesLoadingState());
+      //isConnected = await InternetConnectionChecker().hasConnection;
 
-    if(isConnected) {
-      try {
-        final userData = await userRepo.getCurrentUserFromLocal();
-        coaches = await userRepo.getAllCoaches(userData);
-        viewCoaches = coaches.toList();
-        coachesErrorMessage = null;
-        emit(CoachesSuccessState());
+      if(isConnected) {
+        try {
+          final userData = await userRepo.getCurrentUserFromLocal();
+          coaches = await userRepo.getAllCoaches(userData);
+          mainCubit.SetCoaches(coaches);
+          coachesErrorMessage = null;
+          emit(CoachesSuccessState());
+        }
+
+        on FirebaseException catch(error) {
+          coachesErrorMessage = error.message;
+          emit(CoachesErrorState());
+        }
       }
 
-      on FirebaseException catch(error) {
-        coachesErrorMessage = error.message;
-        emit(CoachesErrorState());
+      else {
+        emit(NoInternetState());
       }
+
     }
 
-    else {
-      emit(NoInternetState());
-    }
+    else { coaches = List<UserModel>.from(mainCubit.allCoaches.toList()); }
 
   }
 
-  void searchChangeEvent(String text) {
+  void searchChangeEvent(String searchText) {
 
-    List<UserModel> searchedCoaches = coaches.where((coach) => coach.name.toLowerCase().contains(text.toLowerCase())).toList();
-    isCoachesFound = true;
+    isSearchedCoachesFound = true;
 
-    if (text.isNotEmpty && searchedCoaches.isEmpty) {
-      isCoachesFound = false;
+    List<UserModel> searchedCoaches = coaches.where((coach) =>
+        coach.name.toLowerCase().contains(searchText.toLowerCase())).toList();
+
+
+    if (searchText.isNotEmpty && searchedCoaches.isEmpty) {
+      isSearchedCoachesFound = false;
     }
-    else if (text.isNotEmpty && searchedCoaches.isNotEmpty) {
-      viewCoaches = searchedCoaches.toList();
+    else if (searchText.isNotEmpty && searchedCoaches.isNotEmpty) {
+      coaches = searchedCoaches.toList();
     }
     else {
-      viewCoaches = coaches.toList();
+      coaches = coaches.toList();
     }
 
     emit(SearchChangeState());
   }
+
+  // void animateCoachesList() {
+  //   WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+  //     int ms = 800;
+  //     viewCoaches.clear();
+  //     for (var coach in orderedCoaches) {
+  //       viewCoaches.add(coach);
+  //       animatedListKey.currentState?.insertItem(viewCoaches.length-1, duration: Duration(milliseconds: ms));
+  //       ms+=100;
+  //     }
+  //   });
+  // }
 
 }
 

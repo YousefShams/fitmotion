@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/shared/components/loading_screen.dart';
 import 'package:onboarding/view/coaches_view/components/coaches_items.dart';
 import 'package:onboarding/view/coaches_view/components/coaches_top.dart';
+import '../../shared/components/animated_opacity_widget.dart';
 import '../../shared/components/no_internet.dart';
 import '../../shared/components/page_title.dart';
 import '../../shared/components/search_bar.dart';
@@ -15,7 +16,7 @@ class CoachesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-        create: (context) => CoachesCubit()..GetCoachesData(),
+        create: (context) => CoachesCubit()..GetCoachesData(context),
         child: BlocConsumer<CoachesCubit,CoachesStates>(
             listener: (context, state) => {},
             builder: (context, state) {
@@ -24,29 +25,32 @@ class CoachesScreen extends StatelessWidget {
               if(state is! CoachesLoadingState && cubit.isConnected) {
                 return Scaffold(
                       body: RefreshIndicator(
-                        onRefresh: cubit.GetCoachesData,
+                        onRefresh: (){return cubit.GetCoachesData(context, refresh: true);},
                         child: SingleChildScrollView(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              CoachesTop(
-                                  title: const PageTitle("Find your coach"),
-                                  searchBar: SearchBar(cubit.searchChangeEvent)
+                          child: AnimatedOpacityWidget(
+                            Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  CoachesTop(
+                                      title: const PageTitle("Find your coach"),
+                                      searchBar: SearchBar(cubit.searchChangeEvent)
+                                  ),
+                                  CoachesItems(
+                                    coaches: cubit.coaches,
+                                  ),
+                                  CoachesError(cubit.coachesErrorMessage),
+                                ],
                               ),
-                              CoachesItems(
-                                  coaches: cubit.viewCoaches,
-                                  count: cubit.viewCoaches.length,
-                              ),
-                              CoachesError(cubit.coachesErrorMessage),
-                            ],
                           ),
                         ),
                       )
                   );
               }
+
               else if (state is! CoachesLoadingState && !cubit.isConnected) {
-                return NoInternetScreen(cubit.GetCoachesData);
+                return NoInternetScreen((){cubit.GetCoachesData(context);});
               }
+
               else { return const LoadingScreen(); }
 
             }

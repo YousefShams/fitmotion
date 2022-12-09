@@ -16,11 +16,11 @@ class MainCubit extends Cubit<MainState> {
   static MainCubit get(context) => BlocProvider.of(context);
 
   // STATE VARIABLES
-
   UserModel? userData;
   List<Pose> recommendedPoses = [];
   int navBarIndex = 2; //Home
   int workoutCurrentTapIndex = 0;
+  List<UserModel> allCoaches = [];
   dynamic body = const HomeScreen();
   final navBarKey = GlobalKey<CurvedNavigationBarState>();
   final userRepo = UserRepository();
@@ -47,6 +47,10 @@ class MainCubit extends Cubit<MainState> {
 
     emit(DatabaseSuccessState());
 
+  }
+
+  void SetCoaches(coaches) {
+    allCoaches = coaches.toList();
   }
 
 }

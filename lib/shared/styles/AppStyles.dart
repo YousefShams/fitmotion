@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 
 
 class AppStyles {
-
   //Primary Color
   //static const primaryColor = Color.fromARGB(255, 22, 233, 143);
   static const primaryColor = Color.fromARGB(235, 36, 255, 162);
@@ -12,14 +11,13 @@ class AppStyles {
 
   //Colors
   static const appBarShadowColor = Color.fromARGB(50, 0, 255, 150);
-  static const navBarColor =  Color.fromARGB(235, 129, 253, 200);
+  static const navBarColor =  Color.fromARGB(255, 129, 253, 200);
   static const navBarActiveColor = Colors.transparent; //Color.fromARGB(170, 22, 233, 143);
   static const signupCircleColor = Color.fromARGB(255, 22, 255, 143);
 
 
   //App Light and Dark Modes
   static lightTheme(context) => ThemeData(
-      primarySwatch: Colors.lightGreen,
       primaryColor: primaryColor,
       errorColor: Colors.red,
       appBarTheme: const AppBarTheme(
@@ -40,7 +38,19 @@ class AppStyles {
         unselectedLabelColor: Colors.black.withOpacity(0.65),
       ),
       colorScheme: ColorScheme.fromSwatch(
-        primarySwatch: Colors.green,
+
+        primarySwatch: const MaterialColor( 0xFF00DF97, {
+          50:Color.fromRGBO(36, 255, 162, .1),
+          100:Color.fromRGBO(36, 255, 162, .2),
+          200:Color.fromRGBO(36, 255, 162, .3),
+          300:Color.fromRGBO(36, 255, 162, .4),
+          400:Color.fromRGBO(36, 255, 162, .5),
+          500:Color.fromRGBO(36, 255, 162, .6),
+          600:Color.fromRGBO(36, 255, 162, .7),
+          700:Color.fromRGBO(36, 255, 162, .8),
+          800:Color.fromRGBO(36, 255, 162, .9),
+          900:Color.fromRGBO(36, 255, 162, 1),
+        }),
         accentColor: primaryColor,
         errorColor: Colors.red
       ),

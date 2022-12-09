@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/model/pose_model.dart';
+import 'package:onboarding/shared/components/fade_page_transition.dart';
 import 'package:onboarding/shared/constants/poses_data.dart';
 import 'package:onboarding/view/pose_details_view/pose_details.dart';
 import 'package:onboarding/view_model/workout_view_model/workout_states.dart';
@@ -44,6 +45,6 @@ class WorkoutCubit extends Cubit<WorkoutState> {
   }
 
   void onPosePressed(context, pose) {
-    Navigator.push(context, MaterialPageRoute(builder: (ctx) => PoseDetailsScreen(pose)));
+    Navigator.push(context, FadeSlideTransition(PoseDetailsScreen(pose)));
   }
 }

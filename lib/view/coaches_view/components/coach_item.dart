@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
-import '../../model/user_model.dart';
-import 'components/coaches_buttons.dart';
-import 'components/coaches_personal_data.dart';
-import 'components/coaches_photo.dart';
+import '../../../model/user_model.dart';
+import 'coaches_buttons.dart';
+import 'coaches_personal_data.dart';
+import 'coaches_photo.dart';
 
 
 // ignore: must_be_immutable

@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:onboarding/model/user_model.dart';
-import 'package:onboarding/view_model/coaches_view_model/coaches_cubit.dart';
-import 'package:onboarding/view_model/signup_view_model/signup_cubit.dart';
+
 
 class CoachMap extends StatefulWidget {
   final LatLng coachLocation;

@@ -11,7 +11,6 @@ import 'components/signup_button.dart';
 import 'components/signup_country_picker.dart';
 import 'components/signup_gender_radio.dart';
 import 'components/signup_logo.dart';
-import 'components/signup_map_screen.dart';
 import 'components/signup_phone_field.dart';
 import 'components/signup_text_field.dart';
 import 'components/signup_title.dart';

@@ -14,6 +14,7 @@ class BottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const double navItemRadius = 25;
     return CurvedNavigationBar(
       key: navKey,
       color: AppStyles.navBarColor,
@@ -22,36 +23,36 @@ class BottomNavBar extends StatelessWidget {
       index: index,
       height: 55,
       onTap: (index){ function(index, mainContext); },
-      items: const [
+      items:  [
         CircleAvatar(
-            radius: 15,
-            foregroundColor: Colors.black,
-            backgroundColor: Colors.transparent,
-            child: FaIcon(FontAwesomeIcons.rankingStar)
+            radius: (index==0) ? navItemRadius : navItemRadius/2,
+            foregroundColor: (index==0) ? AppStyles.primaryColor : Colors.black,
+            backgroundColor:  (index==0) ? Colors.black : Colors.transparent,
+            child: const FaIcon(FontAwesomeIcons.rankingStar)
         ),
         CircleAvatar(
-            radius: 15,
-            foregroundColor: Colors.black,
-            backgroundColor: Colors.transparent,
-            child: FaIcon(FontAwesomeIcons.userNinja)
+            radius: (index==1) ? navItemRadius : navItemRadius/2,
+            foregroundColor: (index==1) ? AppStyles.primaryColor : Colors.black,
+            backgroundColor:  (index==1) ? Colors.black : Colors.transparent,
+            child: const FaIcon(FontAwesomeIcons.userNinja)
         ),
         CircleAvatar(
-            radius: 15,
-            foregroundColor: Colors.black,
-            backgroundColor: Colors.transparent,
-            child: FaIcon(FontAwesomeIcons.house)
+            radius: (index==2) ? navItemRadius : navItemRadius/2,
+            foregroundColor: (index==2) ? AppStyles.primaryColor : Colors.black,
+            backgroundColor:  (index==2) ? Colors.black : Colors.transparent,
+            child: const FaIcon(FontAwesomeIcons.house)
         ),
         CircleAvatar(
-            radius: 15,
-            foregroundColor: Colors.black,
-            backgroundColor: Colors.transparent,
-            child: FaIcon(FontAwesomeIcons.dumbbell)
+            radius: (index==3) ? navItemRadius : navItemRadius/2,
+            foregroundColor: (index==3) ? AppStyles.primaryColor : Colors.black,
+            backgroundColor:  (index==3) ? Colors.black : Colors.transparent,
+            child: const FaIcon(FontAwesomeIcons.dumbbell)
         ),
         CircleAvatar(
-            radius: 15,
-            foregroundColor: Colors.black,
-            backgroundColor: Colors.transparent,
-            child: FaIcon(FontAwesomeIcons.solidUser)
+            radius: (index==4) ? navItemRadius : navItemRadius/2,
+            foregroundColor: (index==4) ? AppStyles.primaryColor : Colors.black,
+            backgroundColor:  (index==4) ? Colors.black : Colors.transparent,
+            child: const FaIcon(FontAwesomeIcons.solidUser)
         ),
       ],
     );
