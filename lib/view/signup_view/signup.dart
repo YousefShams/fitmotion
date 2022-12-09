@@ -69,7 +69,7 @@ class SignupScreen extends StatelessWidget {
                                   SignupAgeSlider(cubit.age, cubit.ageChangeEvent),
                                   SignupWeightSlider(cubit.weight, cubit.weightChangeEvent),
                                   SignupUploadImageRow(cubit),
-                                  SignupLocationButton(location: cubit.location, userType: cubit.type, mainContext: context, changeViewEvent: cubit.changeViewEvent ,),
+                                  SignupLocationButton(context),
                                   const SizedBox(height: 50),
                                   SignupButton(cubit.submitFormEvent),
                                   const SizedBox(height: 30),

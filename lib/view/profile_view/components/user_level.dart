@@ -7,10 +7,8 @@ final  gradientColors=List<Color>.from([
   Colors.deepPurple.shade400,
   Colors.deepPurple.shade300,
   Colors.greenAccent
-
-
-
 ]);
+
 class UserLevel extends StatelessWidget {
   const UserLevel({Key? key}) : super(key: key);
 
@@ -21,9 +19,7 @@ class UserLevel extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text("Your Level",
-          style:AppStyles.text(context),
-          ),
+          Text("Your Level", style:AppStyles.text(context)),
           
       ]
     );

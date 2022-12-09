@@ -12,7 +12,6 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: FitkitAppBar(),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -21,7 +20,6 @@ class ProfileScreen extends StatelessWidget {
           SizedBox(height: 50,),
           UserAccuracy(),
           SizedBox(height: 30,),
-
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
