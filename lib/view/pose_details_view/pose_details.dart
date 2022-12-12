@@ -11,7 +11,17 @@ class PoseDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: FitkitAppBarWithBack(context),
-      body: Center(child: Text(pose.name, style: AppStyles.infoMessageStyle(),),),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Text(pose.name, style: AppStyles.infoMessageStyle(),),
+            const SizedBox(height: 40,),
+            Image.asset(pose.imageUrl , height: 200,)
+          ],
+        ),
+      ),
     );
   }
 }

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-class FadeSlideTransition extends PageRouteBuilder {
+class SlidePageTransition extends PageRouteBuilder {
   final Widget page;
 
-  FadeSlideTransition(this.page) : super(
+  SlidePageTransition(this.page) : super(
     transitionDuration: const Duration(milliseconds: 1500),
     reverseTransitionDuration: const Duration(milliseconds: 1500),
     pageBuilder: (context, animation, animationTwo) => page,

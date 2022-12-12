@@ -45,6 +45,6 @@ class WorkoutCubit extends Cubit<WorkoutState> {
   }
 
   void onPosePressed(context, pose) {
-    Navigator.push(context, FadeSlideTransition(PoseDetailsScreen(pose)));
+    Navigator.push(context, SlidePageTransition(PoseDetailsScreen(pose)));
   }
 }

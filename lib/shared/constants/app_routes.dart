@@ -27,6 +27,7 @@ class AppRoutes {
   static String coachesRoute = "/coaches";
   static String leaderboardsRoute = "/leaderboards";
 
+
   static final Map<String,Widget> routes = {
     onBoardRoute : const OnboardScreen(),
     loginRoute :     const LoginScreen(),
@@ -43,14 +44,14 @@ class AppRoutes {
   //routes
   static Route? onGenerateRoute(RouteSettings currentRoute) {
 
-    for (String routeName in routes.keys) {
-
-      if(currentRoute.name == routeName) {
-        return FadeSlideTransition(routes[routeName]!);
-      }
-
-    }
-    throw UnsupportedError('Unknown route: ${currentRoute.name}');
+    // for (String routeName in routes.keys) {
+    //
+    //   if(currentRoute.name == routeName) {
+        return SlidePageTransition(routes[currentRoute.name]!);
+    //   }
+    //
+    // }
+    // throw UnsupportedError('Unknown route: ${currentRoute.name}');
   }
 
 

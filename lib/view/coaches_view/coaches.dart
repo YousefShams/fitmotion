@@ -7,6 +7,7 @@ import '../../shared/components/animated_opacity_widget.dart';
 import '../../shared/components/no_internet.dart';
 import '../../shared/components/page_title.dart';
 import '../../shared/components/search_bar.dart';
+import '../../shared/constants/string_consts.dart';
 import '../../view_model/coaches_view_model/coaches_cubit.dart';
 import '../../view_model/coaches_view_model/coaches_states.dart';
 import 'components/coaches_error.dart';
@@ -27,12 +28,12 @@ class CoachesScreen extends StatelessWidget {
                       body: RefreshIndicator(
                         onRefresh: (){return cubit.GetCoachesData(context, refresh: true);},
                         child: SingleChildScrollView(
-                          child: AnimatedOpacityWidget(
+                          child: AnimatedOpacityTransition(
                             Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   CoachesTop(
-                                      title: const PageTitle("Find your coach"),
+                                      title: const PageTitle(StringConsts.coachesTitle),
                                       searchBar: SearchBar(cubit.searchChangeEvent)
                                   ),
                                   CoachesItems(

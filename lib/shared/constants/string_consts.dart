@@ -14,4 +14,19 @@ class StringConsts {
     "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."
   ];
 
+  static const homeGreeting = ["Hello", "Hi", "Hola"];
+
+  static const homeContinue = "Continue\nJourney";
+
+  static const homeYoga = "Yoga\nCenter";
+
+  static const homeFitness = "Fitness\nCenter";
+
+  static const coachesTitle = "Find your coach";
+
+  static const yogaTitle = "Yoga Exercises";
+
+  static const fitnessTitle = "Fitness Exercises";
+
+
 }

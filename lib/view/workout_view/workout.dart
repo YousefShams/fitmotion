@@ -20,7 +20,7 @@ class WorkoutScreen extends StatelessWidget {
             return DefaultTabController(
               initialIndex: selectedPage,
               length: 2,
-              child: AnimatedOpacityWidget(
+              child: AnimatedOpacityTransition(
                   Column(
                     children: [
                       const WorkoutTapBar(),

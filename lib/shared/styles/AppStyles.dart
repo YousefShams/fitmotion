@@ -18,6 +18,7 @@ class AppStyles {
 
   //App Light and Dark Modes
   static lightTheme(context) => ThemeData(
+      //useMaterial3: true,
       primaryColor: primaryColor,
       errorColor: Colors.red,
       appBarTheme: const AppBarTheme(

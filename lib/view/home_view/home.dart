@@ -15,12 +15,12 @@ class HomeScreen extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: SingleChildScrollView(
-        child: AnimatedOpacityWidget(
+        child: AnimatedOpacityTransition(
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 HomeTitle("${cubit.userData?.name}", context),
-                HomeContinue(screenHeight),
+                HomeContinue(height: screenHeight, pose: cubit.recommendedPoses[0],),
                 HomeYoga(screenHeight, () { goToWorkoutPage(0, cubit);} ),
                 HomeFitness(screenHeight, () { goToWorkoutPage(1, cubit); } )
               ],

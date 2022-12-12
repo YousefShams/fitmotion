@@ -1,9 +1,14 @@
 // ignore_for_file: non_constant_identifier_names
-import 'package:flutter/material.dart';
-import 'package:onboarding/shared/constants/assets_data.dart';
-import 'package:onboarding/shared/styles/AppStyles.dart';
-import 'package:onboarding/view_model/main_view_model/main_cubit.dart';
+import 'dart:math';
 
+import 'package:flutter/material.dart';
+import 'package:onboarding/shared/components/fade_page_transition.dart';
+import 'package:onboarding/shared/constants/assets_data.dart';
+import 'package:onboarding/shared/constants/string_consts.dart';
+import 'package:onboarding/shared/styles/AppStyles.dart';
+import 'package:onboarding/view/pose_details_view/pose_details.dart';
+import 'package:onboarding/view_model/main_view_model/main_cubit.dart';
+import '../../../model/pose_model.dart';
 import '../../../shared/components/page_title.dart';
 
 class HomeTitle extends StatelessWidget {
@@ -20,7 +25,7 @@ class HomeTitle extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.baseline,
         textBaseline: TextBaseline.alphabetic,
         children: [
-          const PageTitle("Hello,"),
+          PageTitle("${StringConsts.homeGreeting[Random().nextInt(StringConsts.homeGreeting.length)]},"),
           const SizedBox(width: 3,),
           Text(capitalizeText(userName, getFirst: true),
             style: AppStyles.titleStyle(color: AppStyles.primaryColorDarker),)
@@ -95,19 +100,20 @@ class HomeBigButton extends StatelessWidget {
 
 class HomeContinue extends StatelessWidget {
   final double height;
-  const HomeContinue(this.height, {Key? key}) : super(key: key);
+  final Pose pose;
+  const HomeContinue({Key? key, required this.pose, required this.height}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return HomeBigButton(
         color: const Color.fromARGB(255, 205, 99, 169),
         x: -0.8,
-        text: "Continue\nJourney",
+        text: StringConsts.homeContinue,
         image: AssetsData.homeContinueImage,
         textStart: false,
         height: height,
         shadow: Colors.pink[600],
-        onPressed: (){}
+        onPressed: (){Navigator.push(context, SlidePageTransition(PoseDetailsScreen(pose)));}
     );
   }
 }
@@ -122,7 +128,7 @@ class HomeYoga extends StatelessWidget {
     return HomeBigButton(
         color: const Color.fromARGB(255, 99, 205, 129),
         x: 1.0,
-        text: "Yoga\nCenter",
+        text: StringConsts.homeYoga,
         image: AssetsData.homeYogaImage,
         textStart: true,
         height: height,
@@ -142,7 +148,7 @@ class HomeFitness extends StatelessWidget {
     return HomeBigButton(
         color: const Color.fromARGB(255, 97, 157, 200),
         x: -0.8,
-        text: "Fitness\nCenter",
+        text: StringConsts.homeFitness,
         image: AssetsData.homeFitnessImage,
         textStart: false,
         height: height,
