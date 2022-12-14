@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:onboarding/data/base_api.dart';
 
-class RemoteApi extends BaseApi {
+class RemoteApi implements BaseApi {
 
 
   @override

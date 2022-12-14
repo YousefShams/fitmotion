@@ -2,6 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/components/fade_page_transition.dart';
+import '../../data/local_api.dart';
+import '../../data/remote_api.dart';
 import '../../view/coaches_view/coaches.dart';
 import '../../view/home_view/home.dart';
 import '../../view/leaderboards_view/leaderboards.dart';
@@ -58,7 +60,7 @@ class AppRoutes {
 
 
   static Future<String> initialRoute() async {
-    final userRepo = UserRepository();
+    final userRepo = UserRepository(LocalApi(), RemoteApi());
 
     final Map user = await userRepo.getDataFromLocal();
     final isOnBoard = user["isOnBoard"];

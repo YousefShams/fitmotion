@@ -1,7 +1,7 @@
 import 'package:hive/hive.dart';
 import 'package:onboarding/data/base_api.dart';
 
-class LocalApi extends BaseApi {
+class LocalApi implements BaseApi {
   
   @override
   Future<Map> getData({boxName = "users"}) async {
@@ -13,9 +13,7 @@ class LocalApi extends BaseApi {
     Map data = {};
 
 
-    for (int i=0 ; i<keys.length ; i++) {
-      data["${keys[i]}"]= values[i];
-    }
+    for (int i=0 ; i<keys.length ; i++) {data["${keys[i]}"] = values[i]; }
     return data;
   }
 

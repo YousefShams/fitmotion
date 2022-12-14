@@ -5,6 +5,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/view/home_view/home.dart';
 import 'package:onboarding/view_model/main_view_model/main_states.dart';
+import '../../data/local_api.dart';
+import '../../data/remote_api.dart';
 import '../../model/pose_model.dart';
 import '../../model/user_model.dart';
 import '../../shared/constants/app_routes.dart';
@@ -23,7 +25,7 @@ class MainCubit extends Cubit<MainState> {
   List<UserModel> allCoaches = [];
   dynamic body = const HomeScreen();
   final navBarKey = GlobalKey<CurvedNavigationBarState>();
-  final userRepo = UserRepository();
+  final userRepo = UserRepository(LocalApi(), RemoteApi());
 
   // EVENTS
   void ToggleNavBar(index, context) {

@@ -3,10 +3,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
+import '../../data/local_api.dart';
+import '../../data/remote_api.dart';
 import '../../shared/constants/assets_data.dart';
 import '../../shared/constants/string_consts.dart';
 import 'onboard_states.dart';
-final userRepo = UserRepository();
+final userRepo = UserRepository(LocalApi(), RemoteApi());
 
 
 class OnboardCubit extends Cubit<OnboardStates> {

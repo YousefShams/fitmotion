@@ -15,11 +15,11 @@ class ProfileScreen extends StatelessWidget {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          SizedBox(height: 20,),
-          UserInfo(),
-          SizedBox(height: 50,),
-          UserAccuracy(),
-          SizedBox(height: 30,),
+          const SizedBox(height: 20,),
+          const UserInfo(),
+          const SizedBox(height: 50,),
+          const UserAccuracy(),
+          const SizedBox(height: 30,),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

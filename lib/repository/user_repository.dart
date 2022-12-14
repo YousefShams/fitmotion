@@ -6,9 +6,10 @@ import 'package:onboarding/model/user_model.dart';
 
 class UserRepository {
 
-  final localApi = LocalApi();
-  final remoteApi = RemoteApi();
+  final LocalApi localApi;
+  final RemoteApi remoteApi;
 
+  UserRepository(this.localApi, this.remoteApi);
 
   Future<UserModel> getCurrentUserFromLocal() async {
     Map userData = await localApi.getData();
@@ -60,45 +61,6 @@ class UserRepository {
     on FirebaseException catch (error) {
       debugPrint(error.message);
     }
-  }
-
-  Future<List<UserModel>> getAllCoaches(currentUserModel) async {
-
-    try {
-      List<Map<String,dynamic>> coachesJson = await remoteApi.getAllData("coaches");
-      List<UserModel> coachesUnordered = coachesJson.map((coach) => UserModel.fromDatabase(coach)).toList();
-
-      List<UserModel> coachesOrdered = [];
-      List<UserModel> foreignersCoaches =[];
-      List<UserModel> countryCoaches =[];
-
-      for (var coach in coachesUnordered) {
-
-        if (coach.city.toLowerCase() == currentUserModel.city.toLowerCase()) {
-          coachesOrdered.add(coach);
-        }
-
-        else if (coach.country.toLowerCase() == currentUserModel.country.toLowerCase()) {
-          countryCoaches.add(coach);
-        }
-
-        else {
-          foreignersCoaches.add(coach);
-        }
-      }
-
-      coachesOrdered.addAll(countryCoaches);
-      coachesOrdered.addAll(foreignersCoaches);
-
-
-      return coachesOrdered;
-    }
-
-    on FirebaseException catch (error) {
-      debugPrint(error.message);
-      return [];
-    }
-
   }
 
 }

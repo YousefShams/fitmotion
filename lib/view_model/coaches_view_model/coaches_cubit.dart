@@ -2,9 +2,12 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
-import 'package:onboarding/repository/user_repository.dart';
+import 'package:onboarding/data/remote_api.dart';
+import 'package:onboarding/repository/coaches_repository.dart';
 import 'package:onboarding/view_model/main_view_model/main_cubit.dart';
+import '../../data/local_api.dart';
 import '../../model/user_model.dart';
+import '../../repository/user_repository.dart';
 import 'coaches_states.dart';
 
 class CoachesCubit extends Cubit<CoachesStates> {
@@ -23,7 +26,8 @@ class CoachesCubit extends Cubit<CoachesStates> {
   bool isConnected = true;
 
 
-  final userRepo = UserRepository();
+  final coachesRepo = CoachesRepository(RemoteApi());
+  final userRepo = UserRepository(LocalApi(), RemoteApi());
 
   //EVENTS
   Future GetCoachesData (context, {refresh = false}) async {
@@ -37,7 +41,8 @@ class CoachesCubit extends Cubit<CoachesStates> {
       if(isConnected) {
         try {
           final userData = await userRepo.getCurrentUserFromLocal();
-          coaches = await userRepo.getAllCoaches(userData);
+          final unorderedCoaches = await coachesRepo.getAllCoaches(userData);
+          coaches = coachesRepo.formatCoaches(unorderedCoaches, userData);
           mainCubit.SetCoaches(coaches);
           coachesErrorMessage = null;
           emit(CoachesSuccessState());

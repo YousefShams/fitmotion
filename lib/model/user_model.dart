@@ -1,5 +1,7 @@
 import 'dart:math';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:onboarding/data/local_api.dart';
+import 'package:onboarding/data/remote_api.dart';
 import 'package:onboarding/model/pose_model.dart';
 import 'package:onboarding/repository/user_repository.dart';
 
@@ -104,7 +106,7 @@ class UserModel {
 
   Future<String?> signUpUser() async {
     final json = toDatabase();
-    final userRepo = UserRepository();
+    final userRepo = UserRepository(LocalApi(), RemoteApi());
 
     try {
       await FirebaseAuth.instance.createUserWithEmailAndPassword(
@@ -126,7 +128,7 @@ class UserModel {
   }
 
   static Future<String?> loginUser({email, password}) async {
-    final userRepo = UserRepository();
+    final userRepo = UserRepository(LocalApi(), RemoteApi());
 
     try {
       await FirebaseAuth.instance.signInWithEmailAndPassword(
