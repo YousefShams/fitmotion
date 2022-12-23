@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:onboarding/shared/components/default_button.dart';
 import 'package:onboarding/view/signup_view/components/signup_map_screen.dart';
 import 'package:onboarding/view_model/signup_view_model/signup_cubit.dart';

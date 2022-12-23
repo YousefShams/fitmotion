@@ -9,6 +9,7 @@ import '../../data/local_api.dart';
 import '../../data/remote_api.dart';
 import '../../model/pose_model.dart';
 import '../../model/user_model.dart';
+import '../../repository/user_calculator_repository.dart';
 import '../../shared/constants/app_routes.dart';
 
 
@@ -41,12 +42,11 @@ class MainCubit extends Cubit<MainState> {
 
   void GetUserLocalData() async {
     emit(DatabaseLoadingState());
-
+    final userCalcRepo = UserCalculatorRepository();
     userData = await userRepo.getCurrentUserFromLocal();
-    recommendedPoses = userData!.calculateProgression();
+    recommendedPoses = userCalcRepo.calculateProgression(userData!);
     debugPrint(userData?.name);
     debugPrint("${recommendedPoses.length}");
-
     emit(DatabaseSuccessState());
 
   }

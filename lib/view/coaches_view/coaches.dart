@@ -37,7 +37,7 @@ class CoachesScreen extends StatelessWidget {
                                       searchBar: SearchBar(cubit.searchChangeEvent)
                                   ),
                                   CoachesItems(
-                                    coaches: cubit.coaches,
+                                    coaches: cubit.viewCoaches,
                                   ),
                                   CoachesError(cubit.coachesErrorMessage),
                                 ],

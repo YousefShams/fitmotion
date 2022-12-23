@@ -26,18 +26,21 @@ class WorkoutItems extends StatelessWidget {
     }
 
     else {
-      return GridView.builder(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(20,10,20,20),
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            crossAxisSpacing: screenWidth/15,
-            mainAxisSpacing: 20,
-            mainAxisExtent: 220
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 50),
+        child: GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(20,10,20,20),
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: screenWidth/15,
+              mainAxisSpacing: 20,
+              mainAxisExtent: 220
+          ),
+          itemBuilder: (_, i) => WorkoutItem(posesData[i]),
+          itemCount: posesData.length,
         ),
-        itemBuilder: (_, i) => WorkoutItem(posesData[i]),
-        itemCount: posesData.length,
       );
     }
   }

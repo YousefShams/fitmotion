@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 
-class caloriesBurnt extends StatelessWidget {
-  const caloriesBurnt({super.key});
+class CaloriesBurnt extends StatelessWidget {
+  const CaloriesBurnt({super.key});
 
 
   @override

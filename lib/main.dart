@@ -6,7 +6,6 @@ import 'package:onboarding/shared/constants/app_routes.dart';
 import 'package:onboarding/shared/observer/bloc_observer.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:onboarding/view/profile_view/profile.dart';
 import 'firebase_options.dart';
 // ignore: unused_import
 import 'package:tflite/tflite.dart';

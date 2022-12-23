@@ -11,14 +11,14 @@ class UserRepository {
 
   UserRepository(this.localApi, this.remoteApi);
 
-  Future<UserModel> getCurrentUserFromLocal() async {
-    Map userData = await localApi.getData();
-    return UserModel.fromDatabase(userData);
-  }
-
   Future<Map> getDataFromLocal() async {
     Map userData = await localApi.getData();
     return userData;
+  }
+
+  Future<UserModel> getCurrentUserFromLocal() async {
+    Map userData = await localApi.getData();
+    return UserModel.fromDatabase(userData);
   }
 
   Future<UserModel> getCurrentUserFromRemote() async {

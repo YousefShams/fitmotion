@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:onboarding/shared/components/error_snackbar.dart';
 import '../../model/user_model.dart';
+import '../../repository/authentication_repository.dart';
 import 'signup_states.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:io';
@@ -115,6 +116,8 @@ class SignupCubit extends Cubit<SignupState> {
 
       emit(SignUpLoadingState());
 
+      final authRepo = AuthRepository();
+
       UserModel user = UserModel(
         name: nameController.text,
         email: emailController.text,
@@ -132,14 +135,11 @@ class SignupCubit extends Cubit<SignupState> {
         lng: location.longitude
       );
 
-      String? errorMessage = await user.signUpUser();
+      String? errorMessage = await authRepo.signUpUser(user);
 
-      if(errorMessage == null) {
-        emit(SignUpSuccessState());
-      }
-      else {
-        emit(SignUpErrorState(errorMessage.toString()));
-      }
+      if(errorMessage == null) { emit(SignUpSuccessState()); }
+
+      else { emit(SignUpErrorState(errorMessage)); }
     }
 
     else {

@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
-import '../../model/user_model.dart';
+import '../../repository/authentication_repository.dart';
 import 'login_states.dart';
 
 
@@ -19,18 +19,18 @@ class LoginCubit extends Cubit<LoginStates> {
   bool isLoaded = false;
 
   Future LoginSubmitEvent(context) async {
+    final authRepo = AuthRepository();
+
     if(formKey.currentState!.validate()) {
       emit(AuthLoadingState());
-      String? errorMessage = await UserModel.loginUser(email: emailController.text, password: passwordController.text);
+      String? errorMessage = await authRepo.loginUser(email: emailController.text, password: passwordController.text);
 
       if(errorMessage == null) {
         Navigator.pushReplacementNamed(context, AppRoutes.mainRoute);
         emit(AuthSuccessState());
       }
 
-      else {
-        emit(AuthErrorState(errorMessage));
-      }
+      else { emit(AuthErrorState(errorMessage)); }
 
     }
   }

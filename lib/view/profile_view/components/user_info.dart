@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 
-class UserInfo extends StatelessWidget {
+class UserInformation extends StatelessWidget {
   
-  const UserInfo({Key? key}) : super(key: key);
+  const UserInformation({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

@@ -1,7 +1,6 @@
 // ignore_for_file: non_constant_identifier_names
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:onboarding/data/remote_api.dart';
 import 'package:onboarding/repository/coaches_repository.dart';
 import 'package:onboarding/view_model/main_view_model/main_cubit.dart';
@@ -18,6 +17,8 @@ class CoachesCubit extends Cubit<CoachesStates> {
 
   //STATES
   List<UserModel> coaches = [];
+
+  List<UserModel> viewCoaches = [];
 
   String? coachesErrorMessage;
 
@@ -42,7 +43,7 @@ class CoachesCubit extends Cubit<CoachesStates> {
         try {
           final userData = await userRepo.getCurrentUserFromLocal();
           final unorderedCoaches = await coachesRepo.getAllCoaches(userData);
-          coaches = coachesRepo.formatCoaches(unorderedCoaches, userData);
+          viewCoaches = coaches = coachesRepo.formatCoaches(unorderedCoaches, userData);
           mainCubit.SetCoaches(coaches);
           coachesErrorMessage = null;
           emit(CoachesSuccessState());
@@ -60,7 +61,10 @@ class CoachesCubit extends Cubit<CoachesStates> {
 
     }
 
-    else { coaches = List<UserModel>.from(mainCubit.allCoaches.toList()); }
+    else {
+      coaches = List<UserModel>.from(mainCubit.allCoaches.toList());
+      viewCoaches = coaches.toList();
+    }
 
   }
 
@@ -75,12 +79,12 @@ class CoachesCubit extends Cubit<CoachesStates> {
     if (searchText.isNotEmpty && searchedCoaches.isEmpty) {
       isSearchedCoachesFound = false;
     }
+
     else if (searchText.isNotEmpty && searchedCoaches.isNotEmpty) {
-      coaches = searchedCoaches.toList();
+      viewCoaches = searchedCoaches.toList();
     }
-    else {
-      coaches = coaches.toList();
-    }
+
+    else { viewCoaches = coaches.toList(); }
 
     emit(SearchChangeState());
   }

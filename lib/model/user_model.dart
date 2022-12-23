@@ -1,11 +1,4 @@
-import 'dart:math';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:onboarding/data/local_api.dart';
-import 'package:onboarding/data/remote_api.dart';
 import 'package:onboarding/model/pose_model.dart';
-import 'package:onboarding/repository/user_repository.dart';
-
-import '../shared/constants/poses_data.dart';
 
 
 class UserModel {
@@ -47,7 +40,6 @@ class UserModel {
     this.weight,
     this.imgUrl
   });
-
 
   Map<String, dynamic> toDatabase() {
 
@@ -102,149 +94,12 @@ class UserModel {
     }).toList());
   }
 
+  void setAccuracy(newAccuracy) { accuracy = newAccuracy; }
 
+  void setSecondsSpent (newSecondsSpent) { secondsSpent = newSecondsSpent; }
 
-  Future<String?> signUpUser() async {
-    final json = toDatabase();
-    final userRepo = UserRepository(LocalApi(), RemoteApi());
+  void addPoseToPreviousPoses(Pose chosenPose) { previousPoses.add(chosenPose); }
 
-    try {
-      await FirebaseAuth.instance.createUserWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
-      await FirebaseAuth.instance.signInWithEmailAndPassword(
-          email: email,
-          password: password
-      );
-      await userRepo.saveCurrentUserInRemote(json);
-      await userRepo.saveCurrentUserInLocal(json);
-      return null;
-    }
+  void addScore(int newScore) { totalScore += newScore; }
 
-    on FirebaseException catch(error) {
-      return error.message.toString();
-    }
-  }
-
-  static Future<String?> loginUser({email, password}) async {
-    final userRepo = UserRepository(LocalApi(), RemoteApi());
-
-    try {
-      await FirebaseAuth.instance.signInWithEmailAndPassword(
-          email: email,
-          password: password
-      );
-      final userJson = await userRepo.getCurrentUserFromRemote();
-      await userRepo.saveCurrentUserInLocal(userJson.toDatabase());
-      return null;
-    }
-
-    on FirebaseAuthException catch (error) {
-      return "${error.message}";
-    }
-  }
-
-  List<Pose> calculateProgression() {
-
-    //Checking current level
-    int numOfCurrUserLevelPoses = 0;
-    int numOfCurrLevelPoses = 0;
-
-    List<String> prevPoseNames = [];
-    List<Pose> currLevelPosesNotPerformed = [];
-
-    for (Pose prevPose in previousPoses) {
-
-      bool isContainName = prevPoseNames.contains(prevPose.name);
-
-      if (prevPose.difficulty == level && !isContainName ) {
-        numOfCurrUserLevelPoses++;
-      }
-
-      prevPoseNames.add(prevPose.name);
-    }
-
-    for (Map pose in YogaPoses) {
-      if (pose["difficulty"] == level) {
-        numOfCurrLevelPoses++;
-
-        if( !(prevPoseNames.contains(pose["name"])) ) {
-          currLevelPosesNotPerformed.add(Pose.fromDatabase(pose));
-        }
-      }
-
-    }
-
-    if (numOfCurrLevelPoses == numOfCurrUserLevelPoses) {
-      level = level + 1;
-
-      for (Map pose in YogaPoses) {
-        if (pose["difficulty"] == level) {
-          currLevelPosesNotPerformed.add(Pose.fromDatabase(pose));
-        }
-      }
-    }
-
-
-    //Calculate Progression Number
-    int progressionNum = 1;
-
-    for (var pose in previousPoses) {
-      progressionNum += pose.difficulty;
-    }
-
-    //Calculate Recommended Poses
-    num temp = progressionNum;
-    List<Pose> recommendedPoses = [];
-    var random = Random();
-    int randomIndex = random.nextInt(currLevelPosesNotPerformed.length);
-    recommendedPoses.add(currLevelPosesNotPerformed[randomIndex]);
-
-    //currLevelPosesNotPerformed.remove(recommendedPoses[0]);
-    temp-= level;
-
-    while(temp>0) {
-      int randomIndex = random.nextInt(YogaPoses.length);
-      if (YogaPoses[randomIndex]["difficulty"] <= level) {
-        recommendedPoses.add(Pose.fromDatabase(YogaPoses[randomIndex]));
-        temp-= YogaPoses[randomIndex]["difficulty"];
-      }
-    }
-
-    return recommendedPoses;
-  }
-
-  void addPoseToPreviousPoses(Pose chosenPose) {
-    previousPoses.add(chosenPose);
-  }
-
-  void addScore(int newScore) {
-    totalScore += newScore;
-  }
-
-  void calculateAccuracy (List<bool> detections) {
-    int numOfRightPoses =0;
-
-    for(bool detection in detections) {
-      if (detection == true) numOfRightPoses++;
-    }
-
-    double newPoseAccuracy = numOfRightPoses / detections.length;
-    double newAccuracy;
-
-    if (accuracy == -1) {
-      newAccuracy = newPoseAccuracy;
-      accuracy = newAccuracy.toInt();
-    }
-
-    else {
-      newAccuracy = (accuracy* previousPoses.length + newPoseAccuracy.toInt()) / previousPoses.length+1;
-      accuracy = newAccuracy.toInt();
-    }
-  }
-
-  void calculateSecondsSpent() {
-    secondsSpent = 20 * previousPoses.length;
-  }
 }
