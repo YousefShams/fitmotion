@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
+import 'package:onboarding/repository/authentication_repository.dart';
 import '../../shared/components/default_button.dart';
 import '../../shared/constants/app_routes.dart';
 import 'components/accuracy.dart';
@@ -25,24 +26,23 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: 30,),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const UserLevel(),
-              const SizedBox(height: 30,),
-              const TimeSpent(),
-              const SizedBox(height: 30,),
-              const CaloriesBurnt(),
+            children: const [
+              UserLevel(),
+              SizedBox(height: 30,),
+              TimeSpent(),
+              SizedBox(height: 30,),
+              CaloriesBurnt(),
             ],
           ),
           const SizedBox(height: 20),
           DefaultButton(
               text: "Logout",
               onPressed: () {
-                FirebaseAuth.instance.signOut().then(
-                        (value) => Hive.openBox("user")).then(
-                        (user) => user.put("isSignedIn", false)
-                ).then(
-                        (value) => Navigator.pushReplacementNamed(context, AppRoutes.loginRoute));
-              })
+                AuthRepository().logoutUser().then((_) =>
+                    Navigator.pushReplacementNamed(context, AppRoutes.loginRoute));
+
+              }
+          )
         ],
       ),
     );

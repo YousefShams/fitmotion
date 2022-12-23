@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/shared/components/loading_screen.dart';
 import 'package:onboarding/view/coaches_view/components/coaches_items.dart';
 import 'package:onboarding/view/coaches_view/components/coaches_top.dart';
+import 'package:onboarding/view_model/main_view_model/main_cubit.dart';
 import '../../shared/components/animated_opacity_widget.dart';
 import '../../shared/components/no_internet.dart';
 import '../../shared/components/page_title.dart';
@@ -16,8 +17,9 @@ class CoachesScreen extends StatelessWidget {
   const CoachesScreen({super.key});
   @override
   Widget build(BuildContext context) {
+    var mainCubit = MainCubit.get(context);
     return BlocProvider(
-        create: (context) => CoachesCubit()..GetCoachesData(context),
+        create: (context) => CoachesCubit()..GetCoachesData(mainCubit),
         child: BlocConsumer<CoachesCubit,CoachesStates>(
             listener: (context, state) => {},
             builder: (context, state) {
@@ -26,7 +28,7 @@ class CoachesScreen extends StatelessWidget {
               if(state is! CoachesLoadingState && cubit.isConnected) {
                 return Scaffold(
                       body: RefreshIndicator(
-                        onRefresh: (){return cubit.GetCoachesData(context, refresh: true);},
+                        onRefresh: (){return cubit.GetCoachesData(mainCubit, refresh: true);},
                         child: SingleChildScrollView(
                           child: AnimatedOpacityTransition(
                             Column(
@@ -49,11 +51,10 @@ class CoachesScreen extends StatelessWidget {
               }
 
               else if (state is! CoachesLoadingState && !cubit.isConnected) {
-                return NoInternetScreen((){cubit.GetCoachesData(context);});
+                return NoInternetScreen((){cubit.GetCoachesData(mainCubit);});
               }
 
               else { return const LoadingScreen(); }
-
             }
         )
     );

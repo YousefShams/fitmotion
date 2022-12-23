@@ -3,10 +3,10 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/data/remote_api.dart';
 import 'package:onboarding/repository/coaches_repository.dart';
-import 'package:onboarding/view_model/main_view_model/main_cubit.dart';
 import '../../data/local_api.dart';
 import '../../model/user_model.dart';
 import '../../repository/user_repository.dart';
+import '../main_view_model/main_cubit.dart';
 import 'coaches_states.dart';
 
 class CoachesCubit extends Cubit<CoachesStates> {
@@ -31,10 +31,8 @@ class CoachesCubit extends Cubit<CoachesStates> {
   final userRepo = UserRepository(LocalApi(), RemoteApi());
 
   //EVENTS
-  Future GetCoachesData (context, {refresh = false}) async {
-    var mainCubit = MainCubit.get(context);
-
-    if(mainCubit.allCoaches.isEmpty && !refresh) {
+  Future GetCoachesData (MainCubit mainCubit, {refresh = false}) async {
+    if(mainCubit.allCoaches.isEmpty || refresh) {
 
       emit(CoachesLoadingState());
       //isConnected = await InternetConnectionChecker().hasConnection;
@@ -55,9 +53,7 @@ class CoachesCubit extends Cubit<CoachesStates> {
         }
       }
 
-      else {
-        emit(NoInternetState());
-      }
+      else { emit(NoInternetState()); }
 
     }
 

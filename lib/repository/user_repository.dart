@@ -16,6 +16,10 @@ class UserRepository {
     return userData;
   }
 
+  Future setDataInLocal({key,value}) async {
+    await localApi.updateData(key: key, value: value);
+  }
+
   Future<UserModel> getCurrentUserFromLocal() async {
     Map userData = await localApi.getData();
     return UserModel.fromDatabase(userData);

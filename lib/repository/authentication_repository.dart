@@ -35,5 +35,15 @@ class AuthRepository {
     on FirebaseAuthException catch (error) { return "${error.message}";}
   }
 
+  Future<String?> logoutUser() async {
+    try {
+      await FirebaseAuth.instance.signOut();
+      userRepo.setDataInLocal(key:"isSignedIn", value:false);
+      return null;
+    }
+    on FirebaseAuthException catch (error) {
+      return error.message;
+    }
+  }
 
 }
