@@ -70,7 +70,6 @@ class AppStyles {
           .apply(displayColor: Colors.white, bodyColor: Colors.white));
 
 
-
   //Onboard
   static onboardTitleStyle(context) {
     return TextStyle(

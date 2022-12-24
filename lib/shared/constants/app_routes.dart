@@ -30,7 +30,7 @@ class AppRoutes {
   static String leaderboardsRoute = "/leaderboards";
 
 
-  static final Map<String,Widget> routes = {
+  static final Map<String,Widget> screens = {
     onBoardRoute : const OnboardScreen(),
     loginRoute :     const LoginScreen(),
     signupRoute :   const SignupScreen(),
@@ -49,14 +49,12 @@ class AppRoutes {
     // for (String routeName in routes.keys) {
     //
     //   if(currentRoute.name == routeName) {
-        return SlidePageTransition(routes[currentRoute.name]!);
+        return SlidePageTransition(screens[currentRoute.name]!);
     //   }
     //
     // }
     // throw UnsupportedError('Unknown route: ${currentRoute.name}');
   }
-
-
 
 
   static Future<String> initialRoute() async {

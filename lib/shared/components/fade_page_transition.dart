@@ -10,10 +10,7 @@ class SlidePageTransition extends PageRouteBuilder {
     transitionsBuilder: (context, animation, animationTwo, child) {
       final tween = Tween(begin: const Offset(1, 0), end: const Offset(0, 0));
       final animCurve = CurvedAnimation(parent: animation,curve: Curves.linearToEaseOut);
-      return SlideTransition(
-        position: tween.animate(animCurve),
-        child: page,
-      );
+      return SlideTransition(position: tween.animate(animCurve), child: page);
     },
 
   );

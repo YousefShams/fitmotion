@@ -8,8 +8,7 @@ class Pose {
   late String imageUrl;
 
 
-  Pose(this.name, this.difficulty, this.description, this.benefits,
-      this.imageUrl);
+  Pose(this.name, this.difficulty, this.description, this.benefits, this.imageUrl);
 
   Map toDatabase () {
     return {

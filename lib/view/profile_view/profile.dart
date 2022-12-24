@@ -1,6 +1,4 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:hive/hive.dart';
 import 'package:onboarding/repository/authentication_repository.dart';
 import '../../shared/components/default_button.dart';
 import '../../shared/constants/app_routes.dart';

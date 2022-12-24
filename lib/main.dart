@@ -17,16 +17,13 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   //Initializing some services
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await Hive.initFlutter();
   Bloc.observer = MyBlocObserver();
 
   String initialRoute = await AppRoutes.initialRoute();
 
   //String? result =await Tflite.loadModel(model: "assets/posenet_mv1_075_float_from_checkpoints.tflite");
-
   runApp(MyApp(initialRoute));
 }
 
@@ -36,16 +33,19 @@ class MyApp extends StatelessWidget {
   final String initialRoute;
   const MyApp(this.initialRoute,{Key? key,}) : super(key: key);
 
+  dynamic getInitialPage() {
+    return SlidePageTransition(AppRoutes.screens[initialRoute]!);
+  }
+
   @override
   Widget build(BuildContext context) {
-
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: AppStyles.lightTheme(context),
       darkTheme: AppStyles.darkTheme(context),
       themeMode: ThemeMode.light,
       onGenerateRoute: AppRoutes.onGenerateRoute,
-      onGenerateInitialRoutes: (_)=> [SlidePageTransition(AppRoutes.routes[initialRoute]!)] ,
+      onGenerateInitialRoutes: (_) => [ getInitialPage() ],
     );
   }
 }

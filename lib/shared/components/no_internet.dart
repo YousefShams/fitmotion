@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-
 import '../constants/assets_data.dart';
 import 'default_button.dart';
 import 'page_title.dart';

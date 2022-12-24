@@ -41,9 +41,8 @@ class AuthRepository {
       userRepo.setDataInLocal(key:"isSignedIn", value:false);
       return null;
     }
-    on FirebaseAuthException catch (error) {
-      return error.message;
-    }
+
+    on FirebaseAuthException catch (error) { return error.message; }
   }
 
 }

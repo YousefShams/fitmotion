@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 class AnimatedOpacityTransition extends StatelessWidget {
-  final Widget titleWidget;
+  final Widget page;
   final int duration;
-  const AnimatedOpacityTransition(this.titleWidget, {Key? key, this.duration = 300}) : super(key: key);
+  const AnimatedOpacityTransition(this.page, {Key? key, this.duration = 300}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +17,7 @@ class AnimatedOpacityTransition extends StatelessWidget {
             child: widget,
           );
         },
-        child: titleWidget,
+        child: page,
     );
   }
 }

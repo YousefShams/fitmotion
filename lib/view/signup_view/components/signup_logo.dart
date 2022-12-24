@@ -20,10 +20,10 @@ class _SignupLogoState extends State<SignupLogo> with SingleTickerProviderStateM
   void initState() {
     super.initState();
 
-    controller = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 6),
-    )..repeat(reverse: true)..addListener(() {setState(() {});});
+    controller = AnimationController(vsync: this, duration: const Duration(seconds: 6),)
+      ..repeat(reverse: true)
+      ..addListener( () {setState(() {}); } );
+
     curve = CurvedAnimation(parent: controller, curve: Curves.slowMiddle);
     animation = Tween<double>(begin: 0, end: 1).animate(curve);
   }

@@ -20,7 +20,7 @@ class OnboardScreen extends StatelessWidget {
             builder: (context, state) {
 
               var cubit = OnboardCubit.get(context);
-              var pageController = PageController(initialPage: cubit.counter - 1);
+              var pageController = PageController(initialPage: cubit.pageIndex - 1);
 
               if (state is! DatabaseLoadingState) {
                 return Scaffold(
@@ -37,9 +37,8 @@ class OnboardScreen extends StatelessWidget {
                 );
               }
 
-              else {
-                return const LoadingScreen();
-              }
+              else { return const LoadingScreen(); }
+
             }));
   }
 }

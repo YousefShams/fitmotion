@@ -28,6 +28,7 @@ class CoachesCubit extends Cubit<CoachesStates> {
 
 
   final coachesRepo = CoachesRepository(RemoteApi());
+
   final userRepo = UserRepository(LocalApi(), RemoteApi());
 
   //EVENTS

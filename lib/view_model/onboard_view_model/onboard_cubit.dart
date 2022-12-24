@@ -26,7 +26,7 @@ class OnboardCubit extends Cubit<OnboardStates> {
         "caption": StringConsts.onBoardCaptions[index]
       }
   );
-  int counter = 0;
+  int pageIndex = 0;
   List<bool> isLoaded = [false,false,false];
   String rightButtonText= "Next";
   String leftButtonText= "Skip";
@@ -35,13 +35,13 @@ class OnboardCubit extends Cubit<OnboardStates> {
   //EVENTS
 
   // This event is runs whenever the onboard page changes
-  void pageChangeEvent(newCounter) {
+  void pageChangeEvent(currentPageIndex) {
 
-    counter = newCounter;
+    pageIndex = currentPageIndex;
 
     // if the counter (page number) is not the last, then the text of the
     // two buttons are "Next" , "Skip"
-    if(counter != 2) {
+    if(pageIndex != onBoard.length-1) {
       rightButtonText= "Next";
       leftButtonText = "Skip";
     }
@@ -60,7 +60,7 @@ class OnboardCubit extends Cubit<OnboardStates> {
   // This event is responsible for handling the press of the right button
   void rightButtonEvent(PageController controller, BuildContext context) {
     // if the counter (page number) is not the last, then we go to next page
-    if (counter != 2) {
+    if (pageIndex != onBoard.length-1) {
       controller.nextPage(duration: const Duration(seconds: 1), curve: Curves.easeInOut);
     }
 
@@ -69,7 +69,6 @@ class OnboardCubit extends Cubit<OnboardStates> {
       //Navigate to Login Page
       userRepo.updateCurrentUserInLocal(key: "isOnBoard", value: false);
       Navigator.pushReplacementNamed(context, AppRoutes.loginRoute);
-
     }
   }
 
@@ -78,18 +77,16 @@ class OnboardCubit extends Cubit<OnboardStates> {
   void leftButtonEvent(PageController controller, BuildContext context) {
 
     // if the counter (page number) is not the last, then we jump to last page
-    if( counter != 2 ) {
-      controller.jumpToPage(2);
+    if( pageIndex != onBoard.length -1) {
+      controller.jumpToPage(onBoard.length-1);
     }
 
     // if the page number is 2 (last page) then we go to the signup page
-    else if ( counter == 2 ) {
+    else if ( pageIndex == onBoard.length-1 ) {
       userRepo.updateCurrentUserInLocal(key: "isOnBoard", value: false);
       Navigator.pushReplacementNamed(context, AppRoutes.signupRoute);
     }
-
   }
-
 
   void animationOnLoadedEvent(i) {
     isLoaded[i] = true;
