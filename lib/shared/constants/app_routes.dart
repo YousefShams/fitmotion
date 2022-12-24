@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/components/fade_page_transition.dart';
+import 'package:onboarding/view/exercise_view/exercise.dart';
 import '../../data/local_api.dart';
 import '../../data/remote_api.dart';
 import '../../view/coaches_view/coaches.dart';
@@ -25,6 +26,7 @@ class AppRoutes {
   static String homeRoute = "/home";
   static String workoutYogaRoute = "/workout-yoga";
   static String workoutFitnessRoute = "/workout-fitness";
+  static String exerciseRoute = "/exercise";
   static String profileRoute = "/profile";
   static String coachesRoute = "/coaches";
   static String leaderboardsRoute = "/leaderboards";
@@ -38,6 +40,7 @@ class AppRoutes {
     homeRoute :     const HomeScreen(),
     workoutYogaRoute :  const WorkoutScreen(0),
     workoutFitnessRoute :  const WorkoutScreen(1),
+    exerciseRoute : const ExerciseScreen(),
     profileRoute :  const ProfileScreen(),
     coachesRoute :  const CoachesScreen(),
     leaderboardsRoute : const LeaderboardsScreen(),

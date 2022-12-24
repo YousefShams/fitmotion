@@ -23,7 +23,7 @@ void main() async {
 
   String initialRoute = await AppRoutes.initialRoute();
 
-  //String? result =await Tflite.loadModel(model: "assets/posenet_mv1_075_float_from_checkpoints.tflite");
+  String? result =await Tflite.loadModel(model: "assets/posenet_mv1_075_float_from_checkpoints.tflite");
   runApp(MyApp(initialRoute));
 }
 

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
+import 'package:onboarding/shared/components/default_button.dart';
+import 'package:onboarding/shared/constants/app_routes.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import '../../model/pose_model.dart';
 
@@ -18,7 +20,11 @@ class PoseDetailsScreen extends StatelessWidget {
           children: [
             Text(pose.name, style: AppStyles.infoMessageStyle(),),
             const SizedBox(height: 40,),
-            Image.asset(pose.imageUrl , height: 200,)
+            Image.asset(pose.imageUrl , height: 200,),
+            const SizedBox(height: 40,),
+            DefaultButton(text: "Exercise", onPressed: (){
+              Navigator.pushNamed(context, AppRoutes.exerciseRoute);
+            })
           ],
         ),
       ),
