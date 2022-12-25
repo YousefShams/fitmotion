@@ -13,11 +13,10 @@ class ExerciseBloc extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => ExerciseCubit(CameraRepository())..initCamera(),
+      create: (context) => ExerciseCubit(CameraRepository())..processCameraFrames(),
       child: BlocConsumer<ExerciseCubit, ExerciseState>(
         listener: (context, state) {},
         builder: (context, state) {
-          var cubit = ExerciseCubit.get(context);
           if (state is ExerciseCameraLoadingState) { return const LoadingScreen();}
           else { return builder(ExerciseCubit.get(context)); }
         },

@@ -2,11 +2,14 @@ import 'package:camera/camera.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
-import 'package:image/image.dart' as imglib;
+import 'package:onboarding/shared/styles/AppStyles.dart';
+
+//Repositories are only made for a clean code purposes
+//Here we have the functions that we use in the exercise screen
 
 class CameraRepository {
 
-  InputImage prepareInputImage(cameraImage, sensorOrientation) {
+  InputImage prepareImageForModel(cameraImage, sensorOrientation) {
 
     WriteBuffer? allBytes = WriteBuffer();
     for (final Plane plane in cameraImage.planes) {
@@ -43,48 +46,31 @@ class CameraRepository {
     return InputImage.fromBytes(bytes: bytes!, inputImageData: inputImageData);
   }
 
-  Uint8List convertYUV420ToImage(CameraImage cameraImage) {
-    final width = cameraImage.width;
-    final height = cameraImage.height;
+  Future<List<Map>> extractLandmarks(detector, inputImage) async {
 
-    final yRowStride = cameraImage.planes[0].bytesPerRow;
-    final uvRowStride = cameraImage.planes[1].bytesPerRow;
-    final uvPixelStride = cameraImage.planes[1].bytesPerPixel!;
+    List<Map> landmarks = [];
+    for (Pose pose in (await detector.processImage(inputImage))) {
 
-    final image = imglib.Image(width, height);
-
-    for (var w = 0; w < width; w++) {
-      for (var h = 0; h < height; h++) {
-        final uvIndex =
-            uvPixelStride * (w / 2).floor() + uvRowStride * (h / 2).floor();
-        final index = h * width + w;
-        final yIndex = h * yRowStride + w;
-
-        final y = cameraImage.planes[0].bytes[yIndex];
-        final u = cameraImage.planes[1].bytes[uvIndex];
-        final v = cameraImage.planes[2].bytes[uvIndex];
-
-        image.data[index] = yuv2rgb(y, u, v);
-      }
+      pose.landmarks.forEach((_, landmark) {
+        landmarks.add({"x": landmark.x, "y": landmark.y, "type": landmark.type.name});
+        //debugPrint("type: $type,   x :${x.round()},   y:${y.round()},  score: ${landmark.likelihood.toStringAsPrecision(4)}\n");
+      });
     }
-    return Uint8List.fromList(image.data);
+    return landmarks.toList();
   }
 
-  static int yuv2rgb(int y, int u, int v) {
-    // Convert yuv pixel to rgb
-    var r = (y + v * 1436 / 1024 - 179).round();
-    var g = (y - u * 46549 / 131072 + 44 - v * 93604 / 131072 + 91).round();
-    var b = (y + u * 1814 / 1024 - 227).round();
-
-    // Clipping RGB values to be inside boundaries [ 0 , 255 ]
-    r = r.clamp(0, 255);
-    g = g.clamp(0, 255);
-    b = b.clamp(0, 255);
-
-    return 0xff000000 |
-    ((b << 16) & 0xff0000) |
-    ((g << 8) & 0xff00) |
-    (r & 0xff);
+  List<Widget> generateUILandmarks(List<Map> landmarks) {
+    return List.generate(landmarks.length, (i) =>
+        Positioned(
+          top: landmarks[i]["y"]+ 80,
+          right: landmarks[i]["x"] -60 ,
+          child:  Container(
+            width: 10,
+            height: 10,
+            decoration: const BoxDecoration(shape: BoxShape.circle, color: AppStyles.primaryColorDarker,),
+          ),
+        )
+    );
   }
 
 }

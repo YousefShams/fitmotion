@@ -17,20 +17,9 @@ class ExerciseScreen extends StatelessWidget {
             SizedBox(
               height: MediaQuery.of(context).size.height,
               width: MediaQuery.of(context).size.width,
-              child: (cubit.isImage) ?
-              Image.memory(cubit.currentFrame,
-                height: MediaQuery.of(context).size.height,
-                width: MediaQuery.of(context).size.width,) : SizedBox(),
+              child: CameraPreview(cubit.camController)
             ),
-            Positioned(
-              top: (cubit.landmark.isNotEmpty)? cubit.landmark[1] : -20,
-              right: (cubit.landmark.isNotEmpty)? cubit.landmark[0] : -20,
-              child: Container(
-                width: 20,
-                height: 20,
-                decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.pink,),
-              ),
-            )
+            ...cubit.landmarksWidgets
           ],
         );
       },
