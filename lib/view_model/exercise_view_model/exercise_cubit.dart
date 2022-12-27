@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
+import 'package:onboarding/model/landmark_model.dart';
 import 'package:onboarding/repository/camera_repository.dart';
 import 'exercise_states.dart';
 import 'package:camera/camera.dart';
@@ -13,16 +14,17 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
   //VARIABLES
   late CameraController camController;
-  final detector = PoseDetector(options: PoseDetectorOptions());
+  final detector = PoseDetector(options: PoseDetectorOptions(model: PoseDetectionModel.accurate));
   bool isDetecting = false;
-  List<Map> landmarks  = [];
-  List<Widget> landmarksWidgets = [];
+  List<Landmark> landmarks  = [];
+  List<Widget> landmarksCircleWidgets = [];
+  List<Widget> landmarksLineWidgets = [];
 
 
 
 
   //EVENTS
-  void processCameraFrames() async {
+  void processCameraFrames(screenHeight, screenWidth) async {
 
     emit(ExerciseCameraLoadingState());
 
@@ -30,17 +32,29 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     List<CameraDescription> cameras = await availableCameras();
 
     try {
-
       //initializing a camera controller with the camera 1 (front camera)
-      camController = CameraController(cameras[1], ResolutionPreset.medium, enableAudio: false);
+      camController = CameraController(cameras[1], ResolutionPreset.low, enableAudio: false);
       await camController.initialize();
+      Map<String, double> frameDimensions = {
+        "height" : camController.value.previewSize!.width,
+        "width" : camController.value.previewSize!.height
+      };
+      final sensorOrientation = camController.description.sensorOrientation;
+
 
       //getting live frames from camera
       camController.startImageStream((currentFrame) async {
         if(!isDetecting) {
+
           isDetecting = true;
-          landmarks = await cameraRepo.extractLandmarks(detector, cameraRepo.prepareImageForModel(currentFrame, camController.description.sensorOrientation));
-          landmarksWidgets = cameraRepo.generateUILandmarks(landmarks);
+
+          landmarks = await cameraRepo.extractLandmarks(
+              detector, frameDimensions, cameraRepo.prepareImageForModel(currentFrame,sensorOrientation )
+          );
+
+          landmarksCircleWidgets = cameraRepo.generateLandmarkCircleWidgets(landmarks, screenHeight, screenWidth);
+          landmarksLineWidgets = cameraRepo.generateLandmarkLineWidgets(landmarks, screenHeight, screenWidth);
+
           isDetecting = false;
           emit(ExerciseCameraSuccessState());
         }
@@ -60,9 +74,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   // close is a built-in cubit function that we override to perform some function
   //when the cubit is close, or in another words when the screen that has that cubit is closed
   Future<void> close() async {
-    await detector?.close();
-    await camController?.stopImageStream();
-    await camController?.dispose();
+    await camController.dispose();
+    await detector.close();
     return super.close();
   }
 }

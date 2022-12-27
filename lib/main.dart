@@ -7,9 +7,6 @@ import 'package:onboarding/shared/observer/bloc_observer.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
-// ignore: unused_import
-import 'package:tflite/tflite.dart';
-
 
 void main() async {
 
@@ -21,6 +18,7 @@ void main() async {
   await Hive.initFlutter();
   Bloc.observer = MyBlocObserver();
 
+  //Initializing the initial route
   String initialRoute = await AppRoutes.initialRoute();
 
   runApp(MyApp(initialRoute));

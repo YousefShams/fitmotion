@@ -139,6 +139,10 @@ class AppStyles {
     return TextStyle(fontSize: 25, fontWeight: FontWeight.w700, color: Colors.blueGrey[800]);
   }
 
+  //Exercise
+  static TextStyle landmarkTypeStyle() {
+    return const TextStyle(color: Colors.black,fontSize: 11, fontWeight: FontWeight.w700, decoration: TextDecoration.none);
+  }
 
   static text(context) {
     return const TextStyle(
