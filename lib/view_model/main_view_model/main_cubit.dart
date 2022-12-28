@@ -18,6 +18,7 @@ class MainCubit extends Cubit<MainState> {
 
   static MainCubit get(context) => BlocProvider.of(context);
 
+
   // STATE VARIABLES
   UserModel? userData;
   List<Pose> recommendedPoses = [];
@@ -27,6 +28,8 @@ class MainCubit extends Cubit<MainState> {
   dynamic body = const HomeScreen();
   final navBarKey = GlobalKey<CurvedNavigationBarState>();
   final userRepo = UserRepository(LocalApi(), RemoteApi());
+
+
 
   // EVENTS
   void ToggleNavBar(index, context) {
@@ -40,6 +43,7 @@ class MainCubit extends Cubit<MainState> {
     emit(WorkoutChangeState());
   }
 
+
   void GetUserLocalData() async {
     emit(DatabaseLoadingState());
     final userCalcRepo = UserCalculatorRepository();
@@ -48,8 +52,8 @@ class MainCubit extends Cubit<MainState> {
     debugPrint(userData?.name);
     debugPrint("${recommendedPoses.length}");
     emit(DatabaseSuccessState());
-
   }
+
 
   void SetCoaches(coaches) {
     allCoaches = coaches.toList();

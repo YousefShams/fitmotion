@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 import 'package:onboarding/model/landmark_model.dart';
-import 'package:onboarding/repository/camera_repository.dart';
+import 'package:onboarding/repository/exercise_repository.dart';
 import 'exercise_states.dart';
 import 'package:camera/camera.dart';
 
 class ExerciseCubit extends Cubit<ExerciseState> {
-  final CameraRepository cameraRepo;
-  ExerciseCubit(this.cameraRepo) : super(ExerciseInitialState());
+  final ExerciseRepository exerciseRepo;
+  ExerciseCubit(this.exerciseRepo) : super(ExerciseInitialState());
 
   static ExerciseCubit get(context) => BlocProvider.of(context);
 
@@ -33,14 +33,14 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
     try {
       //initializing a camera controller with the camera 1 (front camera)
-      camController = CameraController(cameras[1], ResolutionPreset.low, enableAudio: false);
+      camController = CameraController(cameras[1], ResolutionPreset.medium, enableAudio: false);
       await camController.initialize();
       Map<String, double> frameDimensions = {
         "height" : camController.value.previewSize!.width,
         "width" : camController.value.previewSize!.height
       };
       final sensorOrientation = camController.description.sensorOrientation;
-
+      Map angles = {};
 
       //getting live frames from camera
       camController.startImageStream((currentFrame) async {
@@ -48,12 +48,14 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
           isDetecting = true;
 
-          landmarks = await cameraRepo.extractLandmarks(
-              detector, frameDimensions, cameraRepo.prepareImageForModel(currentFrame,sensorOrientation )
+          landmarks = await exerciseRepo.extractLandmarks(
+              detector, frameDimensions, exerciseRepo.prepareImageForModel(currentFrame,sensorOrientation )
           );
 
-          landmarksCircleWidgets = cameraRepo.generateLandmarkCircleWidgets(landmarks, screenHeight, screenWidth);
-          landmarksLineWidgets = cameraRepo.generateLandmarkLineWidgets(landmarks, screenHeight, screenWidth);
+          angles = exerciseRepo.calculateAngles(landmarks);
+
+          landmarksCircleWidgets = exerciseRepo.generateLandmarkCircleWidgets(landmarks, screenHeight, screenWidth, angles);
+          landmarksLineWidgets = exerciseRepo.generateLandmarkLineWidgets(landmarks, screenHeight, screenWidth);
 
           isDetecting = false;
           emit(ExerciseCameraSuccessState());

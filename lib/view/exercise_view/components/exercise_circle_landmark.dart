@@ -8,8 +8,10 @@ class ExerciseCircleLandmark extends StatelessWidget {
   final double radius;
   final double sWidth;
   final double sHeight;
+  final dynamic content;
 
-  const ExerciseCircleLandmark({required this.sWidth, required this.sHeight, required this.landmark,  required this.radius, super.key});
+  const ExerciseCircleLandmark({required this.content, required this.sWidth,
+    required this.sHeight, required this.landmark,  required this.radius, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +33,7 @@ class ExerciseCircleLandmark extends StatelessWidget {
               Align(
                 alignment: Alignment.center,
                 child: FittedBox(
-                  child: Text("${landmark.index}", style: AppStyles.landmarkTypeStyle()),
+                  child: Text("$content", style: AppStyles.landmarkTypeStyle()),
                 )
               )
             ],

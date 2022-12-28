@@ -141,7 +141,7 @@ class AppStyles {
 
   //Exercise
   static TextStyle landmarkTypeStyle() {
-    return const TextStyle(color: Colors.black,fontSize: 11, fontWeight: FontWeight.w700, decoration: TextDecoration.none);
+    return const TextStyle(color: Colors.black,fontSize: 12, fontWeight: FontWeight.w700, decoration: TextDecoration.none);
   }
 
   static text(context) {
