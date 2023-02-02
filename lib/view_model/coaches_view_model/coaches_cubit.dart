@@ -37,7 +37,7 @@ class CoachesCubit extends Cubit<CoachesStates> {
 
       emit(CoachesLoadingState());
       //isConnected = await InternetConnectionChecker().hasConnection;
-
+      //isConnected = await Utils.isConnected();
       if(isConnected) {
         try {
           final userData = await userRepo.getCurrentUserFromLocal();

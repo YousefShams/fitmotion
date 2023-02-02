@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/styles/AppStyles.dart';
+
 class ExerciseLineLandmark extends StatelessWidget {
   final double x1 , x2 , y1 , y2;
   final double width, height;
@@ -10,7 +12,7 @@ class ExerciseLineLandmark extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       child: CustomPaint(
-          painter: MyPainter(
+          painter: Line(
             landmark1: Offset( (1.0-x1) * width, y1 * height ),
             landmark2: Offset( (1.0-x2) * width, y2 * height ),
             color: color
@@ -21,16 +23,16 @@ class ExerciseLineLandmark extends StatelessWidget {
 }
 
 
-class MyPainter extends CustomPainter {
+class Line extends CustomPainter {
   final Offset landmark1;
   final Offset landmark2;
   final Color color;
-  MyPainter({required this.color,required this.landmark1, required this.landmark2});
+  Line({required this.color,required this.landmark1, required this.landmark2});
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 6;
+    final paint = Paint()..color = color
+      ..strokeWidth = AppStyles.landmarkLineWidth;
+
     canvas.drawLine(landmark1, landmark2, paint);
   }
 

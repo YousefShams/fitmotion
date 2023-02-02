@@ -3,10 +3,9 @@ import 'package:flutter/material.dart';
 
 
 class AppStyles {
-  //Primary Color
-  //static const primaryColor = Color.fromARGB(255, 22, 233, 143);
+
+  //Primary Colors
   static const primaryColor = Color.fromARGB(235, 36, 255, 162);
-  //static const primaryColorDarker = Color.fromARGB(255, 22, 210, 143);
   static const primaryColorDarker = Color.fromARGB(235, 36, 215, 162);
 
   //Colors
@@ -14,6 +13,15 @@ class AppStyles {
   static const navBarColor =  Color.fromARGB(255, 129, 253, 200);
   static const navBarActiveColor = Colors.transparent; //Color.fromARGB(170, 22, 233, 143);
   static const signupCircleColor = Color.fromARGB(255, 22, 255, 143);
+
+  //Exercise Colors
+  static const perfectPoseColor = primaryColor;
+  static const correctColor = primaryColor;
+  static const wrongColor = primaryColor;
+
+  static const double landmarkLineWidth = 6;
+  static const double landmarkCircleSize = 10;
+
 
 
   //App Light and Dark Modes

@@ -58,6 +58,11 @@ class AssetsData {
 
   static const warrior3Image = "${imagesPath}warrior3_2.png";
 
+  static const femaleSmall = "${imagesPath}female-small.jpg";
+  static const femaleLarge = "${imagesPath}female-large.jpg";
+
+  static const maleSmall = "${imagesPath}male-small.jpg";
+  static const maleLarge = "${imagesPath}male-large.jpg";
 
   //Male Female
   static const Map profileImageUrls = {

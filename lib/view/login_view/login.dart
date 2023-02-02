@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../shared/services/utils.dart';
 import '../../view_model/login_view_model/login_cubit.dart';
 import '../../view_model/login_view_model/login_states.dart';
 import 'components/login_button.dart';
@@ -7,7 +8,6 @@ import 'components/login_form.dart';
 import 'components/login_logo.dart';
 import 'components/login_register_row.dart';
 import 'components/login_title.dart';
-import 'package:onboarding/shared/components/error_snackbar.dart';
 import 'package:onboarding/shared/components/loading_screen.dart';
 
 
@@ -21,7 +21,7 @@ class LoginScreen extends StatelessWidget {
       child: BlocConsumer<LoginCubit,LoginStates>(
         listener: (context,state) {
           if (state is AuthErrorState) {
-            ShowErrorMessage(state.error.toString());
+            Utils.showToastMessage(state.error.toString());
           }
         },
         builder: (context,state) {

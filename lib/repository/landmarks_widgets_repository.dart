@@ -1,0 +1,54 @@
+import 'package:flutter/material.dart';
+import 'package:onboarding/shared/constants/exercise_constants.dart';
+import '../model/angle_model.dart';
+import '../model/landmark_model.dart';
+import '../shared/styles/AppStyles.dart';
+import '../view/exercise_view/components/exercise_circle_landmark.dart';
+import '../view/exercise_view/components/exercise_line_landmark.dart';
+
+
+class LandmarksWidgetsRepository {
+
+  List<Widget> generateLandmarkCircleWidgets(landmarks, height, width, Map<int,Angle> angles) {
+
+    return List.generate(landmarks.length, (i) =>
+        ExerciseCircleLandmark(
+          landmark: landmarks[i], radius: AppStyles.landmarkCircleSize, sWidth: width, sHeight: height,
+          content: angles[i]?.value.round() ?? " ",
+        )
+    );
+
+  }
+
+
+  List<Widget> generateLandmarkLineWidgets(List<Landmark> landmarks, height, width, anglesResults) {
+
+    List<Widget> lines = [];
+    Map<int,bool> errors;
+    bool isNoErrors = false;
+
+    if(anglesResults.isNotEmpty) {
+      errors = anglesResults.map((key, res) => MapEntry(key, res.isError));
+      isNoErrors = errors.containsValue(true);
+    }
+
+    else { errors = anglesResults.map((key, res) => MapEntry(key, true)); }
+
+
+    for(List part in ExerciseConsts.partsToDraw) {
+      if(part[1] >= landmarks.length-1) continue;
+      final isError = (errors[part[0]] !=null) ? errors[part[0]] : false;
+      lines.add(
+          ExerciseLineLandmark(
+            width: width,
+            height: height,
+            x1: landmarks[part[0]].x,
+            x2: landmarks[part[1]].x,
+            y1: landmarks[part[0]].y,
+            y2: landmarks[part[1]].y,
+            color: (isNoErrors) ? AppStyles.perfectPoseColor : isError! ? AppStyles.wrongColor : AppStyles.correctColor,
+          ));}
+
+    return lines.toList();
+  }
+}

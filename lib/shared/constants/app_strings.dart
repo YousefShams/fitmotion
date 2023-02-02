@@ -1,7 +1,6 @@
 // ignore_for_file: file_names
 
-class StringConsts {
-
+class AppStrings {
   static const onBoardTitles = [
     "Lorem Ipsum is simply dummy text",
     "Lorem Ipsum",
@@ -29,4 +28,15 @@ class StringConsts {
   static const fitnessTitle = "Fitness Exercises";
 
 
+
+  //DATABASE
+  static const dbType = "type";
+  static const dbTrainee = "trainee";
+  static const dbUsers = "users";
+  static const dbCoaches = "coaches";
+  static const dbId = "id";
+  static const dbIsOnBoard = "isOnBoard";
+  static const dbIsSignedIn = "isSignedIn";
+
+  static const validationError = "Please enter the data correctly.";
 }

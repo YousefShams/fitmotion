@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:onboarding/model/user_model.dart';
 import 'package:onboarding/repository/user_repository.dart';
+import 'package:onboarding/shared/constants/app_strings.dart';
 import '../data/local_api.dart';
 import '../data/remote_api.dart';
 
@@ -38,7 +39,7 @@ class AuthRepository {
   Future<String?> logoutUser() async {
     try {
       await FirebaseAuth.instance.signOut();
-      userRepo.setDataInLocal(key:"isSignedIn", value:false);
+      userRepo.setDataInLocal(key: AppStrings.dbIsSignedIn, value: false);
       return null;
     }
 

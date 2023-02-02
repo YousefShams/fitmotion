@@ -8,7 +8,7 @@ import '../../shared/components/animated_opacity_widget.dart';
 import '../../shared/components/no_internet.dart';
 import '../../shared/components/page_title.dart';
 import '../../shared/components/search_bar.dart';
-import '../../shared/constants/string_consts.dart';
+import '../../shared/constants/app_strings.dart';
 import '../../view_model/coaches_view_model/coaches_cubit.dart';
 import '../../view_model/coaches_view_model/coaches_states.dart';
 import 'components/coaches_error.dart';
@@ -35,7 +35,7 @@ class CoachesScreen extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   CoachesTop(
-                                      title: const PageTitle(StringConsts.coachesTitle),
+                                      title: const PageTitle(AppStrings.coachesTitle),
                                       searchBar: SearchBar(cubit.searchChangeEvent)
                                   ),
                                   CoachesItems(

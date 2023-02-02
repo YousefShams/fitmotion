@@ -16,7 +16,9 @@ class WorkoutCubit extends Cubit<WorkoutState> {
   //STATES
   List<Pose> yogaDataView = yogaData.toList();
   final List<Pose> fitnessData = [];
+
   final Map difficultyDisplay = {1 : "easy", 2:"med", 3: "hard"};
+
   bool isFitnessPoseFound = true;
   bool isYogaPoseFound = true;
 

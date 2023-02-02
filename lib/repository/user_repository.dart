@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:onboarding/data/local_api.dart';
 import 'package:onboarding/data/remote_api.dart';
 import 'package:onboarding/model/user_model.dart';
+import 'package:onboarding/shared/constants/app_strings.dart';
 
 class UserRepository {
 
@@ -27,21 +28,22 @@ class UserRepository {
 
   Future<UserModel> getCurrentUserFromRemote() async {
     final currentUserId = FirebaseAuth.instance.currentUser?.email;
-    final userData = await remoteApi.getData(collectionId: "users", docId: "$currentUserId");
+    final userData = await remoteApi.getData(collectionId: AppStrings.dbUsers, docId: "$currentUserId");
     return UserModel.fromDatabase(userData);
   }
 
   Future saveCurrentUserInLocal(json) async {
-    json["isSignedIn"] = true;
-    json["isOnBoard"] = false;
+    json[AppStrings.dbIsSignedIn] = true;
+    json[AppStrings.dbIsOnBoard] = false;
     await localApi.postData(json: json);
   }
 
   Future saveCurrentUserInRemote(json) async {
+
     try {
-      await remoteApi.postData(collectionId: "users", docId: json["id"], json: json);
-      if(json["type"] != "trainee") {
-        await remoteApi.postData(collectionId: "coaches", docId: json["id"], json: json);
+      await remoteApi.postData(collectionId: AppStrings.dbUsers, docId: json[AppStrings.dbId], json: json);
+      if(json[AppStrings.dbType] != AppStrings.dbTrainee) {
+        await remoteApi.postData(collectionId: AppStrings.dbCoaches, docId: json[AppStrings.dbId], json: json);
       }
     }
 
@@ -59,12 +61,14 @@ class UserRepository {
 
     try {
       final currentUserId = FirebaseAuth.instance.currentUser?.email;
-      await remoteApi.updateData(collectionId: "users", docId: currentUserId, key: key, value: value);
+      await remoteApi.updateData(collectionId: AppStrings.dbUsers,
+          docId: currentUserId, key: key, value: value);
     }
 
     on FirebaseException catch (error) {
       debugPrint(error.message);
     }
+
   }
 
 }

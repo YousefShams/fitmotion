@@ -2,6 +2,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/widgets.dart';
 import 'package:onboarding/data/remote_api.dart';
+import 'package:onboarding/shared/constants/app_strings.dart';
 
 import '../model/user_model.dart';
 
@@ -12,7 +13,7 @@ class CoachesRepository {
   Future<List<UserModel>> getAllCoaches(currentUserModel) async {
 
     try {
-      List<Map<String,dynamic>> coachesJson = await remoteApi.getAllData("coaches");
+      List<Map<String,dynamic>> coachesJson = await remoteApi.getAllData(AppStrings.dbCoaches);
       List<UserModel> coachesUnordered = coachesJson.map((coach) => UserModel.fromDatabase(coach)).toList();
       return coachesUnordered;
     }

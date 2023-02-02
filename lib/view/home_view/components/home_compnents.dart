@@ -4,7 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/components/fade_page_transition.dart';
 import 'package:onboarding/shared/constants/assets_data.dart';
-import 'package:onboarding/shared/constants/string_consts.dart';
+import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:onboarding/view/pose_details_view/pose_details.dart';
 import 'package:onboarding/view_model/main_view_model/main_cubit.dart';
@@ -25,7 +25,7 @@ class HomeTitle extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.baseline,
         textBaseline: TextBaseline.alphabetic,
         children: [
-          PageTitle("${StringConsts.homeGreeting[Random().nextInt(StringConsts.homeGreeting.length)]},"),
+          PageTitle("${AppStrings.homeGreeting[Random().nextInt(AppStrings.homeGreeting.length)]},"),
           const SizedBox(width: 3,),
           Text(capitalizeText(userName, getFirst: true),
             style: AppStyles.titleStyle(color: AppStyles.primaryColorDarker),)
@@ -108,7 +108,7 @@ class HomeContinue extends StatelessWidget {
     return HomeBigButton(
         color: const Color.fromARGB(255, 205, 99, 169),
         x: -0.8,
-        text: StringConsts.homeContinue,
+        text: AppStrings.homeContinue,
         image: AssetsData.homeContinueImage,
         textStart: false,
         height: height,
@@ -128,7 +128,7 @@ class HomeYoga extends StatelessWidget {
     return HomeBigButton(
         color: const Color.fromARGB(255, 99, 205, 129),
         x: 1.0,
-        text: StringConsts.homeYoga,
+        text: AppStrings.homeYoga,
         image: AssetsData.homeYogaImage,
         textStart: true,
         height: height,
@@ -148,7 +148,7 @@ class HomeFitness extends StatelessWidget {
     return HomeBigButton(
         color: const Color.fromARGB(255, 97, 157, 200),
         x: -0.8,
-        text: StringConsts.homeFitness,
+        text: AppStrings.homeFitness,
         image: AssetsData.homeFitnessImage,
         textStart: false,
         height: height,

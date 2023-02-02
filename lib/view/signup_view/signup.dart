@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/shared/components/error_snackbar.dart';
 import 'package:onboarding/shared/components/loading_screen.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
+import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/view/signup_view/components/signup_wokplace_loaction_button.dart';
+import '../../shared/services/utils.dart';
 import '../../view_model/signup_view_model/signup_cubit.dart';
 import '../../view_model/signup_view_model/signup_states.dart';
 import 'components/signup_age_slider.dart';
@@ -32,10 +33,10 @@ class SignupScreen extends StatelessWidget {
             Navigator.pushReplacementNamed(context, AppRoutes.mainRoute);
           }
           else if (state is SignUpErrorState) {
-            ShowErrorMessage(state.error);
+            Utils.showToastMessage(state.error.toString());
           }
           else if (state is ValidationErrorState) {
-            ShowErrorMessage("Please Enter Your Data Correctly");
+            Utils.showToastMessage(AppStrings.validationError);
           }
         },
         builder: (context, state) {

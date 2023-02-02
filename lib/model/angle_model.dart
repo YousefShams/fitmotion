@@ -1,10 +1,16 @@
 
+import 'package:onboarding/shared/constants/exercise_constants.dart';
+
 class Angle {
 
-  String name;
+  late String name;
   int index;
   double value;
 
-  Angle(this.name, this.index, this.value);
+  Angle(this.index, this.value) {
+    name = ExerciseConsts.angelNames[index]!;
+  }
+
+
 
 }

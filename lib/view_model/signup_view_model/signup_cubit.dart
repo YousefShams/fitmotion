@@ -2,7 +2,7 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:onboarding/shared/components/error_snackbar.dart';
+import 'package:onboarding/shared/services/utils.dart';
 import '../../model/user_model.dart';
 import '../../repository/authentication_repository.dart';
 import 'signup_states.dart';
@@ -84,7 +84,7 @@ class SignupCubit extends Cubit<SignupState> {
     }
 
     catch(error) {
-      ShowErrorMessage(error.toString());
+      Utils.showToastMessage(error.toString());
       emit(ImageUploadErrorState());
     }
   }

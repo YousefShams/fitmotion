@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/components/page_title.dart';
 import 'package:onboarding/shared/components/search_bar.dart';
-import 'package:onboarding/shared/constants/string_consts.dart';
+import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:onboarding/shared/components/wave_shape.dart';
 import 'package:onboarding/view_model/workout_view_model/workout_cubit.dart';
@@ -22,7 +22,7 @@ class WorkoutTitleAndSearch extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
                PageTitle(
-                (isYoga) ? StringConsts.yogaTitle : StringConsts.coachesTitle,
+                (isYoga) ? AppStrings.yogaTitle : AppStrings.coachesTitle,
                 topPadding: 10,
               ),
               SearchBar((isYoga) ? WorkoutCubit.get(context).yogaSearchEvent : WorkoutCubit.get(context).fitnessSearchEvent),

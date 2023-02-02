@@ -30,9 +30,7 @@ class MyApp extends StatelessWidget {
   final String initialRoute;
   const MyApp(this.initialRoute,{Key? key,}) : super(key: key);
 
-  dynamic getInitialPage() {
-    return SlidePageTransition(AppRoutes.screens[initialRoute]!);
-  }
+  dynamic getInitialPage() => SlidePageTransition(AppRoutes.screens[initialRoute]!);
 
   @override
   Widget build(BuildContext context) {

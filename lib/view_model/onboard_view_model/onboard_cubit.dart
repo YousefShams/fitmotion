@@ -6,7 +6,7 @@ import 'package:onboarding/shared/constants/app_routes.dart';
 import '../../data/local_api.dart';
 import '../../data/remote_api.dart';
 import '../../shared/constants/assets_data.dart';
-import '../../shared/constants/string_consts.dart';
+import '../../shared/constants/app_strings.dart';
 import 'onboard_states.dart';
 final userRepo = UserRepository(LocalApi(), RemoteApi());
 
@@ -22,8 +22,8 @@ class OnboardCubit extends Cubit<OnboardStates> {
   final onBoard = List.generate(3, (index) =>
       {
         "image": AssetsData.onBoardImages[index],
-        "title": StringConsts.onBoardTitles[index],
-        "caption": StringConsts.onBoardCaptions[index]
+        "title": AppStrings.onBoardTitles[index],
+        "caption": AppStrings.onBoardCaptions[index]
       }
   );
   int pageIndex = 0;

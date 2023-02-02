@@ -1,0 +1,74 @@
+import 'package:camera/camera.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
+
+import '../model/landmark_model.dart';
+
+class DetectorRepository {
+
+  InputImage prepareImageForModel(cameraImage, sensorOrientation) {
+    WriteBuffer? allBytes = WriteBuffer();
+    for (final Plane plane in cameraImage.planes) {
+      allBytes.putUint8List(plane.bytes);
+    }
+
+    final bytes = allBytes
+        .done()
+        .buffer
+        .asUint8List();
+
+    final Size imageSize = Size(
+        cameraImage.width.toDouble(), cameraImage.height.toDouble());
+
+    final InputImageRotation? imageRotation = InputImageRotationValue
+        .fromRawValue(sensorOrientation);
+
+    final InputImageFormat? inputImageFormat = InputImageFormatValue
+        .fromRawValue(cameraImage.format.raw);
+
+    final planeData = List<InputImagePlaneMetadata>.from(
+        cameraImage.planes.map((Plane plane) =>
+            InputImagePlaneMetadata(
+                bytesPerRow: plane.bytesPerRow,
+                height: plane.height,
+                width: plane.width)
+        ).toList()
+    );
+
+    final inputImageData = InputImageData(
+      size: imageSize,
+      imageRotation: imageRotation!,
+      inputImageFormat: inputImageFormat!,
+      planeData: planeData,
+    );
+
+    planeData.clear();
+    allBytes = null;
+
+    return InputImage.fromBytes(bytes: bytes, inputImageData: inputImageData);
+  }
+
+
+  Future<List<Landmark>> extractLandmarks(detector, frameDimensions, preprocessedImage) async {
+    List<Landmark> landmarks = [];
+    final poses = await detector.processImage(preprocessedImage);
+
+    for (Pose pose in poses) {
+      pose.landmarks.forEach((_, landmark) {
+        landmarks.add(
+            Landmark(
+                landmark.x / frameDimensions["width"],
+                landmark.y / frameDimensions["height"],
+                landmark.z, landmark.type.name, landmark.type.index
+            )
+        );
+      });
+      break;
+    }
+    return landmarks.toList();
+  }
+
+
+
+}
