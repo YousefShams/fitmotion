@@ -1,15 +1,13 @@
 // ignore_for_file: non_constant_identifier_names
 import 'dart:math';
-
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/components/fade_page_transition.dart';
 import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
-import 'package:onboarding/view/pose_details_view/pose_details.dart';
 import 'package:onboarding/view_model/main_view_model/main_cubit.dart';
-import '../../../model/pose_model.dart';
+import '../../../model/activity_model.dart';
 import '../../../shared/components/page_title.dart';
+import '../../../shared/constants/app_routes.dart';
 
 class HomeTitle extends StatelessWidget {
   final String userName;
@@ -100,7 +98,7 @@ class HomeBigButton extends StatelessWidget {
 
 class HomeContinue extends StatelessWidget {
   final double height;
-  final Pose pose;
+  final Activity pose;
   const HomeContinue({Key? key, required this.pose, required this.height}) : super(key: key);
 
   @override
@@ -113,7 +111,7 @@ class HomeContinue extends StatelessWidget {
         textStart: false,
         height: height,
         shadow: Colors.pink[600],
-        onPressed: (){Navigator.push(context, SlidePageTransition(PoseDetailsScreen(pose)));}
+        onPressed: (){Navigator.pushNamed(context, AppRoutes.poseDetailsRoute, arguments: pose);}
     );
   }
 }

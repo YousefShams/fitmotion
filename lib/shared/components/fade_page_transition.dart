@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
 class SlidePageTransition extends PageRouteBuilder {
-  final Widget page;
+  final dynamic page;
+  final RouteSettings? setting;
 
-  SlidePageTransition(this.page) : super(
+  SlidePageTransition(this.page, {this.setting}) : super(
+    settings: setting,
     transitionDuration: const Duration(milliseconds: 1500),
     reverseTransitionDuration: const Duration(milliseconds: 1500),
     pageBuilder: (context, animation, animationTwo) => page,

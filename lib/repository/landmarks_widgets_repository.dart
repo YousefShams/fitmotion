@@ -35,7 +35,8 @@ class LandmarksWidgetsRepository {
 
     for(List part in ExerciseConsts.partsToDraw) {
       if(part[1] >= landmarks.length-1) continue;
-      final isError = (errors[part[0]] !=null) ? errors[part[0]] : false;
+      final isError = (part[1]==12 || part[1]==23 ||part[1]==24) ? false : errors[part[0]];
+
       lines.add(
           ExerciseLineLandmark(
             width: width,

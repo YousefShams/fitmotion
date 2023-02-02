@@ -3,14 +3,14 @@ import 'package:onboarding/shared/components/app_bar.dart';
 import 'package:onboarding/shared/components/default_button.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
-import '../../model/pose_model.dart';
+import '../../model/activity_model.dart';
 
 class PoseDetailsScreen extends StatelessWidget {
-  final Pose pose;
-  const PoseDetailsScreen(this.pose,{Key? key}) : super(key: key);
+  const PoseDetailsScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final Activity pose = ModalRoute.of(context)!.settings.arguments as Activity;
     return Scaffold(
       appBar: FitkitAppBarWithBack(context),
       body: Center(
@@ -23,7 +23,7 @@ class PoseDetailsScreen extends StatelessWidget {
             Image.asset(pose.imageUrl , height: 200,),
             const SizedBox(height: 40,),
             DefaultButton(text: "Exercise", onPressed: (){
-              Navigator.pushNamed(context, AppRoutes.exerciseRoute);
+              Navigator.pushNamed(context, AppRoutes.exerciseRoute, arguments: pose);
             })
           ],
         ),

@@ -9,16 +9,6 @@ import 'dart:core';
 
 class ExerciseRepository {
 
-
-  Map<int, Angle> getPoseAngles({
-    required lShoulder, required rShoulder, required lElbow, required rElbow,
-    required lWaist, required rWaist, required lKnee, required rKnee
-  }) {
-    return { 11: Angle(11, lShoulder),  13: Angle(13, lElbow), 12: Angle(12, rShoulder),
-      14: Angle(14, rElbow), 23: Angle(23, lWaist), 25: Angle(25, lKnee),
-      24: Angle(24, rWaist),  26: Angle(26, rKnee), };
-  }
-
   Map<int, Angle> calculateAnglesFromLandmarks(List<Landmark> landmarks) {
 
     Map<int, Angle> angles = {};
@@ -49,8 +39,8 @@ class ExerciseRepository {
 
 
   Map<int, AngleResult> processUserAngles(Map<int, Angle> userAngles, Map<int, Angle>poseAngles) {
-    Map<int, AngleResult> anglesResults = {};
 
+    Map<int, AngleResult> anglesResults = {};
     if (userAngles.length == poseAngles.length) {
 
       poseAngles.forEach((index, poseAngle) {
@@ -67,6 +57,29 @@ class ExerciseRepository {
     }
 
     return anglesResults;
+  }
+
+
+  double calculatePoseAccuracyPercentage(Map<int, AngleResult> angleResults) {
+    double poseAccuracy = 0;
+
+    int len = angleResults.length;
+
+    angleResults.forEach((angleIndex, angle) {
+      poseAccuracy+= angle.accuracyPercentage; });
+
+    poseAccuracy = (len != 0) ? poseAccuracy/len : 50;
+
+    return poseAccuracy;
+  }
+
+
+  double calculateCurrentScore(List accuracyPercentages) {
+    double totalAccuracies = 0;
+    for (var accuracy in accuracyPercentages) { totalAccuracies+=accuracy; }
+    int len = accuracyPercentages.length;
+    final accuracyAverage = (len != 0) ? totalAccuracies / len  : 50.0;
+    return accuracyAverage * ExerciseConsts.scoreMultiplier;
   }
 
 }

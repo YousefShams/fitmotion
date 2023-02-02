@@ -3,12 +3,12 @@ import 'package:onboarding/view/workout_view/components/workout_details.dart';
 import 'package:onboarding/view/workout_view/components/workout_image.dart';
 import 'package:onboarding/view/workout_view/components/workout_item_conatiner.dart';
 import 'package:onboarding/view/workout_view/components/workout_title.dart';
-import '../../../model/pose_model.dart';
+import '../../../model/activity_model.dart';
 import '../../../view_model/workout_view_model/workout_cubit.dart';
 
 
 class WorkoutItem extends StatelessWidget {
-  final Pose pose;
+  final Activity pose;
   const WorkoutItem(this.pose, {Key? key}) : super(key: key);
 
   @override

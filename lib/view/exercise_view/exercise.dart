@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/view/exercise_view/components/exercise_bloc.dart';
-import 'components/exercise_camera.dart';
+import 'package:onboarding/view/exercise_view/components/exercise_camera_with_landmarks.dart';
+import 'package:onboarding/view/exercise_view/components/exercise_details.dart';
+import 'package:onboarding/view/exercise_view/components/exercise_pose_image.dart';
+import 'package:onboarding/view/exercise_view/components/exercise_score.dart';
+import '../../model/activity_model.dart';
 
 
 
@@ -16,15 +20,18 @@ class _ExerciseScreenState extends State<ExerciseScreen> with WidgetsBindingObse
 
   @override
   Widget build(BuildContext context) {
+    final Activity pose = ModalRoute.of(context)!.settings.arguments as Activity;
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
     return ExerciseBloc(
+      pose: pose,
       builder: (cubit) {
         return Stack(
           children: [
-            ExerciseCameraView(cubit.camController, height, width),
-            ...cubit.landmarksLineWidgets,
-            ...cubit.landmarksCircleWidgets,
+            ExerciseCameraWithLandmarks(width: width, height: height, cubit: cubit),
+            ExerciseScore(score: cubit.currentScore),
+            ExercisePoseImage(imgPath: pose.imageUrl),
+            ExerciseDetails(poseName: pose.name, poseTime: 30)
           ],
         );
       },

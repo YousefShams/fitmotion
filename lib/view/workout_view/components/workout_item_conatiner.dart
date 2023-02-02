@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/view_model/workout_view_model/workout_cubit.dart';
-import '../../../model/pose_model.dart';
+import '../../../model/activity_model.dart';
 import '../../../shared/styles/AppStyles.dart';
 
 const borderRadius = BorderRadius.only(bottomRight: Radius.circular(25), bottomLeft: Radius.circular(25), topLeft: Radius.circular(100), topRight: Radius.circular(100)
 );
 
 class WorkoutItemContainer extends StatelessWidget {
-  final Pose pose;
+  final Activity pose;
   final Widget title;
   final Widget image;
   final Widget details;

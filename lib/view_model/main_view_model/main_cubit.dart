@@ -7,7 +7,7 @@ import 'package:onboarding/view/home_view/home.dart';
 import 'package:onboarding/view_model/main_view_model/main_states.dart';
 import '../../data/local_api.dart';
 import '../../data/remote_api.dart';
-import '../../model/pose_model.dart';
+import '../../model/activity_model.dart';
 import '../../model/user_model.dart';
 import '../../repository/user_calculator_repository.dart';
 import '../../shared/constants/app_routes.dart';
@@ -21,7 +21,7 @@ class MainCubit extends Cubit<MainState> {
 
   // STATE VARIABLES
   UserModel? userData;
-  List<Pose> recommendedPoses = [];
+  List<Activity> recommendedPoses = [];
   int navBarIndex = 2; //Home
   int workoutCurrentTapIndex = 0;
   List<UserModel> allCoaches = [];

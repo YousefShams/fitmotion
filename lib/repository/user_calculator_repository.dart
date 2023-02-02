@@ -2,21 +2,21 @@ import 'dart:math';
 
 import 'package:onboarding/model/user_model.dart';
 
-import '../model/pose_model.dart';
+import '../model/activity_model.dart';
 import '../shared/constants/poses_data.dart';
 
 class UserCalculatorRepository {
 
-  List<Pose> calculateProgression(UserModel user) {
+  List<Activity> calculateProgression(UserModel user) {
 
     //Checking current level
     int numOfCurrUserLevelPoses = 0;
     int numOfCurrLevelPoses = 0;
 
     List<String> prevPoseNames = [];
-    List<Pose> currLevelPosesNotPerformed = [];
+    List<Activity> currLevelPosesNotPerformed = [];
 
-    for (Pose prevPose in user.previousPoses) {
+    for (Activity prevPose in user.previousPoses) {
 
       bool isContainName = prevPoseNames.contains(prevPose.name);
 
@@ -32,7 +32,7 @@ class UserCalculatorRepository {
         numOfCurrLevelPoses++;
 
         if( !(prevPoseNames.contains(pose["name"])) ) {
-          currLevelPosesNotPerformed.add(Pose.fromDatabase(pose));
+          currLevelPosesNotPerformed.add(Activity.fromDatabase(pose));
         }
       }
 
@@ -43,7 +43,7 @@ class UserCalculatorRepository {
 
       for (Map pose in YogaPoses) {
         if (pose["difficulty"] == user.level) {
-          currLevelPosesNotPerformed.add(Pose.fromDatabase(pose));
+          currLevelPosesNotPerformed.add(Activity.fromDatabase(pose));
         }
       }
     }
@@ -58,7 +58,7 @@ class UserCalculatorRepository {
 
     //Calculate Recommended Poses
     num temp = progressionNum;
-    List<Pose> recommendedPoses = [];
+    List<Activity> recommendedPoses = [];
     var random = Random();
     int randomIndex = random.nextInt(currLevelPosesNotPerformed.length);
     recommendedPoses.add(currLevelPosesNotPerformed[randomIndex]);
@@ -69,7 +69,7 @@ class UserCalculatorRepository {
     while(temp>0) {
       int randomIndex = random.nextInt(YogaPoses.length);
       if (YogaPoses[randomIndex]["difficulty"] <= user.level) {
-        recommendedPoses.add(Pose.fromDatabase(YogaPoses[randomIndex]));
+        recommendedPoses.add(Activity.fromDatabase(YogaPoses[randomIndex]));
         temp-= YogaPoses[randomIndex]["difficulty"];
       }
     }

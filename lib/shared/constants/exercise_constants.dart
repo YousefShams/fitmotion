@@ -28,6 +28,7 @@ class ExerciseConsts {
   static const leftPart = [11, 23]; //part from left shoulder to the left hip
   static const rightPart = [12, 24]; //part from right shoulder to the right hip
 
+  static const scoreMultiplier = 10;
 
   static final partsToDraw = [
     leftHand1,
@@ -76,5 +77,4 @@ class ExerciseConsts {
     25 : "Left knee",
     26 : "Right knee",
   };
-
 }

@@ -58,8 +58,8 @@ class DetectorRepository {
       pose.landmarks.forEach((_, landmark) {
         landmarks.add(
             Landmark(
-              landmark.x / frameDimensions["width"],
-              landmark.y / frameDimensions["height"],
+              landmark.x / frameDimensions["height"],
+              landmark.y / frameDimensions["width"],
               landmark.z, landmark.type.name, landmark.type.index
             )
         );

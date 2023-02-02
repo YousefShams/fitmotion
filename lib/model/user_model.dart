@@ -1,4 +1,4 @@
-import 'package:onboarding/model/pose_model.dart';
+import 'package:onboarding/model/activity_model.dart';
 
 
 class UserModel {
@@ -18,7 +18,7 @@ class UserModel {
   var progressionNum = 0;
   var level = 1;
   var secondsSpent = 0;
-  List<Pose> previousPoses=[];
+  List<Activity> previousPoses=[];
   var totalScore =0;
   var accuracy =-1;
   double lat = 0;
@@ -62,7 +62,7 @@ class UserModel {
       "accuracy" : accuracy,
       "level" : level,
       "secondsSpent" : secondsSpent,
-      "previousPoses" : previousPoses.map((Pose pose) => {
+      "previousPoses" : previousPoses.map((Activity pose) => {
         pose.toDatabase()
       }).toList()
 
@@ -89,8 +89,8 @@ class UserModel {
     accuracy = json["accuracy"];
     level = json["level"];
     secondsSpent = json["secondsSpent"];
-    previousPoses = List<Pose>.from(json["previousPoses"].map((pose) => {
-      Pose.fromDatabase(pose)
+    previousPoses = List<Activity>.from(json["previousPoses"].map((pose) => {
+      Activity.fromDatabase(pose)
     }).toList());
   }
 
@@ -98,7 +98,7 @@ class UserModel {
 
   void setSecondsSpent (newSecondsSpent) { secondsSpent = newSecondsSpent; }
 
-  void addPoseToPreviousPoses(Pose chosenPose) { previousPoses.add(chosenPose); }
+  void addPoseToPreviousPoses(Activity chosenPose) { previousPoses.add(chosenPose); }
 
   void addScore(int newScore) { totalScore += newScore; }
 

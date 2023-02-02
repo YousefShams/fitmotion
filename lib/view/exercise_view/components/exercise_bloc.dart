@@ -5,12 +5,14 @@ import 'package:onboarding/repository/exercise_repository.dart';
 import 'package:onboarding/repository/landmarks_widgets_repository.dart';
 import 'package:onboarding/view_model/exercise_view_model/exercise_cubit.dart';
 import 'package:onboarding/view_model/exercise_view_model/exercise_states.dart';
+import '../../../model/activity_model.dart';
 import '../../../shared/components/loading_screen.dart';
 
 //I made a separate widget for the cubit of the screen so the code is more clean
 class ExerciseBloc extends StatelessWidget {
   final Function(ExerciseCubit cubit) builder;
-  const ExerciseBloc({required this.builder, Key? key}) : super(key: key);
+  final Activity pose;
+  const ExerciseBloc({required this.builder, Key? key, required this.pose}) : super(key: key);
 
 
   @override
@@ -20,7 +22,9 @@ class ExerciseBloc extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
 
     return BlocProvider(
-      create: (context) => ExerciseCubit(ExerciseRepository(), DetectorRepository(), LandmarksWidgetsRepository())..processCameraFrames(height,width),
+      create: (context) => ExerciseCubit(
+          ExerciseRepository(), DetectorRepository(), LandmarksWidgetsRepository()
+      )..processCameraFrames(pose, height,width),
       child: BlocBuilder<ExerciseCubit, ExerciseState>(
         builder: (context, state) {
           if (state is ExerciseCameraLoadingState) { return const LoadingScreen();}

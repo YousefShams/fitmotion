@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:onboarding/view/workout_view/components/workout_item.dart';
 import 'package:onboarding/view/workout_view/components/workout_pose_not_found.dart';
-import '../../../model/pose_model.dart';
+import '../../../model/activity_model.dart';
 
 class WorkoutItems extends StatelessWidget {
 
-  final List<Pose> posesData;
+  final List<Activity> posesData;
   final bool isFound;
   const WorkoutItems({Key? key, required this.posesData, required this.isFound}) : super(key: key);
 

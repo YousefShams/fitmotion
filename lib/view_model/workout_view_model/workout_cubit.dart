@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/model/pose_model.dart';
-import 'package:onboarding/shared/components/fade_page_transition.dart';
+import 'package:onboarding/model/activity_model.dart';
+import 'package:onboarding/shared/constants/app_routes.dart';
 import 'package:onboarding/shared/constants/poses_data.dart';
-import 'package:onboarding/view/pose_details_view/pose_details.dart';
 import 'package:onboarding/view_model/workout_view_model/workout_states.dart';
 
-final List<Pose> yogaData = YogaPoses.map((pose) => Pose(pose["name"], pose["difficulty"], pose["description"], pose["benefits"], pose["imageUrl"])).toList();
+final List<Activity> yogaData = YogaPoses.map((pose) => Activity.fromDatabase(pose)).toList();
 
 class WorkoutCubit extends Cubit<WorkoutState> {
   WorkoutCubit() : super(WorkoutInitialState());
@@ -14,8 +13,8 @@ class WorkoutCubit extends Cubit<WorkoutState> {
   static WorkoutCubit get(context) => BlocProvider.of(context);
 
   //STATES
-  List<Pose> yogaDataView = yogaData.toList();
-  final List<Pose> fitnessData = [];
+  List<Activity> yogaDataView = yogaData.toList();
+  final List<Activity> fitnessData = [];
 
   final Map difficultyDisplay = {1 : "easy", 2:"med", 3: "hard"};
 
@@ -25,7 +24,7 @@ class WorkoutCubit extends Cubit<WorkoutState> {
   //EVENTS
   void yogaSearchEvent(String searchText) {
 
-    List<Pose> searchedPoses = yogaData.where((pose) => pose.name.toLowerCase().contains(searchText)).toList();
+    List<Activity> searchedPoses = yogaData.where((pose) => pose.name.toLowerCase().contains(searchText)).toList();
     isYogaPoseFound = true;
 
     if (searchText.isNotEmpty && searchedPoses.isNotEmpty) {
@@ -47,6 +46,6 @@ class WorkoutCubit extends Cubit<WorkoutState> {
   }
 
   void onPosePressed(context, pose) {
-    Navigator.push(context, SlidePageTransition(PoseDetailsScreen(pose)));
+    Navigator.pushNamed(context, AppRoutes.poseDetailsRoute, arguments: pose);
   }
 }
