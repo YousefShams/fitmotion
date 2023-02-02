@@ -14,6 +14,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   final ExerciseRepository exerciseRepo;
   final DetectorRepository detectorRepo;
   final LandmarksWidgetsRepository landmarkUiRepo;
+
   ExerciseCubit(this.exerciseRepo, this.detectorRepo, this.landmarkUiRepo) : super(ExerciseInitialState());
 
   static ExerciseCubit get(context) => BlocProvider.of(context);
@@ -21,7 +22,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
   //VARIABLES
   late CameraController camController;
-  final model = PoseDetector(options: PoseDetectorOptions(model: PoseDetectionModel.accurate));
+  late final PoseDetector model = PoseDetector(options: PoseDetectorOptions(model: PoseDetectionModel.accurate));
+
   bool isDetecting = false;
   List<Landmark> landmarks  = [];
   List<Widget> landmarksCircleWidgets = [];
@@ -35,10 +37,9 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
     emit(ExerciseCameraLoadingState());
 
-    //returns a list of different current mobile cameras
-    List<CameraDescription> cameras = await availableCameras();
-
     try {
+      //returns a list of different current mobile cameras
+      List<CameraDescription> cameras = await availableCameras();
 
       //initializing a camera controller with camera 1 (front camera)
       camController = CameraController(cameras[1], ResolutionPreset.medium, enableAudio: false);
@@ -63,18 +64,18 @@ class ExerciseCubit extends Cubit<ExerciseState> {
           //extracting landmarks point from the input frame (image)
           landmarks = await detectorRepo.extractLandmarks(model,frameDimensions,modelImg);
 
-          //calculating the angles from the landmarks by using an equation
+          // // //calculating the angles from the landmarks by using an equation
           angles = exerciseRepo.calculateAnglesFromLandmarks(landmarks);
-
-          //comparing the calculated angles with the real pose angles
+          //
+          // //comparing the calculated angles with the real pose angles
           Map<int,AngleResult> results = exerciseRepo.processUserAngles(angles, poseAngles);
-
-          //list of positioned widgets at the position of the landmarks
+          //
+          // //list of positioned widgets at the position of the landmarks
           landmarksCircleWidgets = landmarkUiRepo.generateLandmarkCircleWidgets(landmarks, screenHeight, screenWidth, angles);
-
-          //list of widgets that is drawn between each two points
+          //
+          // //list of widgets that is drawn between each two points
           landmarksLineWidgets = landmarkUiRepo.generateLandmarkLineWidgets(landmarks, screenHeight, screenWidth,results);
-
+          //
           isDetecting = false;
           emit(ExerciseCameraSuccessState());
         }

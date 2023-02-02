@@ -50,7 +50,7 @@ class DetectorRepository {
   }
 
 
-  Future<List<Landmark>> extractLandmarks(detector, frameDimensions, preprocessedImage) async {
+  Future<List<Landmark>> extractLandmarks(PoseDetector detector, frameDimensions, preprocessedImage) async {
     List<Landmark> landmarks = [];
     final poses = await detector.processImage(preprocessedImage);
 
@@ -58,9 +58,9 @@ class DetectorRepository {
       pose.landmarks.forEach((_, landmark) {
         landmarks.add(
             Landmark(
-                landmark.x / frameDimensions["width"],
-                landmark.y / frameDimensions["height"],
-                landmark.z, landmark.type.name, landmark.type.index
+              landmark.x / frameDimensions["width"],
+              landmark.y / frameDimensions["height"],
+              landmark.z, landmark.type.name, landmark.type.index
             )
         );
       });
@@ -68,7 +68,5 @@ class DetectorRepository {
     }
     return landmarks.toList();
   }
-
-
 
 }
