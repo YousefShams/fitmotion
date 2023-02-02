@@ -27,7 +27,7 @@ class LandmarksWidgetsRepository {
 
     if(anglesResults.isNotEmpty) {
       errors = anglesResults.map((key, res) => MapEntry(key, res.isError));
-      isNoErrors = errors.containsValue(true);
+      isNoErrors = !errors.containsValue(true);
     }
 
     else { errors = anglesResults.map((key, res) => MapEntry(key, true)); }

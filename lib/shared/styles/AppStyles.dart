@@ -17,7 +17,7 @@ class AppStyles {
   //Exercise Colors
   static const perfectPoseColor = primaryColor;
   static const correctColor = primaryColor;
-  static const wrongColor = primaryColor;
+  static const wrongColor = Colors.pink;
 
   static const double landmarkLineWidth = 6;
   static const double landmarkCircleSize = 10;
