@@ -56,7 +56,7 @@ class ExerciseRepository {
         double directionError = 0;
 
         directionError = min((poseAngle.direction-userAngles[index]!.direction).abs(),
-            (poseAngle.direction-180).abs()+userAngles[index]!.direction);
+            (poseAngle.direction-360).abs()+userAngles[index]!.direction);
 
 
         double directionErrorPercentage = directionError*ExerciseConsts.directionsThresholds[index]/ maxError;
