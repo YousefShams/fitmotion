@@ -21,7 +21,7 @@ class AppStrings {
 
   static const homeFitness = "Fitness\nCenter";
 
-  static const coachesTitle = "Find your coach";
+  static const coachesTitle = "Fitness Exercises";
 
   static const yogaTitle = "Yoga Exercises";
 

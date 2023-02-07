@@ -29,11 +29,14 @@ class Utils {
 
   static Map<int, Angle> getPoseAngles({
     required lShoulder, required rShoulder, required lElbow, required rElbow,
-    required lWaist, required rWaist, required lKnee, required rKnee
+    required lWaist, required rWaist, required lKnee, required rKnee,
+    required lShoulderDir, required rShoulderDir, required lElbowDir, required rElbowDir,
+    required lWaistDir, required rWaistDir, required lKneeDir, required rKneeDir,
   }) {
-    return { 11: Angle(11, lShoulder),  13: Angle(13, lElbow), 12: Angle(12, rShoulder),
-      14: Angle(14, rElbow), 23: Angle(23, lWaist), 25: Angle(25, lKnee),
-      24: Angle(24, rWaist),  26: Angle(26, rKnee), };
+    return { 11: Angle(11, lShoulder, lShoulderDir),  13: Angle(13, lElbow, lElbowDir),
+      12: Angle(12, rShoulder, rShoulderDir), 14: Angle(14, rElbow, rElbowDir),
+      23: Angle(23, lWaist, lWaistDir), 25: Angle(25, lKnee, lKneeDir),
+      24: Angle(24, rWaist, rWaistDir),  26: Angle(26, rKnee, rKneeDir), };
   }
 
   static String formatCompleteDate(date) {

@@ -4,6 +4,7 @@ import 'package:onboarding/view/exercise_view/components/exercise_camera_with_la
 import 'package:onboarding/view/exercise_view/components/exercise_details.dart';
 import 'package:onboarding/view/exercise_view/components/exercise_pose_image.dart';
 import 'package:onboarding/view/exercise_view/components/exercise_score.dart';
+import 'package:onboarding/view_model/exercise_view_model/exercise_cubit.dart';
 import '../../model/activity_model.dart';
 
 
@@ -17,7 +18,7 @@ class ExerciseScreen extends StatefulWidget {
 
 //here the exercise screen implements or extends abstract class that has a method we will override
 class _ExerciseScreenState extends State<ExerciseScreen> with WidgetsBindingObserver {
-
+  ExerciseCubit? cubit;
   @override
   Widget build(BuildContext context) {
     final Activity pose = ModalRoute.of(context)!.settings.arguments as Activity;
@@ -26,6 +27,7 @@ class _ExerciseScreenState extends State<ExerciseScreen> with WidgetsBindingObse
     return ExerciseBloc(
       pose: pose,
       builder: (cubit) {
+        cubit = cubit;
         return Stack(
           children: [
             ExerciseCameraWithLandmarks(width: width, height: height, cubit: cubit),
@@ -45,6 +47,7 @@ class _ExerciseScreenState extends State<ExerciseScreen> with WidgetsBindingObse
     //when the user minimizes the app, the state becomes paused
     //so we check here if the state of the app is paused, then navigate back when we open the app again
     if(state == AppLifecycleState.paused) {
+      await cubit?.close();
       Navigator.pop(context);
     }
   }

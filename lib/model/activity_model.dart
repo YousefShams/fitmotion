@@ -8,10 +8,12 @@ class Activity {
   final String benefits;
   final String imageUrl;
   final Map<int, Angle> angles;
+  //final Map<int, Angle> hAngles;
 
 
 
-  Activity(this.name, this.difficulty, this.description, this.benefits, this.imageUrl, this.angles);
+
+  Activity(this.name, this.difficulty, this.description, this.benefits, this.imageUrl, this.angles, /*this.hAngles*/);
 
   Map toDatabase () {
     return {
@@ -20,13 +22,14 @@ class Activity {
       "description": description,
       "benefits" : benefits,
       "imageUrl": imageUrl,
-      "angles": angles
+      "angles": angles,
+      //"hAngles": hAngles
     };
   }
 
   factory Activity.fromDatabase(json) {
     return Activity(json["name"], json["difficulty"], json["description"],
-        json["benefits"], json["imageUrl"], json["angles"]);
+        json["benefits"], json["imageUrl"], json["angles"], /*json["hAngles"]*/);
   }
 
 }

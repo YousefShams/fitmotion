@@ -1,8 +1,6 @@
 import 'package:camera/camera.dart';
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
-
 import '../model/landmark_model.dart';
 
 class DetectorRepository {
@@ -49,7 +47,6 @@ class DetectorRepository {
     return InputImage.fromBytes(bytes: bytes, inputImageData: inputImageData);
   }
 
-
   Future<List<Landmark>> extractLandmarks(PoseDetector detector, frameDimensions, preprocessedImage) async {
     List<Landmark> landmarks = [];
     final poses = await detector.processImage(preprocessedImage);
@@ -58,9 +55,9 @@ class DetectorRepository {
       pose.landmarks.forEach((_, landmark) {
         landmarks.add(
             Landmark(
-              landmark.x / frameDimensions["height"],
-              landmark.y / frameDimensions["width"],
-              landmark.z, landmark.type.name, landmark.type.index
+                landmark.x / frameDimensions["height"],
+                landmark.y / frameDimensions["width"],
+                landmark.z, landmark.type.name, landmark.type.index
             )
         );
       });
@@ -68,5 +65,33 @@ class DetectorRepository {
     }
     return landmarks.toList();
   }
+
+  // Future<List<Landmark>> extractActualPoseLandmarks(PoseDetector detector, frameDimensions, Activity pose) async {
+  //   List<Landmark> landmarks = [];
+  //
+  //   Directory directory = await getApplicationDocumentsDirectory();
+  //   var dbPath = join(directory.path, pose.name);
+  //   ByteData data = await rootBundle.load(pose.imageUrl);
+  //   List<int> bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+  //   final file = await File(dbPath).writeAsBytes(bytes);
+  //
+  //   final image = InputImage.fromFile(file);
+  //   final poses = await detector.processImage(image);
+  //
+  //   for (Pose pose in poses) {
+  //     pose.landmarks.forEach((_, landmark) {
+  //       landmarks.add(
+  //           Landmark(
+  //               landmark.x / frameDimensions["height"],
+  //               landmark.y / frameDimensions["width"],
+  //               landmark.z, landmark.type.name, landmark.type.index
+  //           )
+  //       );
+  //       print("Likelihood: " + landmark.likelihood.toString());
+  //     });
+  //     break;
+  //   }
+  //   return landmarks.toList();
+  // }
 
 }

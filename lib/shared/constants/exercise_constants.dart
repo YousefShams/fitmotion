@@ -29,6 +29,9 @@ class ExerciseConsts {
   static const rightPart = [12, 24]; //part from right shoulder to the right hip
 
   static const scoreMultiplier = 10;
+  static const accuracyThreshold = 80; //accuracy of angles should be more than 87%
+  static const directionAccuracyThreshold = 70;
+  static const totalAccuracyThreshold = 80;
 
   static final partsToDraw = [
     leftHand1,
@@ -42,10 +45,11 @@ class ExerciseConsts {
     hips,
     shoulders,
     leftPart,
-    rightPart
+    rightPart,
   ];
 
-  static const accuracyThreshold = 87; //accuracy of angles should be more than 87%
+
+
 
   //the angle is calculated on 3 points, for example if we want to calculate
   //the angle of the elbow of the hand, then we need 3 points which are
@@ -61,10 +65,21 @@ class ExerciseConsts {
     13: accuracyThreshold,
     12: accuracyThreshold,
     14: accuracyThreshold,
-    23: 70.0,
+    23: accuracyThreshold,
     25: accuracyThreshold,
-    24: 70.0,
+    24: accuracyThreshold,
     26: accuracyThreshold,
+  };
+
+  static const Map directionsThresholds = {
+    11: directionAccuracyThreshold,
+    13: directionAccuracyThreshold,
+    12: directionAccuracyThreshold,
+    14: directionAccuracyThreshold,
+    23: directionAccuracyThreshold,
+    25: 10.0,
+    24: directionAccuracyThreshold,
+    26: 10.0,
   };
 
   static const angelNames = {

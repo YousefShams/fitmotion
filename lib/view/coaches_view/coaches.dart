@@ -24,7 +24,6 @@ class CoachesScreen extends StatelessWidget {
             listener: (context, state) => {},
             builder: (context, state) {
               CoachesCubit cubit = CoachesCubit.get(context);
-
               if(state is! CoachesLoadingState && cubit.isConnected) {
                 return Scaffold(
                       body: RefreshIndicator(
@@ -38,9 +37,7 @@ class CoachesScreen extends StatelessWidget {
                                       title: const PageTitle(AppStrings.coachesTitle),
                                       searchBar: SearchBar(cubit.searchChangeEvent)
                                   ),
-                                  CoachesItems(
-                                    coaches: cubit.viewCoaches,
-                                  ),
+                                  CoachesItems(coaches: cubit.viewCoaches),
                                   CoachesError(cubit.coachesErrorMessage),
                                 ],
                               ),
