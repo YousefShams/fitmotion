@@ -13,11 +13,9 @@ List<Map<String,dynamic>> YogaPoses = [
     "angles" : Utils.getPoseAngles(lShoulder: 50.0, rShoulder: 50.0, lElbow: 170.0, rElbow: 170.0,
       lWaist: 65.0, rWaist: 65.0, lKnee: 170.0, rKnee: 180.0,
 
-        lShoulderDir: 0.0, rShoulderDir: 0.0, lElbowDir: 0.0, rElbowDir: 0.0,
-        lWaistDir: 0.0, rWaistDir: 0.0, lKneeDir: 0.0, rKneeDir: 0.0
+        lShoulderDir: 174.0, rShoulderDir: 174.0, lElbowDir: 184.0, rElbowDir: 183.0,
+        lWaistDir: 237.0, rWaistDir: 244.0, lKneeDir: 207.0, rKneeDir: 202.0
     ),
-    // "hAngles" : Utils.getPoseAngles(lShoulder: 174.0, rShoulder: 174.0, lElbow: 184.0, rElbow: 183.0,
-    //     lWaist: 237.0, rWaist:  244.0, lKnee: 207.0, rKnee:  202.0)
   }, //Boat
 
 
@@ -42,10 +40,10 @@ List<Map<String,dynamic>> YogaPoses = [
     "description":"Begin by lying face down with your legs extended behind you, hip-width apart and the tops of your feet rested. Spread your fingers wide and place your hands under your shoulders with your fingers pointing toward the top of the mat. Hug your elbows into the sides of your body.",
     "benefits": "Increases spine flexibility. Stretches the chest and abdominal while strengthening the spine and shoulders.",
     "difficulty": 2,
-    "angles" : Utils.getPoseAngles(lShoulder: 160.0, rShoulder: 160.0, lElbow: 170.0, rElbow: 170.0,
-        lWaist: 80.0, rWaist: 80.0, lKnee: 90.0, rKnee: 90.0,
-        lShoulderDir: 0.0, rShoulderDir: 0.0, lElbowDir: 0.0, rElbowDir: 0.0,
-        lWaistDir: 0.0, rWaistDir: 0.0, lKneeDir: 0.0, rKneeDir: 0.0
+    "angles" : Utils.getPoseAngles(lShoulder: 55.0, rShoulder: 55.0, lElbow: 146.0, rElbow: 146.0,
+        lWaist: 128.0, rWaist: 128.0, lKnee: 175.0, rKnee: 175.0,
+        lShoulderDir: 130.0, rShoulderDir: 130.0, lElbowDir: 148.0, rElbowDir: 148.0,
+        lWaistDir: 5.0, rWaistDir: 5.0, lKneeDir: 0.0, rKneeDir: 0.0
     ),
   },
 
@@ -58,9 +56,9 @@ List<Map<String,dynamic>> YogaPoses = [
     "benefits": "Calms the brain and helps relieve stress and mild depression. Energizes the body. Stretches the shoulders, hamstrings, calves, arches, and hands. Strengthens the arms and legs. Helps relieve the symptoms of menopause. Relieves menstrual discomfort when done with the head supported. Helps prevent osteoporosis. Improves digestion. Relieves headache, insomnia, back pain, and fatigue. Therapeutic for high blood pressure, asthma, flat feet, sciatica, and sinusitis. Warms up the ankles and the toes.",
     "difficulty": 1,
     "angles" : Utils.getPoseAngles(lShoulder: 175.0, rShoulder: 175.0, lElbow: 170.0, rElbow: 170.0,
-        lWaist: 100.0, rWaist: 100.0, lKnee: 170.0, rKnee: 10.0,
-        lShoulderDir: 0.0, rShoulderDir: 0.0, lElbowDir: 0.0, rElbowDir: 0.0,
-        lWaistDir: 0.0, rWaistDir: 0.0, lKneeDir: 0.0, rKneeDir: 0.0
+        lWaist: 100.0, rWaist: 100.0, lKnee: 170.0, rKnee: 170.0,
+        lShoulderDir: 145.0, rShoulderDir: 145.0, lElbowDir: 155.0, rElbowDir: 155.0,
+        lWaistDir: 45.0, rWaistDir: 45.0, lKneeDir:55.0, rKneeDir: 55.0
     ),
   },
 
@@ -74,11 +72,10 @@ List<Map<String,dynamic>> YogaPoses = [
     "difficulty": 1,
     "angles" : Utils.getPoseAngles(lShoulder: 43.0, rShoulder: 43.0, lElbow: 47.0, rElbow: 47.0,
         lWaist: 85.0, rWaist: 85.0, lKnee: 95.0, rKnee: 95.0,
-        lShoulderDir: 0.0, rShoulderDir: 0.0, lElbowDir: 0.0, rElbowDir: 0.0,
-        lWaistDir: 0.0, rWaistDir: 0.0, lKneeDir: 0.0, rKneeDir: 0.0
+        lShoulderDir: 50.0, rShoulderDir: 135.0, lElbowDir: 183.0, rElbowDir: 345.0,
+        lWaistDir: 20.0, rWaistDir: 160.0, lKneeDir: 93.0, rKneeDir: 98.0
     ),
-    // "hAngles" : Utils.getPoseAngles(lShoulder: 174.0, rShoulder: 174.0, lElbow: 184.0, rElbow: 183.0,
-    //     lWaist: 237.0, rWaist:  244.0, lKnee: 207.0, rKnee:  202.0)
+
   },
 
 
@@ -91,11 +88,10 @@ List<Map<String,dynamic>> YogaPoses = [
     "difficulty": 2,
     "angles" : Utils.getPoseAngles(lShoulder: 95.0, rShoulder: 95.0, lElbow: 170.0, rElbow: 170.0,
         lWaist: 80.0, rWaist: 180.0, lKnee: 170.0, rKnee: 170.0,
-        lShoulderDir: 0.0, rShoulderDir: 0.0, lElbowDir: 0.0, rElbowDir: 0.0,
-        lWaistDir: 0.0, rWaistDir: 0.0, lKneeDir: 0.0, rKneeDir: 0.0
+
+        lShoulderDir: 277.0, rShoulderDir: 80.0, lElbowDir: 252.0, rElbowDir: 100.0,
+        lWaistDir: 346.0, rWaistDir: 72.0, lKneeDir: 350.0, rKneeDir: 76.0
     ),
-    // "hAngles" : Utils.getPoseAngles(lShoulder: 174.0, rShoulder: 174.0, lElbow: 184.0, rElbow: 183.0,
-    //     lWaist: 237.0, rWaist:  244.0, lKnee: 207.0, rKnee:  202.0)
   },
 
 
@@ -107,11 +103,9 @@ List<Map<String,dynamic>> YogaPoses = [
     "difficulty": 1,
     "angles" : Utils.getPoseAngles(lShoulder: 20.0, rShoulder: 20.0, lElbow: 170.0, rElbow: 170.0,
         lWaist: 170.0, rWaist: 170.0, lKnee: 170.0, rKnee: 170.0,
-        lShoulderDir: 0.0, rShoulderDir: 0.0, lElbowDir: 0.0, rElbowDir: 0.0,
-        lWaistDir: 0.0, rWaistDir: 0.0, lKneeDir: 0.0, rKneeDir: 0.0
+        lShoulderDir: 77.0, rShoulderDir: 106.0, lElbowDir: 57.0, rElbowDir: 120.0,
+        lWaistDir: 94.0, rWaistDir: 79.0, lKneeDir: 92.0, rKneeDir: 79.0
     ),
-    // "hAngles" : Utils.getPoseAngles(lShoulder: 174.0, rShoulder: 174.0, lElbow: 184.0, rElbow: 183.0,
-    //     lWaist: 237.0, rWaist:  244.0, lKnee: 207.0, rKnee:  202.0)
   },
 
 
@@ -124,11 +118,10 @@ List<Map<String,dynamic>> YogaPoses = [
     "difficulty": 2,
     "angles" : Utils.getPoseAngles(lShoulder: 80.0, rShoulder: 80.0, lElbow: 175.0, rElbow: 175.0,
         lWaist: 170.0, rWaist: 170.0, lKnee: 180.0, rKnee: 180.0,
-        lShoulderDir: 0.0, rShoulderDir: 0.0, lElbowDir: 0.0, rElbowDir: 0.0,
-        lWaistDir: 0.0, rWaistDir: 0.0, lKneeDir: 0.0, rKneeDir: 0.0
+
+        lShoulderDir: 74.0, rShoulderDir: 74.0, lElbowDir: 65.0, rElbowDir: 65.0,
+        lWaistDir: 158.0, rWaistDir: 158.0, lKneeDir: 164.0, rKneeDir: 164.0
     ),
-    // "hAngles" : Utils.getPoseAngles(lShoulder: 174.0, rShoulder: 174.0, lElbow: 184.0, rElbow: 183.0,
-    //     lWaist: 237.0, rWaist:  244.0, lKnee: 207.0, rKnee:  202.0)
   },
 
 
@@ -140,11 +133,9 @@ List<Map<String,dynamic>> YogaPoses = [
     "difficulty": 2,
     "angles" : Utils.getPoseAngles(lShoulder: 110.0, rShoulder: 87.0, lElbow: 110.0, rElbow: 175.0,
         lWaist: 65.0, rWaist: 145.0, lKnee: 170.0, rKnee: 170.0,
-        lShoulderDir: 0.0, rShoulderDir: 0.0, lElbowDir: 0.0, rElbowDir: 0.0,
-        lWaistDir: 0.0, rWaistDir: 0.0, lKneeDir: 0.0, rKneeDir: 0.0
+        lShoulderDir: 256.0, rShoulderDir: 96.0, lElbowDir: 250.0, rElbowDir: 111.0,
+        lWaistDir: 39.0, rWaistDir: 137.0, lKneeDir: 132.0, rKneeDir: 39.0
     ),
-    // "hAngles" : Utils.getPoseAngles(lShoulder: 174.0, rShoulder: 174.0, lElbow: 184.0, rElbow: 183.0,
-    //     lWaist: 237.0, rWaist:  244.0, lKnee: 207.0, rKnee:  202.0)
   },
 
 
@@ -156,11 +147,9 @@ List<Map<String,dynamic>> YogaPoses = [
     "difficulty": 2,
     "angles" : Utils.getPoseAngles(lShoulder: 70.0, rShoulder: 125.0, lElbow: 170.0, rElbow: 170.0,
         lWaist: 170.0, rWaist: 170.0, lKnee: 170.0, rKnee: 170.0,
-        lShoulderDir: 0.0, rShoulderDir: 0.0, lElbowDir: 0.0, rElbowDir: 0.0,
-        lWaistDir: 0.0, rWaistDir: 0.0, lKneeDir: 0.0, rKneeDir: 0.0
+        lShoulderDir: 76.0, rShoulderDir: 250.0, lElbowDir: 75.0, rElbowDir:263.0,
+        lWaistDir: 160.0, rWaistDir: 153.0, lKneeDir: 162.0, rKneeDir: 158.0
     ),
-    // "hAngles" : Utils.getPoseAngles(lShoulder: 174.0, rShoulder: 174.0, lElbow: 184.0, rElbow: 183.0,
-    //     lWaist: 237.0, rWaist:  244.0, lKnee: 207.0, rKnee:  202.0)
   },
 
 
@@ -172,11 +161,9 @@ List<Map<String,dynamic>> YogaPoses = [
     "difficulty": 2,
     "angles" : Utils.getPoseAngles(lShoulder: 43.0, rShoulder: 43.0, lElbow: 45.0, rElbow: 45.0,
         lWaist: 175.0, rWaist: 120.0, lKnee: 175.0, rKnee: 30.0,
-        lShoulderDir: 225.0, rShoulderDir: 225.0, lElbowDir: 236.0, rElbowDir: 236.0,
-        lWaistDir: 155.0, rWaistDir: 155.0, lKneeDir: 83.0, rKneeDir: 83.0
+        lShoulderDir: 54.0, rShoulderDir: 120.0, lElbowDir: 190.0, rElbowDir: 345.0,
+        lWaistDir: 106.0, rWaistDir: 147.0, lKneeDir: 98.0, rKneeDir: 338.0
     ),
-    // "hAngles" : Utils.getPoseAngles(lShoulder: 174.0, rShoulder: 174.0, lElbow: 184.0, rElbow: 183.0,
-    //     lWaist: 237.0, rWaist:  244.0, lKnee: 207.0, rKnee:  202.0)
   },
 
 
@@ -188,11 +175,9 @@ List<Map<String,dynamic>> YogaPoses = [
     "difficulty": 2,
     "angles" : Utils.getPoseAngles(lShoulder: 100.0, rShoulder: 100.0, lElbow: 170.0, rElbow: 170.0,
         lWaist: 90.0, rWaist: 110.0, lKnee: 110.0, rKnee: 175.0,
-        lShoulderDir: 0.0, rShoulderDir: 0.0, lElbowDir: 0.0, rElbowDir: 0.0,
-        lWaistDir: 0.0, rWaistDir: 0.0, lKneeDir: 0.0, rKneeDir: 0.0
+        lShoulderDir: 355.0, rShoulderDir: 182.0, lElbowDir: 355.0, rElbowDir: 182.0,
+        lWaistDir: 21.0, rWaistDir: 171.0, lKneeDir: 19.0, rKneeDir: 97.0
     ),
-    // "hAngles" : Utils.getPoseAngles(lShoulder: 174.0, rShoulder: 174.0, lElbow: 184.0, rElbow: 183.0,
-    //     lWaist: 237.0, rWaist:  244.0, lKnee: 207.0, rKnee:  202.0)
   },
 
 
@@ -204,9 +189,8 @@ List<Map<String,dynamic>> YogaPoses = [
     "difficulty": 3,
     "angles" : Utils.getPoseAngles(lShoulder: 175.0, rShoulder: 175.0, lElbow: 175.0, rElbow: 175.0,
         lWaist: 175.0, rWaist: 90.0, lKnee: 175.0, rKnee: 160.0,
-        lShoulderDir: 0.0, rShoulderDir: 0.0, lElbowDir: 0.0, rElbowDir: 0.0,
-        lWaistDir: 0.0, rWaistDir: 0.0, lKneeDir: 0.0, rKneeDir: 0.0
+        lShoulderDir: 2.0, rShoulderDir: 358.0, lElbowDir: 8.0, rElbowDir: 4.0,
+        lWaistDir: 180.0, rWaistDir: 90.0, lKneeDir: 180.0, rKneeDir: 63.0
     ),
-    //"hAngles" : Utils.getPoseAngles(lShoulder: 174.0, rShoulder: 174.0, lElbow: 184.0, rElbow: 183.0, lWaist: 237.0, rWaist:  244.0, lKnee: 207.0, rKnee:  202.0)
   },
 ];

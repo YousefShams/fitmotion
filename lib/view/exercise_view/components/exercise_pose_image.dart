@@ -7,22 +7,19 @@ class ExercisePoseImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Align(
-      alignment: Alignment.topLeft,
-      child: Material(
-        color: Colors.transparent,
-        child: Container(
-          margin: const EdgeInsets.fromLTRB(20,40,0,0),
-          padding: const EdgeInsets.all(10),
-          width: 60, height: 60,
-          decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              boxShadow: AppStyles.boxShadow(),
-              border: Border.all(color: AppStyles.primaryColor, width: 2),
-              color: Colors.black.withOpacity(0.5)
-          ),
-          child: Image.asset(imgPath, fit: BoxFit.contain,),
+    return Material(
+      color: Colors.transparent,
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 20),
+        padding: const EdgeInsets.all(10),
+        width: 70, height: 70,
+        decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            boxShadow: AppStyles.boxShadow(),
+            border: Border.all(color: AppStyles.primaryColor, width: 2),
+            color: Colors.black.withOpacity(0.5)
         ),
+        child: Image.asset(imgPath, fit: BoxFit.contain,),
       ),
     );
   }

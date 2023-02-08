@@ -1,0 +1,60 @@
+import 'package:flutter/material.dart';
+import 'package:syncfusion_flutter_gauges/gauges.dart';
+
+import '../styles/AppStyles.dart';
+
+class ProgressIndicatorWidget extends StatelessWidget {
+
+  final String title;
+  final double minValue;
+  final double maxValue;
+  final double value;
+  final double sizeFactor;
+  final double width;
+  final double fontSize;
+  final Color fontColor;
+  final bool isTitle;
+
+  const ProgressIndicatorWidget({Key? key, required this.title, this.minValue = 0,
+    required this.maxValue, required this.value, this.isTitle = true, this.sizeFactor = 0.5, this.width = 0.08, this.fontSize = 17, this.fontColor = Colors.white}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: SizedBox(
+        height: MediaQuery.of(context).size.height*sizeFactor,
+        child: SfRadialGauge(
+          enableLoadingAnimation: true,
+          title: (isTitle) ? GaugeTitle(
+            text: title,
+            textStyle: TextStyle(fontFamily: "Poppins", fontWeight: FontWeight.w700, fontSize: fontSize + 8, color: fontColor),
+          ) : null,
+          axes: <RadialAxis>[
+            RadialAxis(
+              showTicks: false,
+              showLabels: true,
+              maximumLabels: 3,
+              showLastLabel: true,
+              labelOffset: 13,
+              minimum: minValue,
+              maximum: maxValue,
+              axisLabelStyle: GaugeTextStyle(fontFamily: "Poppins", fontWeight: FontWeight.w700, color: fontColor),
+              axisLineStyle: AxisLineStyle(color: Colors.blueGrey[50], cornerStyle: CornerStyle.bothCurve),
+              pointers: <GaugePointer>[
+                RangePointer(
+                  enableAnimation: true,
+                  value: value,
+                  width: width,
+                  sizeUnit: GaugeSizeUnit.factor,
+                  cornerStyle: CornerStyle.bothCurve,
+                  gradient: const SweepGradient(colors: [AppStyles.primaryColor,AppStyles.primaryColorDarker]),
+                )
+              ],
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}

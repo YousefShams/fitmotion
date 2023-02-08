@@ -29,8 +29,8 @@ class ExerciseConsts {
   static const rightPart = [12, 24]; //part from right shoulder to the right hip
 
   static const scoreMultiplier = 10;
-  static const accuracyThreshold = 80; //accuracy of angles should be more than 87%
-  static const directionAccuracyThreshold = 70;
+  static const accuracyThreshold = 85; //accuracy of angles should be more than 87%
+  static const directionAccuracyThreshold = 80;
   static const totalAccuracyThreshold = 80;
 
   static final partsToDraw = [
@@ -77,9 +77,9 @@ class ExerciseConsts {
     12: directionAccuracyThreshold,
     14: directionAccuracyThreshold,
     23: directionAccuracyThreshold,
-    25: 10.0,
+    25: directionAccuracyThreshold,
     24: directionAccuracyThreshold,
-    26: 10.0,
+    26: directionAccuracyThreshold,
   };
 
   static const angelNames = {

@@ -20,7 +20,7 @@ class ExerciseDetails extends StatelessWidget {
           color: Colors.transparent,
           child: Container(
             width: double.infinity,
-            height: h*(1/5.3),
+            height: h*0.17,
             decoration: BoxDecoration(
               borderRadius: const BorderRadius.only(topLeft: Radius.circular(38), topRight: Radius.circular(38),),
               color: Colors.black.withOpacity(0.7),

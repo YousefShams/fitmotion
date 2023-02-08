@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:onboarding/view/exercise_view/components/exercise_bloc.dart';
 import 'package:onboarding/view/exercise_view/components/exercise_camera_with_landmarks.dart';
 import 'package:onboarding/view/exercise_view/components/exercise_details.dart';
-import 'package:onboarding/view/exercise_view/components/exercise_pose_image.dart';
-import 'package:onboarding/view/exercise_view/components/exercise_score.dart';
+import 'package:onboarding/view/exercise_view/components/exercise_timer.dart';
+import 'package:onboarding/view/exercise_view/components/exercise_top.dart';
 import 'package:onboarding/view_model/exercise_view_model/exercise_cubit.dart';
 import '../../model/activity_model.dart';
 
@@ -31,9 +32,10 @@ class _ExerciseScreenState extends State<ExerciseScreen> with WidgetsBindingObse
         return Stack(
           children: [
             ExerciseCameraWithLandmarks(width: width, height: height, cubit: cubit),
-            ExerciseScore(score: cubit.currentScore),
-            ExercisePoseImage(imgPath: pose.imageUrl),
-            ExerciseDetails(poseName: pose.name, poseTime: 30)
+            ExerciseTop(currentScore: cubit.currentScore, seconds: cubit.exerciseTimerCounter, imgUrl: pose.imageUrl, poseTime: cubit.exerciseTimerSecs+0.0,),
+            ExerciseDetails(poseName: pose.name, poseTime: 30),
+            ExerciseTimer(max: cubit.initTimerSecs+0.0, value: cubit.initTimerCounter.toDouble(),
+              visible: !cubit.isInitTimerDone, countdownTime: cubit.initTimerSecs,)
           ],
         );
       },
@@ -55,12 +57,17 @@ class _ExerciseScreenState extends State<ExerciseScreen> with WidgetsBindingObse
   @override
   void initState() {
     super.initState();
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     WidgetsBinding.instance.addObserver(this);
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    cubit?.close();
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.manual, overlays: [
+      SystemUiOverlay.bottom, SystemUiOverlay.top,
+    ]);
     super.dispose();
   }
 }

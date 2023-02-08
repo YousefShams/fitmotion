@@ -17,10 +17,10 @@ class ExerciseRepository {
     //List<int> points  => each 3 points to calculate angle from
     for (List<int> points in ExerciseConsts.points4AngleCalcs) {
 
-      if (max(points.first, points.last) < landmarks.length) {
-        double x1 = landmarks[ points[0] ].x; double y1 = landmarks[ points[0] ].y;
-        double x2 = landmarks[ points[1] ].x; double y2 = landmarks[ points[1] ].y;
-        double x3 = landmarks[ points[2] ].x; double y3 = landmarks[ points[2] ].y;
+      if ( max(points.first, points.last) < landmarks.length) {
+        double x1 = landmarks[ points[0] ].x;  double y1 = landmarks[ points[0] ].y;
+        double x2 = landmarks[ points[1] ].x;  double y2 = landmarks[ points[1] ].y;
+        double x3 = landmarks[ points[2] ].x;  double y3 = landmarks[ points[2] ].y;
 
         //Google's way to compute angles
         double angle = (( atan2(y3 - y2, x3 - x2) - atan2(y1 - y2, x1 - x2)) * 180 / pi).abs();
@@ -55,8 +55,11 @@ class ExerciseRepository {
 
         double directionError = 0;
 
-        directionError = min((poseAngle.direction-userAngles[index]!.direction).abs(),
-            (poseAngle.direction-360).abs()+userAngles[index]!.direction);
+        directionError = min(
+            (poseAngle.direction-userAngles[index]!.direction).abs(),
+            (360-max(poseAngle.direction, userAngles[index]!.direction)).abs()+
+          min(poseAngle.direction, userAngles[index]!.direction)
+        );
 
 
         double directionErrorPercentage = directionError*ExerciseConsts.directionsThresholds[index]/ maxError;

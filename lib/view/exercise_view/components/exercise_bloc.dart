@@ -25,7 +25,9 @@ class ExerciseBloc extends StatelessWidget {
       create: (context) => ExerciseCubit(
           ExerciseRepository(), DetectorRepository(), LandmarksWidgetsRepository()
       )..processCameraFrames(pose, height,width),
-      child: BlocBuilder<ExerciseCubit, ExerciseState>(
+
+      child: BlocConsumer<ExerciseCubit, ExerciseState>(
+        listener: (context, state) { if(state is ExerciseFinishState) Navigator.pop(context); },
         builder: (context, state) {
           if (state is ExerciseCameraLoadingState) { return const LoadingScreen();}
           else { return builder(ExerciseCubit.get(context)); }
