@@ -4,6 +4,11 @@ import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/components/fade_page_transition.dart';
 import 'package:onboarding/view/exercise_view/exercise.dart';
 import 'package:onboarding/view/pose_details_view/pose_details.dart';
+import 'package:onboarding/view/profile_view/profile_pages/edit_profile_page.dart';
+import 'package:onboarding/view/profile_view/profile_pages/notifications%20_page.dart';
+import 'package:onboarding/view/profile_view/profile_pages/profile_page.dart';
+import 'package:onboarding/view/profile_view/profile_pages/progress_page.dart';
+import 'package:onboarding/view/profile_view/profile_pages/settings_page.dart';
 import '../../data/local_api.dart';
 import '../../data/remote_api.dart';
 import '../../view/coaches_view/coaches.dart';
@@ -12,7 +17,6 @@ import '../../view/leaderboards_view/leaderboards.dart';
 import '../../view/login_view/login.dart';
 import '../../view/main_view/main_app.dart';
 import '../../view/onboard_view/onboard.dart';
-import '../../view/profile_view/profile.dart';
 import '../../view/signup_view/signup.dart';
 import '../../view/workout_view/workout.dart';
 
@@ -32,6 +36,10 @@ class AppRoutes {
   static String coachesRoute = "/coaches";
   static String leaderboardsRoute = "/leaderboards";
   static String poseDetailsRoute = "/pose-details";
+  static String editProfileRoute = '/EditProfilePage';
+  static String progressRoute= '/progressPage';
+  static String notificationRoute= '/NotificationsPage';
+  static String settingsRoute = '/settings';
 
 
 
@@ -44,10 +52,14 @@ class AppRoutes {
     workoutYogaRoute :  const WorkoutScreen(0),
     workoutFitnessRoute :  const WorkoutScreen(1),
     exerciseRoute : const ExerciseScreen(),
-    profileRoute :  const ProfileScreen(),
+    profileRoute :  const ProfilePage(),
     coachesRoute :  const CoachesScreen(),
     leaderboardsRoute : const LeaderboardsScreen(),
-    poseDetailsRoute: const PoseDetailsScreen()
+    poseDetailsRoute: const PoseDetailsScreen(),
+    editProfileRoute: const EditProfilePage(),
+    progressRoute: const ProgressPage(),
+    notificationRoute: const NotificationsPage(),
+    settingsRoute: const SettingsPage()
   };
 
   //routes
@@ -94,7 +106,7 @@ class AppRoutes {
        "coaches" :  const CoachesScreen(),
        "home" :  const HomeScreen(),
        "workout" : (index==0) ? const WorkoutScreen(0) :const WorkoutScreen(1),
-       "profile" :  const ProfileScreen(),
+       "profile" :  const ProfilePage(),
      };
 
   }
