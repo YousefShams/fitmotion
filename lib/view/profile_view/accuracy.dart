@@ -30,9 +30,12 @@ class UserAccuracy extends StatelessWidget {
           child: CircularPercentIndicator(
             radius: 80,
             lineWidth: 15,
+            animation: true,
+            animationDuration: 1000,
             progressColor: Colors.white,
             startAngle: 270.0,
-            backgroundColor: Colors.black38,
+            circularStrokeCap: CircularStrokeCap.round,
+            backgroundColor: Colors.black12,
             percent: 0.7,
             center: Column(
               mainAxisAlignment: MainAxisAlignment.center,

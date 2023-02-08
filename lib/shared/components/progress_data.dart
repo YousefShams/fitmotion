@@ -44,9 +44,14 @@ class UserLevel extends StatelessWidget{
               ),
               ),
               const SizedBox(width:58),
-               const Expanded(
+              Expanded(
                    flex:5,
-                   child: LinearProgressIndicator(value: 80,color: Colors.greenAccent,backgroundColor: Colors.grey,minHeight: 8,)),
+                   child: 
+                   ClipRRect(
+                      borderRadius: BorderRadius.circular(15),
+                       child: const LinearProgressIndicator(value: 0.8,color: Colors.greenAccent,backgroundColor: Colors.black12,minHeight: 8,)
+                   )
+              ),
             ],
           ),
       ),

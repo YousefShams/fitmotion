@@ -3,7 +3,7 @@ import 'package:onboarding/view/profile_view/profile_page_components/upper_profi
 
 import '../../shared/components/icon_button.dart';
 
-double width = 50;
+double width = 10;
 double height=10;
 
 class EditProfileImage extends StatelessWidget {
@@ -40,7 +40,7 @@ class EditProfileImage extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  SizedBox(width: width,),
+                                  //SizedBox(width: width,),
                                   Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
@@ -54,7 +54,7 @@ class EditProfileImage extends StatelessWidget {
                                       ),
                                     ],
                                   ),
-                                  SizedBox(width: width,),
+                                  SizedBox(width: 40,),
                                   Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
@@ -68,7 +68,7 @@ class EditProfileImage extends StatelessWidget {
                                       ),
                                     ],
                                   ),
-                                  SizedBox(width: width,),
+                                  SizedBox(width: 40,),
                                   Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
@@ -82,7 +82,7 @@ class EditProfileImage extends StatelessWidget {
                                       ),
                                     ],
                                   ),
-                                  SizedBox(width: width,),
+                                  //SizedBox(width: width,),
 
                                 ],
                               ),

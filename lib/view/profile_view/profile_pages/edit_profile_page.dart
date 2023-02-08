@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/components/app_bar.dart';
 import '../../../shared/components/default_button_2.dart';
 import '../../../shared/components/default_form_field.dart';
 import '../edit_profile_image.dart';
@@ -10,7 +11,8 @@ class EditProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        body: SafeArea(
+      appBar: FitkitAppBarWithBack(context),
+      body: SafeArea(
             child: ListView(
               padding: const EdgeInsets.symmetric(horizontal: 32),
               physics: const BouncingScrollPhysics(),

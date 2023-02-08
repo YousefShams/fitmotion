@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:onboarding/shared/components/app_bar.dart';
 
 import '../../../shared/components/progress_data.dart';
 import '../accuracy.dart';
@@ -9,6 +10,7 @@ class ProgressPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: FitkitAppBarWithBack(context),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(20.0),
