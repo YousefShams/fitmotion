@@ -92,4 +92,10 @@ class ExerciseConsts {
     25 : "Left knee",
     26 : "Right knee",
   };
+
+  static const exerciseTime = 30;
+
+  static const numOfSecondsBeforeExercise = 10;
+
+  static const progressionNumber = 1;
 }

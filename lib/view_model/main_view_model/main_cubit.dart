@@ -48,7 +48,7 @@ class MainCubit extends Cubit<MainState> {
     emit(DatabaseLoadingState());
     final userCalcRepo = UserCalculatorRepository();
     userData = await userRepo.getCurrentUserFromLocal();
-    recommendedPoses = userCalcRepo.calculateProgression(userData!);
+    recommendedPoses = userCalcRepo.calculateProgression(userData!, userRepo);
     debugPrint(userData?.name);
     debugPrint("${recommendedPoses.length}");
     emit(DatabaseSuccessState());
@@ -59,16 +59,4 @@ class MainCubit extends Cubit<MainState> {
     allCoaches = coaches.toList();
   }
 
-}
-
-String capitalizeText(String text, {getFirst = false}) {
-  final String result;
-
-  List<String> textArray = text.trim().split(" ").map((word) {
-    return word.replaceRange(0, 1, word[0].toUpperCase());
-  }).toList();
-
-  result = textArray.join(" ");
-
-  return (getFirst) ? textArray[0] : result;
 }

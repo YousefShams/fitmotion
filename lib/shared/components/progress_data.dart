@@ -5,7 +5,7 @@ class UserLevel extends StatelessWidget{
   final IconData? icon;
   final String text;
 
-  const UserLevel ({ required this.icon,required this.text});
+  const UserLevel ({super.key,  required this.icon,required this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +16,7 @@ class UserLevel extends StatelessWidget{
            color: Colors.grey.withOpacity(0.5),
            spreadRadius: 1,
            blurRadius: 1,
-           offset: Offset(0, 3),
+           offset: const Offset(0, 3),
          )],
          // color: Colors.yellow[100],
           borderRadius: BorderRadius.circular(10),
@@ -66,7 +66,7 @@ class TimeSpent extends StatelessWidget{
   final String text;
   final String duration;
 
-  const TimeSpent ({ required this.duration,required this.icon,required this.text});
+  const TimeSpent ({super.key,  required this.duration,required this.icon,required this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -77,7 +77,7 @@ class TimeSpent extends StatelessWidget{
             color: Colors.grey.withOpacity(0.5),
             spreadRadius: 1,
             blurRadius: 1,
-            offset: Offset(0, 3),
+            offset: const Offset(0, 3),
           )],
           // color: Colors.yellow[100],
           borderRadius: BorderRadius.circular(10),
@@ -124,7 +124,7 @@ class Calories extends StatelessWidget{
   final String text;
   final String calories;
 
-  const Calories ({ required this.calories,required this.icon,required this.text});
+  const Calories ({super.key,  required this.calories,required this.icon,required this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -135,7 +135,7 @@ class Calories extends StatelessWidget{
             color: Colors.grey.withOpacity(0.5),
             spreadRadius: 1,
             blurRadius: 1,
-            offset: Offset(0, 3),
+            offset: const Offset(0, 3),
           )],
           // color: Colors.yellow[100],
           borderRadius: BorderRadius.circular(10),

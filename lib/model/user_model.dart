@@ -94,12 +94,4 @@ class UserModel {
     }).toList());
   }
 
-  void setAccuracy(newAccuracy) { accuracy = newAccuracy; }
-
-  void setSecondsSpent (newSecondsSpent) { secondsSpent = newSecondsSpent; }
-
-  void addPoseToPreviousPoses(Activity chosenPose) { previousPoses.add(chosenPose); }
-
-  void addScore(int newScore) { totalScore += newScore; }
-
 }

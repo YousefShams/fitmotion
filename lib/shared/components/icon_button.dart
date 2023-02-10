@@ -10,7 +10,7 @@ class IconButtonWidget extends StatelessWidget {
 
 
 
-  const IconButtonWidget({ required this.onPressed, required this.icon,this.size, });
+  const IconButtonWidget({super.key,  required this.onPressed, required this.icon,this.size, });
 
   @override
   Widget build(BuildContext context) {

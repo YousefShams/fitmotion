@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:onboarding/shared/constants/exercise_constants.dart';
 import 'package:onboarding/view/exercise_view/components/exercise_bloc.dart';
 import 'package:onboarding/view/exercise_view/components/exercise_camera_with_landmarks.dart';
 import 'package:onboarding/view/exercise_view/components/exercise_details.dart';
@@ -20,6 +21,7 @@ class ExerciseScreen extends StatefulWidget {
 //here the exercise screen implements or extends abstract class that has a method we will override
 class _ExerciseScreenState extends State<ExerciseScreen> with WidgetsBindingObserver {
   ExerciseCubit? cubit;
+
   @override
   Widget build(BuildContext context) {
     final Activity pose = ModalRoute.of(context)!.settings.arguments as Activity;
@@ -33,7 +35,7 @@ class _ExerciseScreenState extends State<ExerciseScreen> with WidgetsBindingObse
           children: [
             ExerciseCameraWithLandmarks(width: width, height: height, cubit: cubit),
             ExerciseTop(currentScore: cubit.currentScore, seconds: cubit.exerciseTimerCounter, imgUrl: pose.imageUrl, poseTime: cubit.exerciseTimerSecs+0.0,),
-            ExerciseDetails(poseName: pose.name, poseTime: 30),
+            ExerciseDetails(poseName: pose.name, poseTime: ExerciseConsts.exerciseTime),
             ExerciseTimer(max: cubit.initTimerSecs+0.0, value: cubit.initTimerCounter.toDouble(),
               visible: !cubit.isInitTimerDone, countdownTime: cubit.initTimerSecs,)
           ],
@@ -50,6 +52,7 @@ class _ExerciseScreenState extends State<ExerciseScreen> with WidgetsBindingObse
     //so we check here if the state of the app is paused, then navigate back when we open the app again
     if(state == AppLifecycleState.paused) {
       await cubit?.close();
+      // ignore: use_build_context_synchronously
       Navigator.pop(context);
     }
   }

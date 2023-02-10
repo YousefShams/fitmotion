@@ -1,0 +1,60 @@
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+import '../../../model/activity_model.dart';
+import '../../../shared/styles/AppStyles.dart';
+
+class ContinueJourneyItem extends StatelessWidget {
+  final Activity pose;
+  const ContinueJourneyItem({Key? key, required this.pose}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    final h = MediaQuery.of(context).size.height;
+    return Container(
+      decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: AppStyles.greyBorderColor!, width: 1))
+      ),
+      padding: const EdgeInsets.symmetric(vertical: 20),
+      child: Row(
+        children: [
+          Container(
+            height: h*0.1,
+            width: 3,
+            color: AppStyles.primaryColorDarker,
+          ),
+          const SizedBox(width: 20),
+          Container(
+            height: h*0.1,
+            padding: const EdgeInsets.all(10),
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                Container(
+                  height: h*0.05,
+                  width: h*0.05,
+                  decoration: const BoxDecoration(shape: BoxShape.circle, color: AppStyles.navBarColor,
+                  ),
+                ),
+                Image.asset(pose.imageUrl, fit: BoxFit.contain,)
+              ],
+            ),
+          ),
+          const SizedBox(width: 20),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(pose.name.toUpperCase(),
+                  style: const TextStyle(fontSize: 20,fontWeight: FontWeight.w700,
+                    shadows: [Shadow(color: AppStyles.primaryColor, offset: Offset(1, 2), blurRadius: 0)]
+                  )
+              ),
+              const SizedBox(height: 10),
+              const Text("00:30", style: TextStyle(fontSize: 12,fontWeight: FontWeight.w500, color: Colors.blueGrey), )
+            ],
+          )
+        ],
+      ),
+    );
+  }
+}

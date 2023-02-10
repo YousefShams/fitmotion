@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
-import 'package:onboarding/view_model/main_view_model/main_cubit.dart';
 import '../../../model/activity_model.dart';
 import '../../../shared/components/page_title.dart';
 import '../../../shared/constants/app_routes.dart';
+import '../../../shared/services/utils.dart';
 
 class HomeTitle extends StatelessWidget {
   final String userName;
@@ -25,7 +25,7 @@ class HomeTitle extends StatelessWidget {
         children: [
           PageTitle("${AppStrings.homeGreeting[Random().nextInt(AppStrings.homeGreeting.length)]},"),
           const SizedBox(width: 3,),
-          Text(capitalizeText(userName, getFirst: true),
+          Text(Utils.capitalizeText(userName, getFirst: true),
             style: AppStyles.titleStyle(color: AppStyles.primaryColorDarker),)
         ],
       ),
@@ -98,8 +98,8 @@ class HomeBigButton extends StatelessWidget {
 
 class HomeContinue extends StatelessWidget {
   final double height;
-  final Activity pose;
-  const HomeContinue({Key? key, required this.pose, required this.height}) : super(key: key);
+  final List<Activity> poses;
+  const HomeContinue({Key? key, required this.poses, required this.height}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -111,7 +111,7 @@ class HomeContinue extends StatelessWidget {
         textStart: false,
         height: height,
         shadow: Colors.pink[600],
-        onPressed: (){Navigator.pushNamed(context, AppRoutes.poseDetailsRoute, arguments: pose);}
+        onPressed: (){Navigator.pushNamed(context, AppRoutes.continueJourneyRoute, arguments: poses);}
     );
   }
 }

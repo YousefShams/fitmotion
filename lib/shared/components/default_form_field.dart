@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+// ignore: camel_case_types
 class defaultFormField extends StatelessWidget{
   final  TextInputType? type;
   final  String? label;

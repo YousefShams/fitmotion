@@ -1,8 +1,6 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
-
 import '../../model/angle_model.dart';
 
 enum AppType {admin , reception}
@@ -16,15 +14,6 @@ class Utils {
     if(isInfo) { color = Colors.orangeAccent; }
     else if(isSuccess) { color = Colors.green; }
 
-    Fluttertoast.showToast(
-        msg: text,
-        toastLength: Toast.LENGTH_SHORT,
-        gravity: ToastGravity.BOTTOM,
-        timeInSecForIosWeb: 3,
-        backgroundColor: color.withOpacity(0.92),
-        textColor: Colors.white,
-        fontSize: 13.0
-    );
   }
 
   static Map<int, Angle> getPoseAngles({
@@ -95,7 +84,17 @@ class Utils {
   }
 
 
+  static String capitalizeText(String text, {getFirst = false}) {
+    final String result;
 
+    List<String> textArray = text.trim().split(" ").map((word) {
+      return word.replaceRange(0, 1, word[0].toUpperCase());
+    }).toList();
+
+    result = textArray.join(" ");
+
+    return (getFirst) ? textArray[0] : result;
+  }
 
 }
 

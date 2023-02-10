@@ -18,7 +18,7 @@ class UserRepository {
   }
 
   Future setDataInLocal({key,value}) async {
-    await localApi.updateData(key: key, value: value);
+    await localApi.saveData(key: key, value: value);
   }
 
   Future<UserModel> getCurrentUserFromLocal() async {
@@ -35,15 +35,15 @@ class UserRepository {
   Future saveCurrentUserInLocal(json) async {
     json[AppStrings.dbIsSignedIn] = true;
     json[AppStrings.dbIsOnBoard] = false;
-    await localApi.postData(json: json);
+    await localApi.saveAllData(json: json);
   }
 
   Future saveCurrentUserInRemote(json) async {
 
     try {
-      await remoteApi.postData(collectionId: AppStrings.dbUsers, docId: json[AppStrings.dbId], json: json);
+      await remoteApi.saveAllData(collectionId: AppStrings.dbUsers, docId: json[AppStrings.dbId], json: json);
       if(json[AppStrings.dbType] != AppStrings.dbTrainee) {
-        await remoteApi.postData(collectionId: AppStrings.dbCoaches, docId: json[AppStrings.dbId], json: json);
+        await remoteApi.saveAllData(collectionId: AppStrings.dbCoaches, docId: json[AppStrings.dbId], json: json);
       }
     }
 
@@ -54,14 +54,14 @@ class UserRepository {
   }
 
   Future updateCurrentUserInLocal({key,value}) async {
-    await localApi.updateData(key: key, value: value);
+    await localApi.saveData(key: key, value: value);
   }
 
   Future updateCurrentUserInRemote({key,value}) async {
 
     try {
       final currentUserId = FirebaseAuth.instance.currentUser?.email;
-      await remoteApi.updateData(collectionId: AppStrings.dbUsers,
+      await remoteApi.saveData(collectionId: AppStrings.dbUsers,
           docId: currentUserId, key: key, value: value);
     }
 

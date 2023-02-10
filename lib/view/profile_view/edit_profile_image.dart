@@ -54,7 +54,7 @@ class EditProfileImage extends StatelessWidget {
                                       ),
                                     ],
                                   ),
-                                  SizedBox(width: 40,),
+                                  const SizedBox(width: 40,),
                                   Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
@@ -68,7 +68,7 @@ class EditProfileImage extends StatelessWidget {
                                       ),
                                     ],
                                   ),
-                                  SizedBox(width: 40,),
+                                  const SizedBox(width: 40,),
                                   Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [

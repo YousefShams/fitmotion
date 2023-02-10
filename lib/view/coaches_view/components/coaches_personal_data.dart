@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../view_model/main_view_model/main_cubit.dart';
+import '../../../shared/services/utils.dart';
 
 class CoachPersonalData extends StatelessWidget {
   final String name;
@@ -16,7 +16,7 @@ class CoachPersonalData extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Text(
-            capitalizeText(name),
+            Utils.capitalizeText(name),
             overflow: TextOverflow.ellipsis,
             maxLines: 1,
             style: const TextStyle(
@@ -25,7 +25,7 @@ class CoachPersonalData extends StatelessWidget {
             ),
           ),
           Text(
-            capitalizeText(type),
+            Utils.capitalizeText(type),
             style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
@@ -33,7 +33,7 @@ class CoachPersonalData extends StatelessWidget {
             ),
           ),
           Text(
-            capitalizeText(city),
+            Utils.capitalizeText(city),
             style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w300,

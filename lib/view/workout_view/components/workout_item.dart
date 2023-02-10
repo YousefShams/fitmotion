@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:onboarding/shared/constants/exercise_constants.dart';
 import 'package:onboarding/view/workout_view/components/workout_details.dart';
 import 'package:onboarding/view/workout_view/components/workout_image.dart';
 import 'package:onboarding/view/workout_view/components/workout_item_conatiner.dart';
@@ -16,7 +17,8 @@ class WorkoutItem extends StatelessWidget {
     return WorkoutItemContainer(
       title: WorkoutItemTitle(pose.name),
       image:  WorkoutItemImage(pose.imageUrl),
-      details: WorkoutItemDetails(time: "20", cals: "5", difficulty: WorkoutCubit.get(context).difficultyDisplay[pose.difficulty]),
+      details: WorkoutItemDetails(time: "${ExerciseConsts.exerciseTime}",
+          cals: "5", difficulty: WorkoutCubit.get(context).difficultyDisplay[pose.difficulty]),
       pose: pose,
       width: 140,
       height: 210,

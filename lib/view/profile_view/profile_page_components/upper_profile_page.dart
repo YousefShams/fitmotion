@@ -14,10 +14,10 @@ class UpperProfilePage extends StatelessWidget {
       children: [
         Container(
             margin: const EdgeInsets.only(bottom: bottom),
-            child: buildCoverImage()),
+            child: const buildCoverImage()),
 
 
-        Positioned(
+        const Positioned(
           top:top,
           child: buildProfileImage(),
 
@@ -28,6 +28,7 @@ class UpperProfilePage extends StatelessWidget {
 }
 
 
+// ignore: camel_case_types
 class buildCoverImage extends StatelessWidget {
   const buildCoverImage({Key? key}) : super(key: key);
 
@@ -42,15 +43,16 @@ class buildCoverImage extends StatelessWidget {
 }
 
 
+// ignore: camel_case_types
 class buildProfileImage extends StatelessWidget {
   const buildProfileImage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return CircleAvatar(
+    return const CircleAvatar(
       radius: profileHeight/2,
       backgroundColor: Colors.transparent,
-      backgroundImage: const NetworkImage('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQAdQSTshl8JJ-jdDCL_5WHipwUhJgEwC--w&usqp=CAU'),
+      backgroundImage: NetworkImage('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQAdQSTshl8JJ-jdDCL_5WHipwUhJgEwC--w&usqp=CAU'),
     );
   }
 }

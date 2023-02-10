@@ -6,6 +6,7 @@ import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 import 'package:onboarding/model/angle_result_model.dart';
 import 'package:onboarding/model/landmark_model.dart';
 import 'package:onboarding/repository/exercise_repository.dart';
+import 'package:onboarding/shared/constants/exercise_constants.dart';
 import '../../model/activity_model.dart';
 import '../../repository/detector_repository.dart';
 import '../../repository/landmarks_widgets_repository.dart';
@@ -38,11 +39,11 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   List<double> accuracies = [];
   double currentScore = 0;
 
-  int initTimerSecs = 10;
+  int initTimerSecs = ExerciseConsts.numOfSecondsBeforeExercise;
   late int initTimerCounter;
   bool isInitTimerDone = false;
 
-  int exerciseTimerSecs = 30;
+  int exerciseTimerSecs = ExerciseConsts.exerciseTime;
   late int exerciseTimerCounter;
   bool isExerciseTimerDone = false;
 

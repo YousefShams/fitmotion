@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/components/fade_page_transition.dart';
+import 'package:onboarding/view/continue_journey_view/continue_journey.dart';
 import 'package:onboarding/view/exercise_view/exercise.dart';
 import 'package:onboarding/view/pose_details_view/pose_details.dart';
 import 'package:onboarding/view/profile_view/profile_pages/edit_profile_page.dart';
@@ -40,6 +41,8 @@ class AppRoutes {
   static String progressRoute= '/progressPage';
   static String notificationRoute= '/NotificationsPage';
   static String settingsRoute = '/settings';
+  static String continueJourneyRoute = '/continueJourney';
+
 
 
 
@@ -59,7 +62,8 @@ class AppRoutes {
     editProfileRoute: const EditProfilePage(),
     progressRoute: const ProgressPage(),
     notificationRoute: const NotificationsPage(),
-    settingsRoute: const SettingsPage()
+    settingsRoute: const SettingsPage(),
+    continueJourneyRoute: const ContinueJourneyScreen()
   };
 
   //routes

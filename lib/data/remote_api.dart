@@ -11,13 +11,13 @@ class RemoteApi implements BaseApi {
   }
 
   @override
-  Future postData({collectionId, docId, json}) async {
+  Future saveAllData({collectionId, docId, json}) async {
     await FirebaseFirestore.instance.collection(collectionId).doc(docId).set(json);
   }
 
 
   @override
-  Future updateData({collectionId, docId,key,value}) async {
+  Future saveData({collectionId, docId,key,value}) async {
     await FirebaseFirestore.instance.collection(collectionId).doc(docId).update({key : value});
   }
 

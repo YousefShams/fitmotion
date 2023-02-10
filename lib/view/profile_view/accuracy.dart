@@ -1,6 +1,5 @@
 
 
-import 'package:flutter/animation.dart';
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';

@@ -1,44 +1,45 @@
 import 'dart:math';
 
 import 'package:onboarding/model/user_model.dart';
+import 'package:onboarding/repository/user_repository.dart';
+import 'package:onboarding/shared/constants/exercise_constants.dart';
 
 import '../model/activity_model.dart';
 import '../shared/constants/poses_data.dart';
 
 class UserCalculatorRepository {
 
-  List<Activity> calculateProgression(UserModel user) {
+  List<Activity> calculateProgression(UserModel user, UserRepository userRepo) {
 
     //Checking current level
-    int numOfCurrUserLevelPoses = 0;
-    int numOfCurrLevelPoses = 0;
+    int numOfPerformedLevelPoses = 0;
+    int numOfLevelPoses = 0;
 
     List<String> prevPoseNames = [];
     List<Activity> currLevelPosesNotPerformed = [];
 
     for (Activity prevPose in user.previousPoses) {
-
       bool isContainName = prevPoseNames.contains(prevPose.name);
 
-      if (prevPose.difficulty == user.level && !isContainName ) {
-        numOfCurrUserLevelPoses++;
-      }
+      if (prevPose.difficulty == user.level && !isContainName ) numOfPerformedLevelPoses++;
 
       prevPoseNames.add(prevPose.name);
     }
 
-    for (Map pose in YogaPoses) {
-      if (pose["difficulty"] == user.level) {
-        numOfCurrLevelPoses++;
+    for (Map jsonPose in YogaPoses) {
+      final pose = Activity.fromDatabase(jsonPose);
+      if (pose.difficulty == user.level) {
+        numOfLevelPoses++;
 
-        if( !(prevPoseNames.contains(pose["name"])) ) {
-          currLevelPosesNotPerformed.add(Activity.fromDatabase(pose));
+        if( !(prevPoseNames.contains(pose.name)) ) {
+          currLevelPosesNotPerformed.add(pose);
         }
       }
 
     }
 
-    if (numOfCurrLevelPoses == numOfCurrUserLevelPoses) {
+
+    if (numOfLevelPoses == numOfPerformedLevelPoses) {
       user.level = user.level + 1;
 
       for (Map pose in YogaPoses) {
@@ -46,31 +47,34 @@ class UserCalculatorRepository {
           currLevelPosesNotPerformed.add(Activity.fromDatabase(pose));
         }
       }
+
     }
 
 
     //Calculate Progression Number
-    int progressionNum = 1;
+    int progressionNum = ExerciseConsts.progressionNumber;
 
     for (var pose in user.previousPoses) {
       progressionNum += pose.difficulty;
     }
 
     //Calculate Recommended Poses
-    num temp = progressionNum;
+    num progressionNumTemp = progressionNum;
     List<Activity> recommendedPoses = [];
     var random = Random();
     int randomIndex = random.nextInt(currLevelPosesNotPerformed.length);
-    recommendedPoses.add(currLevelPosesNotPerformed[randomIndex]);
+    final randomNotPerformedPose = currLevelPosesNotPerformed[randomIndex];
+    recommendedPoses.add(randomNotPerformedPose);
 
     //currLevelPosesNotPerformed.remove(recommendedPoses[0]);
-    temp-= user.level;
+    progressionNumTemp-= randomNotPerformedPose.difficulty;
 
-    while(temp>0) {
+    while(progressionNumTemp>0) {
       int randomIndex = random.nextInt(YogaPoses.length);
-      if (YogaPoses[randomIndex]["difficulty"] <= user.level) {
-        recommendedPoses.add(Activity.fromDatabase(YogaPoses[randomIndex]));
-        temp-= YogaPoses[randomIndex]["difficulty"];
+      final pose = Activity.fromDatabase(YogaPoses[randomIndex]);
+      if (pose.difficulty <= user.level) {
+        recommendedPoses.add(pose);
+        progressionNumTemp-= pose.difficulty;
       }
     }
 
@@ -96,8 +100,10 @@ class UserCalculatorRepository {
       newAccuracy = (user.accuracy* user.previousPoses.length + newPoseAccuracy.toInt()) / user.previousPoses.length+1;
       return newAccuracy.toInt();
     }
+
   }
 
-  dynamic calculateSecondsSpent(List previousPoses) {return 20 * previousPoses.length;}
+  dynamic calculateSecondsSpent(List previousPoses) =>
+      ExerciseConsts.exerciseTime * previousPoses.length;
 
 }
