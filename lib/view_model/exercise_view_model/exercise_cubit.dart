@@ -137,6 +137,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     });
   }
 
+
   void startExerciseTimer() {
     exerciseTimerCounter = exerciseTimerSecs;
     exerciseTimer = Timer.periodic(const Duration(seconds: 1), (timer){

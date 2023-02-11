@@ -11,7 +11,6 @@ class CoachMap extends StatefulWidget {
 }
 
 class _CoachMapState extends State<CoachMap> {
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(

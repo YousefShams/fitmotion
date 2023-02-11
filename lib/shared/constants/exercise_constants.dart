@@ -29,7 +29,7 @@ class ExerciseConsts {
   static const rightPart = [12, 24]; //part from right shoulder to the right hip
 
   static const scoreMultiplier = 10;
-  static const accuracyThreshold = 85; //accuracy of angles should be more than 87%
+  static const accuracyThreshold = 80; //accuracy of angles should be more than 87%
   static const directionAccuracyThreshold = 80;
   static const totalAccuracyThreshold = 80;
 

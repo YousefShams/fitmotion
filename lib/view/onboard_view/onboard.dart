@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/shared/components/loading_screen.dart';
+import '../../data/local_api.dart';
+import '../../data/remote_api.dart';
+import '../../repository/user_repository.dart';
 import '../../view_model/onboard_view_model/onboard_cubit.dart';
 import '../../view_model/onboard_view_model/onboard_states.dart';
 import 'components/onboard_bottom.dart';
@@ -13,7 +16,7 @@ class OnboardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-        create: (context) => OnboardCubit(),
+        create: (context) => OnboardCubit(UserRepository(LocalApi(), RemoteApi())),
         child: BlocConsumer<OnboardCubit, OnboardStates>(
 
             listener: (context, state) {},

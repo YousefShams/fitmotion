@@ -1,9 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:onboarding/model/user_model.dart';
 import 'package:onboarding/repository/user_repository.dart';
-import 'package:onboarding/shared/constants/app_strings.dart';
 import '../data/local_api.dart';
 import '../data/remote_api.dart';
+import '../shared/constants/database_keys.dart';
 
 
 class AuthRepository {
@@ -18,8 +18,10 @@ class AuthRepository {
 
       await userRepo.saveCurrentUserInRemote(user.toDatabase());
       await userRepo.saveCurrentUserInLocal(user.toDatabase());
-      return null;
 
+      userRepo.setDataInLocal(dbName: DatabaseKeys.authBoxKey, value: {DatabaseKeys.isSignedInUserKey: true});
+
+      return null;
     }
 
     on FirebaseException catch(error) { return error.message.toString(); }
@@ -30,6 +32,8 @@ class AuthRepository {
       await FirebaseAuth.instance.signInWithEmailAndPassword(email: email, password: password);
       final userJson = await userRepo.getCurrentUserFromRemote();
       await userRepo.saveCurrentUserInLocal(userJson.toDatabase());
+      userRepo.setDataInLocal(dbName: DatabaseKeys.authBoxKey,
+          value: {DatabaseKeys.isSignedInUserKey : true});
       return null;
     }
 
@@ -39,7 +43,10 @@ class AuthRepository {
   Future<String?> logoutUser() async {
     try {
       await FirebaseAuth.instance.signOut();
-      userRepo.setDataInLocal(key: AppStrings.dbIsSignedIn, value: false);
+
+      userRepo.setDataInLocal(dbName: DatabaseKeys.authBoxKey,
+          value: {DatabaseKeys.isSignedInUserKey : false});
+
       return null;
     }
 

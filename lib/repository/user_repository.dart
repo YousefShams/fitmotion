@@ -1,9 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:onboarding/data/local_api.dart';
 import 'package:onboarding/data/remote_api.dart';
 import 'package:onboarding/model/user_model.dart';
-import 'package:onboarding/shared/constants/app_strings.dart';
+import '../shared/constants/database_keys.dart';
 
 class UserRepository {
 
@@ -12,38 +12,41 @@ class UserRepository {
 
   UserRepository(this.localApi, this.remoteApi);
 
-  Future<Map> getDataFromLocal() async {
-    Map userData = await localApi.getData();
-    return userData;
+  Future<Map> getAllRecordsFromLocal(dbName) async {
+    final data = await localApi.getAllData(dbName);
+    return data;
   }
 
-  Future setDataInLocal({key,value}) async {
-    await localApi.saveData(key: key, value: value);
+  Future<Map> getRecordFromLocal(dbName, id) async {
+    final data = await localApi.getData(databaseName: dbName, id: id);
+    return data;
+  }
+
+  Future setDataInLocal({required dbName, required Map<String,dynamic> value}) async {
+    await localApi.saveData(databaseName: dbName, value: value);
   }
 
   Future<UserModel> getCurrentUserFromLocal() async {
-    Map userData = await localApi.getData();
+    Map userData = await localApi.getAllData(DatabaseKeys.userBoxKey);
     return UserModel.fromDatabase(userData);
   }
 
   Future<UserModel> getCurrentUserFromRemote() async {
-    final currentUserId = FirebaseAuth.instance.currentUser?.email;
-    final userData = await remoteApi.getData(collectionId: AppStrings.dbUsers, docId: "$currentUserId");
+    final userId = FirebaseAuth.instance.currentUser?.email;
+    final userData = await remoteApi.getData(databaseName: DatabaseKeys.userBoxKey, id: "$userId");
     return UserModel.fromDatabase(userData);
   }
 
-  Future saveCurrentUserInLocal(json) async {
-    json[AppStrings.dbIsSignedIn] = true;
-    json[AppStrings.dbIsOnBoard] = false;
-    await localApi.saveAllData(json: json);
+  Future saveCurrentUserInLocal(userJson) async {
+    await localApi.saveData(databaseName:DatabaseKeys.userBoxKey,value:userJson);
   }
 
-  Future saveCurrentUserInRemote(json) async {
+  Future saveCurrentUserInRemote(userJson) async {
 
     try {
-      await remoteApi.saveAllData(collectionId: AppStrings.dbUsers, docId: json[AppStrings.dbId], json: json);
-      if(json[AppStrings.dbType] != AppStrings.dbTrainee) {
-        await remoteApi.saveAllData(collectionId: AppStrings.dbCoaches, docId: json[AppStrings.dbId], json: json);
+      await remoteApi.saveData(databaseName: DatabaseKeys.userBoxKey, id: userJson[DatabaseKeys.idUserKey], value: userJson);
+      if(userJson[DatabaseKeys.typeUserKey] != DatabaseKeys.remoteTraineeKey) {
+        await remoteApi.saveData(databaseName: DatabaseKeys.remoteCoachesKey, id: userJson[DatabaseKeys.idUserKey], value: userJson);
       }
     }
 
@@ -53,16 +56,13 @@ class UserRepository {
 
   }
 
-  Future updateCurrentUserInLocal({key,value}) async {
-    await localApi.saveData(key: key, value: value);
-  }
 
-  Future updateCurrentUserInRemote({key,value}) async {
+  Future updateCurrentUserInRemote({required key,required value}) async {
 
     try {
       final currentUserId = FirebaseAuth.instance.currentUser?.email;
-      await remoteApi.saveData(collectionId: AppStrings.dbUsers,
-          docId: currentUserId, key: key, value: value);
+      await remoteApi.updateData(databaseName: DatabaseKeys.userBoxKey,
+          id: currentUserId, key: key, value: value);
     }
 
     on FirebaseException catch (error) {

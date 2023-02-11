@@ -20,6 +20,7 @@ import '../../view/main_view/main_app.dart';
 import '../../view/onboard_view/onboard.dart';
 import '../../view/signup_view/signup.dart';
 import '../../view/workout_view/workout.dart';
+import 'database_keys.dart';
 
 
 class AppRoutes {
@@ -86,9 +87,9 @@ class AppRoutes {
   static Future<String> initialRoute() async {
     final userRepo = UserRepository(LocalApi(), RemoteApi());
 
-    final Map user = await userRepo.getDataFromLocal();
-    final isOnBoard = user["isOnBoard"];
-    final isSignedIn = user["isSignedIn"];
+    final Map authData = await userRepo.getAllRecordsFromLocal(DatabaseKeys.authBoxKey);
+    final isOnBoard = authData[DatabaseKeys.isOnBoardUserKey];
+    final isSignedIn = authData[DatabaseKeys.isSignedInUserKey];
 
     if (isOnBoard==null) {
       return onBoardRoute;

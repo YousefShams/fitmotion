@@ -31,8 +31,7 @@ class ProfilePageBody extends StatelessWidget {
           ),
         ),
         const  SizedBox(height: 10,),
-        const Divider(),
-        const  SizedBox(height: 5,),
+        const Divider(color: Colors.grey,),
         ProfileMenuWidget(title: 'Progress', icon: Icons.arrow_upward_sharp,
           onPress: () {
             Navigator.pushNamed(context, AppRoutes.progressRoute);

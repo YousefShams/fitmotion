@@ -3,29 +3,29 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
-import '../../data/local_api.dart';
-import '../../data/remote_api.dart';
 import '../../shared/constants/assets_data.dart';
 import '../../shared/constants/app_strings.dart';
+import '../../shared/constants/database_keys.dart';
 import 'onboard_states.dart';
-final userRepo = UserRepository(LocalApi(), RemoteApi());
 
 
 class OnboardCubit extends Cubit<OnboardStates> {
 
   //Initialization Steps
-  OnboardCubit() : super(OnboardInitialState());
+  final UserRepository userRepo;
+  OnboardCubit(this.userRepo) : super(OnboardInitialState());
   static OnboardCubit get(context) => BlocProvider.of(context);
 
 
   //STATE VARIABLES
   final onBoard = List.generate(3, (index) =>
-      {
-        "image": AssetsData.onBoardImages[index],
-        "title": AppStrings.onBoardTitles[index],
-        "caption": AppStrings.onBoardCaptions[index]
-      }
+     {
+       "image": AssetsData.onBoardImages[index],
+       "title": AppStrings.onBoardTitles[index],
+       "caption": AppStrings.onBoardCaptions[index]
+     }
   );
+
   int pageIndex = 0;
   List<bool> isLoaded = [false,false,false];
   String rightButtonText= "Next";
@@ -67,9 +67,11 @@ class OnboardCubit extends Cubit<OnboardStates> {
     // if the page number is 2 (last page) then we go to the login page
     else {
       //Navigate to Login Page
-      userRepo.updateCurrentUserInLocal(key: "isOnBoard", value: false);
+      userRepo.setDataInLocal(dbName: DatabaseKeys.authBoxKey,
+          value: {DatabaseKeys.isOnBoardUserKey: false});
       Navigator.pushReplacementNamed(context, AppRoutes.loginRoute);
     }
+
   }
 
 
@@ -83,9 +85,11 @@ class OnboardCubit extends Cubit<OnboardStates> {
 
     // if the page number is 2 (last page) then we go to the signup page
     else if ( pageIndex == onBoard.length-1 ) {
-      userRepo.updateCurrentUserInLocal(key: "isOnBoard", value: false);
+      userRepo.setDataInLocal(dbName: DatabaseKeys.authBoxKey,
+          value: {DatabaseKeys.isOnBoardUserKey: false});
       Navigator.pushReplacementNamed(context, AppRoutes.signupRoute);
     }
+
   }
 
   void animationOnLoadedEvent(i) {

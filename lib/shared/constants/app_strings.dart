@@ -21,22 +21,13 @@ class AppStrings {
 
   static const homeFitness = "Fitness\nCenter";
 
-  static const coachesTitle = "Fitness Exercises";
+  static const coachesTitle = "Find your coach";
 
   static const yogaTitle = "Yoga Exercises";
 
   static const fitnessTitle = "Fitness Exercises";
 
-
-
-  //DATABASE
-  static const dbType = "type";
-  static const dbTrainee = "trainee";
-  static const dbUsers = "users";
-  static const dbCoaches = "coaches";
-  static const dbId = "id";
-  static const dbIsOnBoard = "isOnBoard";
-  static const dbIsSignedIn = "isSignedIn";
-
   static const validationError = "Please enter the data correctly.";
+
+  static const errorOccurred = "Some Error Occurred, please try again.";
 }

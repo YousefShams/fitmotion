@@ -83,8 +83,8 @@ class UserModel {
     type= json["type"];
     age= json["age"];
     weight= json["weight"];
-    lat= double.parse(json["lat"].toString());
-    lng= double.parse(json["lat"].toString());
+    lat= json["lat"];
+    lng= json["lng"];
     totalScore = json["totalScore"];
     accuracy = json["accuracy"];
     level = json["level"];

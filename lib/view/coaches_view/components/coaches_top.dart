@@ -10,7 +10,7 @@ class CoachesTop extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 130,
+      height: 135,
       child: Stack(
         alignment: Alignment.topLeft,
         children: [

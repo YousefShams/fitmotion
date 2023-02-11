@@ -6,6 +6,7 @@ import 'package:onboarding/repository/coaches_repository.dart';
 import '../../data/local_api.dart';
 import '../../model/user_model.dart';
 import '../../repository/user_repository.dart';
+import '../../shared/services/utils.dart';
 import '../main_view_model/main_cubit.dart';
 import 'coaches_states.dart';
 
@@ -26,7 +27,6 @@ class CoachesCubit extends Cubit<CoachesStates> {
 
   bool isConnected = true;
 
-
   final coachesRepo = CoachesRepository(RemoteApi());
 
   final userRepo = UserRepository(LocalApi(), RemoteApi());
@@ -37,12 +37,13 @@ class CoachesCubit extends Cubit<CoachesStates> {
 
       emit(CoachesLoadingState());
       //isConnected = await InternetConnectionChecker().hasConnection;
-      //isConnected = await Utils.isConnected();
+      isConnected = await Utils.isConnected();
       if(isConnected) {
         try {
           final userData = await userRepo.getCurrentUserFromLocal();
-          final unorderedCoaches = await coachesRepo.getAllCoaches(userData);
-          viewCoaches = coaches = coachesRepo.formatCoaches(unorderedCoaches, userData);
+          final unorderedCoaches = await coachesRepo.getAllCoaches();
+          coaches = coachesRepo.formatCoaches(unorderedCoaches, userData);
+          viewCoaches = coaches.toList();
           mainCubit.SetCoaches(coaches);
           coachesErrorMessage = null;
           emit(CoachesSuccessState());
@@ -85,18 +86,6 @@ class CoachesCubit extends Cubit<CoachesStates> {
 
     emit(SearchChangeState());
   }
-
-  // void animateCoachesList() {
-  //   WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-  //     int ms = 800;
-  //     viewCoaches.clear();
-  //     for (var coach in orderedCoaches) {
-  //       viewCoaches.add(coach);
-  //       animatedListKey.currentState?.insertItem(viewCoaches.length-1, duration: Duration(milliseconds: ms));
-  //       ms+=100;
-  //     }
-  //   });
-  // }
 
 }
 

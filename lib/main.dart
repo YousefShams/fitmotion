@@ -6,6 +6,7 @@ import 'package:onboarding/shared/constants/app_routes.dart';
 import 'package:onboarding/shared/observer/bloc_observer.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'data/local_api.dart';
 import 'firebase_options.dart';
 
 void main() async {
@@ -16,6 +17,7 @@ void main() async {
   //Initializing some services
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await Hive.initFlutter();
+  await LocalApi.init();
   Bloc.observer = MyBlocObserver();
 
   //Initializing the initial route

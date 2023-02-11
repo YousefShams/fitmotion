@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import '../../../model/activity_model.dart';
 import '../../../shared/styles/AppStyles.dart';

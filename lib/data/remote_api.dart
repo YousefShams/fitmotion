@@ -3,28 +3,29 @@ import 'package:onboarding/data/base_api.dart';
 
 class RemoteApi implements BaseApi {
 
+  RemoteApi._internal();
+
+  static final instance = RemoteApi._internal();
+
+  factory RemoteApi() => instance;
+
+  static final firestoreInstance = FirebaseFirestore.instance;
 
   @override
-  Future<Map<String,dynamic>?> getData({collectionId, docId}) async {
-    final doc = await FirebaseFirestore.instance.collection(collectionId).doc(docId).get();
+  Future<Map<String,dynamic>?> getData({databaseName, id}) async {
+    final doc = await firestoreInstance.collection(databaseName).doc(id).get();
     return doc.data();
   }
 
-  @override
-  Future saveAllData({collectionId, docId, json}) async {
-    await FirebaseFirestore.instance.collection(collectionId).doc(docId).set(json);
+
+  Future updateData({required id, required key,required value, required databaseName}) async {
+    await firestoreInstance.collection(databaseName).doc(id).update({key : value});
   }
 
-
   @override
-  Future saveData({collectionId, docId,key,value}) async {
-    await FirebaseFirestore.instance.collection(collectionId).doc(docId).update({key : value});
-  }
+  Future<List<Map<String,dynamic>>> getAllData(databaseName) async {
 
-
-  Future<List<Map<String,dynamic>>> getAllData(collectionId) async {
-
-    final collection = await FirebaseFirestore.instance.collection(collectionId).get();
+    final collection = await firestoreInstance.collection(databaseName).get();
 
     List<Map<String,dynamic>> data = [];
     final docs = collection.docs;
@@ -35,4 +36,11 @@ class RemoteApi implements BaseApi {
 
     return data;
   }
+
+  @override
+  Future saveData({required id, required value, required databaseName}) async {
+    await firestoreInstance.collection(databaseName).doc(id).set(value);
+  }
+
+
 }

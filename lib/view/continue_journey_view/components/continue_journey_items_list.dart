@@ -9,12 +9,11 @@ class ContinueJourneyItemsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ReorderableListView.builder(
+    return ListView.builder(
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       itemBuilder: (_,i)=> ContinueJourneyItem(pose: poses[i], key: UniqueKey()),//Key(poses[i].name),),
       itemCount: poses.length,
-      onReorder: (int oldIndex, int newIndex) {},
     );
   }
 }

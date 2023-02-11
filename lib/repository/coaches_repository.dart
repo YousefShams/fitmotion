@@ -1,19 +1,18 @@
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/widgets.dart';
 import 'package:onboarding/data/remote_api.dart';
-import 'package:onboarding/shared/constants/app_strings.dart';
-
 import '../model/user_model.dart';
+import '../shared/constants/database_keys.dart';
+
 
 class CoachesRepository {
   final RemoteApi remoteApi;
   CoachesRepository(this.remoteApi);
 
-  Future<List<UserModel>> getAllCoaches(currentUserModel) async {
+  Future<List<UserModel>> getAllCoaches() async {
 
     try {
-      List<Map<String,dynamic>> coachesJson = await remoteApi.getAllData(AppStrings.dbCoaches);
+      List<Map<String,dynamic>> coachesJson = await remoteApi.getAllData(DatabaseKeys.remoteCoachesKey);
       List<UserModel> coachesUnordered = coachesJson.map((coach) => UserModel.fromDatabase(coach)).toList();
       return coachesUnordered;
     }

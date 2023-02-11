@@ -48,8 +48,7 @@ class AppStyles {
         unselectedLabelColor: Colors.black.withOpacity(0.65),
       ),
       colorScheme: ColorScheme.fromSwatch(
-
-        primarySwatch: const MaterialColor( 0xFF00DF97, {
+        primarySwatch: const MaterialColor(0xFF00DF97, {
           50:Color.fromRGBO(36, 255, 162, .1),
           100:Color.fromRGBO(36, 255, 162, .2),
           200:Color.fromRGBO(36, 255, 162, .3),
@@ -74,10 +73,8 @@ class AppStyles {
       backgroundColor: Colors.black,
       scaffoldBackgroundColor: Colors.black,
       fontFamily: "Poppins",
-      textTheme: Theme.of(context)
-          .textTheme
+      textTheme: Theme.of(context).textTheme
           .apply(displayColor: Colors.white, bodyColor: Colors.white));
-
 
   //Onboard
   static onboardTitleStyle(context) {
@@ -100,7 +97,6 @@ class AppStyles {
   }
 
 
-
   //Signup
   static signupTitleStyle() {
     return const TextStyle(
@@ -116,7 +112,6 @@ class AppStyles {
     );
   }
 
-
   //Home
   static titleStyle({Color? color}) {
     return TextStyle(
@@ -127,7 +122,6 @@ class AppStyles {
   }
 
   static boxShadow({Color? color = primaryColor}) {
-
     return [BoxShadow(
         color: (color != null) ? color.withOpacity(0.45) :
         primaryColorDarker.withOpacity(0.45),
@@ -144,15 +138,18 @@ class AppStyles {
         fontWeight: FontWeight.w700
     );
   }
+
   static TextStyle infoMessageStyle() {
     return TextStyle(fontSize: 25, fontWeight: FontWeight.w700, color: Colors.blueGrey[800]);
   }
+
 
   //Exercise
   static TextStyle landmarkTypeStyle() {
     return const TextStyle(color: Colors.black,fontSize: 12, fontWeight: FontWeight.w700, decoration: TextDecoration.none);
   }
 
+  //
   static text(context) {
     return const TextStyle(
       fontSize: 22,

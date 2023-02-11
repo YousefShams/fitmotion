@@ -6,6 +6,7 @@ import 'components/continue_journey_button.dart';
 import 'components/continue_journey_items_list.dart';
 import 'components/continue_journey_title.dart';
 
+
 class ContinueJourneyScreen extends StatelessWidget {
   const ContinueJourneyScreen({Key? key}) : super(key: key);
 
@@ -24,7 +25,6 @@ class ContinueJourneyScreen extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: const ContinueJourneyButton(),
-
     );
   }
 }
