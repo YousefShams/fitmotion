@@ -18,12 +18,12 @@ class PoseDetailsScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text(pose.name, style: AppStyles.infoMessageStyle(),),
-            const SizedBox(height: 40,),
-            Image.asset(pose.imageUrl , height: 200,),
-            const SizedBox(height: 40,),
+            Text(pose.name, style: AppStyles.infoMessageStyle()),
+            const SizedBox(height: 40),
+            Image.asset(pose.imageUrl , height: 200),
+            const SizedBox(height: 40),
             DefaultButton(text: "Exercise", onPressed: (){
-              Navigator.pushNamed(context, AppRoutes.exerciseRoute, arguments: pose);
+              Navigator.pushReplacementNamed(context, AppRoutes.exerciseRoute, arguments: pose);
             })
           ],
         ),

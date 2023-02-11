@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
@@ -12,6 +11,7 @@ import '../../repository/detector_repository.dart';
 import '../../repository/landmarks_widgets_repository.dart';
 import 'exercise_states.dart';
 import 'package:camera/camera.dart';
+
 
 class ExerciseCubit extends Cubit<ExerciseState> {
 
@@ -51,11 +51,9 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   Timer? exerciseTimer;
 
 
-
-
   //EVENTS
   void processCameraFrames(exercisePose, screenHeight, screenWidth) async {
-
+    debugPrint("IsInRecommendedPoses: ${ExerciseConsts.isInRecommendedPoses}");
     pose = exercisePose;
     emit(ExerciseCameraLoadingState());
 
@@ -79,39 +77,37 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
       //getting live frames from camera
       camController.startImageStream((currentFrame) async {
-        if(!isDetecting) {
-          if(isInitTimerDone) {
-            isDetecting = true;
-            final now = DateTime.now();
+        if(isInitTimerDone && !isDetecting) {
+          isDetecting = true;
+          final now = DateTime.now();
 
-            final modelImg = detectorRepo.prepareImageForModel(currentFrame,sensorOrientation);
+          final modelImg = detectorRepo.prepareImageForModel(currentFrame,sensorOrientation);
 
-            //extracting landmarks point from the input frame (image)
-            landmarks = await detectorRepo.extractLandmarks(model,frameDimensions,modelImg);
-
-
-            //calculating the angles from the landmarks by using an equation
-            final angles = exerciseRepo.calculateAnglesFromLandmarks(landmarks);
+          //extracting landmarks point from the input frame (image)
+          landmarks = await detectorRepo.extractLandmarks(model,frameDimensions,modelImg);
 
 
-            //comparing the calculated angles with the real pose angles
-            Map<int,AngleResult> angleResults = exerciseRepo.processUserAngles(angles, pose.angles);
+          //calculating the angles from the landmarks by using an equation
+          final angles = exerciseRepo.calculateAnglesFromLandmarks(landmarks);
 
 
-            accuracies.add(exerciseRepo.calculatePoseAccuracyPercentage(angleResults));
+          //comparing the calculated angles with the real pose angles
+          Map<int,AngleResult> angleResults = exerciseRepo.processUserAngles(angles, pose.angles);
 
 
-            currentScore += exerciseRepo.calculateCurrentScore(accuracies.last, now);
+          accuracies.add(exerciseRepo.calculatePoseAccuracyPercentage(angleResults));
 
-            //list of positioned widgets at the position of the landmarks
-            landmarksCircleWidgets = landmarkUiRepo.generateLandmarkCircleWidgets(landmarks, screenHeight, screenWidth, angles);
 
-            //list of widgets that is drawn between each two points
-            landmarksLineWidgets = landmarkUiRepo.generateLandmarkLineWidgets(landmarks, screenHeight, screenWidth,angleResults ,angleResults);
+          currentScore += exerciseRepo.calculateCurrentScore(accuracies.last, now);
 
-            isDetecting = false;
-            emit(ExerciseCameraSuccessState());
-          }
+          //list of positioned widgets at the position of the landmarks
+          landmarksCircleWidgets = landmarkUiRepo.generateLandmarkCircleWidgets(landmarks, screenHeight, screenWidth, angles);
+
+          //list of widgets that is drawn between each two points
+          landmarksLineWidgets = landmarkUiRepo.generateLandmarkLineWidgets(landmarks, screenHeight, screenWidth,angleResults ,angleResults);
+
+          isDetecting = false;
+          emit(ExerciseCameraSuccessState());
         }
       });
 
@@ -122,8 +118,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
       debugPrint(error.code);
       emit(ExerciseCameraErrorState());
     }
-
   }
+
 
   void startInitialTimer() {
     initTimerCounter = initTimerSecs;

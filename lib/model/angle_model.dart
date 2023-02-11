@@ -12,4 +12,17 @@ class Angle {
     name = ExerciseConsts.angelNames[index]!;
   }
 
+  // Map<String,dynamic> toDatabase() {
+  //   return {
+  //     "name":name,
+  //     "index": index,
+  //     "value": value,
+  //     "direction":direction
+  //   };
+  // }
+  //
+  // factory Angle.fromDatabase(json) {
+  //   return Angle(json["index"], json["value"], json["direction"]);
+  // }
+
 }

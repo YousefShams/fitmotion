@@ -98,4 +98,11 @@ class ExerciseConsts {
   static const numOfSecondsBeforeExercise = 10;
 
   static const progressionNumber = 1;
+
+  static bool isInRecommendedPoses = false;
+
+
+  static void setIsInRecommendedPoses(value) {
+    isInRecommendedPoses = value;
+  }
 }

@@ -19,7 +19,7 @@ class AuthRepository {
       await userRepo.saveCurrentUserInRemote(user.toDatabase());
       await userRepo.saveCurrentUserInLocal(user.toDatabase());
 
-      userRepo.setDataInLocal(dbName: DatabaseKeys.authBoxKey, value: {DatabaseKeys.isSignedInUserKey: true});
+      userRepo.saveDataInLocal(dbName: DatabaseKeys.authBoxKey, value: {DatabaseKeys.isSignedInUserKey: true});
 
       return null;
     }
@@ -32,7 +32,7 @@ class AuthRepository {
       await FirebaseAuth.instance.signInWithEmailAndPassword(email: email, password: password);
       final userJson = await userRepo.getCurrentUserFromRemote();
       await userRepo.saveCurrentUserInLocal(userJson.toDatabase());
-      userRepo.setDataInLocal(dbName: DatabaseKeys.authBoxKey,
+      userRepo.saveDataInLocal(dbName: DatabaseKeys.authBoxKey,
           value: {DatabaseKeys.isSignedInUserKey : true});
       return null;
     }
@@ -44,7 +44,7 @@ class AuthRepository {
     try {
       await FirebaseAuth.instance.signOut();
 
-      userRepo.setDataInLocal(dbName: DatabaseKeys.authBoxKey,
+      userRepo.saveDataInLocal(dbName: DatabaseKeys.authBoxKey,
           value: {DatabaseKeys.isSignedInUserKey : false});
 
       return null;

@@ -5,29 +5,27 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/view/home_view/home.dart';
 import 'package:onboarding/view_model/main_view_model/main_states.dart';
-import '../../data/local_api.dart';
-import '../../data/remote_api.dart';
-import '../../model/activity_model.dart';
 import '../../model/user_model.dart';
 import '../../repository/user_calculator_repository.dart';
 import '../../shared/constants/app_routes.dart';
 
 
 class MainCubit extends Cubit<MainState> {
-  MainCubit() : super(MainInitialState());
+  final UserCalculatorRepository userCalcRepo;
+  final UserRepository userRepo;
+
+  MainCubit(this.userCalcRepo, this.userRepo) : super(MainInitialState());
 
   static MainCubit get(context) => BlocProvider.of(context);
 
 
   // STATE VARIABLES
   UserModel? userData;
-  List<Activity> recommendedPoses = [];
   int navBarIndex = 2; //Home
   int workoutCurrentTapIndex = 0;
   List<UserModel> allCoaches = [];
   dynamic body = const HomeScreen();
   final navBarKey = GlobalKey<CurvedNavigationBarState>();
-  final userRepo = UserRepository(LocalApi(), RemoteApi());
 
 
 
@@ -46,11 +44,15 @@ class MainCubit extends Cubit<MainState> {
 
   void GetUserLocalData() async {
     emit(DatabaseLoadingState());
-    final userCalcRepo = UserCalculatorRepository();
+
     userData = await userRepo.getCurrentUserFromLocal();
-    recommendedPoses = userCalcRepo.calculateProgression(userData!, userRepo);
-    debugPrint(userData?.name);
-    debugPrint("${recommendedPoses.length}");
+
+    final recommendedPoses = userCalcRepo.calculateProgression(userData!, userRepo);
+    final recommendedPosesNames = recommendedPoses.map((pose) => pose.name).toList();
+    await userRepo.saveRecommendedPosesInLocal(recommendedPosesNames, editMode: false);
+
+    // debugPrint(userData?.name);
+    // debugPrint("Recommended Poses : ${recommendedPoses.length}");
     emit(DatabaseSuccessState());
   }
 

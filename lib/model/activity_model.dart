@@ -29,7 +29,7 @@ class Activity {
 
   factory Activity.fromDatabase(json) {
     return Activity(json["name"], json["difficulty"], json["description"],
-        json["benefits"], json["imageUrl"], json["angles"], /*json["hAngles"]*/);
+        json["benefits"], json["imageUrl"], json["angles"]);
   }
 
 }

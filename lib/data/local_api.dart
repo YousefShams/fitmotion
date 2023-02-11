@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:hive/hive.dart';
 import 'package:onboarding/data/base_api.dart';
 import '../shared/constants/database_keys.dart';
@@ -15,8 +15,12 @@ class LocalApi implements BaseApi {
   static Future init() async {
     databases[DatabaseKeys.userBoxKey] = await Hive.openBox(DatabaseKeys.userBoxKey);
     databases[DatabaseKeys.authBoxKey] = await Hive.openBox(DatabaseKeys.authBoxKey);
+    databases[DatabaseKeys.recommendedPosesBoxKey] = await Hive.openBox(DatabaseKeys.recommendedPosesBoxKey);
+
     debugPrint(databases[DatabaseKeys.userBoxKey]!.keys.toList().toString());
     debugPrint(databases[DatabaseKeys.userBoxKey]!.values.toList().toString());
+    debugPrint(databases[DatabaseKeys.recommendedPosesBoxKey]!.keys.toList().toString());
+    debugPrint(databases[DatabaseKeys.recommendedPosesBoxKey]!.values.toList().toString());
   }
   
   factory LocalApi() => instance;

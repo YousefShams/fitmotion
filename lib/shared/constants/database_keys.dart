@@ -27,6 +27,9 @@ class DatabaseKeys {
   static const isSignedInUserKey = "isSignedIn";
 
 
+  static const recommendedPosesBoxKey = "recommendedPoses";
+  static const posesNamesKey = "poses";
+
   static const remoteUsersKey = "users";
   static const remoteTraineeKey = "trainee";
   static const remoteCoachesKey = "coaches";

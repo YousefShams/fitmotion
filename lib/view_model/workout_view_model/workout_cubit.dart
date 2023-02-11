@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
+import 'package:onboarding/shared/constants/exercise_constants.dart';
 import 'package:onboarding/shared/constants/poses_data.dart';
 import 'package:onboarding/view_model/workout_view_model/workout_states.dart';
 
@@ -46,6 +47,7 @@ class WorkoutCubit extends Cubit<WorkoutState> {
   }
 
   void onPosePressed(context, pose) {
+    ExerciseConsts.setIsInRecommendedPoses(false);
     Navigator.pushNamed(context, AppRoutes.poseDetailsRoute, arguments: pose);
   }
 }

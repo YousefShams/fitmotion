@@ -5,7 +5,7 @@ import '../styles/AppStyles.dart';
 
 class ProgressIndicatorWidget extends StatelessWidget {
 
-  final String title;
+  final String? title;
   final double minValue;
   final double maxValue;
   final double value;
@@ -13,10 +13,10 @@ class ProgressIndicatorWidget extends StatelessWidget {
   final double width;
   final double fontSize;
   final Color fontColor;
-  final bool isTitle;
+  final bool showLabel;
 
-  const ProgressIndicatorWidget({Key? key, required this.title, this.minValue = 0,
-    required this.maxValue, required this.value, this.isTitle = true, this.sizeFactor = 0.5, this.width = 0.08, this.fontSize = 17, this.fontColor = Colors.white}) : super(key: key);
+  const ProgressIndicatorWidget({Key? key, this.title, this.minValue = 0,
+    required this.maxValue, required this.value, this.sizeFactor = 0.5, this.width = 0.08, this.fontSize = 17, this.fontColor = Colors.white, this.showLabel=true}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -26,21 +26,21 @@ class ProgressIndicatorWidget extends StatelessWidget {
         height: MediaQuery.of(context).size.height*sizeFactor,
         child: SfRadialGauge(
           enableLoadingAnimation: true,
-          title: (isTitle) ? GaugeTitle(
-            text: title,
+          title: (title != null) ? GaugeTitle(
+            text: title!,
             textStyle: TextStyle(fontFamily: "Poppins", fontWeight: FontWeight.w700, fontSize: fontSize + 8, color: fontColor),
           ) : null,
           axes: <RadialAxis>[
             RadialAxis(
               showTicks: false,
-              showLabels: true,
+              showLabels: showLabel,
               maximumLabels: 3,
               showLastLabel: true,
               labelOffset: 13,
               minimum: minValue,
               maximum: maxValue,
               axisLabelStyle: GaugeTextStyle(fontFamily: "Poppins", fontWeight: FontWeight.w700, color: fontColor),
-              axisLineStyle: AxisLineStyle(color: Colors.blueGrey[50], cornerStyle: CornerStyle.bothCurve),
+              axisLineStyle: AxisLineStyle(color: Colors.blueGrey[100], cornerStyle: CornerStyle.bothCurve),
               pointers: <GaugePointer>[
                 RangePointer(
                   enableAnimation: true,

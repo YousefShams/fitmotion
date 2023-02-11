@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
-import '../../../model/activity_model.dart';
 import '../../../shared/components/page_title.dart';
 import '../../../shared/constants/app_routes.dart';
 import '../../../shared/services/utils.dart';
@@ -98,8 +97,7 @@ class HomeBigButton extends StatelessWidget {
 
 class HomeContinue extends StatelessWidget {
   final double height;
-  final List<Activity> poses;
-  const HomeContinue({Key? key, required this.poses, required this.height}) : super(key: key);
+  const HomeContinue({Key? key, required this.height}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -111,7 +109,7 @@ class HomeContinue extends StatelessWidget {
         textStart: false,
         height: height,
         shadow: Colors.pink[600],
-        onPressed: (){Navigator.pushNamed(context, AppRoutes.continueJourneyRoute, arguments: poses);}
+        onPressed: (){Navigator.pushNamed(context, AppRoutes.continueJourneyRoute);}
     );
   }
 }
