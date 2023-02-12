@@ -53,8 +53,8 @@ class RestNextExerciseDetails extends StatelessWidget {
               alignment: Alignment.center,
               children: [
                 Container(
-                  height: h/2,
-                  width: h/2,
+                  height: h/1.7,
+                  width: h/1.7,
                   decoration: const BoxDecoration(
                     color: AppStyles.navBarColor,
                     shape: BoxShape.circle,

@@ -5,7 +5,7 @@ class AssetsData {
 
   static const noInternetAnimation = "${imagesPath}404.json";
 
-  static const loadingAnimation = "${imagesPath}loading.json";
+  static const loadingAnimation = "${imagesPath}loading2.json";
 
   static const brandingImage = "${imagesPath}branding.png";
 

@@ -13,6 +13,7 @@ class AppStyles {
   static const navBarColor =  Color.fromARGB(255, 129, 253, 200);
   static const navBarActiveColor = Colors.transparent; //Color.fromARGB(170, 22, 233, 143);
   static const signupCircleColor = Color.fromARGB(255, 22, 255, 143);
+  static const restScreenColor = Color(0xFF00FC91);
   static final greyBorderColor = Colors.blueGrey[100];
 
   //Exercise Colors

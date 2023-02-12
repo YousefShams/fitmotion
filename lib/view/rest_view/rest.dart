@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/constants/assets_data.dart';
+import 'package:onboarding/view/rest_view/components/rest_bloc.dart';
 import 'package:onboarding/view/rest_view/components/rest_buttons.dart';
 import 'package:onboarding/view/rest_view/components/rest_next_exercise_details.dart';
 import 'package:onboarding/view/rest_view/components/rest_timer.dart';
 import 'package:onboarding/view/rest_view/components/rest_title.dart';
+import '../../shared/styles/AppStyles.dart';
 
 
 class RestScreen extends StatelessWidget {
@@ -11,20 +12,29 @@ class RestScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final h = MediaQuery.of(context).size.height;
-    return Scaffold(
-      backgroundColor: const Color(0xFF00FC91),//AppStyles.primaryColorDarker,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SizedBox(height: h/4),
-          const RestTitle(),
-          const RestTimer(restCounter: 30),
-          const RestButtons(),
-          const RestNextExerciseDetails(exerciseName: "Warrior",
-              imgPath: AssetsData.warrior2Image, exerciseTime: 30),
-        ],
-      ),
+    final screenHeight = MediaQuery.of(context).size.height;
+    return RestBloc(
+      builder: (cubit) =>
+          Scaffold(
+            backgroundColor: AppStyles.restScreenColor,
+            body: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(height: screenHeight/4),
+                RestTitle(isFirstPose: cubit.isFirstPose,),
+                RestTimer(restCounter: cubit.restCounter),
+                RestButtons(
+                  onAddPressed: cubit.addRestTime,
+                  onSkipPressed: cubit.skipRestTime,
+                  timeAddFactor: cubit.restTimeAddFactor,
+                ),
+                RestNextExerciseDetails(
+                    exerciseName: cubit.pose.name,
+                    imgPath: cubit.pose.imageUrl, exerciseTime: 30
+                ),
+              ],
+            ),
+          ),
     );
   }
 }

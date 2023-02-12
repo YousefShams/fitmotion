@@ -5,11 +5,13 @@ import 'package:onboarding/shared/components/fade_page_transition.dart';
 import 'package:onboarding/view/continue_journey_view/continue_journey.dart';
 import 'package:onboarding/view/exercise_view/exercise.dart';
 import 'package:onboarding/view/pose_details_view/pose_details.dart';
+import 'package:onboarding/view/pose_finish_view/pose_finish.dart';
 import 'package:onboarding/view/profile_view/profile_pages/edit_profile_page.dart';
 import 'package:onboarding/view/profile_view/profile_pages/notifications%20_page.dart';
 import 'package:onboarding/view/profile_view/profile_pages/profile_page.dart';
 import 'package:onboarding/view/profile_view/profile_pages/progress_page.dart';
 import 'package:onboarding/view/profile_view/profile_pages/settings_page.dart';
+import 'package:onboarding/view/rest_view/rest.dart';
 import '../../data/local_api.dart';
 import '../../data/remote_api.dart';
 import '../../view/coaches_view/coaches.dart';
@@ -43,6 +45,9 @@ class AppRoutes {
   static String notificationRoute= '/NotificationsPage';
   static String settingsRoute = '/settings';
   static String continueJourneyRoute = '/continueJourney';
+  static String restRoute = '/rest';
+  static String poseFinishRoute = '/poseFinish';
+
 
 
 
@@ -64,7 +69,9 @@ class AppRoutes {
     progressRoute: const ProgressPage(),
     notificationRoute: const NotificationsPage(),
     settingsRoute: const SettingsPage(),
-    continueJourneyRoute: const ContinueJourneyScreen()
+    continueJourneyRoute: const ContinueJourneyScreen(),
+    restRoute: const RestScreen(),
+    poseFinishRoute: const PoseFinishScreen()
   };
 
   //routes

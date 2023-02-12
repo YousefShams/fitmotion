@@ -1,3 +1,5 @@
+import 'package:onboarding/shared/constants/exercise_constants.dart';
+
 import 'angle_model.dart';
 
 class Activity {
@@ -11,9 +13,7 @@ class Activity {
   //final Map<int, Angle> hAngles;
 
 
-
-
-  Activity(this.name, this.difficulty, this.description, this.benefits, this.imageUrl, this.angles, /*this.hAngles*/);
+  Activity(this.name, this.difficulty, this.description, this.benefits, this.imageUrl, this.angles,);
 
   Map toDatabase () {
     return {
@@ -30,6 +30,11 @@ class Activity {
   factory Activity.fromDatabase(json) {
     return Activity(json["name"], json["difficulty"], json["description"],
         json["benefits"], json["imageUrl"], json["angles"]);
+  }
+
+  int getCalories() {
+    return ExerciseConsts.averageYogaCaloriesPer30Secs*difficulty;
+
   }
 
 }

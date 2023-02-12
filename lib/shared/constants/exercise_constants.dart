@@ -95,14 +95,10 @@ class ExerciseConsts {
 
   static const exerciseTime = 30;
 
+  static const averageYogaCaloriesPer30Secs = 4;
+
   static const numOfSecondsBeforeExercise = 10;
 
   static const progressionNumber = 1;
 
-  static bool isInRecommendedPoses = false;
-
-
-  static void setIsInRecommendedPoses(value) {
-    isInRecommendedPoses = value;
-  }
 }

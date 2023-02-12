@@ -5,10 +5,12 @@ import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 import 'package:onboarding/model/angle_result_model.dart';
 import 'package:onboarding/model/landmark_model.dart';
 import 'package:onboarding/repository/exercise_repository.dart';
+import 'package:onboarding/shared/constants/app_routes.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
 import '../../model/activity_model.dart';
 import '../../repository/detector_repository.dart';
 import '../../repository/landmarks_widgets_repository.dart';
+import '../../shared/services/exercise_variables.dart';
 import 'exercise_states.dart';
 import 'package:camera/camera.dart';
 
@@ -52,8 +54,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
 
   //EVENTS
-  void processCameraFrames(exercisePose, screenHeight, screenWidth) async {
-    debugPrint("IsInRecommendedPoses: ${ExerciseConsts.isInRecommendedPoses}");
+  void processCameraFrames(exercisePose, context, screenHeight, screenWidth) async {
+    debugPrint("IsInRecommendedPoses: ${ExerciseVariables.isInRecommendedPoses}");
     pose = exercisePose;
     emit(ExerciseCameraLoadingState());
 
@@ -65,21 +67,23 @@ class ExerciseCubit extends Cubit<ExerciseState> {
       camController = CameraController(cameras[1], ResolutionPreset.high, enableAudio: false);
       await camController.initialize();
 
+      //data that will help in the preprocessing of the image for model
       Map<String, double> frameDimensions = {"width" : camController.value.previewSize!.width, "height" : camController.value.previewSize!.height};
       final sensorOrientation = camController.description.sensorOrientation;
 
 
-      //timer before exercise
+      //starting waiting timer before exercise
       startInitialTimer();
 
-      startExerciseTimer();
-
+      //then, starting exercise timer
+      startExerciseTimer(context);
 
       //getting live frames from camera
       camController.startImageStream((currentFrame) async {
         if(isInitTimerDone && !isDetecting) {
+
           isDetecting = true;
-          final now = DateTime.now();
+          final startTime = DateTime.now();
 
           final modelImg = detectorRepo.prepareImageForModel(currentFrame,sensorOrientation);
 
@@ -98,7 +102,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
           accuracies.add(exerciseRepo.calculatePoseAccuracyPercentage(angleResults));
 
 
-          currentScore += exerciseRepo.calculateCurrentScore(accuracies.last, now);
+          currentScore += exerciseRepo.calculateCurrentScore(accuracies.last, startTime);
 
           //list of positioned widgets at the position of the landmarks
           landmarksCircleWidgets = landmarkUiRepo.generateLandmarkCircleWidgets(landmarks, screenHeight, screenWidth, angles);
@@ -134,13 +138,12 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   }
 
 
-  void startExerciseTimer() {
+  void startExerciseTimer(context) {
     exerciseTimerCounter = exerciseTimerSecs;
     exerciseTimer = Timer.periodic(const Duration(seconds: 1), (timer){
       if(isInitTimerDone) {
         if(exerciseTimerCounter==0) {
-          isExerciseTimerDone = true;
-          timer.cancel();
+          onExerciseFinish(context);
           emit(ExerciseFinishState());
         }
         exerciseTimerCounter--;
@@ -149,6 +152,28 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     });
   }
 
+  void onExerciseFinish(context) {
+    isExerciseTimerDone = true;
+    exerciseTimer?.cancel();
+
+    if(ExerciseVariables.isInRecommendedPoses) {
+      ExerciseVariables.updateAccuracies(accuracies);
+
+      if(ExerciseVariables.isLastPose()) {
+        Navigator.pushReplacementNamed(context, AppRoutes.poseFinishRoute);
+      }
+
+      else {
+        final nextPose = ExerciseVariables.getNextRecommendedPose();
+        Navigator.pushReplacementNamed(context, AppRoutes.restRoute, arguments: nextPose);
+      }
+    }
+
+    else {
+      ExerciseVariables.updateAccuracies(accuracies);
+      Navigator.pushReplacementNamed(context, AppRoutes.poseFinishRoute);
+    }
+  }
   @override
   // close is a built-in cubit function that we override to perform some function
   //when the cubit is close, or in another words when the screen that has that cubit is closed

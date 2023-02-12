@@ -3,7 +3,10 @@ import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:onboarding/view/rest_view/components/rest_button.dart';
 
 class RestButtons extends StatelessWidget {
-  const RestButtons({Key? key}) : super(key: key);
+  final Function onAddPressed;
+  final Function onSkipPressed;
+  final int timeAddFactor;
+  const RestButtons({Key? key, required this.onAddPressed, required this.onSkipPressed, required this.timeAddFactor}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -11,9 +14,10 @@ class RestButtons extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        RestButton(onPressed: (){}, text: "+20s", color: white.withOpacity(0.54), textColor: white),
+        RestButton(onPressed: (){onAddPressed();}, text: "+${timeAddFactor}s",
+            color: white.withOpacity(0.54), textColor: white),
         const SizedBox(width: 20),
-        RestButton(onPressed: (){}, text: "Skip", color: Colors.white, textColor: AppStyles.primaryColorDarker,),
+        RestButton(onPressed: (){onSkipPressed();}, text: "Skip", color: Colors.white, textColor: AppStyles.restScreenColor,),
       ],
     );
   }

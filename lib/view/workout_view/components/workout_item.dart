@@ -17,8 +17,10 @@ class WorkoutItem extends StatelessWidget {
     return WorkoutItemContainer(
       title: WorkoutItemTitle(pose.name),
       image:  WorkoutItemImage(pose.imageUrl),
-      details: WorkoutItemDetails(time: "${ExerciseConsts.exerciseTime}",
-          cals: "5", difficulty: WorkoutCubit.get(context).difficultyDisplay[pose.difficulty]),
+      details: WorkoutItemDetails(
+          time: "${ExerciseConsts.exerciseTime}",
+          cals: "${pose.getCalories()}",
+          difficulty: WorkoutCubit.get(context).difficultyDisplay[pose.difficulty]),
       pose: pose,
       width: 140,
       height: 210,

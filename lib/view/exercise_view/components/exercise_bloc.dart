@@ -24,7 +24,7 @@ class ExerciseBloc extends StatelessWidget {
     return BlocProvider(
       create: (context) => ExerciseCubit(
           ExerciseRepository(), DetectorRepository(), LandmarksWidgetsRepository()
-      )..processCameraFrames(pose, height,width),
+      )..processCameraFrames(pose, context, height,width),
 
       child: BlocConsumer<ExerciseCubit, ExerciseState>(
         listener: (context, state) {},
