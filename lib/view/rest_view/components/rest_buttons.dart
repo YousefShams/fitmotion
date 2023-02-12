@@ -1,0 +1,20 @@
+import 'package:flutter/material.dart';
+import 'package:onboarding/shared/styles/AppStyles.dart';
+import 'package:onboarding/view/rest_view/components/rest_button.dart';
+
+class RestButtons extends StatelessWidget {
+  const RestButtons({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    const white = Colors.white;
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        RestButton(onPressed: (){}, text: "+20s", color: white.withOpacity(0.54), textColor: white),
+        const SizedBox(width: 20),
+        RestButton(onPressed: (){}, text: "Skip", color: Colors.white, textColor: AppStyles.primaryColorDarker,),
+      ],
+    );
+  }
+}

@@ -1,0 +1,71 @@
+import 'package:flutter/material.dart';
+import 'package:onboarding/shared/styles/AppStyles.dart';
+
+import '../../../shared/services/utils.dart';
+
+class RestNextExerciseDetails extends StatelessWidget {
+  final String exerciseName;
+  final String imgPath;
+  final int exerciseTime;
+  const RestNextExerciseDetails({Key? key, required this.exerciseName, required this.imgPath, required this.exerciseTime}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    const style = TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700);
+    final nextStyle = TextStyle(color: Colors.white.withOpacity(0.84), fontSize: 19, fontWeight: FontWeight.w700);
+    const radius = Radius.circular(20);
+    final h = MediaQuery.of(context).size.height*0.27;
+    
+    return Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Spacer(),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 17),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text("Next", style: nextStyle),
+                    Text(exerciseName, style: style),
+                  ],
+                ),
+                const Spacer(),
+                Text(Utils.formatSeconds(exerciseTime), style: style),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          Container(
+            width: double.infinity,
+            height: h,
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.only(
+                topLeft: radius,
+                topRight: radius,
+              )
+            ),
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                Container(
+                  height: h/2,
+                  width: h/2,
+                  decoration: const BoxDecoration(
+                    color: AppStyles.navBarColor,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                Image.asset(imgPath, height: h*0.85,)
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}

@@ -106,6 +106,15 @@ class Utils {
     return (getFirst) ? textArray[0] : result;
   }
 
+  static String formatSeconds(int totalSeconds) {
+    double minutes = totalSeconds / 60;
+    int minutesInt = minutes.floor();
+    int secondsInt = ((minutes - minutesInt.toDouble() ) * 60).toInt();
+    String minutesText = ("$minutesInt".length > 1) ? "$minutesInt" : "0$minutesInt";
+    String secondsText = ("$secondsInt".length > 1) ? "$secondsInt" : "0$secondsInt";
+    return "$minutesText:$secondsText";
+  }
+
 }
 
 

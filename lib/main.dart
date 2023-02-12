@@ -6,6 +6,7 @@ import 'package:onboarding/shared/constants/app_routes.dart';
 import 'package:onboarding/shared/observer/bloc_observer.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:onboarding/view/rest_view/rest.dart';
 import 'data/local_api.dart';
 import 'firebase_options.dart';
 
@@ -41,8 +42,9 @@ class MyApp extends StatelessWidget {
       theme: AppStyles.lightTheme(context),
       darkTheme: AppStyles.darkTheme(context),
       themeMode: ThemeMode.light,
-      onGenerateRoute: AppRoutes.onGenerateRoute,
-      onGenerateInitialRoutes: (_) => [ getInitialPage() ],
+      home: RestScreen(),
+      //onGenerateRoute: AppRoutes.onGenerateRoute,
+      //onGenerateInitialRoutes: (_) => [ getInitialPage() ],
     );
   }
 }
