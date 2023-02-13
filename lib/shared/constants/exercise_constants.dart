@@ -93,11 +93,11 @@ class ExerciseConsts {
     26 : "Right knee",
   };
 
-  static const exerciseTime = 30;
+  static const exerciseTime = 2;
 
   static const averageYogaCaloriesPer30Secs = 4;
 
-  static const numOfSecondsBeforeExercise = 10;
+  static const numOfSecondsBeforeExercise = 1;
 
   static const progressionNumber = 1;
 

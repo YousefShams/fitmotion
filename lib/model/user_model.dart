@@ -1,4 +1,5 @@
 import 'package:onboarding/model/activity_model.dart';
+import 'package:onboarding/shared/constants/poses_data.dart';
 
 
 class UserModel {
@@ -18,7 +19,7 @@ class UserModel {
   var progressionNum = 0;
   var level = 1;
   var secondsSpent = 0;
-  List<Activity> previousPoses=[];
+  List<String> previousPosesNames=[];
   var totalScore =0;
   var accuracy =-1;
   double lat = 0;
@@ -34,11 +35,17 @@ class UserModel {
     required this.country,
     required this.gender,
     required this.type,
+    required this.age,
+    required this.weight,
+    required this.imgUrl,
+    this.progressionNum = 0,
+    this.level = 1,
+    this.secondsSpent = 0,
+    this.previousPosesNames=const[],
+    this.totalScore = 0,
+    this.accuracy = -1,
     this.lat = 0,
     this.lng = 0,
-    this.age,
-    this.weight,
-    this.imgUrl
   });
 
   Map<String, dynamic> toDatabase() {
@@ -62,10 +69,7 @@ class UserModel {
       "accuracy" : accuracy,
       "level" : level,
       "secondsSpent" : secondsSpent,
-      "previousPoses" : previousPoses.map((Activity pose) => {
-        pose.toDatabase()
-      }).toList()
-
+      "previousPoses" : previousPosesNames
     };
 
   }
@@ -89,9 +93,29 @@ class UserModel {
     accuracy = json["accuracy"];
     level = json["level"];
     secondsSpent = json["secondsSpent"];
-    previousPoses = List<Activity>.from(json["previousPoses"].map((pose) => {
-      Activity.fromDatabase(pose)
-    }).toList());
+    previousPosesNames = List<String>.from(json["previousPoses"]);
+  }
+
+  UserModel copyWith({required newProgressionNum, required List<String> newPreviousPoses,
+    required newLevel, required newSecondsSpent, required newTotalScore, required newAccuracy
+  }) {
+    return UserModel(
+      name: name, email: email, id: id, password: password, phone: phone, age: age,
+      city: city, country: country, gender: gender, type: type, lat: lat, lng: lng,
+      weight: weight, imgUrl:  imgUrl, previousPosesNames: newPreviousPoses, progressionNum: newProgressionNum,
+      level: newLevel, secondsSpent: newSecondsSpent, totalScore: newTotalScore, accuracy: newAccuracy,
+    );
+  }
+
+  List<Activity> getPreviousPoses() {
+    List<Activity> poses = [];
+    for(String prevPoseName in previousPosesNames) {
+      for (var poseJson in YogaPoses) {
+        final pose = Activity.fromDatabase(poseJson);
+        if(prevPoseName == pose.name) poses.add(pose);
+      }
+    }
+    return poses;
   }
 
 }

@@ -1,6 +1,9 @@
 import 'dart:math';
 import 'package:confetti/confetti.dart';
 import 'package:flutter/material.dart';
+import 'package:onboarding/data/local_api.dart';
+import 'package:onboarding/data/remote_api.dart';
+import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
@@ -9,6 +12,7 @@ import 'package:onboarding/view/pose_finish_view/components/pose_finish_accuracy
 import 'package:onboarding/view/pose_finish_view/components/pose_finish_button.dart';
 import 'package:onboarding/view/pose_finish_view/components/pose_finish_details.dart';
 import 'package:onboarding/view/pose_finish_view/components/pose_finish_top.dart';
+import 'package:onboarding/view_model/pose_finish_view_model/pose_finish_view_model.dart';
 
 class PoseFinishScreen extends StatefulWidget {
   const PoseFinishScreen({Key? key}) : super(key: key);
@@ -19,11 +23,16 @@ class PoseFinishScreen extends StatefulWidget {
 
 class _PoseFinishScreenState extends State<PoseFinishScreen> {
   final confController = ConfettiController();
+  final viewModel = PoseFinishViewModel(UserRepository(LocalApi(), RemoteApi()));
 
   @override
   void initState() {
+    // WidgetsBinding.instance.addPostFrameCallback((_){
+    //   viewModel.sendStats();
+    // });
     super.initState();
     confController.play();
+    viewModel.sendStats();
   }
 
 
@@ -53,7 +62,6 @@ class _PoseFinishScreenState extends State<PoseFinishScreen> {
           confettiController: confController,
           blastDirection: pi/2,
           gravity: 0.1,
-          emissionFrequency: 0.04,
         ),
       ],
     );

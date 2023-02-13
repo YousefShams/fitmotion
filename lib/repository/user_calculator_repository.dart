@@ -18,7 +18,7 @@ class UserCalculatorRepository {
     List<String> prevPoseNames = [];
     List<Activity> currLevelPosesNotPerformed = [];
 
-    for (Activity prevPose in user.previousPoses) {
+    for (Activity prevPose in user.getPreviousPoses()) {
       bool isContainName = prevPoseNames.contains(prevPose.name);
 
       if (prevPose.difficulty == user.level && !isContainName ) numOfPerformedLevelPoses++;
@@ -28,6 +28,7 @@ class UserCalculatorRepository {
 
     for (Map jsonPose in YogaPoses) {
       final pose = Activity.fromDatabase(jsonPose);
+
       if (pose.difficulty == user.level) {
         numOfLevelPoses++;
 
@@ -54,7 +55,7 @@ class UserCalculatorRepository {
     //Calculate Progression Number
     int progressionNum = ExerciseConsts.progressionNumber;
 
-    for (var pose in user.previousPoses) {
+    for (var pose in user.getPreviousPoses()) {
       progressionNum += pose.difficulty;
     }
 
@@ -97,7 +98,7 @@ class UserCalculatorRepository {
     }
 
     else {
-      newAccuracy = (user.accuracy* user.previousPoses.length + newPoseAccuracy.toInt()) / user.previousPoses.length+1;
+      newAccuracy = (user.accuracy* user.previousPosesNames.length + newPoseAccuracy.toInt()) / user.previousPosesNames.length+1;
       return newAccuracy.toInt();
     }
 

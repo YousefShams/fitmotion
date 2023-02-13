@@ -10,10 +10,10 @@ class PoseFinishAccuracy extends StatelessWidget {
   Widget build(BuildContext context) {
     final h = MediaQuery.of(context).size.height;
     final circleRadius = h/10;
-    final containerSize = circleRadius + 5;
 
     return Container(
-      padding: EdgeInsets.only(bottom: h/15),
+      width: double.infinity,
+      padding: EdgeInsets.only(bottom: h/22,top: 10),
       child: ShaderMask(
         shaderCallback: (rect)=>const LinearGradient(
           colors: [AppStyles.primaryColor, AppStyles.primaryColorDarker],

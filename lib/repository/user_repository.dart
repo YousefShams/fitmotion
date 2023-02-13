@@ -39,8 +39,8 @@ class UserRepository {
     return UserModel.fromDatabase(userData);
   }
 
-  Future saveCurrentUserInLocal(userJson) async {
-    await localApi.saveData(databaseName:DatabaseKeys.userBoxKey,value:userJson);
+  Future saveCurrentUserInLocal(Map<String,dynamic> userJson) async {
+    await localApi.saveData(databaseName:DatabaseKeys.userBoxKey, value:userJson);
   }
 
   Future saveCurrentUserInRemote(userJson) async {

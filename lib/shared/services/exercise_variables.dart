@@ -1,7 +1,5 @@
 import 'package:collection/collection.dart';
-import 'package:flutter/foundation.dart';
 import 'package:onboarding/model/activity_model.dart';
-import 'package:onboarding/shared/constants/poses_data.dart';
 import '../constants/exercise_constants.dart';
 
 class ExerciseVariables {
@@ -59,6 +57,16 @@ class ExerciseVariables {
   static int getAccuracy() {
     if(allAccuracies.isEmpty) return 0;
     return allAccuracies.average.toInt();
+  }
+
+  static void reset() {
+    isInRecommendedPoses = false;
+
+    recommendedPoses.clear();
+
+    currentPoseIndex = 0;
+
+    allAccuracies.clear();
   }
 
 }
