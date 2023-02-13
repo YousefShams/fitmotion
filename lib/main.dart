@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/adapters.dart';
-import 'package:onboarding/shared/components/fade_page_transition.dart';
+import 'package:onboarding/shared/components/page_transition.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
 import 'package:onboarding/shared/observer/bloc_observer.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
@@ -32,7 +32,7 @@ class MyApp extends StatelessWidget {
   final String initialRoute;
   const MyApp(this.initialRoute,{Key? key,}) : super(key: key);
 
-  dynamic getInitialPage() => SlidePageTransition(AppRoutes.screens[initialRoute]!);
+  dynamic getInitialPage() => PageTransition(AppRoutes.screens[initialRoute]!);
 
   @override
   Widget build(BuildContext context) {

@@ -1,0 +1,56 @@
+import 'package:flutter/material.dart';
+import 'package:onboarding/shared/styles/AppStyles.dart';
+import 'package:percent_indicator/circular_percent_indicator.dart';
+
+class PoseFinishAccuracy extends StatelessWidget {
+  final int accuracy;
+  const PoseFinishAccuracy({Key? key, required this.accuracy}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    final h = MediaQuery.of(context).size.height;
+    final circleRadius = h/10;
+    final containerSize = circleRadius + 5;
+
+    return Container(
+      padding: EdgeInsets.only(bottom: h/15),
+      child: ShaderMask(
+        shaderCallback: (rect)=>const LinearGradient(
+          colors: [AppStyles.primaryColor, AppStyles.primaryColorDarker],
+          begin: Alignment.topCenter,
+        ).createShader(rect),
+        child: CircularPercentIndicator(
+          radius: circleRadius,
+          lineWidth: 15,
+          animation: true,
+          animationDuration: 1000,
+          progressColor: Colors.white,
+          startAngle: 270.0,
+          circularStrokeCap: CircularStrokeCap.round,
+          backgroundColor: Colors.black12,
+          percent: accuracy/100,
+          center: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text('$accuracy%', textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 25,
+                    fontWeight: FontWeight.w700,
+                    color: AppStyles.primaryColor,
+                  )
+              ),
+              Text('Accuracy', textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w500,
+                    color:Colors.blueGrey[100]!.withOpacity(0.8),
+                  )
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

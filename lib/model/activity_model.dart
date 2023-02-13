@@ -10,7 +10,6 @@ class Activity {
   final String benefits;
   final String imageUrl;
   final Map<int, Angle> angles;
-  //final Map<int, Angle> hAngles;
 
 
   Activity(this.name, this.difficulty, this.description, this.benefits, this.imageUrl, this.angles,);

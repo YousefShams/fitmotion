@@ -1,7 +1,7 @@
 // ignore_for_file: file_names, depend_on_referenced_packages, non_constant_identifier_names
 import 'package:flutter/material.dart';
 import 'package:onboarding/repository/user_repository.dart';
-import 'package:onboarding/shared/components/fade_page_transition.dart';
+import 'package:onboarding/shared/components/page_transition.dart';
 import 'package:onboarding/view/continue_journey_view/continue_journey.dart';
 import 'package:onboarding/view/exercise_view/exercise.dart';
 import 'package:onboarding/view/pose_details_view/pose_details.dart';
@@ -83,7 +83,7 @@ class AppRoutes {
     //     if(currentRoute.name == poseDetailsRoute) {
     //       return SlidePageTransition(screens[currentRoute.name]!, setting: currentRoute);
     //     }
-        return SlidePageTransition(screens[currentRoute.name]!, setting: currentRoute);
+        return PageTransition(screens[currentRoute.name]!, setting: currentRoute);
     //   }
     //
     // }

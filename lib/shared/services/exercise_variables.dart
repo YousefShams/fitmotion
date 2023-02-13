@@ -57,6 +57,7 @@ class ExerciseVariables {
   }
 
   static int getAccuracy() {
+    if(allAccuracies.isEmpty) return 0;
     return allAccuracies.average.toInt();
   }
 

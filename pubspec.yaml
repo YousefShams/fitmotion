@@ -61,6 +61,7 @@ dependencies:
   syncfusion_flutter_gauges: ^20.4.49
   fluttertoast: ^8.1.1
   collection: ^1.16.0
+  confetti: ^0.7.0
 
 dependency_overrides:
   fluttertoast: 8.1.1

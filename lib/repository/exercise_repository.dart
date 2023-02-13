@@ -82,76 +82,6 @@ class ExerciseRepository {
     return anglesResults;
   }
 
-  // Map<int, AngleResult> processUserAngles(Map<int, Angle> userAngles, Map<int, Angle>poseAngles) {
-  //
-  //   Map<int, AngleResult> anglesResults = {};
-  //   if (userAngles.length == poseAngles.length) {
-  //
-  //     poseAngles.forEach((index, poseAngle) {
-  //       double error = (poseAngle.value - userAngles[index]!.value).abs();
-  //       double maxError = 180;
-  //       double errorPercentage = error*ExerciseConsts.angleThresholds[index]/maxError;
-  //       double accuracyPercentage = (100.0 - errorPercentage);
-  //
-  //       // double directionError = 0;
-  //       //
-  //       // directionError = min((poseAngle.direction-userAngles[index]!.direction).abs(),
-  //       //     (poseAngle.direction-180).abs()+userAngles[index]!.direction);
-  //       //
-  //       //
-  //       // double directionErrorPercentage = directionError*ExerciseConsts.directionsThresholds[index]/ maxError;
-  //       // double directionAccuracyPercentage = (100.0 - directionErrorPercentage);
-  //       //
-  //       // final accuracy = /*(accuracyPercentage +*/ directionAccuracyPercentage/*) /2*/;
-  //       //
-  //       // bool isError = accuracy < ExerciseConsts.directionsThresholds[index];
-  //       //
-  //       // //bool isError = accuracy < ExerciseConsts.totalAccuracyThreshold;
-  //       bool isError = accuracyPercentage < ExerciseConsts.accuracyThreshold;
-  //       anglesResults[poseAngle.index] = AngleResult(poseAngle.name, accuracyPercentage, isError);
-  //       debugPrint("${anglesResults[poseAngle.index]?.name} ACC: ${accuracyPercentage.round()}");
-  //
-  //     });
-  //   }
-  //
-  //   return anglesResults;
-  // }
-
-  // Map<int, AngleResult> processUserAngles(Map<int, Angle> userAngles, Map<int, Angle>poseAngles) {
-  //
-  //   Map<int, AngleResult> anglesResults = {};
-  //   if (userAngles.length == poseAngles.length) {
-  //
-  //     poseAngles.forEach((index, poseAngle) {
-  //       double error = (poseAngle.value - userAngles[index]!.value).abs();
-  //       double maxError = 180;
-  //       double errorPercentage = error*ExerciseConsts.angleThresholds[index]/maxError;
-  //       double accuracyPercentage = (100.0 - errorPercentage);
-  //
-  //       double directionError = 0;
-  //
-  //       directionError = min((poseAngle.direction-userAngles[index]!.direction).abs(),
-  //           (poseAngle.direction-180).abs()+userAngles[index]!.direction);
-  //
-  //
-  //       double directionErrorPercentage = directionError*ExerciseConsts.directionsThresholds[index]/ maxError;
-  //       double directionAccuracyPercentage = (100.0 - directionErrorPercentage);
-  //
-  //       final accuracy = /*(accuracyPercentage +*/ directionAccuracyPercentage/*) /2*/;
-  //
-  //       bool isError = accuracy < ExerciseConsts.directionsThresholds[index];
-  //
-  //       //bool isError = accuracy < ExerciseConsts.totalAccuracyThreshold;
-  //       //bool isError = accuracyPercentage < ExerciseConsts.accuracyThreshold;
-  //       anglesResults[poseAngle.index] = AngleResult(poseAngle.name, accuracy, isError);
-  //       debugPrint("${anglesResults[poseAngle.index]?.name} ACC: ${accuracy.round()}");
-  //
-  //     });
-  //   }
-  //
-  //   return anglesResults;
-  // }
-
 
   double calculatePoseAccuracyPercentage(Map<int, AngleResult> angleResults) {
 
@@ -178,7 +108,6 @@ class ExerciseRepository {
       final frameTime = DateTime.now().difference(frameStartTime).inMilliseconds;
       final double score = poseAccuracy/20.0 * frameTime/1000.0;
       debugPrint("Score: $score");
-
       return score;
     }
 

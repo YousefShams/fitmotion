@@ -30,6 +30,10 @@ class AssetsData {
   static const homeFitnessImage = "${imagesPath}fitness.png";
 
 
+  //Pose Finish
+  static const cupAnimation = "${imagesPath}cup.json";
+
+
 
   //Yoga Poses
   static const chairImage = "${imagesPath}chair0.png";
