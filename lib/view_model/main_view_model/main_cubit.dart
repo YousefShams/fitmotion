@@ -49,8 +49,7 @@ class MainCubit extends Cubit<MainState> {
 
     final recommendedPoses = userCalcRepo.calculateProgression(userData!, userRepo);
     final recommendedPosesNames = recommendedPoses.map((pose) => pose.name).toList();
-    await userRepo.saveRecommendedPosesInLocal(recommendedPosesNames, editMode: false);
-
+    await userRepo.saveRecommendedPosesInLocal(recommendedPosesNames);
     // debugPrint(userData?.name);
     // debugPrint("Recommended Poses : ${recommendedPoses.length}");
     emit(DatabaseSuccessState());

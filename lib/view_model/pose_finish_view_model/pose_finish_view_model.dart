@@ -11,7 +11,7 @@ class PoseFinishViewModel {
   final UserRepository userRepo;
   PoseFinishViewModel(this.userRepo);
 
-  final poses = ExerciseVariables.recommendedPoses;
+  final poses = ExerciseVariables.getCurrentPoses();
   int accuracy = ExerciseVariables.getAccuracy();
   int level = 1;
   int progressionNum = 0;

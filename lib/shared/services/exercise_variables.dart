@@ -6,7 +6,10 @@ class ExerciseVariables {
 
   static bool isInRecommendedPoses = false;
 
-  static List<Activity> recommendedPoses = [];
+  static Map<bool, List<Activity>> currentPoses = {
+    true: [],
+    false: [],
+  };
 
   static int initialCurrentPoseIndex = 0;
 
@@ -14,35 +17,37 @@ class ExerciseVariables {
 
   static List<double> allAccuracies = [];
 
+  static List<Activity> getCurrentPoses() {
+    return currentPoses[isInRecommendedPoses]!;
+  }
+
   static void setIsInRecommendedPoses(bool value) {
     isInRecommendedPoses = value;
     currentPoseIndex = initialCurrentPoseIndex;
     allAccuracies.clear();
   }
 
-  static void setRecommendedPoses(List<Activity> poses) {
-    recommendedPoses = poses.toList();
+  static void setPoses(List<Activity> poses) {
+    currentPoses[isInRecommendedPoses] = poses;
   }
 
-  static Activity getCurrentRecommendedPose() {
-    return recommendedPoses[currentPoseIndex];
+
+  static Activity getCurrentPose() {
+    return currentPoses[isInRecommendedPoses]![currentPoseIndex];
   }
 
-  static Activity getNextRecommendedPose() {
+  static Activity getNextPose() {
     currentPoseIndex = currentPoseIndex + 1;
-    return recommendedPoses[currentPoseIndex];
+    return currentPoses[isInRecommendedPoses]![currentPoseIndex];
   }
 
-  // static void incrementPoseIndex() {
-  //   currentPoseIndex = currentPoseIndex + 1;
-  // }
 
-  static bool isFirstPose() {
+  static bool isFirstRecommendedPose() {
     return isInRecommendedPoses && (currentPoseIndex==0);
   }
 
-  static bool isLastPose() {
-    return isInRecommendedPoses && (currentPoseIndex==recommendedPoses.length-1);
+  static bool isLastRecommendedPose() {
+    return isInRecommendedPoses && (currentPoseIndex==currentPoses[isInRecommendedPoses]!.length-1);
   }
 
 
@@ -62,7 +67,7 @@ class ExerciseVariables {
   static void reset() {
     isInRecommendedPoses = false;
 
-    recommendedPoses.clear();
+    currentPoses[isInRecommendedPoses]!.clear();
 
     currentPoseIndex = 0;
 

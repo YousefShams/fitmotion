@@ -11,5 +11,8 @@ class DatabaseLoadingState extends MainState {}
 
 class DatabaseSuccessState extends MainState {}
 
+class CameraSuccessState extends MainState {}
+
+
 
 

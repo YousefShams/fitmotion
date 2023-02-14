@@ -58,28 +58,28 @@ class UserRepository {
 
   }
   
-  Future saveRecommendedPosesInLocal(List<String> posesNames, {required editMode}) async {
+  Future saveRecommendedPosesInLocal(List<String> posesNames) async {
 
     DateTime date = DateTime.now();
     const dbName = DatabaseKeys.recommendedPosesBoxKey;
 
     final prevRecommendedJson = await localApi.getAllData(dbName);
-    RecommendedPoses recommendedPoses = RecommendedPoses(posesNames, date.year, date.month, date.day);
+    RecommendedPoses currRecommended = RecommendedPoses(posesNames, date.year, date.month, date.day);
 
 
     if(prevRecommendedJson.isEmpty) {
-      await localApi.saveData(databaseName: dbName, value: recommendedPoses.toDatabase());
+      await localApi.saveData(databaseName: dbName, value: currRecommended.toDatabase());
     }
 
-    else {
-      final RecommendedPoses prevRecommended = RecommendedPoses.fromDatabase(prevRecommendedJson);
-      if(editMode) date = prevRecommended.getDate();
-      recommendedPoses = RecommendedPoses(posesNames, date.year, date.month, date.day);
-      //final isSameDay = recommendedPoses.getDate().difference(prevRecommended.getDate()).inDays==0;
-      if(prevRecommended.poseNames.isEmpty && !editMode /*&& !isSameDay*/ || prevRecommended.poseNames.isNotEmpty && editMode ) {
-        await localApi.saveData(databaseName: dbName, value: recommendedPoses.toDatabase());
-      }
-    }
+    // else {
+    //   final RecommendedPoses prevRecommended = RecommendedPoses.fromDatabase(prevRecommendedJson);
+    //   if(editMode) date = prevRecommended.getDate();
+    //   currRecommended = RecommendedPoses(posesNames, date.year, date.month, date.day);
+    //   //final isSameDay = recommendedPoses.getDate().difference(prevRecommended.getDate()).inDays==0;
+    //   if(prevRecommended.poseNames.isEmpty && !editMode /*&& !isSameDay*/ || prevRecommended.poseNames.isNotEmpty && editMode ) {
+    //     await localApi.saveData(databaseName: dbName, value: currRecommended.toDatabase());
+    //   }
+    // }
   }
 
   Future updateCurrentUserInRemote({required key,required value}) async {

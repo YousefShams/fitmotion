@@ -101,4 +101,5 @@ class ExerciseConsts {
 
   static const progressionNumberAddFactor = 1;
 
+  static const maxNumOfExercises = 30;
 }

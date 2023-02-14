@@ -6,7 +6,10 @@ import 'package:onboarding/model/angle_result_model.dart';
 import 'package:onboarding/model/landmark_model.dart';
 import 'package:onboarding/repository/exercise_repository.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
+import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
+import 'package:onboarding/shared/services/utils.dart';
+import 'package:permission_handler/permission_handler.dart';
 import '../../model/activity_model.dart';
 import '../../repository/detector_repository.dart';
 import '../../repository/landmarks_widgets_repository.dart';
@@ -42,11 +45,11 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   double currentScore = 0;
 
   int initTimerSecs = ExerciseConsts.numOfSecondsBeforeExercise;
-  late int initTimerCounter;
+  late int initTimerCounter = initTimerSecs;
   bool isInitTimerDone = false;
 
   int exerciseTimerSecs = ExerciseConsts.exerciseTime;
-  late int exerciseTimerCounter;
+  late int exerciseTimerCounter = exerciseTimerSecs;
   bool isExerciseTimerDone = false;
 
   Timer? initTimer;
@@ -57,15 +60,17 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   void processCameraFrames(exercisePose, context, screenHeight, screenWidth) async {
     debugPrint("IsInRecommendedPoses: ${ExerciseVariables.isInRecommendedPoses}");
     pose = exercisePose;
+
     emit(ExerciseCameraLoadingState());
 
     try {
+
       //returns a list of different current mobile cameras
       List<CameraDescription> cameras = await availableCameras();
 
       //initializing a camera controller with camera 1 (front camera)
       camController = CameraController(cameras[1], ResolutionPreset.high, enableAudio: false);
-      await camController.initialize();
+      await camController.initialize().catchError((e){handleCameraError(context);});
 
       //data that will help in the preprocessing of the image for model
       Map<String, double> frameDimensions = {"width" : camController.value.previewSize!.width, "height" : camController.value.previewSize!.height};
@@ -124,6 +129,19 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     }
   }
 
+  void handleCameraError(context){
+    Future.delayed(const Duration(seconds: 1), (){Utils.showToastMessage(AppStrings.cameraAccessError);});
+    Navigator.pop(context);
+  }
+
+  Future getCameraPermission(context) async {
+    final isCameraGranted = await Permission.camera.isGranted;
+    if(!isCameraGranted) {
+      final status = await Permission.camera.request();
+      if(!status.isGranted) Navigator.pop(context);
+    }
+  }
+
 
   void startInitialTimer() {
     initTimerCounter = initTimerSecs;
@@ -159,12 +177,12 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     if(ExerciseVariables.isInRecommendedPoses) {
       ExerciseVariables.updateAccuracies(accuracies);
 
-      if(ExerciseVariables.isLastPose()) {
+      if(ExerciseVariables.isLastRecommendedPose()) {
         Navigator.pushReplacementNamed(context, AppRoutes.poseFinishRoute);
       }
 
       else {
-        final nextPose = ExerciseVariables.getNextRecommendedPose();
+        final nextPose = ExerciseVariables.getNextPose();
         Navigator.pushReplacementNamed(context, AppRoutes.restRoute, arguments: nextPose);
       }
     }

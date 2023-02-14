@@ -27,9 +27,11 @@ class LocalApi implements BaseApi {
   
   @override
   Future<Map> getAllData(databaseName) async {
+
     final Box database = databases[databaseName]!;
     final keys = database.keys.toList();
     final values = database.values.toList();
+
     Map data = {};
 
     for (int i=0 ; i<keys.length ; i++) {

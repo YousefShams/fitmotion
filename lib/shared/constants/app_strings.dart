@@ -30,4 +30,6 @@ class AppStrings {
   static const validationError = "Please enter the data correctly.";
 
   static const errorOccurred = "Some Error Occurred, please try again.";
+
+  static const cameraAccessError = "Please grant access to camera to be able to proceed.";
 }

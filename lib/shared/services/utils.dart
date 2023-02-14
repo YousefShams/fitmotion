@@ -94,10 +94,6 @@ class Utils {
 
   }
 
-  static Future testConnection() async {
-    await InternetAddress.lookup("google.com");
-  }
-
 
   static String capitalizeText(String text, {getFirst = false}) {
     final String result;

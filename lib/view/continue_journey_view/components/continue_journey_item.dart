@@ -24,7 +24,7 @@ class ContinueJourneyItem extends StatelessWidget {
           const SizedBox(width: 20),
           Container(
             height: h*0.1,
-            padding: const EdgeInsets.all(10),
+            padding: EdgeInsets.all(h*0.01),
             child: Stack(
               alignment: Alignment.center,
               children: [
@@ -34,7 +34,8 @@ class ContinueJourneyItem extends StatelessWidget {
                   decoration: const BoxDecoration(shape: BoxShape.circle, color: AppStyles.navBarColor,
                   ),
                 ),
-                Image.asset(pose.imageUrl, fit: BoxFit.contain,)
+                Image.asset(pose.imageUrl, fit: BoxFit.contain,height: h*0.09,
+                  width: h*0.09,)
               ],
             ),
           ),

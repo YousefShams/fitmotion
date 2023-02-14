@@ -38,7 +38,7 @@ class _PoseFinishScreenState extends State<PoseFinishScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final posesLen = ExerciseVariables.recommendedPoses.length;
+    final posesLen = ExerciseVariables.getCurrentPoses().length;
     final accuracy = ExerciseVariables.getAccuracy();
     return Stack(
       alignment: Alignment.topCenter,
@@ -50,8 +50,8 @@ class _PoseFinishScreenState extends State<PoseFinishScreen> {
               const PoseFinishTop(),
               PoseFinishAccuracy(accuracy: accuracy),
               PoseFinishDetails(
-                  firstTitle: "Exercises", firstValue: posesLen,
-                  secondTitle: "Seconds", secondValue: ExerciseConsts.exerciseTime*posesLen
+                firstTitle: "Exercises", firstValue: posesLen,
+                secondTitle: "Seconds", secondValue: ExerciseConsts.exerciseTime*posesLen
               ),
               const Spacer(),
               PoseFinishButton(onPressed: (){Navigator.pushNamed(context, AppRoutes.mainRoute);})

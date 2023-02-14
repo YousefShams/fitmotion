@@ -4,8 +4,8 @@ import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
 import 'package:onboarding/shared/constants/poses_data.dart';
 import 'package:onboarding/view_model/workout_view_model/workout_states.dart';
-
 import '../../shared/services/exercise_variables.dart';
+
 
 final List<Activity> yogaData = YogaPoses.map((pose) => Activity.fromDatabase(pose)).toList();
 
@@ -49,6 +49,7 @@ class WorkoutCubit extends Cubit<WorkoutState> {
 
   void onPosePressed(context, pose) {
     ExerciseVariables.setIsInRecommendedPoses(false);
+    ExerciseVariables.setPoses([pose]);
     Navigator.pushNamed(context, AppRoutes.poseDetailsRoute, arguments: pose);
   }
 }

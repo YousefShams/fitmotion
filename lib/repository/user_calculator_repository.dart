@@ -79,7 +79,17 @@ class UserCalculatorRepository {
       }
     }
 
-    return recommendedPoses;
+
+    //if more than max number of exercises
+    const maxExercises = ExerciseConsts.maxNumOfExercises;
+    if(recommendedPoses.length > maxExercises) {
+      final limitedPoses = recommendedPoses.sublist(0,maxExercises);
+      limitedPoses.shuffle();
+      return limitedPoses;
+    }
+    else {
+      return recommendedPoses;
+    }
   }
 
   dynamic calculateAccuracy (List<bool> detections, UserModel user) {

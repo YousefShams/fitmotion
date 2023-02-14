@@ -17,8 +17,8 @@ class RestCubit extends Cubit<RestState> {
   int restCounter = 20;
   Timer? restTimer;
   int restTimeAddFactor = 20;
-  Activity pose = ExerciseVariables.getCurrentRecommendedPose();
-  bool isFirstPose = ExerciseVariables.isFirstPose();
+  Activity pose = ExerciseVariables.getCurrentPose();
+  bool isFirstPose = ExerciseVariables.isFirstRecommendedPose();
 
   //EVENTS
   void startCounter(context) {
