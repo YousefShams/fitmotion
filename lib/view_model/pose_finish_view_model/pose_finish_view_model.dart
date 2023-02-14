@@ -75,8 +75,9 @@ class PoseFinishViewModel {
 
   Future _reset() async {
     ExerciseVariables.reset();
-    await userRepo.saveDataInLocal(dbName: DatabaseKeys.recommendedPosesBoxKey,
-        value: {DatabaseKeys.posesNamesKey: <String>[]});
+    if(ExerciseVariables.isInRecommendedPoses) {
+      await userRepo.saveDataInLocal(dbName: DatabaseKeys.recommendedPosesBoxKey, value: {DatabaseKeys.posesNamesKey: <String>[]});
+    }
   }
 
 }

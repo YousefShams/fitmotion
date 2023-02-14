@@ -31,6 +31,7 @@ class _PoseFinishScreenState extends State<PoseFinishScreen> {
     //   viewModel.sendStats();
     // });
     super.initState();
+    print("is Recommended: ${ExerciseVariables.isInRecommendedPoses}");
     confController.play();
     viewModel.sendStats();
   }

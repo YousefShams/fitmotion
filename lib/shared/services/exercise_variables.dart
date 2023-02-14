@@ -65,8 +65,6 @@ class ExerciseVariables {
   }
 
   static void reset() {
-    isInRecommendedPoses = false;
-
     currentPoses[isInRecommendedPoses]!.clear();
 
     currentPoseIndex = 0;
