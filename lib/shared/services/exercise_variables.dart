@@ -4,7 +4,7 @@ import '../constants/exercise_constants.dart';
 
 class ExerciseVariables {
 
-  static bool isInRecommendedPoses = false;
+  static bool isInRecommendedPoses = true;
 
   static Map<bool, List<Activity>> currentPoses = {
     true: [],

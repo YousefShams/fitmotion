@@ -64,10 +64,11 @@ class UserRepository {
     const dbName = DatabaseKeys.recommendedPosesBoxKey;
 
     final prevRecommendedJson = await localApi.getAllData(dbName);
+    final prevRecommended = RecommendedPoses.fromDatabase(prevRecommendedJson);
     RecommendedPoses currRecommended = RecommendedPoses(posesNames, date.year, date.month, date.day);
 
 
-    if(prevRecommendedJson.isEmpty) {
+    if(prevRecommended.poseNames.isEmpty) {
       await localApi.saveData(databaseName: dbName, value: currRecommended.toDatabase());
     }
 

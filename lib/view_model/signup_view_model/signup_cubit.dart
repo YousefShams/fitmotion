@@ -23,13 +23,13 @@ class SignupCubit extends Cubit<SignupState> {
   // STATE VARIABLES
   var formKey = GlobalKey<FormState>();
 
+
   // Text-fields controllers
   TextEditingController nameController = TextEditingController();
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   TextEditingController phoneController = TextEditingController();
   TextEditingController cityController = TextEditingController();
-
 
 
   //Initial values to the radios and sliders

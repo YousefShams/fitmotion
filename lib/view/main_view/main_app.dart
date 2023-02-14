@@ -18,8 +18,7 @@ class MainScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_) => MainCubit(UserCalculatorRepository(),
-            UserRepository(LocalApi(), RemoteApi()))..GetUserLocalData()),
+        BlocProvider(create: (_) => MainCubit(UserCalculatorRepository(), UserRepository(LocalApi(), RemoteApi()))..GetUserLocalData()),
       ],
 
       child: BlocConsumer<MainCubit, MainState>(
@@ -27,7 +26,9 @@ class MainScreen extends StatelessWidget {
         builder: (context, state) {
             MainCubit cubit = MainCubit.get(context);
 
-            if (state is DatabaseLoadingState) {return const LoadingScreen();}
+            if (state is DatabaseLoadingState) {
+              return const LoadingScreen();
+            }
 
             else {
               return Scaffold(

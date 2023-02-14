@@ -23,12 +23,13 @@ class ContinueJourneyCubit extends Cubit<ContinueJourneyState> {
     final recommendedPosesJson = await userRepo.getAllDataFromLocal(DatabaseKeys.recommendedPosesBoxKey);
     final recommendedPoses = RecommendedPoses.fromDatabase(recommendedPosesJson);
     poses = recommendedPoses.getPoses();
-    ExerciseVariables.setPoses(poses);
     emit(ContinueJourneySuccessState());
   }
 
   void onStartPressed(context) {
     ExerciseVariables.setIsInRecommendedPoses(true);
+    ExerciseVariables.setPoses(poses);
+    
     Navigator.pushNamed(context, AppRoutes.restRoute, arguments: true);
     super.close();
   }
