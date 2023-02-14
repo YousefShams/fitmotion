@@ -116,7 +116,7 @@ class AppStyles {
   //Home
   static titleStyle({Color? color}) {
     return TextStyle(
-        fontSize: 25,
+        fontSize: 24,
         fontWeight: FontWeight.w700,
         color: (color == null) ? color = Colors.black : color = color
     );

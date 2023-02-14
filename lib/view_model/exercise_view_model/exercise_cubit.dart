@@ -9,7 +9,6 @@ import 'package:onboarding/shared/constants/app_routes.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
 import 'package:onboarding/shared/services/utils.dart';
-import 'package:permission_handler/permission_handler.dart';
 import '../../model/activity_model.dart';
 import '../../repository/detector_repository.dart';
 import '../../repository/landmarks_widgets_repository.dart';
@@ -92,6 +91,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
           final modelImg = detectorRepo.prepareImageForModel(currentFrame,sensorOrientation);
 
+
           //extracting landmarks point from the input frame (image)
           landmarks = await detectorRepo.extractLandmarks(model,frameDimensions,modelImg);
 
@@ -108,6 +108,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
 
           currentScore += exerciseRepo.calculateCurrentScore(accuracies.last, startTime);
+
 
           //list of positioned widgets at the position of the landmarks
           landmarksCircleWidgets = landmarkUiRepo.generateLandmarkCircleWidgets(landmarks, screenHeight, screenWidth, angles);
@@ -134,13 +135,6 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     Navigator.pop(context);
   }
 
-  Future getCameraPermission(context) async {
-    final isCameraGranted = await Permission.camera.isGranted;
-    if(!isCameraGranted) {
-      final status = await Permission.camera.request();
-      if(!status.isGranted) Navigator.pop(context);
-    }
-  }
 
 
   void startInitialTimer() {
@@ -191,6 +185,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
       ExerciseVariables.updateAccuracies(accuracies);
       Navigator.pushReplacementNamed(context, AppRoutes.poseFinishRoute);
     }
+
+    close();
   }
   @override
   // close is a built-in cubit function that we override to perform some function

@@ -36,7 +36,7 @@ class CoachesCubit extends Cubit<CoachesStates> {
     if(mainCubit.allCoaches.isEmpty || refresh) {
 
       emit(CoachesLoadingState());
-      //isConnected = await InternetConnectionChecker().hasConnection;
+
       isConnected = await Utils.isConnected();
       if(isConnected) {
         try {

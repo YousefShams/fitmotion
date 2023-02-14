@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:onboarding/shared/constants/exercise_constants.dart';
+import 'package:onboarding/shared/services/utils.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 
 class ContinueJourneyBar extends StatelessWidget {
@@ -18,7 +20,9 @@ class ContinueJourneyBar extends StatelessWidget {
           const SizedBox(width: 15),
           Text("$exercisesLength exercises", style: TextStyle(fontWeight: FontWeight.w700, color: Colors.blueGrey[900]),),
           const SizedBox(width: 20),
-          Text("${exercisesLength*30} seconds", style: TextStyle(fontWeight: FontWeight.w700, color: Colors.blueGrey[900]),),
+          Text(
+            "${Utils.formatSecsToMins(ExerciseConsts.exerciseTime*exercisesLength)} minutes",
+            style: TextStyle(fontWeight: FontWeight.w700, color: Colors.blueGrey[900]),),
         ],
       ),
     );

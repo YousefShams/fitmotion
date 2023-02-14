@@ -71,6 +71,11 @@ class Utils {
     return "$hour:$min$time";
   }
 
+  static String formatSecsToMins(int seconds) {
+    final minutes  = (seconds/60).ceil();
+    return minutes.toString();
+  }
+
   static bool isInDateRange(DateTime date , DateTimeRange range) {
     return (date.isBefore(range.end) && date.isAfter(range.start));
   }

@@ -34,23 +34,24 @@ class ContinueJourneyItem extends StatelessWidget {
                   decoration: const BoxDecoration(shape: BoxShape.circle, color: AppStyles.navBarColor,
                   ),
                 ),
-                Image.asset(pose.imageUrl, fit: BoxFit.contain,height: h*0.09,
-                  width: h*0.09,)
+                Image.asset(pose.imageUrl, fit: BoxFit.contain,height: h*0.09, width: h*0.09,)
               ],
             ),
           ),
           const SizedBox(width: 20),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(pose.name.toUpperCase(),
-                  style: const TextStyle(fontSize: 20,fontWeight: FontWeight.w700,
-                    shadows: [Shadow(color: AppStyles.primaryColor, offset: Offset(1, 2), blurRadius: 0)]
-                  )
-              ),
-              const SizedBox(height: 10),
-              const Text("00:30", style: TextStyle(fontSize: 12,fontWeight: FontWeight.w500, color: Colors.blueGrey), )
-            ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(pose.name.toUpperCase(), maxLines: 2,
+                    style: const TextStyle(fontSize: 20,fontWeight: FontWeight.w700,
+                        shadows: [Shadow(color: AppStyles.primaryColor, offset: Offset(1, 2), blurRadius: 0)]
+                    )
+                ),
+                const SizedBox(height: 10),
+                const Text("00:30", style: TextStyle(fontSize: 12,fontWeight: FontWeight.w500, color: Colors.blueGrey), )
+              ],
+            ),
           )
         ],
       ),

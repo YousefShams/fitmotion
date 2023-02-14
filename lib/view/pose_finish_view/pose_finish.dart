@@ -7,7 +7,6 @@ import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
-import 'package:onboarding/shared/services/exercise_variables.dart';
 import 'package:onboarding/view/pose_finish_view/components/pose_finish_accuracy.dart';
 import 'package:onboarding/view/pose_finish_view/components/pose_finish_button.dart';
 import 'package:onboarding/view/pose_finish_view/components/pose_finish_details.dart';
@@ -31,7 +30,6 @@ class _PoseFinishScreenState extends State<PoseFinishScreen> {
     //   viewModel.sendStats();
     // });
     super.initState();
-    print("is Recommended: ${ExerciseVariables.isInRecommendedPoses}");
     confController.play();
     viewModel.sendStats();
   }
@@ -39,8 +37,6 @@ class _PoseFinishScreenState extends State<PoseFinishScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final posesLen = ExerciseVariables.getCurrentPoses().length;
-    final accuracy = ExerciseVariables.getAccuracy();
     return Stack(
       alignment: Alignment.topCenter,
       children: [
@@ -49,19 +45,18 @@ class _PoseFinishScreenState extends State<PoseFinishScreen> {
           body: Column(
             children: [
               const PoseFinishTop(),
-              PoseFinishAccuracy(accuracy: accuracy),
+              PoseFinishAccuracy(accuracy: viewModel.accuracy),
               PoseFinishDetails(
-                firstTitle: "Exercises", firstValue: posesLen,
-                secondTitle: "Seconds", secondValue: ExerciseConsts.exerciseTime*posesLen
+                firstTitle: "Exercises", firstValue: viewModel.poses.length,
+                secondTitle: "Seconds", secondValue: ExerciseConsts.exerciseTime*viewModel.poses.length
               ),
               const Spacer(),
-              PoseFinishButton(onPressed: (){Navigator.pushNamed(context, AppRoutes.mainRoute);})
+              PoseFinishButton(onPressed: (){Navigator.pushReplacementNamed(context, AppRoutes.mainRoute);})
             ],
           ),
         ),
         ConfettiWidget(
-          confettiController: confController,
-          blastDirection: pi/2,
+          confettiController: confController, blastDirection: pi/2,
           gravity: 0.1,
         ),
       ],

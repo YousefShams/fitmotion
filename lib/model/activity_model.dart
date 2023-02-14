@@ -1,4 +1,6 @@
+import 'package:flutter/material.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
+import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'angle_model.dart';
 
 class Activity {
@@ -34,6 +36,18 @@ class Activity {
 
   int getCalories() {
     return ExerciseConsts.averageYogaCaloriesPer30Secs*difficulty;
+  }
+
+  Color getDifficultyColor() {
+    if(difficulty == 1) {
+      return AppStyles.primaryColor;
+    }
+    else if(difficulty == 2) {
+      return Colors.deepOrangeAccent.withOpacity(0.7);
+    }
+    else {
+      return Colors.redAccent;
+    }
   }
 
 }

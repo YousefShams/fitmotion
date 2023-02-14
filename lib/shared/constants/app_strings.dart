@@ -1,16 +1,17 @@
 // ignore_for_file: file_names
 
 class AppStrings {
+
   static const onBoardTitles = [
-    "Lorem Ipsum is simply dummy text",
-    "Lorem Ipsum",
+    "What is Fitkit",
+    "Daily Progression",
     "So let's start!"
   ];
 
   static const onBoardCaptions = [
-    "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-    "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.",
-    "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."
+    "Fitkit is an app that helps humans to track the accuracy of exercise, and counts repetitions or predict the exercise performed",
+    "fitkit uses data from the past training sessions to provide daily suitable exercises and better overall experience.",
+    "Let's start your journey, we are hoping you have a wonderful experience here!"
   ];
 
   static const homeGreeting = ["Hello", "Hi", "Hola"];

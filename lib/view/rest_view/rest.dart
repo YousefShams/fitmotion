@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:onboarding/shared/constants/exercise_constants.dart';
 import 'package:onboarding/view/rest_view/components/rest_bloc.dart';
 import 'package:onboarding/view/rest_view/components/rest_buttons.dart';
 import 'package:onboarding/view/rest_view/components/rest_next_exercise_details.dart';
@@ -16,7 +17,7 @@ class RestScreen extends StatelessWidget {
     return RestBloc(
       builder: (cubit) =>
           Scaffold(
-            backgroundColor: AppStyles.restScreenColor,
+            backgroundColor: AppStyles.navBarColor,
             body: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -30,7 +31,7 @@ class RestScreen extends StatelessWidget {
                 ),
                 RestNextExerciseDetails(
                     exerciseName: cubit.pose.name,
-                    imgPath: cubit.pose.imageUrl, exerciseTime: 30
+                    imgPath: cubit.pose.imageUrl, exerciseTime: ExerciseConsts.exerciseTime
                 ),
               ],
             ),
