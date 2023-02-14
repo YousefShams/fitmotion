@@ -59,10 +59,7 @@ class PoseFinishViewModel {
   }
 
   Future _sendStatsToLocal() async {
-    print("SEND NEW USER: ${newUserData.toDatabase()}" );
     await userRepo.saveCurrentUserInLocal(newUserData.toDatabase());
-    final newu = await userRepo.getCurrentUserFromLocal();
-    print("GET NEW USER: ${newu.toDatabase()}" );
   }
 
 

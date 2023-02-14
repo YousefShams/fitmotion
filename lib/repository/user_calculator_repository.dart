@@ -53,7 +53,7 @@ class UserCalculatorRepository {
 
 
     //Calculate Progression Number
-    int progressionNum = ExerciseConsts.progressionNumber;
+    int progressionNum = ExerciseConsts.progressionNumberAddFactor;
 
     for (var pose in user.getPreviousPoses()) {
       progressionNum += pose.difficulty;

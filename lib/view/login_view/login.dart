@@ -19,11 +19,7 @@ class LoginScreen extends StatelessWidget {
     return BlocProvider(
       create: (BuildContext context)=>  LoginCubit(),
       child: BlocConsumer<LoginCubit,LoginStates>(
-        listener: (context,state) {
-          if (state is AuthErrorState) {
-            Utils.showToastMessage(state.error.toString());
-          }
-        },
+        listener: (context,state) {},
         builder: (context,state) {
           LoginCubit cubit = LoginCubit.get(context);
           if(state is! AuthLoadingState) {
