@@ -25,26 +25,28 @@ class CoachesScreen extends StatelessWidget {
             builder: (context, state) {
               CoachesCubit cubit = CoachesCubit.get(context);
               if(state is! CoachesLoadingState && cubit.isConnected) {
-                return Scaffold(
-                      body: RefreshIndicator(
-                        onRefresh: (){return cubit.GetCoachesData(mainCubit, refresh: true);},
-                        child: SingleChildScrollView(
-                          child: AnimatedOpacityTransition(
-                            Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  CoachesTop(
-                                      title: const PageTitle(AppStrings.coachesTitle),
-                                      searchBar: SearchBar(cubit.searchChangeEvent)
-                                  ),
-                                  CoachesItems(coaches: cubit.viewCoaches),
-                                  CoachesError(cubit.coachesErrorMessage),
-                                ],
-                              ),
-                          ),
+                return RefreshIndicator(
+                  displacement: 100,
+                  edgeOffset: 50,
+                  onRefresh: (){return cubit.GetCoachesData(mainCubit, refresh: true);},
+                  child: Scaffold(
+                    body: SingleChildScrollView(
+                      child: AnimatedOpacityTransition(
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            CoachesTop(
+                                title: const PageTitle(AppStrings.coachesTitle),
+                                searchBar: SearchBar(cubit.searchChangeEvent)
+                            ),
+                            CoachesItems(coaches: cubit.viewCoaches),
+                            CoachesError(cubit.coachesErrorMessage),
+                          ],
                         ),
-                      )
-                  );
+                      ),
+                    ),
+                  ),
+                );
               }
 
               else if (state is! CoachesLoadingState && !cubit.isConnected) {

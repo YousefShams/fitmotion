@@ -17,7 +17,7 @@ class RestScreen extends StatelessWidget {
     return RestBloc(
       builder: (cubit) =>
           Scaffold(
-            backgroundColor: AppStyles.navBarColor,
+            backgroundColor: AppStyles.restScreenColor,
             body: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
