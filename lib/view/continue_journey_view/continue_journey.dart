@@ -19,7 +19,7 @@ class ContinueJourneyScreen extends StatelessWidget {
               child: Column(
                 children: [
                   const ContinueJourneyTitle(),
-                  ContinueJourneyBar(exercisesLength: cubit.poses.length),
+                  ContinueJourneyBar(exercisesSeconds: cubit.getSeconds(), exercisesLength: cubit.poses.length,),
                   ContinueJourneyItemsView(poses: cubit.poses),
                 ],
               ),

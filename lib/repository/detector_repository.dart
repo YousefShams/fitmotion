@@ -11,13 +11,9 @@ class DetectorRepository {
       allBytes.putUint8List(plane.bytes);
     }
 
-    final bytes = allBytes
-        .done()
-        .buffer
-        .asUint8List();
+    final bytes = allBytes.done().buffer.asUint8List();
 
-    final Size imageSize = Size(
-        cameraImage.width.toDouble(), cameraImage.height.toDouble());
+    final Size imageSize = Size(cameraImage.width.toDouble(), cameraImage.height.toDouble());
 
     final InputImageRotation? imageRotation = InputImageRotationValue
         .fromRawValue(sensorOrientation);
@@ -65,33 +61,5 @@ class DetectorRepository {
     }
     return landmarks.toList();
   }
-
-  // Future<List<Landmark>> extractActualPoseLandmarks(PoseDetector detector, frameDimensions, Activity pose) async {
-  //   List<Landmark> landmarks = [];
-  //
-  //   Directory directory = await getApplicationDocumentsDirectory();
-  //   var dbPath = join(directory.path, pose.name);
-  //   ByteData data = await rootBundle.load(pose.imageUrl);
-  //   List<int> bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
-  //   final file = await File(dbPath).writeAsBytes(bytes);
-  //
-  //   final image = InputImage.fromFile(file);
-  //   final poses = await detector.processImage(image);
-  //
-  //   for (Pose pose in poses) {
-  //     pose.landmarks.forEach((_, landmark) {
-  //       landmarks.add(
-  //           Landmark(
-  //               landmark.x / frameDimensions["height"],
-  //               landmark.y / frameDimensions["width"],
-  //               landmark.z, landmark.type.name, landmark.type.index
-  //           )
-  //       );
-  //       print("Likelihood: " + landmark.likelihood.toString());
-  //     });
-  //     break;
-  //   }
-  //   return landmarks.toList();
-  // }
 
 }

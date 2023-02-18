@@ -3,10 +3,10 @@ import 'package:confetti/confetti.dart';
 import 'package:flutter/material.dart';
 import 'package:onboarding/data/local_api.dart';
 import 'package:onboarding/data/remote_api.dart';
+import 'package:onboarding/repository/user_calculator_repository.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
-import 'package:onboarding/shared/constants/exercise_constants.dart';
 import 'package:onboarding/view/pose_finish_view/components/pose_finish_accuracy.dart';
 import 'package:onboarding/view/pose_finish_view/components/pose_finish_button.dart';
 import 'package:onboarding/view/pose_finish_view/components/pose_finish_details.dart';
@@ -21,8 +21,8 @@ class PoseFinishScreen extends StatefulWidget {
 }
 
 class _PoseFinishScreenState extends State<PoseFinishScreen> {
-  final confController = ConfettiController();
-  final viewModel = PoseFinishViewModel(UserRepository(LocalApi(), RemoteApi()));
+  final confController = ConfettiController(duration: const Duration(seconds: 6));
+  final viewModel = PoseFinishViewModel(UserRepository(LocalApi(), RemoteApi()), UserCalculatorRepository());
 
   @override
   void initState() {
@@ -48,7 +48,7 @@ class _PoseFinishScreenState extends State<PoseFinishScreen> {
               PoseFinishAccuracy(accuracy: viewModel.accuracy),
               PoseFinishDetails(
                 firstTitle: "Exercises", firstValue: viewModel.poses.length,
-                secondTitle: "Seconds", secondValue: ExerciseConsts.exerciseTime*viewModel.poses.length
+                secondTitle: "Seconds", secondValue: viewModel.getSeconds()
               ),
               const Spacer(),
               PoseFinishButton(onPressed: (){Navigator.pushReplacementNamed(context, AppRoutes.mainRoute);})
@@ -56,7 +56,9 @@ class _PoseFinishScreenState extends State<PoseFinishScreen> {
           ),
         ),
         ConfettiWidget(
-          confettiController: confController, blastDirection: pi/2,
+          confettiController: confController,
+          blastDirection: -pi/2,
+          emissionFrequency: 0.02,
           gravity: 0.1,
         ),
       ],

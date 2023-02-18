@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/constants/exercise_constants.dart';
 import 'package:onboarding/shared/services/utils.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 
 class ContinueJourneyBar extends StatelessWidget {
   final int exercisesLength;
-  const ContinueJourneyBar({Key? key, required this.exercisesLength}) : super(key: key);
+  final int exercisesSeconds;
+  const ContinueJourneyBar({Key? key, required this.exercisesSeconds, required this.exercisesLength}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +21,7 @@ class ContinueJourneyBar extends StatelessWidget {
           Text("$exercisesLength exercises", style: TextStyle(fontWeight: FontWeight.w700, color: Colors.blueGrey[900]),),
           const SizedBox(width: 20),
           Text(
-            "${Utils.formatSecsToMins(ExerciseConsts.exerciseTime*exercisesLength)} minutes",
+            "${Utils.formatSecsToMins(exercisesSeconds)} minutes",
             style: TextStyle(fontWeight: FontWeight.w700, color: Colors.blueGrey[900]),),
         ],
       ),

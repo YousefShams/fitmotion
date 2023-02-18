@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../../model/activity_model.dart';
 import 'continue_journey_item.dart';
 

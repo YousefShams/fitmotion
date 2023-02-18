@@ -1,10 +1,12 @@
 import 'package:collection/collection.dart';
-import 'package:onboarding/model/activity_model.dart';
-import '../constants/exercise_constants.dart';
+import '../../model/activity_model.dart';
+import '../../repository/user_calculator_repository.dart';
 
 class ExerciseVariables {
 
   static bool isInRecommendedPoses = true;
+
+  static final userCalcRepo = UserCalculatorRepository();
 
   static Map<bool, List<Activity>> currentPoses = {
     true: [],
@@ -52,7 +54,7 @@ class ExerciseVariables {
 
 
   static int getSecondsSpent() {
-    return ExerciseConsts.exerciseTime * (currentPoseIndex+1);
+    return userCalcRepo.calculateSecondsSpent(getCurrentPoses());
   }
 
   static void updateAccuracies (List<double> accuracies) {

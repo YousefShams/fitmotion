@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/view/workout_view/components/workout_fitness.dart';
 import 'package:onboarding/view/workout_view/components/workout_yoga.dart';
+
+import '../../../model/activity_model.dart';
 
 class WorkoutPagesContainer extends StatelessWidget {
   final List<Activity> yogaData;

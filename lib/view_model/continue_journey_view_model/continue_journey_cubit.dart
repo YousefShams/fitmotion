@@ -1,16 +1,18 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/model/recommended_poses.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
 import 'package:onboarding/shared/constants/database_keys.dart';
 import 'package:onboarding/view_model/continue_journey_view_model/continue_journey_states.dart';
-import '../../model/activity_model.dart';
+import '../../repository/user_calculator_repository.dart';
 import '../../shared/services/exercise_variables.dart';
 
 class ContinueJourneyCubit extends Cubit<ContinueJourneyState> {
   final UserRepository userRepo;
-  ContinueJourneyCubit(this.userRepo) : super(ContinueJourneyInitialState());
+  final UserCalculatorRepository userCalcRepo;
+  ContinueJourneyCubit(this.userRepo, this.userCalcRepo) : super(ContinueJourneyInitialState());
 
   static ContinueJourneyCubit get(context) => BlocProvider.of(context);
 
@@ -24,6 +26,10 @@ class ContinueJourneyCubit extends Cubit<ContinueJourneyState> {
     final recommendedPoses = RecommendedPoses.fromDatabase(recommendedPosesJson);
     poses = recommendedPoses.getPoses();
     emit(ContinueJourneySuccessState());
+  }
+
+  int getSeconds() {
+    return userCalcRepo.calculateSecondsSpent(poses);
   }
 
   void onStartPressed(context) {

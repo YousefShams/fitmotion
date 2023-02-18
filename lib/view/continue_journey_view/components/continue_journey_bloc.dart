@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/data/local_api.dart';
 import 'package:onboarding/data/remote_api.dart';
+import 'package:onboarding/repository/user_calculator_repository.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/view_model/continue_journey_view_model/continue_journey_cubit.dart';
 
@@ -14,7 +15,9 @@ class ContinueJourneyBloc extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => ContinueJourneyCubit(UserRepository(LocalApi(), RemoteApi()))..getRecommendedPoses(),
+      create: (context) => ContinueJourneyCubit(UserRepository(LocalApi(), RemoteApi()),
+        UserCalculatorRepository()
+      )..getRecommendedPoses(),
       child: BlocBuilder<ContinueJourneyCubit,ContinueJourneyState>(
         builder: (context, state) {
          ContinueJourneyCubit cubit = ContinueJourneyCubit.get(context);

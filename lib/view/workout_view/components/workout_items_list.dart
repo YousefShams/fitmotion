@@ -8,7 +8,8 @@ class WorkoutItems extends StatelessWidget {
 
   final List<Activity> posesData;
   final bool isFound;
-  const WorkoutItems({Key? key, required this.posesData, required this.isFound}) : super(key: key);
+  final bool isYoga;
+  const WorkoutItems({Key? key, required this.posesData, required this.isFound, required this.isYoga}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +39,7 @@ class WorkoutItems extends StatelessWidget {
               mainAxisSpacing: 20,
               mainAxisExtent: 220
           ),
-          itemBuilder: (_, i) => WorkoutItem(posesData[i]),
+          itemBuilder: (_, i) => WorkoutItem(posesData[i], isYoga: isYoga),
           itemCount: posesData.length,
         ),
       );

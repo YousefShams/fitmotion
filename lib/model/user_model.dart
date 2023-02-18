@@ -1,4 +1,4 @@
-import 'package:onboarding/model/activity_model.dart';
+import 'package:onboarding/model/yoga_activity_model.dart';
 import 'package:onboarding/shared/constants/poses_data.dart';
 
 
@@ -107,11 +107,11 @@ class UserModel {
     );
   }
 
-  List<Activity> getPreviousPoses() {
-    List<Activity> poses = [];
+  List<YogaActivity> getPreviousPoses() {
+    List<YogaActivity> poses = [];
     for(String prevPoseName in previousPosesNames) {
-      for (var poseJson in YogaPoses) {
-        final pose = Activity.fromDatabase(poseJson);
+      for (var poseJson in YogaExercisesData) {
+        final pose = YogaActivity.fromDatabase(poseJson);
         if(prevPoseName == pose.name) poses.add(pose);
       }
     }

@@ -1,5 +1,5 @@
 import '../shared/constants/poses_data.dart';
-import 'activity_model.dart';
+import 'yoga_activity_model.dart';
 
 class RecommendedPoses {
 
@@ -33,9 +33,9 @@ class RecommendedPoses {
    return DateTime(year,month,day);
   }
 
-  List<Activity> getPoses() {
-    final allPoses = List<Activity>.from(YogaPoses.map((pose) => Activity.fromDatabase(pose)).toList());
-    List<Activity> recommendedPoses = [];
+  List<YogaActivity> getPoses() {
+    final allPoses = List<YogaActivity>.from(YogaExercisesData.map((pose) => YogaActivity.fromDatabase(pose)).toList());
+    List<YogaActivity> recommendedPoses = [];
     for (var poseName in poseNames) {
       for (var pose in allPoses) {
         if(poseName == pose.name) recommendedPoses.add(pose);

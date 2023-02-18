@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/constants/exercise_constants.dart';
 import 'package:onboarding/view/rest_view/components/rest_bloc.dart';
 import 'package:onboarding/view/rest_view/components/rest_buttons.dart';
 import 'package:onboarding/view/rest_view/components/rest_next_exercise_details.dart';
@@ -31,7 +30,7 @@ class RestScreen extends StatelessWidget {
                 ),
                 RestNextExerciseDetails(
                     exerciseName: cubit.pose.name,
-                    imgPath: cubit.pose.imageUrl, exerciseTime: ExerciseConsts.exerciseTime
+                    imgPath: cubit.pose.imageUrl, exerciseTime: cubit.pose.time
                 ),
               ],
             ),

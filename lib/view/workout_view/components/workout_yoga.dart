@@ -15,7 +15,11 @@ class WorkoutYoga extends StatelessWidget {
       child: Column(
         children: [
           const WorkoutTitleAndSearch(true),
-          WorkoutItems(posesData: yogaData, isFound: WorkoutCubit.get(context).isYogaPoseFound,)
+          WorkoutItems(
+            posesData: yogaData,
+            isYoga: true,
+            isFound: WorkoutCubit.get(context).isYogaPoseFound,
+          )
         ],
       ),
     );

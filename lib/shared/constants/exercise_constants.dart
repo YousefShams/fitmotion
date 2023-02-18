@@ -49,8 +49,6 @@ class ExerciseConsts {
   ];
 
 
-
-
   //the angle is calculated on 3 points, for example if we want to calculate
   //the angle of the elbow of the hand, then we need 3 points which are
   //shoulder point, elbow point and the wrist point
@@ -93,13 +91,21 @@ class ExerciseConsts {
     26 : "Right knee",
   };
 
-  static const exerciseTime = 30;
-
-  static const averageYogaCaloriesPer30Secs = 4;
-
-  static const numOfSecondsBeforeExercise = 10;
+  static const numOfSecondsBeforeExercise = 5;
 
   static const progressionNumberAddFactor = 1;
 
   static const maxNumOfExercises = 30;
+
+
+  static const yogaExerciseTime = 30;
+
+  static const averageYogaCaloriesPer30Secs = 4;
+
+
+  static const fitnessExerciseMoves = 3;
+
+  static const secondsPerFitnessMove = 6;
+
+
 }

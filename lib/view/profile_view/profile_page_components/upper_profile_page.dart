@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 const double profileHeight=144;
 const double coverHeight =120;
@@ -49,11 +50,17 @@ class buildProfileImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const CircleAvatar(
-      radius: profileHeight/2,
-      backgroundColor: Colors.transparent,
-      backgroundImage: NetworkImage('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQAdQSTshl8JJ-jdDCL_5WHipwUhJgEwC--w&usqp=CAU'),
-    );
+    return CachedNetworkImage(
+        imageBuilder: (context, imgProvider) =>
+        Container(
+          width: profileHeight, height: profileHeight,
+          decoration: BoxDecoration(
+            color: Colors.greenAccent,
+            shape: BoxShape.circle,
+            image: DecorationImage(image: imgProvider, fit: BoxFit.cover),
+          ),
+        ),
+        imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQAdQSTshl8JJ-jdDCL_5WHipwUhJgEwC--w&usqp=CAU');
   }
 }
 
@@ -70,7 +77,6 @@ class UserName extends StatelessWidget {
           Text('John Doe',
             style: TextStyle(fontSize: 26,
               fontWeight: FontWeight.bold,
-
             ),
           )
         ],

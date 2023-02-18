@@ -4,12 +4,12 @@ final lightStyle = TextStyle(fontWeight: FontWeight.w500, fontSize: 10, color: C
 
 
 class WorkoutItemDetails extends StatelessWidget {
-  final String time;
   final String cals;
   final String difficulty;
+  final String extra;
+  final String extraTitle;
 
-
-  const WorkoutItemDetails({ required this.time, required this.cals, required this.difficulty, super.key});
+  const WorkoutItemDetails({ required this.extra, required this.cals, required this.difficulty, super.key, required this.extraTitle});
 
   @override
   Widget build(BuildContext context) {
@@ -24,8 +24,8 @@ class WorkoutItemDetails extends StatelessWidget {
             textBaseline: TextBaseline.alphabetic,
             crossAxisAlignment: CrossAxisAlignment.baseline,
             children: [
-              Text("$time ", style: boldStyle),
-              Text("secs", style: lightStyle)
+              Text("$extra ", style: boldStyle),
+              Text(extraTitle, style: lightStyle)
             ],),
           Row(
             textBaseline: TextBaseline.alphabetic,

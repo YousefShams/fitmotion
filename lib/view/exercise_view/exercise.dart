@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:onboarding/shared/constants/exercise_constants.dart';
 import 'package:onboarding/view/exercise_view/components/exercise_bloc.dart';
 import 'package:onboarding/view/exercise_view/components/exercise_camera_with_landmarks.dart';
 import 'package:onboarding/view/exercise_view/components/exercise_details.dart';
@@ -8,6 +7,7 @@ import 'package:onboarding/view/exercise_view/components/exercise_timer.dart';
 import 'package:onboarding/view/exercise_view/components/exercise_top.dart';
 import 'package:onboarding/view_model/exercise_view_model/exercise_cubit.dart';
 import '../../model/activity_model.dart';
+import '../../model/yoga_activity_model.dart';
 
 
 
@@ -24,7 +24,7 @@ class _ExerciseScreenState extends State<ExerciseScreen> with WidgetsBindingObse
 
   @override
   Widget build(BuildContext context) {
-    final Activity pose = ModalRoute.of(context)!.settings.arguments as Activity;
+    final Activity pose = ModalRoute.of(context)!.settings.arguments as YogaActivity;
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
     return ExerciseBloc(
@@ -35,7 +35,7 @@ class _ExerciseScreenState extends State<ExerciseScreen> with WidgetsBindingObse
           children: [
             ExerciseCameraWithLandmarks(width: width, height: height, cubit: cubit),
             ExerciseTop(currentScore: cubit.currentScore, seconds: cubit.exerciseTimerCounter, imgUrl: pose.imageUrl, poseTime: cubit.exerciseTimerSecs+0.0,),
-            ExerciseDetails(poseName: pose.name, poseTime: ExerciseConsts.exerciseTime),
+            ExerciseDetails(poseName: pose.name, poseTime: pose.time),
             ExerciseTimer(max: cubit.initTimerSecs+0.0, value: cubit.initTimerCounter.toDouble(),
               visible: !cubit.isInitTimerDone, countdownTime: cubit.initTimerSecs,)
           ],

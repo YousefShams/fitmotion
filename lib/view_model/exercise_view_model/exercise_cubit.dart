@@ -47,8 +47,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   late int initTimerCounter = initTimerSecs;
   bool isInitTimerDone = false;
 
-  int exerciseTimerSecs = ExerciseConsts.exerciseTime;
-  late int exerciseTimerCounter = exerciseTimerSecs;
+  int exerciseTimerSecs = 0;
+  int exerciseTimerCounter = 0;
   bool isExerciseTimerDone = false;
 
   Timer? initTimer;
@@ -57,7 +57,6 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
   //EVENTS
   void processCameraFrames(exercisePose, context, screenHeight, screenWidth) async {
-    debugPrint("IsInRecommendedPoses: ${ExerciseVariables.isInRecommendedPoses}");
     pose = exercisePose;
 
     emit(ExerciseCameraLoadingState());
@@ -101,7 +100,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
 
           //comparing the calculated angles with the real pose angles
-          Map<int,AngleResult> angleResults = exerciseRepo.processUserAngles(angles, pose.angles);
+          Map<int,AngleResult> angleResults = exerciseRepo.processUserAngles(angles, pose);
 
 
           accuracies.add(exerciseRepo.calculatePoseAccuracyPercentage(angleResults));
@@ -130,13 +129,6 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     }
   }
 
-  void handleCameraError(context){
-    Future.delayed(const Duration(seconds: 1), (){Utils.showToastMessage(AppStrings.cameraAccessError);});
-    Navigator.pop(context);
-  }
-
-
-
   void startInitialTimer() {
     initTimerCounter = initTimerSecs;
     initTimer = Timer.periodic(const Duration(seconds: 1), (timer){
@@ -149,8 +141,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     });
   }
 
-
   void startExerciseTimer(context) {
+    exerciseTimerSecs = pose.time;
     exerciseTimerCounter = exerciseTimerSecs;
     exerciseTimer = Timer.periodic(const Duration(seconds: 1), (timer){
       if(isInitTimerDone) {
@@ -158,7 +150,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
           onExerciseFinish(context);
           emit(ExerciseFinishState());
         }
-        exerciseTimerCounter--;
+        exerciseTimerCounter = exerciseTimerCounter - 1;
         emit(ExerciseExerciseCounterState());
       }
     });
@@ -166,10 +158,11 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
   void onExerciseFinish(context) {
     isExerciseTimerDone = true;
+
     exerciseTimer?.cancel();
 
+    ExerciseVariables.updateAccuracies(accuracies);
     if(ExerciseVariables.isInRecommendedPoses) {
-      ExerciseVariables.updateAccuracies(accuracies);
 
       if(ExerciseVariables.isLastRecommendedPose()) {
         Navigator.pushReplacementNamed(context, AppRoutes.poseFinishRoute);
@@ -182,17 +175,20 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     }
 
     else {
-      ExerciseVariables.updateAccuracies(accuracies);
       Navigator.pushReplacementNamed(context, AppRoutes.poseFinishRoute);
     }
-
-    close();
   }
+
+  void handleCameraError(context){
+    Future.delayed(const Duration(seconds: 1), (){Utils.showToastMessage(AppStrings.cameraAccessError);});
+    Navigator.pop(context);
+  }
+
   @override
   // close is a built-in cubit function that we override to perform some function
   //when the cubit is close, or in another words when the screen that has that cubit is closed
-
   Future<void> close() async {
+    await camController.stopImageStream();
     await camController.dispose();
     await model.close();
     initTimer?.cancel();

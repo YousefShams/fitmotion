@@ -34,7 +34,7 @@ class ProgressIndicatorWidget extends StatelessWidget {
             RadialAxis(
               showTicks: false,
               showLabels: showLabel,
-              maximumLabels: 3,
+              maximumLabels: 0,
               showLastLabel: true,
               labelOffset: 13,
               minimum: minValue,

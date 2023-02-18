@@ -1,7 +1,8 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'dart:math';
+
 import 'package:onboarding/model/user_model.dart';
+import 'package:onboarding/repository/user_calculator_repository.dart';
 import 'package:onboarding/shared/constants/database_keys.dart';
-import 'package:onboarding/shared/constants/exercise_constants.dart';
 import 'package:onboarding/shared/services/exercise_variables.dart';
 import 'package:onboarding/shared/services/utils.dart';
 import '../../repository/user_repository.dart';
@@ -9,11 +10,12 @@ import '../../repository/user_repository.dart';
 class PoseFinishViewModel {
 
   final UserRepository userRepo;
-  PoseFinishViewModel(this.userRepo);
+  final UserCalculatorRepository userCalcRepo;
+  PoseFinishViewModel(this.userRepo, this.userCalcRepo);
 
   final poses = ExerciseVariables.getCurrentPoses();
   int accuracy = ExerciseVariables.getAccuracy();
-  int level = 1;
+  int maxPoseLevel = 1;
   int progressionNum = 0;
   int secondsSpent = 0;
   int totalScore = 0;
@@ -31,9 +33,9 @@ class PoseFinishViewModel {
   void _calculateStats() {
     //progressionNum, level, secondsSpent ,previousPoses, totalScore, accuracy
     for (var pose in poses) {
-      if(pose.difficulty > level) {  level = pose.difficulty;  }
+      if(pose.difficulty > maxPoseLevel) {  maxPoseLevel = pose.difficulty;  }
       progressionNum += pose.difficulty;
-      secondsSpent += ExerciseConsts.exerciseTime;
+      secondsSpent += pose.time;
       totalScore += accuracy;
     }
   }
@@ -43,7 +45,7 @@ class PoseFinishViewModel {
     final user = await userRepo.getCurrentUserFromLocal();
     //progressionNum, level, secondsSpent ,previousPoses, totalScore, accuracy
     final currentProgressionNum = user.progressionNum + progressionNum;
-    final currentLevel = level;
+    final currentLevel = max(maxPoseLevel, user.level);
     final currentSecondsSpent = user.secondsSpent + secondsSpent;
     final posesNames = List<String>.from(poses.map((pose) => pose.name).toList());
     final List<String> currentPreviousPosesNames = [...user.previousPosesNames, ...posesNames];
@@ -52,9 +54,9 @@ class PoseFinishViewModel {
     final currentTotalScore = user.totalScore + totalScore;
 
     newUserData = user.copyWith(
-        newProgressionNum: currentProgressionNum.toInt(), newPreviousPoses: currentPreviousPosesNames,
-        newLevel: currentLevel.toInt(), newSecondsSpent: currentSecondsSpent.toInt(),
-        newTotalScore: currentTotalScore.toInt(), newAccuracy: currentAccuracy.toInt()
+      newProgressionNum: currentProgressionNum.toInt(), newPreviousPoses: currentPreviousPosesNames,
+      newLevel: currentLevel.toInt(), newSecondsSpent: currentSecondsSpent.toInt(),
+      newTotalScore: currentTotalScore.toInt(), newAccuracy: currentAccuracy.toInt()
     );
   }
 
@@ -68,8 +70,8 @@ class PoseFinishViewModel {
       await userRepo.saveCurrentUserInRemote(newUserData.toDatabase());
     }
 
-    on FirebaseException catch(error) {
-      Utils.showToastMessage(error.message);
+    catch(error) {
+      Utils.showToastMessage("Couldn't send data to the cloud", isInfo: true);
     }
   }
 
@@ -78,6 +80,10 @@ class PoseFinishViewModel {
     if(ExerciseVariables.isInRecommendedPoses) {
       await userRepo.saveDataInLocal(dbName: DatabaseKeys.recommendedPosesBoxKey, value: {DatabaseKeys.posesNamesKey: <String>[]});
     }
+  }
+
+  int getSeconds() {
+    return userCalcRepo.calculateSecondsSpent(poses);
   }
 
 }

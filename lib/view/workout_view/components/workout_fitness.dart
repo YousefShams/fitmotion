@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/view/workout_view/components/workout_items_list.dart';
 import 'package:onboarding/view/workout_view/components/workout_top.dart';
-
+import '../../../model/activity_model.dart';
 import '../../../view_model/workout_view_model/workout_cubit.dart';
 
 class WorkoutFitness extends StatelessWidget {
@@ -16,7 +15,10 @@ class WorkoutFitness extends StatelessWidget {
       child: Column(
           children: [
             const WorkoutTitleAndSearch(false),
-            WorkoutItems(posesData: fitnessData, isFound: WorkoutCubit.get(context).isFitnessPoseFound,),
+            WorkoutItems(
+              posesData: fitnessData,
+              isYoga: false,
+              isFound: WorkoutCubit.get(context).isFitnessPoseFound,),
           ],
         ),
     );
