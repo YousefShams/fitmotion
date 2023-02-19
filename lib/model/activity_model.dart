@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
-
 import 'activity_type_enum.dart';
 import 'angle_result_model.dart';
 
@@ -13,13 +12,14 @@ abstract class Activity {
   final String imageUrl;
   final int calories;
   final int time;
+  final bool side;
   final int length;
   final String type;
 
 
   Activity({required this.name, required this.difficulty, required this.description,
     required this.benefits, required this.imageUrl, required this.calories,
-    required this.time, required this.length, required this.type,});
+    required this.time, required this.length, required this.type, required this.side});
 
   Map toDatabase ();
 

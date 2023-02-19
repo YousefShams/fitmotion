@@ -10,11 +10,11 @@ class YogaActivity extends Activity {
 
   YogaActivity(this.angles, {required String name, required int difficulty,
     required int time, required String description, required String benefits,
-    required String imageUrl, required int calories})
+    required String imageUrl, required int calories, required bool side})
 
       : super(name : name, difficulty: difficulty, benefits: benefits,
       length: time, description: description, imageUrl: imageUrl,
-      calories : calories, time: time, type: "yoga" );
+      calories : calories, time: time, side : side, type: "yoga" );
 
   @override
   Map toDatabase () {
@@ -25,6 +25,7 @@ class YogaActivity extends Activity {
       "benefits" : benefits,
       "imageUrl": imageUrl,
       "time" : time,
+      "side": side,
       "calories" : calories,
       "angles": angles.map((index, angle) => MapEntry(index, angle.toDatabase())),
       //"hAngles": hAngles
@@ -36,7 +37,7 @@ class YogaActivity extends Activity {
       Map<int,Angle>.from(json["angles"].map((index, angle) => MapEntry(index, Angle.fromDatabase(angle)))),
       name: json["name"], difficulty:json["difficulty"], description: json["description"],
       benefits: json["benefits"], imageUrl: json["imageUrl"], calories : json["calories"],
-      time: json["time"]
+      time: json["time"], side: json["side"],
     );
   }
 
@@ -52,4 +53,5 @@ class YogaActivity extends Activity {
   ActivityType getType() {
     return ActivityType.yoga;
   }
+
 }

@@ -43,6 +43,8 @@ class Utils {
       26: Angle(26, rKnee, rKneeDir).toDatabase(), };
   }
 
+
+
   static String formatCompleteDate(date) {
     if(date == null) return "";
     //return date.toString().substring(0,16).replaceAll("-", "/").replaceFirst(" ", "  ");

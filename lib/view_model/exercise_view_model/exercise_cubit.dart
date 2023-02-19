@@ -74,7 +74,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
       Map<String, double> frameDimensions = {"width" : camController.value.previewSize!.width, "height" : camController.value.previewSize!.height};
       final sensorOrientation = camController.description.sensorOrientation;
 
-
+      camController.setExposureOffset(1);
+      camController.setFocusPoint(const Offset(0.5, 0.5));
       //starting waiting timer before exercise
       startInitialTimer();
 

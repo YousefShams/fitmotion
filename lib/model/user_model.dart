@@ -1,5 +1,6 @@
 import 'package:onboarding/model/yoga_activity_model.dart';
-import 'package:onboarding/shared/constants/poses_data.dart';
+
+import '../data/poses_data.dart';
 
 
 class UserModel {

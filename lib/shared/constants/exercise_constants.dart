@@ -30,7 +30,7 @@ class ExerciseConsts {
 
   static const scoreMultiplier = 10;
   static const accuracyThreshold = 80; //accuracy of angles should be more than 87%
-  static const directionAccuracyThreshold = 80;
+  static const directionAccuracyThreshold = 70;
   static const totalAccuracyThreshold = 80;
 
   static final partsToDraw = [
@@ -95,7 +95,7 @@ class ExerciseConsts {
 
   static const progressionNumberAddFactor = 1;
 
-  static const maxNumOfExercises = 30;
+  static const maxNumOfExercises = 25;
 
 
   static const yogaExerciseTime = 30;

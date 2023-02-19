@@ -3,9 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/model/fitness_activity_model.dart';
 import 'package:onboarding/model/yoga_activity_model.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
-import 'package:onboarding/shared/constants/fitness_data.dart';
-import 'package:onboarding/shared/constants/poses_data.dart';
+import 'package:onboarding/data/fitness_data.dart';
 import 'package:onboarding/view_model/workout_view_model/workout_states.dart';
+import '../../data/poses_data.dart';
 import '../../model/activity_model.dart';
 import '../../shared/services/exercise_variables.dart';
 

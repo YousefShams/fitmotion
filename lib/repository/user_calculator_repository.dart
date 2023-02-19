@@ -3,8 +3,8 @@ import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/model/user_model.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
+import '../data/poses_data.dart';
 import '../model/yoga_activity_model.dart';
-import '../shared/constants/poses_data.dart';
 
 class UserCalculatorRepository {
 

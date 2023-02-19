@@ -1,0 +1,1 @@
+enum FitnessStatus {start, end, correct, none}
