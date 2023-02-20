@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/data/local_api.dart';
 import 'package:onboarding/shared/components/loading_screen.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
+import 'package:onboarding/shared/services/utils.dart';
 import 'package:onboarding/view_model/profile_view_model/profile_cubit.dart';
 import 'package:onboarding/view_model/profile_view_model/profile_states.dart';
 import '../../../data/remote_api.dart';
@@ -50,7 +51,9 @@ class EditProfilePage extends StatelessWidget {
                       const SizedBox(height: 75,),
                       DefaultButton2(
                         onPressed: () async {
-                          await cubit.onSave();
+                          await cubit.onSave().timeout(const Duration(seconds: 15),
+                              onTimeout: (){Utils.showToastMessage("Check your connection");});
+
                           Navigator.pushReplacementNamed(context, AppRoutes.mainRoute);
                         },
                         text: 'Save',

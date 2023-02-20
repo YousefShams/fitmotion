@@ -34,7 +34,7 @@ class ProfilePageBody extends StatelessWidget {
             Navigator.pushNamed(context, AppRoutes.progressRoute);
           },),
         const Divider(color: Colors.grey,),
-        ProfileMenuWidget(title: 'Edit Profile', icon: Icons.edit, onPress: () { Navigator.pushNamed(context, AppRoutes.editProfileRoute); },),
+        ProfileMenuWidget(title: 'Edit Profile', icon: Icons.edit, onPress: () { Navigator.pushReplacementNamed(context, AppRoutes.editProfileRoute); },),
         const Divider(color: Colors.grey,),
         ProfileMenuWidget(title: 'Notifications', icon: Icons.notifications, onPress: () { Navigator.pushNamed(context, AppRoutes.notificationRoute); },),
         const Divider(color: Colors.grey,),

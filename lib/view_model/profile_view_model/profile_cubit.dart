@@ -73,6 +73,7 @@ class ProfileCubit extends Cubit<ProfileStates>
         await userRepo.saveDataInLocal(dbName: DatabaseKeys.userBoxKey, value: {DatabaseKeys.nameUserKey: controller.text});
         await userRepo.updateCurrentUserInRemote(key: DatabaseKeys.nameUserKey, value: controller.text);
       }
+      await getUser();
       emit(ProfileSaveSuccessState());
     }
 
@@ -85,20 +86,12 @@ class ProfileCubit extends Cubit<ProfileStates>
   Future getUser() async {
      emit(ProfileLoadingState());
      user = await userRepo.getCurrentUserFromLocal();
-     try{
-       if(user.imgUrl == null) {
-         imgUrl= (user.gender == 'female') ? AssetsData.femaleLarge :AssetsData.maleLarge;
-       }
-       else {
-         imgUrl = user.imgUrl!;
-       }
+     if(user.imgUrl == null || user.imgUrl == "") {
+       imgUrl= (user.gender == 'female') ? AssetsData.femaleLarge :AssetsData.maleLarge;
      }
-     on FirebaseException catch(error) {
-      Utils.showToastMessage(error.message);
-      //final viewModel = ProgressPage(UserRepository(LocalApi(), RemoteApi()));
-      imgUrl= (user.gender == 'female') ? AssetsData.femaleLarge :AssetsData.maleLarge;
+     else {
+       imgUrl = user.imgUrl!;
      }
-
      emit(ProfileUserUpdateState());
   }
 
