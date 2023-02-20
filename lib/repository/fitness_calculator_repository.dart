@@ -20,19 +20,19 @@ class FitnessCalculatorRepository {
     return anglesResults;
   }
 
-  static bool _isMovingAngle(double startAngleVal, double endAngleVal) {
-    double diff = (startAngleVal - startAngleVal).abs();
-    double factor = 20;
-    if(diff > factor) return true;
-    return false;
-  }
-
-  static void processMovingAngle(double startAngleVal, double endAngleVal) {
-    double rangeStart =
-        (min(startAngleVal, endAngleVal) - ((100-ExerciseConsts.accuracyThreshold)*180/100)).abs();
-    double rangeEnd =
-        (max(startAngleVal, endAngleVal) + ((100-ExerciseConsts.accuracyThreshold)*180/100)).abs();
-
-    //if(rangeEnd > 180) rangeEnd
-  }
+  // static bool _isMovingAngle(double startAngleVal, double endAngleVal) {
+  //   double diff = (startAngleVal - startAngleVal).abs();
+  //   double factor = 20;
+  //   if(diff > factor) return true;
+  //   return false;
+  // }
+  //
+  // static void processMovingAngle(double startAngleVal, double endAngleVal) {
+  //   double rangeStart =
+  //       (min(startAngleVal, endAngleVal) - ((100-ExerciseConsts.accuracyThreshold)*180/100)).abs();
+  //   double rangeEnd =
+  //       (max(startAngleVal, endAngleVal) + ((100-ExerciseConsts.accuracyThreshold)*180/100)).abs();
+  //
+  //   //if(rangeEnd > 180) rangeEnd
+  // }
 }

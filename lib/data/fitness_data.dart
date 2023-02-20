@@ -12,6 +12,7 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "benefits": "Strengthens the abdomen, hip flexos, and spine. Stimulates the kidneys, thyroid and prostate glands, and intestines. Helps relieve stress. Improves digestion.",
     "difficulty": 2,
     "calories" : 8,
+    "side" : true,
     "length" : ExerciseConsts.fitnessExerciseMoves,
     "startAngles" : Utils.getPoseAngles(lShoulder: 70.0, rShoulder: 70.0, lElbow: 160.0, rElbow: 160.0,
         lWaist: 175.0, rWaist: 175.0, lKnee: 175.0, rKnee: 175.0,

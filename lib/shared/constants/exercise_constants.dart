@@ -30,7 +30,7 @@ class ExerciseConsts {
 
   static const scoreMultiplier = 10;
   static const accuracyThreshold = 80; //accuracy of angles should be more than 87%
-  static const directionAccuracyThreshold = 70;
+  static const directionAccuracyThreshold = 80;
   static const totalAccuracyThreshold = 80;
 
   static final partsToDraw = [

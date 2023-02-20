@@ -145,6 +145,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   void startExerciseTimer(context) {
     exerciseTimerSecs = pose.time;
     exerciseTimerCounter = exerciseTimerSecs;
+
     exerciseTimer = Timer.periodic(const Duration(seconds: 1), (timer){
       if(isInitTimerDone) {
         if(exerciseTimerCounter==0) {

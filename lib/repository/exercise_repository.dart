@@ -6,6 +6,7 @@ import 'package:onboarding/model/landmark_model.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
 import 'dart:math';
 import 'dart:core';
+
 //Repositories are only made for clean code purposes
 //Here we have the functions that we use in the exercise screen
 
@@ -69,7 +70,7 @@ class ExerciseRepository {
 
     else {
       final frameTime = DateTime.now().difference(frameStartTime).inMilliseconds;
-      final double score = poseAccuracy/20.0 * frameTime/1000.0;
+      final double score = poseAccuracy/20.0 * frameTime/1000.0 *ExerciseConsts.scoreMultiplier;
       debugPrint("Score: $score");
       return score;
     }

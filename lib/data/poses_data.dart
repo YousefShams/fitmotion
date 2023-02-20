@@ -1,7 +1,7 @@
 // ignore_for_file: non_constant_identifier_names
 import 'package:onboarding/shared/constants/assets_data.dart';
-
 import '../shared/services/utils.dart';
+
 
 List<Map<String,dynamic>> YogaExercisesData = [
 
