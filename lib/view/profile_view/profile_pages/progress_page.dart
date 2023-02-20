@@ -1,33 +1,60 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:onboarding/data/local_api.dart';
+import 'package:onboarding/data/remote_api.dart';
+import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
 
+import '../../../shared/components/loading_screen.dart';
 import '../../../shared/components/progress_data.dart';
+import '../../../view_model/profile_view_model/profile_cubit.dart';
+import '../../../view_model/profile_view_model/profile_states.dart';
 import '../accuracy.dart';
 
 class ProgressPage extends StatelessWidget {
-  const ProgressPage({Key? key}) : super(key: key);
+  const ProgressPage( {Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: FitkitAppBarWithBack(context),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(20.0),
-          child: Column(
-              children:const [
-                SizedBox(height: 40,),
-                UserAccuracy(),
-                SizedBox(height: 100,),
-                UserLevel(icon: Icons.leaderboard, text: 'Your Level',),
-                SizedBox(height: 30,),
-                TimeSpent(icon: Icons.access_time_rounded, text: 'Time Spent', duration: '120 min/day',),
-                SizedBox(height: 30,),
-                Calories(calories: '50 kcal', icon: Icons.light_mode_outlined, text: 'Calories Burnt',),
-              ]
-          ),
-        ),
+    return  BlocProvider(create: (BuildContext context)=>
+    ProfileCubit(UserRepository(LocalApi(),RemoteApi()))..getUser(),
+      child:  BlocConsumer<ProfileCubit,ProfileStates>(
+        listener:(context, state){} ,
+        builder: (context, state){
+
+          ProfileCubit cubit = ProfileCubit.get(context); //call object from bloc
+          if(state is ProfileLoadingState)
+          {
+            return const LoadingScreen();
+          }
+          else
+          {
+            return Scaffold(
+              appBar: FitkitAppBarWithBack(context),
+              body: SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.all(20.0),
+                  child: Column(
+                      children: [
+                       const SizedBox(height: 40,),
+                        UserAccuracy(accuracy: cubit.user.accuracy,),
+                       const SizedBox(height: 100,),
+                        UserLevel(icon: Icons.leaderboard, text: 'Your Level',level:cubit.user.level.toDouble(),),
+                       const SizedBox(height: 30,),
+                        TimeSpent(icon: Icons.access_time_rounded, text: 'Time Spent', duration: cubit.user.secondsSpent,),
+                       const SizedBox(height: 30,),
+                        Calories( icon: Icons.light_mode_outlined,text: 'Calories Burnt', secondsSpent: cubit.user.secondsSpent, ),
+                      ]
+                  ),
+                ),
+              ),
+            );
+          }
+
+        },
       ),
     );
   }
   }
+
+

@@ -1,11 +1,24 @@
 import 'package:flutter/material.dart';
 
+import '../styles/AppStyles.dart';
+
 class UserLevel extends StatelessWidget{
 
   final IconData? icon;
   final String text;
+  final double level;
 
-  const UserLevel ({super.key,  required this.icon,required this.text});
+  const UserLevel ({super.key,  required this.icon,required this.text, required this.level});
+
+  Color getLevelColor() {
+    if(level == 1) {
+      return Colors.orangeAccent;
+    }
+    else if(level == 2) {
+      return Colors.indigoAccent;
+    }
+    return AppStyles.primaryColor;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,23 +46,23 @@ class UserLevel extends StatelessWidget{
         child: Row(
             children: [
 
-              Icon(icon,color: Colors.greenAccent,size: 26,),
+              Icon(icon,color: AppStyles.primaryColorDarker,size: 26,),
               const SizedBox(width: 10,),
               Text(text,
               style: const TextStyle(
                   decoration: TextDecoration.none,
-                  fontSize: 20.0,
+                  fontSize: 18.0,
                   color: Colors.black,
                   fontWeight: FontWeight.bold
               ),
               ),
-              const SizedBox(width:58),
+              const Spacer(),
               Expanded(
                    flex:5,
                    child: 
                    ClipRRect(
                       borderRadius: BorderRadius.circular(15),
-                       child: const LinearProgressIndicator(value: 0.8,color: Colors.greenAccent,backgroundColor: Colors.black12,minHeight: 8,)
+                       child:  LinearProgressIndicator(value:level/3 ,color: getLevelColor(),backgroundColor: Colors.black12,minHeight: 8,)
                    )
               ),
             ],
@@ -64,7 +77,8 @@ class TimeSpent extends StatelessWidget{
 
   final IconData? icon;
   final String text;
-  final String duration;
+  final int duration;
+
 
   const TimeSpent ({super.key,  required this.duration,required this.icon,required this.text});
 
@@ -93,25 +107,34 @@ class TimeSpent extends StatelessWidget{
         padding: const EdgeInsets.all(8.0),
         child: Row(
           children: [
-
-            Icon(icon,color: Colors.greenAccent,size: 26,),
-            const SizedBox(width: 10,),
+            Icon(icon,color:AppStyles.primaryColorDarker,size: 26,),
+            const SizedBox(width: 10),
             Text(text,
               style: const TextStyle(
                   decoration: TextDecoration.none,
-                  fontSize: 20.0,
+                  fontSize: 18.0,
                   color: Colors.black,
                   fontWeight: FontWeight.bold
               ),
             ),
-            const SizedBox(width:55),
-            Text(duration,  style: const TextStyle(
-                decoration: TextDecoration.none,
-                fontSize: 15.0,
-                color: Colors.black,
-                fontWeight: FontWeight.w500,
-            ),),
-    ]
+            const Spacer(flex: 5,),
+            Expanded(
+              flex: 7,
+              child: FittedBox(
+                child: Text(
+                  "${(duration/60).ceil()} mins",
+                  style: const TextStyle(
+                    overflow: TextOverflow.ellipsis,
+                    decoration: TextDecoration.none,
+                    fontSize: 15.0,
+                    color: Colors.black,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+          ]
       ),
     ),
     );
@@ -122,12 +145,18 @@ class Calories extends StatelessWidget{
 
   final IconData? icon;
   final String text;
-  final String calories;
+  final int secondsSpent;
 
-  const Calories ({super.key,  required this.calories,required this.icon,required this.text});
+  const Calories ({super.key,  required this.secondsSpent,required this.icon,required this.text});
+
+
+  double getCaloriesFromSeconds() {
+    return secondsSpent *0.4;
+  }
 
   @override
   Widget build(BuildContext context) {
+    final calories = getCaloriesFromSeconds();
     return Container(
       decoration: BoxDecoration(
           color: Colors.white60,
@@ -152,23 +181,33 @@ class Calories extends StatelessWidget{
         child: Row(
             children: [
 
-              Icon(icon,color: Colors.greenAccent,size: 26,),
-              const SizedBox(width: 10,),
+              Icon(icon,color: AppStyles.primaryColorDarker,size: 26,),
+              const SizedBox(width: 10),
               Text(text,
                 style: const TextStyle(
                     decoration: TextDecoration.none,
-                    fontSize: 20.0,
+                    fontSize: 18.0,
                     color: Colors.black,
                     fontWeight: FontWeight.bold
                 ),
               ),
-              const SizedBox(width:55),
-              Text(calories,  style: const TextStyle(
-                decoration: TextDecoration.none,
-                fontSize: 15.0,
-                color: Colors.black,
-                fontWeight: FontWeight.w500,
-              ),),
+              const Spacer(),
+              Expanded(
+                flex: 2,
+                child: FittedBox(
+                  child: Text(
+                    "${calories.ceil()} kcal",
+                    style: const TextStyle(
+                      overflow: TextOverflow.ellipsis,
+                      decoration: TextDecoration.none,
+                      fontSize: 16.0,
+                      color: Colors.black,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
             ]
         ),
       ),

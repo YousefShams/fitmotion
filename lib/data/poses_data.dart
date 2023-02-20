@@ -157,10 +157,10 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": false,
     "calories" : 8,
     "time" : 30,
-    "angles" : Utils.getPoseAngles(lShoulder: 110.0, rShoulder: 87.0, lElbow: 110.0, rElbow: 175.0,
+    "angles" : Utils.getPoseAngles(lShoulder: 110.0, rShoulder: 87.0, lElbow: 170.0, rElbow: 170.0,
         lWaist: 65.0, rWaist: 145.0, lKnee: 170.0, rKnee: 170.0,
         lShoulderDir: 256.0, rShoulderDir: 96.0, lElbowDir: 250.0, rElbowDir: 111.0,
-        lWaistDir: 39.0, rWaistDir: 137.0, lKneeDir: 132.0, rKneeDir: 39.0
+        lWaistDir: 145.0, rWaistDir: 40.0, lKneeDir: 132.0, rKneeDir: 39.0
     ),
   },
 
@@ -209,7 +209,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "calories" : 8,
     "time" : 30,
     "angles" : Utils.getPoseAngles(lShoulder: 100.0, rShoulder: 100.0, lElbow: 170.0, rElbow: 170.0,
-        lWaist: 90.0, rWaist: 110.0, lKnee: 110.0, rKnee: 175.0,
+        lWaist: 90.0, rWaist: 110.0, lKnee: 175.0, rKnee: 105.0,
         lShoulderDir: 355.0, rShoulderDir: 182.0, lElbowDir: 355.0, rElbowDir: 182.0,
         lWaistDir: 21.0, rWaistDir: 171.0, lKneeDir: 19.0, rKneeDir: 97.0
     ),

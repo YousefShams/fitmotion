@@ -4,13 +4,14 @@ class defaultFormField extends StatelessWidget{
   final  TextInputType? type;
   final  String? label;
   final IconData? prefix;
-
-  const defaultFormField ({super.key, required this.type,required this.label, required this.prefix,});
+  final TextEditingController controller;
+  const defaultFormField ({super.key, required this.type,required this.label, required this.prefix, required this.controller,});
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       keyboardType: type,
+      controller: controller,
       decoration: InputDecoration(
         labelText: label,
         prefixIcon: Icon(prefix),

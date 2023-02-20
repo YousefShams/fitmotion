@@ -1,71 +1,98 @@
+import 'dart:io';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-const double profileHeight=144;
-const double coverHeight =120;
-const bottom=profileHeight/2;
-const top = coverHeight - profileHeight / 2;
+
+import '../../../shared/styles/AppStyles.dart';
+
+
+const double coverHeight1 =120;
 
 class UpperProfilePage extends StatelessWidget {
-  const UpperProfilePage({Key? key}) : super(key: key);
+  final String imgPath;
+  const UpperProfilePage({required this.imgPath, Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        Container(
-            margin: const EdgeInsets.only(bottom: bottom),
-            child: const buildCoverImage()),
 
 
-        const Positioned(
-          top:top,
-          child: buildProfileImage(),
+    return SizedBox(
+      height: 180,
+      child: Stack(
+        alignment: AlignmentDirectional.bottomCenter,
+        children: [
+          const Align(
+            alignment: AlignmentDirectional.topCenter,
+            child: CoverImage(),
+          ),
+          Positioned(
 
-        ),
-      ],
+            child: ProfileImage(imgUrl: imgPath),
+          ),
+        ],
+      ),
     );
   }
 }
 
-
-// ignore: camel_case_types
-class buildCoverImage extends StatelessWidget {
-  const buildCoverImage({Key? key}) : super(key: key);
+class CoverImage extends StatelessWidget {
+  const CoverImage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Container (
-      color: Colors.greenAccent,
+      decoration: const BoxDecoration(
+          gradient: LinearGradient(colors: [AppStyles.primaryColor,AppStyles.primaryColorDarker,]),
+          borderRadius: BorderRadius.only(
+          bottomLeft: Radius.circular(30),
+          bottomRight: Radius.circular(30),
+        )
+      ),
       width: double.infinity,
-      height: coverHeight,
+      height: coverHeight1,
     );
   }
 }
 
+class ProfileImage extends StatelessWidget {
+  final String imgUrl;
+  final File? imgFile;
+  const ProfileImage({required this.imgUrl,Key? key, this.imgFile}) : super(key: key);
 
-// ignore: camel_case_types
-class buildProfileImage extends StatelessWidget {
-  const buildProfileImage({Key? key}) : super(key: key);
-
+  Widget getImageContainer(ImageProvider imgProvider) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.greenAccent,
+        shape: BoxShape.circle,
+        image: DecorationImage(image: imgProvider, fit: BoxFit.cover),
+      ),
+    );
+  }
   @override
   Widget build(BuildContext context) {
-    return CachedNetworkImage(
-        imageBuilder: (context, imgProvider) =>
-        Container(
-          width: profileHeight, height: profileHeight,
-          decoration: BoxDecoration(
-            color: Colors.greenAccent,
-            shape: BoxShape.circle,
-            image: DecorationImage(image: imgProvider, fit: BoxFit.cover),
-          ),
-        ),
-        imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQAdQSTshl8JJ-jdDCL_5WHipwUhJgEwC--w&usqp=CAU');
+    return  CircleAvatar(
+      radius: 65,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      child: CircleAvatar(
+        radius: 60,
+        backgroundColor: Colors.transparent,
+        child: (imgFile != null) ?
+            getImageContainer(Image.file(imgFile!, fit: BoxFit.cover,).image):
+        imgUrl.contains("http") ?
+        CachedNetworkImage(
+            imageBuilder: (context, imgProvider) =>
+            getImageContainer(imgProvider),
+            imageUrl: imgUrl
+        )
+            : getImageContainer(Image.asset(imgUrl).image),
+      ),
+    );
   }
 }
 
 class UserName extends StatelessWidget {
-  const UserName({Key? key}) : super(key: key);
+  final String name;
+  const UserName({Key? key, required this.name}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -73,11 +100,8 @@ class UserName extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
-        children: const [
-          Text('John Doe',
-            style: TextStyle(fontSize: 26,
-              fontWeight: FontWeight.bold,
-            ),
+        children:  [
+          Text(name, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
           )
         ],
       ),

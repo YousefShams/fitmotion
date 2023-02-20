@@ -1,5 +1,3 @@
-import 'dart:math';
-import 'package:onboarding/shared/constants/exercise_constants.dart';
 import '../model/angle_model.dart';
 import '../model/angle_result_model.dart';
 

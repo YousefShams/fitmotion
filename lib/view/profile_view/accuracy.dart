@@ -1,5 +1,6 @@
 
 
+
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
@@ -14,7 +15,8 @@ final  gradientColors=List<Color>.from([
 
 ]);
 class UserAccuracy extends StatelessWidget {
-  const UserAccuracy({Key? key}) : super(key: key);
+  final int accuracy;
+  const UserAccuracy({Key? key, required this.accuracy}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -35,21 +37,21 @@ class UserAccuracy extends StatelessWidget {
             startAngle: 270.0,
             circularStrokeCap: CircularStrokeCap.round,
             backgroundColor: Colors.black12,
-            percent: 0.7,
+            percent:accuracy/100,
             center: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Text('Accuracy', textAlign: TextAlign.center,
+                Text('$accuracy%', textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w500,
+                      fontSize: 25,
+                      fontWeight: FontWeight.bold,
                       color:Colors.blueGrey[100],
                     )
                 ),
-                const Text('70%', textAlign: TextAlign.center,
+                const Text('Accuracy', textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 25,
+                      fontSize: 16,
                       fontWeight: FontWeight.w700,
                       color: AppStyles.primaryColor,
                     )

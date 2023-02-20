@@ -1,4 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:onboarding/data/local_api.dart';
+import 'package:onboarding/shared/components/loading_screen.dart';
+import 'package:onboarding/shared/constants/app_routes.dart';
+import 'package:onboarding/view_model/profile_view_model/profile_cubit.dart';
+import 'package:onboarding/view_model/profile_view_model/profile_states.dart';
+import '../../../data/remote_api.dart';
+import '../../../repository/user_repository.dart';
 import '../../../shared/components/app_bar.dart';
 import '../../../shared/components/default_button_2.dart';
 import '../../../shared/components/default_form_field.dart';
@@ -10,31 +18,55 @@ class EditProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: FitkitAppBarWithBack(context),
-      body: SafeArea(
-            child: ListView(
-              padding: const EdgeInsets.symmetric(horizontal: 32),
-              physics: const BouncingScrollPhysics(),
-              children: [
-                const SizedBox(height: 50,),
-                const EditProfileImage(),
-                const SizedBox(height: 24,),
-                const defaultFormField(type: TextInputType.text, label: 'Full Name', prefix: Icons.person,),
-                const SizedBox(height: 24,),
-                const defaultFormField(type: TextInputType.emailAddress, label: 'Email', prefix: Icons.email,),
-                const SizedBox(height: 24,),
-                const defaultFormField(type: TextInputType.visiblePassword, label: 'Password', prefix: Icons.password,),
-                const SizedBox(height: 50,),
-                DefaultButton2(
-                  onPressed: () {  },
-                  text: 'Save',
-                  size: 20,
-                ),
+    return BlocProvider(create: (BuildContext context)=>ProfileCubit(UserRepository(LocalApi(), RemoteApi()))..getUser(),
+      child:  BlocConsumer<ProfileCubit,ProfileStates>(
+        listener:(context, state){} ,
+        builder: (context, state){
+          ProfileCubit cubit =ProfileCubit.get(context);//call object from bloc
+          if(state is ProfileLoadingState)
+          {
+            return const LoadingScreen();
+          }
+          else
+          {
+            return Scaffold(
+              appBar: FitkitAppBarWithBack(context),
+              body: SafeArea(
+                  child: ListView(
+                    padding: const EdgeInsets.symmetric(horizontal: 32),
+                    physics: const BouncingScrollPhysics(),
+                    children: [
+                      const SizedBox(height: 50,),
+                       EditProfileImage(imgUrl: cubit.imgUrl,
+                        onPressedCamera: () { cubit.pickImage(false); },
+                        onPressedGallery: () { cubit.pickImage(true); },
+                        imgPickedFile: cubit.pickedImageFile,
+                        onDelete: () {  },),
+                      const SizedBox(height: 24,),
+                      defaultFormField(
+                        controller: cubit.controller,
+                        type: TextInputType.text, label: 'Full Name', prefix: Icons.person,
+                      ),
+                      const SizedBox(height: 75,),
+                      DefaultButton2(
+                        onPressed: () async {
+                          await cubit.onSave();
+                          Navigator.pushReplacementNamed(context, AppRoutes.mainRoute);
+                        },
+                        text: 'Save',
+                        size: 20,
+                      ),
 
-              ],
-            )
-        ),
+                    ],
+                  )
+              ),
+            );
+          }
+
+        },
+      ),
     );
+
+
   }
 }
