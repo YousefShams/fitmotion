@@ -42,7 +42,7 @@ class PoseFinishViewModel {
 
 
   Future _combineStats() async {
-    final user = await userRepo.getCurrentUserFromLocal();
+    final user = (await userRepo.getCurrentUserFromLocal())!;
     //progressionNum, level, secondsSpent ,previousPoses, totalScore, accuracy
     final currentProgressionNum = user.progressionNum + progressionNum;
     final currentLevel = max(maxPoseLevel, user.level);

@@ -28,8 +28,11 @@ class UserRepository {
     await localApi.saveData(databaseName: dbName, value: value);
   }
 
-  Future<UserModel> getCurrentUserFromLocal() async {
+  Future<UserModel?> getCurrentUserFromLocal() async {
     Map userData = await localApi.getAllData(DatabaseKeys.userBoxKey);
+    if(userData.isEmpty) {
+      return null;
+    }
     return UserModel.fromDatabase(userData);
   }
 
@@ -97,7 +100,7 @@ class UserRepository {
           id: currentUserId, key: key, value: value);
       final user = await getCurrentUserFromLocal();
 
-      if(user.type != DatabaseKeys.remoteTraineeKey) {
+      if(user!.type != DatabaseKeys.remoteTraineeKey) {
         await remoteApi.updateData(databaseName: DatabaseKeys.remoteCoachesKey,
             id: currentUserId, key: key, value: value);
       }

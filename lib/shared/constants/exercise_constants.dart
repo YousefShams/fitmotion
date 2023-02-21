@@ -30,8 +30,6 @@ class ExerciseConsts {
 
   static const scoreMultiplier = 10;
   static const accuracyThreshold = 80; //accuracy of angles should be more than 87%
-  static const directionAccuracyThreshold = 80;
-  static const totalAccuracyThreshold = 80;
 
   static final partsToDraw = [
     leftHand1,
@@ -69,16 +67,6 @@ class ExerciseConsts {
     26: accuracyThreshold,
   };
 
-  static const Map directionsThresholds = {
-    11: directionAccuracyThreshold,
-    13: directionAccuracyThreshold,
-    12: directionAccuracyThreshold,
-    14: directionAccuracyThreshold,
-    23: directionAccuracyThreshold,
-    25: directionAccuracyThreshold,
-    24: directionAccuracyThreshold,
-    26: directionAccuracyThreshold,
-  };
 
   static const angelNames = {
     11 : "Left shoulder",

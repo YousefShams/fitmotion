@@ -14,10 +14,9 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": true,
     "calories" : 8,
     "time" : 30,
-    "angles" : Utils.getPoseAngles(lShoulder: 50.0, rShoulder: 50.0, lElbow: 170.0, rElbow: 170.0,
-      lWaist: 65.0, rWaist: 65.0, lKnee: 170.0, rKnee: 180.0,
-        lShoulderDir: 174.0, rShoulderDir: 174.0, lElbowDir: 184.0, rElbowDir: 183.0,
-        lWaistDir: 237.0, rWaistDir: 244.0, lKneeDir: 207.0, rKneeDir: 202.0
+    "angles" : Utils.getPoseAngles(lShoulder: 30.0, rShoulder: 30.0, lElbow: 185.0, rElbow: 185.0,
+      lWaist: 245.0, rWaist: 245.0, lKnee: 175.0, rKnee: 175.0,
+
     ),
   }, //Boat
 
@@ -31,10 +30,8 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": true,
     "calories" : 4,
     "time" : 30,
-    "angles" : Utils.getPoseAngles(lShoulder: 155.0, rShoulder: 155.0, lElbow: 165.0, rElbow: 165.0,
-        lWaist: 100.0, rWaist: 100.0, lKnee: 65.0, rKnee: 65.0,
-        lShoulderDir: 225.0, rShoulderDir: 225.0, lElbowDir: 236.0, rElbowDir: 236.0,
-        lWaistDir: 155.0, rWaistDir: 155.0, lKneeDir: 55.0, rKneeDir: 55.0
+    "angles" : Utils.getPoseAngles(lShoulder: 175.0, rShoulder: 175.0, lElbow: 180.0, rElbow: 180.0,
+        lWaist: 265.0, rWaist: 265.0, lKnee: 93.0, rKnee: 93.0,
     ),
   }, //Chair
 
@@ -48,10 +45,9 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": true,
     "calories" : 8,
     "time" : 30,
-    "angles" : Utils.getPoseAngles(lShoulder: 55.0, rShoulder: 55.0, lElbow: 146.0, rElbow: 146.0,
-        lWaist: 128.0, rWaist: 128.0, lKnee: 175.0, rKnee: 175.0,
-        lShoulderDir: 130.0, rShoulderDir: 130.0, lElbowDir: 148.0, rElbowDir: 148.0,
-        lWaistDir: 5.0, rWaistDir: 5.0, lKneeDir: 0.0, rKneeDir: 0.0
+    "angles" : Utils.getPoseAngles(lShoulder: 50.0, rShoulder: 50.0, lElbow: 240.0, rElbow: 240.0,
+        lWaist: 140.0, rWaist: 140.0, lKnee: 175.0, rKnee: 175.0,
+
     ),
   },
 
@@ -66,10 +62,9 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": true,
     "calories" : 4,
     "time" : 30,
-    "angles" : Utils.getPoseAngles(lShoulder: 175.0, rShoulder: 175.0, lElbow: 170.0, rElbow: 170.0,
-        lWaist: 100.0, rWaist: 100.0, lKnee: 170.0, rKnee: 170.0,
-        lShoulderDir: 145.0, rShoulderDir: 145.0, lElbowDir: 155.0, rElbowDir: 155.0,
-        lWaistDir: 45.0, rWaistDir: 45.0, lKneeDir:55.0, rKneeDir: 55.0
+    "angles" : Utils.getPoseAngles(lShoulder: 180.0, rShoulder: 180.0, lElbow: 185.0, rElbow: 185.0,
+        lWaist: 258.0, rWaist: 258.0, lKnee: 205.0, rKnee: 205.0,
+
     ),
   },
 
@@ -84,10 +79,9 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": false,
     "calories" : 4,
     "time" : 30,
-    "angles" : Utils.getPoseAngles(lShoulder: 43.0, rShoulder: 43.0, lElbow: 47.0, rElbow: 47.0,
-        lWaist: 85.0, rWaist: 85.0, lKnee: 95.0, rKnee: 95.0,
-        lShoulderDir: 50.0, rShoulderDir: 135.0, lElbowDir: 183.0, rElbowDir: 345.0,
-        lWaistDir: 20.0, rWaistDir: 160.0, lKneeDir: 93.0, rKneeDir: 98.0
+    "angles" : Utils.getPoseAngles(lShoulder: 320.0, rShoulder: 37.0, lElbow: 315.0, rElbow: 47.0,
+        lWaist: 63.0, rWaist: 276.0, lKnee: 265.0, rKnee: 90.0,
+
     ),
 
   },
@@ -103,11 +97,9 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": false,
     "calories" : 8,
     "time" : 30,
-    "angles" : Utils.getPoseAngles(lShoulder: 95.0, rShoulder: 95.0, lElbow: 170.0, rElbow: 170.0,
-        lWaist: 80.0, rWaist: 180.0, lKnee: 170.0, rKnee: 170.0,
+    "angles" : Utils.getPoseAngles(lShoulder: 110.0, rShoulder: 275.0, lElbow: 180.0, rElbow: 166.0,
+        lWaist: 295.0, rWaist: 180.0, lKnee: 160.0, rKnee: 180.0,
 
-        lShoulderDir: 277.0, rShoulderDir: 80.0, lElbowDir: 252.0, rElbowDir: 100.0,
-        lWaistDir: 346.0, rWaistDir: 72.0, lKneeDir: 350.0, rKneeDir: 76.0
     ),
   },
 
@@ -121,10 +113,9 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": false,
     "calories" : 4,
     "time" : 30,
-    "angles" : Utils.getPoseAngles(lShoulder: 20.0, rShoulder: 20.0, lElbow: 170.0, rElbow: 170.0,
-        lWaist: 170.0, rWaist: 170.0, lKnee: 170.0, rKnee: 170.0,
-        lShoulderDir: 77.0, rShoulderDir: 106.0, lElbowDir: 57.0, rElbowDir: 120.0,
-        lWaistDir: 94.0, rWaistDir: 79.0, lKneeDir: 92.0, rKneeDir: 79.0
+    "angles" : Utils.getPoseAngles(lShoulder: 329.0, rShoulder: 29.0, lElbow: 165.0, rElbow: 190.0,
+        lWaist: 175.0, rWaist: 175.0, lKnee: 175.0, rKnee: 175.0,
+
     ),
   },
 
@@ -139,11 +130,9 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "calories" : 8,
     "side": true,
     "time" : 30,
-    "angles" : Utils.getPoseAngles(lShoulder: 80.0, rShoulder: 80.0, lElbow: 175.0, rElbow: 175.0,
-        lWaist: 170.0, rWaist: 170.0, lKnee: 180.0, rKnee: 180.0,
+    "angles" : Utils.getPoseAngles(lShoulder: 80.0, rShoulder: 80.0, lElbow: 180.0, rElbow: 180.0,
+        lWaist: 180.0, rWaist: 180.0, lKnee: 180.0, rKnee: 180.0,
 
-        lShoulderDir: 74.0, rShoulderDir: 74.0, lElbowDir: 65.0, rElbowDir: 65.0,
-        lWaistDir: 158.0, rWaistDir: 158.0, lKneeDir: 164.0, rKneeDir: 164.0
     ),
   },
 
@@ -157,10 +146,9 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": false,
     "calories" : 8,
     "time" : 30,
-    "angles" : Utils.getPoseAngles(lShoulder: 110.0, rShoulder: 87.0, lElbow: 170.0, rElbow: 170.0,
-        lWaist: 65.0, rWaist: 145.0, lKnee: 170.0, rKnee: 170.0,
-        lShoulderDir: 256.0, rShoulderDir: 96.0, lElbowDir: 250.0, rElbowDir: 111.0,
-        lWaistDir: 145.0, rWaistDir: 40.0, lKneeDir: 132.0, rKneeDir: 39.0
+    "angles" : Utils.getPoseAngles(lShoulder: 260.0, rShoulder: 92.0, lElbow: 175.0, rElbow: 180.0,
+        lWaist: 218.0, rWaist: 300.0, lKnee: 180.0, rKnee: 190.0,
+
     ),
   },
 
@@ -174,10 +162,9 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": false,
     "calories" : 8,
     "time" : 30,
-    "angles" : Utils.getPoseAngles(lShoulder: 70.0, rShoulder: 125.0, lElbow: 170.0, rElbow: 170.0,
-        lWaist: 170.0, rWaist: 170.0, lKnee: 170.0, rKnee: 170.0,
-        lShoulderDir: 76.0, rShoulderDir: 250.0, lElbowDir: 75.0, rElbowDir:263.0,
-        lWaistDir: 160.0, rWaistDir: 153.0, lKneeDir: 162.0, rKneeDir: 158.0
+    "angles" : Utils.getPoseAngles(lShoulder: 77.0, rShoulder: 250.0, lElbow: 200.0, rElbow: 175.0,
+        lWaist: 185.0, rWaist: 185.0, lKnee: 180.0, rKnee: 180.0,
+
     ),
   },
 
@@ -191,10 +178,9 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "calories" : 8,
     "side": false,
     "time" : 30,
-    "angles" : Utils.getPoseAngles(lShoulder: 43.0, rShoulder: 43.0, lElbow: 45.0, rElbow: 45.0,
-        lWaist: 175.0, rWaist: 120.0, lKnee: 175.0, rKnee: 30.0,
-        lShoulderDir: 54.0, rShoulderDir: 120.0, lElbowDir: 190.0, rElbowDir: 345.0,
-        lWaistDir: 106.0, rWaistDir: 147.0, lKneeDir: 98.0, rKneeDir: 338.0
+    "angles" : Utils.getPoseAngles(lShoulder: 300.0, rShoulder: 43.0, lElbow: 324.0, rElbow: 41.0,
+        lWaist: 175.0, rWaist: 250.0, lKnee: 175.0, rKnee: 40.0,
+
     ),
   },
 
@@ -208,10 +194,8 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": false,
     "calories" : 8,
     "time" : 30,
-    "angles" : Utils.getPoseAngles(lShoulder: 100.0, rShoulder: 100.0, lElbow: 170.0, rElbow: 170.0,
-        lWaist: 90.0, rWaist: 110.0, lKnee: 175.0, rKnee: 105.0,
-        lShoulderDir: 355.0, rShoulderDir: 182.0, lElbowDir: 355.0, rElbowDir: 182.0,
-        lWaistDir: 21.0, rWaistDir: 171.0, lKneeDir: 19.0, rKneeDir: 97.0
+    "angles" : Utils.getPoseAngles(lShoulder: 360.0, rShoulder: 185.0, lElbow: 360.0, rElbow: 180.0,
+        lWaist: 30.0, rWaist: 170.0, lKnee: 25.0, rKnee: 105.0,
     ),
   },
 
@@ -225,10 +209,8 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": true,
     "calories" : 12,
     "time" : 25,
-    "angles" : Utils.getPoseAngles(lShoulder: 175.0, rShoulder: 175.0, lElbow: 175.0, rElbow: 175.0,
-        lWaist: 175.0, rWaist: 90.0, lKnee: 175.0, rKnee: 160.0,
-        lShoulderDir: 2.0, rShoulderDir: 358.0, lElbowDir: 8.0, rElbowDir: 4.0,
-        lWaistDir: 180.0, rWaistDir: 90.0, lKneeDir: 180.0, rKneeDir: 63.0
+    "angles" : Utils.getPoseAngles(lShoulder: 175.0, rShoulder: 175.0, lElbow: 180.0, rElbow: 180.0,
+        lWaist: 280.0, rWaist: 170.0, lKnee: 175.0, rKnee: 180.0,
     ),
   },
 ];

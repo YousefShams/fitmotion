@@ -81,7 +81,7 @@ class ProfileCubit extends Cubit<ProfileStates>
 
   Future getUser() async {
      emit(ProfileLoadingState());
-     user = await userRepo.getCurrentUserFromLocal();
+     user = (await userRepo.getCurrentUserFromLocal())!;
      if(user.imgUrl == null || user.imgUrl == "") {
        imgUrl= (user.gender == 'female') ? AssetsData.femaleLarge :AssetsData.maleLarge;
      }

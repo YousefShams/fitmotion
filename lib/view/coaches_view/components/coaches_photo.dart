@@ -16,7 +16,6 @@ class CoachPhoto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final w = MediaQuery.of(context).size.width;
     return ClipRRect(
         borderRadius: BorderRadius.circular(15),
         child: (imgUrl == null) ?

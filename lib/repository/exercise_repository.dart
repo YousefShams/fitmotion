@@ -25,20 +25,20 @@ class ExerciseRepository {
         double x3 = landmarks[ points[2] ].x;  double y3 = landmarks[ points[2] ].y;
 
         //Google's way to compute angles
-        double angle = (( atan2(y3 - y2, x3 - x2) - atan2(y1 - y2, x1 - x2)) * 180 / pi).abs();
-        if(angle > 180.0) angle = 360 - angle;
+        // double angle = (( atan2(y3 - y2, x3 - x2) - atan2(y1 - y2, x1 - x2)) * 180 / pi).abs();
+        // if(angle > 180.0) angle = 360 - angle;
 
         //my way to compute angles
-        // double angle = ( atan2(y3 - y2, x3 - x2) - atan2(y1 - y2, x1 - x2)) * 180 / pi;
-        // if(angle < 0) angle += 360;
+        double angle = ( atan2(y3 - y2, x3 - x2) - atan2(y1 - y2, x1 - x2)) * 180 / pi;
+        if(angle < 0) angle += 360;
 
         //Direction calculation
-        final xDifference = landmarks[points[2]].x - landmarks[points[1]].x;
-        final yDifference = landmarks[points[2]].y - landmarks[points[1]].y;
-        double direction = (atan2(yDifference, xDifference)) * 180.0/pi;
-        if(direction.isNegative) direction = 360 + direction;
+        // final xDifference = landmarks[points[2]].x - landmarks[points[1]].x;
+        // final yDifference = landmarks[points[2]].y - landmarks[points[1]].y;
+        // double direction = (atan2(yDifference, xDifference)) * 180.0/pi;
+        // if(direction.isNegative) direction = 360 + direction;
 
-        angles[points[1]] = Angle(points[1], angle, direction);
+        angles[points[1]] = Angle(points[1], angle);
       }
     }
 
@@ -70,7 +70,7 @@ class ExerciseRepository {
 
   double calculateCurrentScore(double poseAccuracy, DateTime frameStartTime) {
 
-    if(poseAccuracy < ExerciseConsts.totalAccuracyThreshold) { return 0; }
+    if(poseAccuracy < ExerciseConsts.accuracyThreshold) { return 0; }
 
     else {
       final frameTime = DateTime.now().difference(frameStartTime).inMilliseconds;

@@ -6,9 +6,8 @@ class Angle {
   late String name;
   int index;
   double value;
-  double direction;
 
-  Angle(this.index, this.value, this.direction) {
+  Angle(this.index, this.value) {
     name = ExerciseConsts.angelNames[index]!;
   }
 
@@ -17,12 +16,11 @@ class Angle {
       "name":name,
       "index": index,
       "value": value,
-      "direction":direction
     };
   }
   //
   factory Angle.fromDatabase(json) {
-    return Angle(json["index"], json["value"], json["direction"]);
+    return Angle(json["index"], json["value"]);
   }
 
 }
