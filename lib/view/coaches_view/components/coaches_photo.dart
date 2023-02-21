@@ -19,7 +19,7 @@ class CoachPhoto extends StatelessWidget {
     final w = MediaQuery.of(context).size.width;
     return ClipRRect(
         borderRadius: BorderRadius.circular(15),
-        child: (imgUrl == null || (w > 490) ) ?
+        child: (imgUrl == null) ?
          getPlaceholderImage() :
         Image.network(
           imgUrl.toString(),

@@ -95,6 +95,12 @@ class UserRepository {
       final currentUserId = FirebaseAuth.instance.currentUser?.email;
       await remoteApi.updateData(databaseName: DatabaseKeys.userBoxKey,
           id: currentUserId, key: key, value: value);
+      final user = await getCurrentUserFromLocal();
+
+      if(user.type != DatabaseKeys.remoteTraineeKey) {
+        await remoteApi.updateData(databaseName: DatabaseKeys.remoteCoachesKey,
+            id: currentUserId, key: key, value: value);
+      }
     }
 
     on FirebaseException catch (error) {

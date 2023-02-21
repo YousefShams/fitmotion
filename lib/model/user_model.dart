@@ -22,7 +22,7 @@ class UserModel {
   var secondsSpent = 0;
   List<String> previousPosesNames=[];
   var totalScore =0;
-  var accuracy =-1;
+  var accuracy = 0;
   double lat = 0;
   double lng = 0;
 
@@ -44,7 +44,7 @@ class UserModel {
     this.secondsSpent = 0,
     this.previousPosesNames=const[],
     this.totalScore = 0,
-    this.accuracy = -1,
+    this.accuracy = 0,
     this.lat = 0,
     this.lng = 0,
   });

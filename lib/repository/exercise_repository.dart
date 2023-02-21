@@ -28,6 +28,10 @@ class ExerciseRepository {
         double angle = (( atan2(y3 - y2, x3 - x2) - atan2(y1 - y2, x1 - x2)) * 180 / pi).abs();
         if(angle > 180.0) angle = 360 - angle;
 
+        //my way to compute angles
+        // double angle = ( atan2(y3 - y2, x3 - x2) - atan2(y1 - y2, x1 - x2)) * 180 / pi;
+        // if(angle < 0) angle += 360;
+
         //Direction calculation
         final xDifference = landmarks[points[2]].x - landmarks[points[1]].x;
         final yDifference = landmarks[points[2]].y - landmarks[points[1]].y;

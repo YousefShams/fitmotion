@@ -30,38 +30,40 @@ class EditProfilePage extends StatelessWidget {
           }
           else
           {
-            return Scaffold(
-              appBar: FitkitAppBarWithBack(context),
-              body: SafeArea(
-                  child: ListView(
-                    padding: const EdgeInsets.symmetric(horizontal: 32),
-                    physics: const BouncingScrollPhysics(),
-                    children: [
-                      const SizedBox(height: 50,),
-                       EditProfileImage(imgUrl: cubit.imgUrl,
-                        onPressedCamera: () { cubit.pickImage(false); },
-                        onPressedGallery: () { cubit.pickImage(true); },
-                        imgPickedFile: cubit.pickedImageFile,
-                        onDelete: () {  },),
-                      const SizedBox(height: 24,),
-                      defaultFormField(
-                        controller: cubit.controller,
-                        type: TextInputType.text, label: 'Full Name', prefix: Icons.person,
-                      ),
-                      const SizedBox(height: 75,),
-                      DefaultButton2(
-                        onPressed: () async {
-                          await cubit.onSave().timeout(const Duration(seconds: 15),
-                              onTimeout: (){Utils.showToastMessage("Check your connection");});
+            return WillPopScope(
+              onWillPop: () async {Navigator.pushReplacementNamed(context, AppRoutes.mainRoute); return true;},
+              child: Scaffold(
+                appBar: FitkitAppBarWithBack(context, backRoute: AppRoutes.mainRoute),
+                body: SafeArea(
+                    child: ListView(
+                      padding: const EdgeInsets.symmetric(horizontal: 32),
+                      physics: const BouncingScrollPhysics(),
+                      children: [
+                        const SizedBox(height: 50,),
+                        EditProfileImage(imgUrl: cubit.imgUrl,
+                          onPressedCamera: () { cubit.pickImage(false); },
+                          onPressedGallery: () { cubit.pickImage(true); },
+                          imgPickedFile: cubit.pickedImageFile,
+                          onDelete: () {  },),
+                        const SizedBox(height: 24,),
+                        defaultFormField(
+                          controller: cubit.controller,
+                          type: TextInputType.text, label: 'Full Name', prefix: Icons.person,
+                        ),
+                        const SizedBox(height: 75,),
+                        DefaultButton2(
+                          onPressed: () async {
+                            await cubit.onSave().timeout(const Duration(seconds: 15),
+                                onTimeout: (){Utils.showToastMessage("Check your connection");});
+                            Navigator.pushReplacementNamed(context, AppRoutes.mainRoute);
+                          },
+                          text: 'Save',
+                          size: 20,
+                        ),
 
-                          Navigator.pushReplacementNamed(context, AppRoutes.mainRoute);
-                        },
-                        text: 'Save',
-                        size: 20,
-                      ),
-
-                    ],
-                  )
+                      ],
+                    )
+                ),
               ),
             );
           }

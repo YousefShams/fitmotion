@@ -10,7 +10,6 @@ import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/shared/constants/database_keys.dart';
 import 'package:onboarding/shared/services/utils.dart';
 import 'package:onboarding/view_model/profile_view_model/profile_states.dart';
-import '../../shared/constants/app_strings.dart';
 import '../../shared/services/exercise_variables.dart';
 
 
@@ -41,12 +40,11 @@ class ProfileCubit extends Cubit<ProfileStates>
     emit(ProfileLoadingState());
     final imgSource = (fromGallery) ? ImageSource.gallery : ImageSource.camera;
     try {
-      pickedImage = await ImagePicker().pickImage(source: imgSource, imageQuality: 35);
-      print("IMAGE PICKED: ${pickedImage}");
+      pickedImage = await ImagePicker().pickImage(source: imgSource, maxHeight: 900);
       if(pickedImage!= null) {
         pickedImageFile = File(pickedImage!.path);
-        emit(ProfileSuccessState());
       }
+      emit(ProfileSuccessState());
     }
 
     on PlatformException catch(e) {
@@ -77,7 +75,6 @@ class ProfileCubit extends Cubit<ProfileStates>
     }
 
     catch(error) {
-      Utils.showToastMessage(AppStrings.errorOccurred);
       emit(ProfileErrorState());
     }
   }

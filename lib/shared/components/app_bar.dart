@@ -14,10 +14,17 @@ AppBar FitkitAppBar () => AppBar(
 );
 
 // ignore: non_constant_identifier_names
-AppBar FitkitAppBarWithBack (context) => AppBar(
+AppBar FitkitAppBarWithBack (context, {backRoute}) => AppBar(
   leading: IconButton(
     icon: const Icon(Icons.arrow_left_rounded, color: Colors.black, size: 40,),
-    onPressed: (){ Navigator.pop(context); }
+    onPressed: (){
+      if(backRoute != null) {
+        Navigator.pushReplacementNamed(context, backRoute);
+      }
+      else {
+        Navigator.pop(context);
+      }
+    }
     ),
   title: const BrandingImage(),
   shape: const RoundedRectangleBorder(

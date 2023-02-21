@@ -14,7 +14,7 @@ class LandmarksWidgetsRepository {
     return List.generate(landmarks.length, (i) =>
       ExerciseCircleLandmark(
         landmark: landmarks[i], radius: AppStyles.landmarkCircleSize, sWidth: width, sHeight: height,
-        content: angles[i]?.direction.round() ?? " "
+        content: angles[i]?.value.round() ?? " "
       )
     );
   }
