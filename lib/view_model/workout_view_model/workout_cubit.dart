@@ -11,7 +11,7 @@ import '../../shared/services/exercise_variables.dart';
 
 
 final List<Activity> yogaData = YogaExercisesData.map((pose) => YogaActivity.fromDatabase(pose)).toList();
-final List<Activity> fitnessData = FitnessExercisesData.map((exercise) => FitnessActivity.fromDatabase(exercise)).toList();
+final List<Activity> fitnessData = [];//FitnessExercisesData.map((exercise) => FitnessActivity.fromDatabase(exercise)).toList();
 
 class WorkoutCubit extends Cubit<WorkoutState> {
   WorkoutCubit() : super(WorkoutInitialState());

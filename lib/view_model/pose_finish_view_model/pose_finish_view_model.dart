@@ -50,7 +50,7 @@ class PoseFinishViewModel {
     final posesNames = List<String>.from(poses.map((pose) => pose.name).toList());
     final List<String> currentPreviousPosesNames = [...user.previousPosesNames, ...posesNames];
     final currentAccuracy = ((user.accuracy * user.previousPosesNames.length) + (accuracy*poses.length)) /
-        (user.previousPosesNames.length+poses.length);
+        (user.previousPosesNames.length + poses.length);
     final currentTotalScore = user.totalScore + totalScore;
 
     newUserData = user.copyWith(
@@ -67,7 +67,7 @@ class PoseFinishViewModel {
 
   Future _sendStatsToRemote() async {
     try {
-      await userRepo.saveCurrentUserInRemote(newUserData.toDatabase());
+      await userRepo.saveCurrentUserInRemote(newUserData.toDatabase()).timeout(const Duration(seconds: 15));
     }
 
     catch(error) {

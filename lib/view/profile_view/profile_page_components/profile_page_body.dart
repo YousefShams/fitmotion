@@ -11,22 +11,6 @@ class ProfilePageBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return  Column(
       children: [
-        // ElevatedButton(
-        //   onPressed: (){Navigator.pushNamed(context, AppRoutes.editProfileRoute);},
-        //   style: ElevatedButton.styleFrom(
-        //     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
-        //     backgroundColor: AppStyles.primaryColorDarker,
-        //     shape: const StadiumBorder(),
-        //   ),
-        //   child:  const Text('Edit Profile',
-        //     style:TextStyle(
-        //       color: Colors.white,
-        //       fontSize: 15,
-        //       fontWeight: FontWeight.bold,
-        //     ),
-        //   ),
-        //
-        // ),
         const  SizedBox(height: 35,),
         const Divider(color: Colors.grey,),
         ProfileMenuWidget(title: 'Progress', icon: Icons.arrow_upward_sharp,

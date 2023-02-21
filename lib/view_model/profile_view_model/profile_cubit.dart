@@ -73,7 +73,6 @@ class ProfileCubit extends Cubit<ProfileStates>
         await userRepo.saveDataInLocal(dbName: DatabaseKeys.userBoxKey, value: {DatabaseKeys.nameUserKey: controller.text});
         await userRepo.updateCurrentUserInRemote(key: DatabaseKeys.nameUserKey, value: controller.text);
       }
-      await getUser();
       emit(ProfileSaveSuccessState());
     }
 
