@@ -6,7 +6,10 @@ import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
 
 import '../../../shared/components/loading_screen.dart';
+import '../../../shared/components/page_title.dart';
 import '../../../shared/components/progress_data.dart';
+import '../../../shared/components/wave_shape.dart';
+import '../../../shared/styles/AppStyles.dart';
 import '../../../view_model/profile_view_model/profile_cubit.dart';
 import '../../../view_model/profile_view_model/profile_states.dart';
 import '../accuracy.dart';
@@ -31,22 +34,33 @@ class ProgressPage extends StatelessWidget {
           {
             return Scaffold(
               appBar: FitkitAppBarWithBack(context),
-              body: SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.all(20.0),
-                  child: Column(
-                      children: [
-                       const SizedBox(height: 40,),
-                        UserAccuracy(accuracy: cubit.user.accuracy,),
-                       const SizedBox(height: 100,),
-                        UserLevel(icon: Icons.leaderboard, text: 'Your Level',level:cubit.user.level.toDouble(),),
-                       const SizedBox(height: 30,),
-                        TimeSpent(icon: Icons.access_time_rounded, text: 'Time Spent', duration: cubit.user.secondsSpent,),
-                       const SizedBox(height: 30,),
-                        Calories( icon: Icons.light_mode_outlined,text: 'Calories Burnt', secondsSpent: cubit.user.secondsSpent, ),
-                      ]
-                  ),
-                ),
+              body: Column(
+                  children: [
+                    WavyConatiner(
+                      child: Container(
+                        width: double.infinity,
+                        color: AppStyles.navBarColor,
+                        height: 115,
+                        padding: const EdgeInsets.only(left: 20, top: 15),
+                        child: const PageTitle("Progress"),
+                      ),
+                    ),
+                   Padding(
+                     padding: const EdgeInsets.fromLTRB(20,0,20,20),
+                     child: Column(
+                       children: [
+                         const SizedBox(height: 40,),
+                         UserAccuracy(accuracy: cubit.user.accuracy,),
+                         const SizedBox(height: 70,),
+                         UserLevel(icon: Icons.leaderboard, text: 'Your Level',level:cubit.user.level.toDouble(),),
+                         const SizedBox(height: 30,),
+                         TimeSpent(icon: Icons.access_time_rounded, text: 'Time Spent', duration: cubit.user.secondsSpent,),
+                         const SizedBox(height: 30,),
+                         Calories( icon: Icons.light_mode_outlined,text: 'Calories Burnt', secondsSpent: cubit.user.secondsSpent, ),
+                       ],
+                     ),
+                   )
+                  ]
               ),
             );
           }

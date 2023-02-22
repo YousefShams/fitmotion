@@ -62,7 +62,11 @@ class UserLevel extends StatelessWidget{
                    child: 
                    ClipRRect(
                       borderRadius: BorderRadius.circular(15),
-                       child:  LinearProgressIndicator(value:level/3 ,color: getLevelColor(),backgroundColor: Colors.black12,minHeight: 8,)
+                       child:  LinearProgressIndicator(
+                         value:level/3 ,
+                         color: getLevelColor(),
+                         backgroundColor: Colors.black12,
+                         minHeight: 8,)
                    )
               ),
             ],
@@ -121,6 +125,7 @@ class TimeSpent extends StatelessWidget{
             Expanded(
               flex: 7,
               child: FittedBox(
+                alignment: Alignment.centerRight,
                 child: Text(
                   "${(duration/60).ceil()} mins",
                   style: const TextStyle(
@@ -195,6 +200,7 @@ class Calories extends StatelessWidget{
               Expanded(
                 flex: 2,
                 child: FittedBox(
+                  alignment: Alignment.centerRight,
                   child: Text(
                     "${calories.ceil()} kcal",
                     style: const TextStyle(

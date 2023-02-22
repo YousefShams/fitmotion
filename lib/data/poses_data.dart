@@ -52,7 +52,6 @@ List<Map<String,dynamic>> YogaExercisesData = [
   },
 
 
-
   {
     "name" : "Downdog",
     "imageUrl" : AssetsData.downdogImage,
@@ -67,7 +66,6 @@ List<Map<String,dynamic>> YogaExercisesData = [
 
     ),
   },
-
 
 
   {
@@ -87,7 +85,6 @@ List<Map<String,dynamic>> YogaExercisesData = [
   },
 
 
-
   {
     "name" : "Half Moon",
     "imageUrl" : AssetsData.halfMoonImage,
@@ -97,9 +94,8 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": false,
     "calories" : 8,
     "time" : 30,
-    "angles" : Utils.getPoseAngles(lShoulder: 110.0, rShoulder: 275.0, lElbow: 180.0, rElbow: 166.0,
-        lWaist: 295.0, rWaist: 180.0, lKnee: 160.0, rKnee: 180.0,
-
+    "angles" : Utils.getPoseAngles(lShoulder: 275.0, rShoulder: 110.0, lElbow: 185.0, rElbow: 185.0,
+        lWaist: 180.0, rWaist: 290.0, lKnee: 180.0, rKnee: 180.0,
     ),
   },
 
@@ -118,7 +114,6 @@ List<Map<String,dynamic>> YogaExercisesData = [
 
     ),
   },
-
 
 
   {
@@ -194,8 +189,8 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": false,
     "calories" : 8,
     "time" : 30,
-    "angles" : Utils.getPoseAngles(lShoulder: 360.0, rShoulder: 185.0, lElbow: 360.0, rElbow: 180.0,
-        lWaist: 30.0, rWaist: 170.0, lKnee: 25.0, rKnee: 105.0,
+    "angles" : Utils.getPoseAngles(lShoulder: 265.0, rShoulder: 115.0, lElbow: 180.0, rElbow: 180.0,
+        lWaist: 119.0, rWaist: 280.0, lKnee: 181.0, rKnee: 105.0,
     ),
   },
 

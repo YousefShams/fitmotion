@@ -20,12 +20,12 @@ class ExerciseCameraView extends StatelessWidget {
             child: CameraPreview(cameraController)
         ),
         BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 1, sigmaY: 1),
+          filter: ImageFilter.blur(sigmaX: 0, sigmaY: 0),
           child: Container(
             width: width,
             height: height,
             padding: EdgeInsets.zero,
-            color: Colors.black.withOpacity(0.35),
+            color: Colors.black.withOpacity(0.0),
           ),
         ),
       ],

@@ -24,6 +24,7 @@ class ProfilePageBody extends StatelessWidget {
         const Divider(color: Colors.grey,),
         const SizedBox(height: 40),
         DefaultButton(
+          icon: Icons.logout,
           text: "Logout", size: 18, onPressed: (){
           AuthRepository().logoutUser().then((_) =>
               Navigator.pushReplacementNamed(context, AppRoutes.loginRoute));

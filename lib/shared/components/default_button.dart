@@ -9,9 +9,10 @@ class DefaultButton extends StatelessWidget {
   final double size ;
   final double elevation;
   final bool expanded;
+  final IconData? icon;
 
   const DefaultButton({required this.text, required this.onPressed, this.size = 15,
-    this.elevation =0, this.expanded= false, super.key});
+    this.elevation =0, this.expanded= false, this.icon, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -27,13 +28,22 @@ class DefaultButton extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(size/2),
         width: (expanded) ? double.infinity : null,
-        child: Text(
-          text,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-              fontSize: size,
-              fontWeight: FontWeight.w700
-          ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              text,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                  fontSize: size,
+                  fontWeight: FontWeight.w700
+              ),
+            ),
+            (icon != null) ? const SizedBox(width: 15) : const SizedBox.shrink(),
+
+            (icon != null) ? Icon(icon, color: Colors.white,) : const SizedBox.shrink(),
+          ],
         ),
       ),
     );

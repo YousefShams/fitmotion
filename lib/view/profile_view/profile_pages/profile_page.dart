@@ -34,9 +34,8 @@ class ProfilePage extends StatelessWidget {
                   body: ListView(
                     padding: EdgeInsets.zero,
                     children: [
-                      UpperProfilePage(imgPath: cubit.imgUrl,),
-                      UserName(name: cubit.user.name,),
-                      const SizedBox(height: 5,),
+                      UpperProfilePage(imgPath: cubit.imgUrl),
+                      UserName(name: cubit.user.name),
                       const ProfilePageBody(),
                     ],
                   ),

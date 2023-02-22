@@ -82,7 +82,6 @@ class ProfileImage extends StatelessWidget {
         CachedNetworkImage(
           imageBuilder: (context, imgProvider) => getImageContainer(imgProvider),
           imageUrl: imgUrl,
-          placeholder: (context, url) => const CircularProgressIndicator(),
         )
             : getImageContainer(Image.asset(imgUrl).image),
       ),

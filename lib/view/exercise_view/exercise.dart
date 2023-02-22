@@ -10,7 +10,6 @@ import '../../model/activity_model.dart';
 import '../../model/yoga_activity_model.dart';
 
 
-
 class ExerciseScreen extends StatefulWidget {
   const ExerciseScreen({Key? key}) : super(key: key);
 
@@ -36,7 +35,7 @@ class _ExerciseScreenState extends State<ExerciseScreen> with WidgetsBindingObse
             ExerciseCameraWithLandmarks(width: width, height: height, cubit: cubit),
             ExerciseTop(currentScore: cubit.currentScore, seconds: cubit.exerciseTimerCounter, imgUrl: pose.imageUrl, poseTime: cubit.exerciseTimerSecs+0.0,),
             ExerciseDetails(poseName: pose.name, poseTime: pose.time),
-            ExerciseTimer(max: cubit.initTimerSecs+0.0, value: cubit.initTimerCounter.toDouble(),
+            ExerciseTimer(max: cubit.initTimerSecs.toDouble(), value: cubit.initTimerCounter.toDouble(),
               visible: !cubit.isInitTimerDone, countdownTime: cubit.initTimerSecs,)
           ],
         );

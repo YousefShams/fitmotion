@@ -36,7 +36,7 @@ class CoachItem extends StatelessWidget {
                   children: [
                     CoachPhoto(coach.gender, coach.imgUrl),
                     const SizedBox(width: 15),
-                    CoachPersonalData(coach.name, coach.type, coach.city),
+                    CoachPersonalData(coach.name, coach.type, coach.city, country: coach.country,),
                   ],
                 ),
                 const SizedBox(height: 15,),

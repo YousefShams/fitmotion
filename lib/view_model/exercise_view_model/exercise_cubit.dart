@@ -69,7 +69,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
       List<CameraDescription> cameras = await availableCameras();
 
       //initializing a camera controller with camera 1 (front camera)
-      camController = CameraController(cameras[1], ResolutionPreset.high, enableAudio: false);
+      camController = CameraController(cameras[1], ResolutionPreset.max, enableAudio: false);
       camController.initialize().then((value) {
         isCamInit = true;
 

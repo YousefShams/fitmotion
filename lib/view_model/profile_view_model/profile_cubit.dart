@@ -91,4 +91,10 @@ class ProfileCubit extends Cubit<ProfileStates>
      emit(ProfileUserUpdateState());
   }
 
+  @override
+  Future close() async {
+    controller.dispose();
+    super.close();
+  }
+
 }
