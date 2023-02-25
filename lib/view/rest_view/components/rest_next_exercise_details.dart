@@ -23,22 +23,25 @@ class RestNextExerciseDetails extends StatelessWidget {
           const Spacer(),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 17),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text("Next", style: nextStyle),
-                    Text(exerciseName, style: style),
-                  ],
-                ),
-                const Spacer(),
-                Text(Utils.formatSeconds(exerciseTime), style: style),
-              ],
-            ),
+            child:Column(
+
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children:[
+                  Text("Next", style: nextStyle),
+                  Row(children: [
+                    Text(exerciseName, style: style, ),
+                    const SizedBox(width: 1,),
+                    IconButton(
+                      onPressed: (){Navigator.pushNamed(context, '/pose-details');},
+                      icon:const Icon(Icons.help_outline_outlined,size: 25,color: Colors.white,),
+                    ),
+                    const Spacer(),
+                    Text(Utils.formatSeconds(exerciseTime), style: style),
+                  ],),
+                ]),
+
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height:2),
           Container(
             width: double.infinity,
             height: h,
