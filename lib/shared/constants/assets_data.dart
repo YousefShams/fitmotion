@@ -10,6 +10,7 @@ class AssetsData {
   static const brandingImage = "${imagesPath}branding.png";
 
 
+
   //Onboard
   static const onBoardImages = ["${imagesPath}onboard1.json", "${imagesPath}onboard5.json","${imagesPath}onboard4.json"];
 

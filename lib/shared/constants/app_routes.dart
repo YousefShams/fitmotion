@@ -20,6 +20,7 @@ import '../../view/leaderboards_view/leaderboards.dart';
 import '../../view/login_view/login.dart';
 import '../../view/main_view/main_app.dart';
 import '../../view/onboard_view/onboard.dart';
+import '../../view/rest_view/components/rest_next_exercise_details.dart';
 import '../../view/signup_view/signup.dart';
 import '../../view/workout_view/workout.dart';
 import 'database_keys.dart';
