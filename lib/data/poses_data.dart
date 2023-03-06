@@ -1,4 +1,5 @@
 // ignore_for_file: non_constant_identifier_names
+import 'package:onboarding/model/activity_direction_type.dart';
 import 'package:onboarding/shared/constants/assets_data.dart';
 import '../shared/services/utils.dart';
 
@@ -14,6 +15,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": true,
     "calories" : 8,
     "time" : 30,
+    "directionType" : DirectionType.none,
     "angles" : Utils.getPoseAngles(lShoulder: 30.0, rShoulder: 30.0, lElbow: 185.0, rElbow: 185.0,
       lWaist: 245.0, rWaist: 245.0, lKnee: 175.0, rKnee: 175.0,
 
@@ -30,6 +32,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": true,
     "calories" : 4,
     "time" : 30,
+    "directionType" : DirectionType.none,
     "angles" : Utils.getPoseAngles(lShoulder: 175.0, rShoulder: 175.0, lElbow: 180.0, rElbow: 180.0,
         lWaist: 265.0, rWaist: 265.0, lKnee: 93.0, rKnee: 93.0,
     ),
@@ -45,6 +48,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": true,
     "calories" : 8,
     "time" : 30,
+    "directionType" : DirectionType.none,
     "angles" : Utils.getPoseAngles(lShoulder: 50.0, rShoulder: 50.0, lElbow: 240.0, rElbow: 240.0,
         lWaist: 140.0, rWaist: 140.0, lKnee: 175.0, rKnee: 175.0,
 
@@ -61,6 +65,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": true,
     "calories" : 4,
     "time" : 30,
+    "directionType" : DirectionType.none,
     "angles" : Utils.getPoseAngles(lShoulder: 180.0, rShoulder: 180.0, lElbow: 185.0, rElbow: 185.0,
         lWaist: 258.0, rWaist: 258.0, lKnee: 205.0, rKnee: 205.0,
 
@@ -77,8 +82,9 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": false,
     "calories" : 4,
     "time" : 30,
+    "directionType" : DirectionType.none,
     "angles" : Utils.getPoseAngles(lShoulder: 320.0, rShoulder: 37.0, lElbow: 315.0, rElbow: 47.0,
-        lWaist: 63.0, rWaist: 276.0, lKnee: 265.0, rKnee: 90.0,
+        lWaist: 85.0, rWaist: 275.0, lKnee: 265.0, rKnee: 90.0,
 
     ),
 
@@ -94,6 +100,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": false,
     "calories" : 8,
     "time" : 30,
+    "directionType" : DirectionType.none,
     "angles" : Utils.getPoseAngles(lShoulder: 275.0, rShoulder: 110.0, lElbow: 185.0, rElbow: 185.0,
         lWaist: 180.0, rWaist: 290.0, lKnee: 180.0, rKnee: 180.0,
     ),
@@ -109,6 +116,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": false,
     "calories" : 4,
     "time" : 30,
+    "directionType" : DirectionType.none,
     "angles" : Utils.getPoseAngles(lShoulder: 329.0, rShoulder: 29.0, lElbow: 165.0, rElbow: 190.0,
         lWaist: 175.0, rWaist: 175.0, lKnee: 175.0, rKnee: 175.0,
 
@@ -125,10 +133,9 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "calories" : 8,
     "side": true,
     "time" : 30,
+    "directionType" : DirectionType.horizontal,
     "angles" : Utils.getPoseAngles(lShoulder: 80.0, rShoulder: 80.0, lElbow: 180.0, rElbow: 180.0,
-        lWaist: 180.0, rWaist: 180.0, lKnee: 180.0, rKnee: 180.0,
-
-    ),
+        lWaist: 180.0, rWaist: 180.0, lKnee: 180.0, rKnee: 180.0),
   },
 
 
@@ -141,6 +148,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": false,
     "calories" : 8,
     "time" : 30,
+    "directionType" : DirectionType.none,
     "angles" : Utils.getPoseAngles(lShoulder: 260.0, rShoulder: 92.0, lElbow: 175.0, rElbow: 180.0,
         lWaist: 218.0, rWaist: 300.0, lKnee: 180.0, rKnee: 190.0,
 
@@ -157,10 +165,12 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": false,
     "calories" : 8,
     "time" : 30,
+    "directionType" : DirectionType.none,
+
     "angles" : Utils.getPoseAngles(lShoulder: 77.0, rShoulder: 250.0, lElbow: 200.0, rElbow: 175.0,
         lWaist: 185.0, rWaist: 185.0, lKnee: 180.0, rKnee: 180.0,
-
     ),
+
   },
 
 
@@ -173,6 +183,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "calories" : 8,
     "side": false,
     "time" : 30,
+    "directionType" : DirectionType.none,
     "angles" : Utils.getPoseAngles(lShoulder: 300.0, rShoulder: 43.0, lElbow: 324.0, rElbow: 41.0,
         lWaist: 175.0, rWaist: 250.0, lKnee: 175.0, rKnee: 40.0,
 
@@ -189,6 +200,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": false,
     "calories" : 8,
     "time" : 30,
+    "directionType" : DirectionType.none,
     "angles" : Utils.getPoseAngles(lShoulder: 265.0, rShoulder: 115.0, lElbow: 180.0, rElbow: 180.0,
         lWaist: 119.0, rWaist: 280.0, lKnee: 181.0, rKnee: 105.0,
     ),
@@ -204,6 +216,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": true,
     "calories" : 12,
     "time" : 25,
+    "directionType" : DirectionType.none,
     "angles" : Utils.getPoseAngles(lShoulder: 175.0, rShoulder: 175.0, lElbow: 180.0, rElbow: 180.0,
         lWaist: 280.0, rWaist: 170.0, lKnee: 175.0, rKnee: 180.0,
     ),

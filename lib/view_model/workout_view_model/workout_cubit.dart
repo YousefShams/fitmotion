@@ -3,13 +3,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/model/yoga_activity_model.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
 import 'package:onboarding/view_model/workout_view_model/workout_states.dart';
+import '../../data/fitness_data.dart';
 import '../../data/poses_data.dart';
 import '../../model/activity_model.dart';
+import '../../model/fitness_activity_model.dart';
 import '../../shared/services/exercise_variables.dart';
 
 
 final List<Activity> yogaData = YogaExercisesData.map((pose) => YogaActivity.fromDatabase(pose)).toList();
-final List<Activity> fitnessData = [];//FitnessExercisesData.map((exercise) => FitnessActivity.fromDatabase(exercise)).toList();
+final List<Activity> fitnessData = FitnessExercisesData.map((exercise) => FitnessActivity.fromDatabase(exercise)).toList();
 
 class WorkoutCubit extends Cubit<WorkoutState> {
   WorkoutCubit() : super(WorkoutInitialState());

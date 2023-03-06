@@ -4,7 +4,7 @@ import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 
 class ExerciseCameraView extends StatelessWidget {
-  final CameraController cameraController;
+  final CameraController? cameraController;
   final double height;
   final double width;
   const ExerciseCameraView(this.cameraController, this.height, this.width, {Key? key}) : super(key: key);
@@ -17,7 +17,7 @@ class ExerciseCameraView extends StatelessWidget {
         SizedBox(
             height: height,
             width: width,
-            child: CameraPreview(cameraController)
+            child: CameraPreview(cameraController!)
         ),
         BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 0, sigmaY: 0),

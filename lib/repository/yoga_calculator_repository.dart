@@ -1,106 +1,80 @@
+// ignore_for_file: curly_braces_in_flow_control_structures
 import 'package:flutter/foundation.dart';
-
+import 'package:onboarding/model/activity_status_enum.dart';
+import 'package:onboarding/repository/calculator_repository.dart';
+import 'package:onboarding/repository/exercise_repository.dart';
 import '../model/angle_model.dart';
 import '../model/angle_result_model.dart';
 import '../shared/constants/exercise_constants.dart';
 
 class YogaCalculatorRepository {
 
-  //static dynamic invertedAngles = null;
 
-  static Map<int, AngleResult> getAnglesResult(userAngles, poseAngles) {
+  static Map<int, AngleResult> calculateAnglesResult(userAngles, Map<int,Angle> poseAngles) {
 
     Map<int, AngleResult> anglesResults = {};
 
     if (userAngles.length == poseAngles.length) {
 
       poseAngles.forEach((index, poseAngle) {
-
-        double phi = ((poseAngle.value - userAngles[index]!.value) % 360).abs();       // This is either the distance or 360 - distance
-        double error = phi > 180 ? 360 - phi : phi;
-
-        double maxError = 180;
-        double errorPercentage = error*ExerciseConsts.angleThresholds[index]/maxError;
-        double accuracyPercentage = (100.0 - errorPercentage);
-
-
-
-        bool isError = accuracyPercentage < ExerciseConsts.angleThresholds[index];
-
-
-
-        anglesResults[poseAngle.index] = AngleResult(poseAngle.name, accuracyPercentage, isError);
-        debugPrint("${anglesResults[poseAngle.index]?.name} ACC angle: ${accuracyPercentage.round()}");
+        anglesResults[poseAngle.index] = calculatePoseAngleResult(userAngles[index], poseAngle);
       });
     }
 
     return anglesResults;
   }
 
-  static Map<int, AngleResult> processUserAngles(userAngles, poseAngles) {
-    final angleResults = getAnglesResult(userAngles, poseAngles);
-    final invertedAngles = getInvertedAngles(poseAngles);
-    final invertedAngleResults = getAnglesResult(userAngles, invertedAngles);
+
+  static AngleResult calculatePoseAngleResult(userAngle, poseAngle) {
+    double difference = CalculatorRepository.calculateAngleDifferences(poseAngle.value, userAngle!.value);
+
+    final accuracy = CalculatorRepository.calculatePoseAccuracy(difference, poseAngle.index);
+
+    bool isError = CalculatorRepository.calculateError(accuracy, poseAngle.index);
+
+    final status = isError ? ActivityStatus.poseFailed : ActivityStatus.poseSuccess;
+
+    return AngleResult(poseAngle.name, accuracy, isError, status);
+  }
+
+
+  static Map<int, AngleResult> processUserAngles(userAngles, poseAngles, poseDirectionType, directionType) {
+
+    final angleResults = calculateAnglesResult(userAngles, poseAngles);
+
+    final invertedAngles = CalculatorRepository.calculateInvertedAngles(poseAngles);
+    final invertedAngleResults = calculateAnglesResult(userAngles, invertedAngles);
+
     double totalAccuracy = 0;
     double totalAccuracyInverted = 0;
+
     angleResults.forEach((index, angle) { totalAccuracy+= angle.accuracyPercentage; });
     invertedAngleResults.forEach((index, angle) { totalAccuracyInverted+= angle.accuracyPercentage; });
-    if(totalAccuracy > totalAccuracyInverted) return angleResults;
-    return invertedAngleResults;
+    final errorResults = angleResults.map((key, value) => MapEntry(key, AngleResult(value.name, 0, true, ActivityStatus.poseFailed)));
+
+    if(poseDirectionType != directionType) return errorResults;
+
+    else {
+      if(totalAccuracy > totalAccuracyInverted) return angleResults;
+      else return invertedAngleResults;
+    }
   }
 
-  static Map<int,Angle> getInvertedAngles(Map<int,Angle> poseAngles) {
-    //if(invertedAngles == null) {
-      Map<int,Angle> result = {};
-      poseAngles.forEach((index, angle) {
-        double angleInverted = (angle.value - 360).abs();
-        result[index] = Angle(index, angleInverted);
-      });
-      //invertedAngles = result;
-      return result;
-    //}
-    //return invertedAngles;
+
+  static double calculateCurrentScore(Map<int, AngleResult> angleResults, DateTime frameStartTime) {
+
+    final poseAccuracy = ExerciseRepository.calculatePoseAccuracyPercentage(angleResults);
+
+    if(poseAccuracy < ExerciseConsts.accuracyThreshold) { return 0; }
+
+    else {
+      final frameTime = DateTime.now().difference(frameStartTime).inMilliseconds;
+      final double score = poseAccuracy/20.0 * frameTime/1000.0 *ExerciseConsts.yogaScoreMultiplier;
+      debugPrint("Score: $score");
+      return score;
+    }
+
   }
 
-  // static Map<int, AngleResult> processUserAnglesBackup(userAngles, poseAngles) {
-  //
-  //   Map<int, AngleResult> anglesResults = {};
-  //
-  //   if (userAngles.length == poseAngles.length) {
-  //
-  //     poseAngles.forEach((index, poseAngle) {
-  //       double error = (poseAngle.value - userAngles[index]!.value).abs();
-  //       double maxError = 180;
-  //       double errorPercentage = error*ExerciseConsts.angleThresholds[index]/maxError;
-  //       double accuracyPercentage = (100.0 - errorPercentage);
-  //
-  //       double directionError = 0;
-  //
-  //       directionError = min(
-  //           (poseAngle.direction-userAngles[index]!.direction).abs(),
-  //           (360-max(poseAngle.direction, userAngles[index]!.direction)).abs()+
-  //               min(poseAngle.direction, userAngles[index]!.direction)
-  //       );
-  //
-  //
-  //       double directionErrorPercentage = directionError*ExerciseConsts.directionsThresholds[index]/ maxError;
-  //       double directionAccuracyPercentage = (100.0 - directionErrorPercentage);
-  //       final accuracy = (directionAccuracyPercentage + accuracyPercentage)/2;
-  //
-  //
-  //       bool isDirError = directionAccuracyPercentage < ExerciseConsts.directionsThresholds[index];
-  //
-  //       bool isAngleError = accuracyPercentage < ExerciseConsts.angleThresholds[index];
-  //
-  //       bool isError = isDirError || isAngleError;
-  //
-  //
-  //       anglesResults[poseAngle.index] = AngleResult(poseAngle.name, accuracy, isError);
-  //       //debugPrint("${anglesResults[poseAngle.index]?.name} ACC: ${accuracy.round()}");
-  //     });
-  //   }
-  //
-  //   return anglesResults;
-  // }
 
 }

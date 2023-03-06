@@ -2,8 +2,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
+import 'package:onboarding/model/activity_status_enum.dart';
 import 'package:onboarding/model/angle_result_model.dart';
-import 'package:onboarding/model/landmark_model.dart';
 import 'package:onboarding/repository/exercise_repository.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
@@ -29,26 +29,27 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
 
   //VARIABLES
-  late CameraController camController;
+  CameraController? camController;
   late final PoseDetector model = PoseDetector(options: PoseDetectorOptions(model: PoseDetectionModel.accurate));
 
 
   bool isDetecting = false;
   late Activity pose;
-  List<Landmark> landmarks  = [];
 
   List<Widget> landmarksCircleWidgets = [];
   List<Widget> landmarksLineWidgets = [];
 
   List<double> accuracies = [];
   double currentScore = 0;
+  int timesPerformed = 0;
+  late ActivityStatus status;
 
   int initTimerSecs = ExerciseConsts.numOfSecondsBeforeExercise;
   late int initTimerCounter = initTimerSecs;
   bool isInitTimerDone = false;
 
   int exerciseTimerSecs = 0;
-  int exerciseTimerCounter = 0;
+  int exerciseCounter = 0;
   bool isExerciseTimerDone = false;
 
   Timer? initTimer;
@@ -59,7 +60,11 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
   //EVENTS
   void processCameraFrames(exercisePose, context, screenHeight, screenWidth) async {
+
     pose = exercisePose;
+    status = pose.getInitialStatus();
+    final isPoseMirrored = pose.isMirrored();
+
 
     emit(ExerciseCameraLoadingState());
 
@@ -69,16 +74,16 @@ class ExerciseCubit extends Cubit<ExerciseState> {
       List<CameraDescription> cameras = await availableCameras();
 
       //initializing a camera controller with camera 1 (front camera)
-      camController = CameraController(cameras[1], ResolutionPreset.max, enableAudio: false);
-      camController.initialize().then((value) {
+      camController = CameraController(cameras[1], ResolutionPreset.medium, enableAudio: false);
+      camController?.initialize().then((value) {
         isCamInit = true;
 
         //data that will help in the preprocessing of the image for model
-        Map<String, double> frameDimensions = {"width" : camController.value.previewSize!.width, "height" : camController.value.previewSize!.height};
-        final sensorOrientation = camController.description.sensorOrientation;
+        Map<String, double?> frameDimensions = {"width" : camController?.value.previewSize!.width, "height" : camController?.value.previewSize!.height};
+        final sensorOrientation = camController?.description.sensorOrientation;
 
-        camController.setExposureOffset(1);
-        camController.setFocusPoint(const Offset(0.5, 0.5));
+        camController?.setExposureOffset(-0.25);
+        camController?.setFocusPoint(const Offset(0.5, 0.5));
 
         //starting waiting timer before exercise
         startInitialTimer();
@@ -87,38 +92,50 @@ class ExerciseCubit extends Cubit<ExerciseState> {
         startExerciseTimer(context);
 
         //getting live frames from camera
-        camController.startImageStream((currentFrame) async {
+        camController?.startImageStream((currentFrame) async {
           if(isInitTimerDone && !isDetecting) {
 
             isDetecting = true;
             final startTime = DateTime.now();
 
+
             final modelImg = detectorRepo.prepareImageForModel(currentFrame,sensorOrientation);
 
 
             //extracting landmarks point from the input frame (image)
-            landmarks = await detectorRepo.extractLandmarks(model,frameDimensions,modelImg);
+            final landmarks = await detectorRepo.extractLandmarks(model,frameDimensions,modelImg);
 
 
             //calculating the angles from the landmarks by using an equation
             final angles = exerciseRepo.calculateAnglesFromLandmarks(landmarks);
 
 
+            final directionType = exerciseRepo.calculateDirectionType(landmarks, pose.directionType);
+
             //comparing the calculated angles with the real pose angles
-            Map<int,AngleResult> angleResults = exerciseRepo.processUserAngles(angles, pose);
+            Map<int,AngleResult> angleResults = exerciseRepo.processUserAngles(angles, pose, directionType);
+            angleResults = exerciseRepo.purifyResults(angleResults, isPoseMirrored);
+
+            accuracies.add(ExerciseRepository.calculatePoseAccuracyPercentage(angleResults));
 
 
-            accuracies.add(exerciseRepo.calculatePoseAccuracyPercentage(angleResults));
+            final newStatus = exerciseRepo.updateStatus(angleResults, pose, status);
 
 
-            currentScore += exerciseRepo.calculateCurrentScore(accuracies.last, startTime);
+            status = newStatus;
+
+
+            currentScore += exerciseRepo.calculateCurrentScore(angleResults, pose, startTime, status);
+
+
+            timesPerformed = exerciseRepo.updateTimesPerformed(currentScore);
 
 
             //list of positioned widgets at the position of the landmarks
-            landmarksCircleWidgets = landmarkUiRepo.generateLandmarkCircleWidgets(landmarks, screenHeight, screenWidth, angles);
+            landmarksCircleWidgets = landmarkUiRepo.generateLandmarkCircleWidgets(landmarks, screenHeight, screenWidth, angles, angleResults);
 
             //list of widgets that is drawn between each two points
-            landmarksLineWidgets = landmarkUiRepo.generateLandmarkLineWidgets(landmarks, screenHeight, screenWidth,angleResults ,angleResults);
+            landmarksLineWidgets = landmarkUiRepo.generateLandmarkLineWidgets(landmarks, screenHeight, screenWidth,angleResults);
 
             isDetecting = false;
             emit(ExerciseCameraSuccessState());
@@ -152,26 +169,31 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
   void startExerciseTimer(context) {
     exerciseTimerSecs = pose.time;
-    exerciseTimerCounter = exerciseTimerSecs;
+    exerciseCounter = exerciseTimerSecs;
 
     exerciseTimer = Timer.periodic(const Duration(seconds: 1), (timer){
       if(isInitTimerDone) {
-        if(exerciseTimerCounter==0) {
+        if(exerciseCounter<=0 || timesPerformed >= pose.length) {
+          emit(ExerciseCameraLoadingState());
           onExerciseFinish(context);
-          emit(ExerciseFinishState());
+          // emit(ExerciseFinishState());
         }
-        exerciseTimerCounter = exerciseTimerCounter - 1;
-        emit(ExerciseExerciseCounterState());
+        else {
+          exerciseCounter = exerciseCounter - 1;
+          emit( ExerciseExerciseCounterState() );
+        }
       }
     });
   }
 
   void onExerciseFinish(context) {
+
     isExerciseTimerDone = true;
 
     exerciseTimer?.cancel();
 
     ExerciseVariables.updateAccuracies(accuracies);
+
     if(ExerciseVariables.isInRecommendedPoses) {
 
       if(ExerciseVariables.isLastRecommendedPose()) {
@@ -195,13 +217,24 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     Navigator.pushReplacementNamed(context, AppRoutes.mainRoute);
   }
 
+  void clearLists() {
+    landmarksCircleWidgets.clear();
+    landmarksLineWidgets.clear();
+    accuracies.clear();
+  }
+
   @override
   // close is a built-in cubit function that we override to perform some function
   //when the cubit is close, or in another words when the screen that has that cubit is closed
   Future<void> close() async {
+    clearLists();
     if(isCamInit) {
-      await camController.stopImageStream();
-      await camController.dispose();
+      await camController?.stopImageStream();
+      final CameraController? oldController = camController;
+      if (oldController != null) {
+        camController = null;
+        await oldController.dispose();
+      }
     }
     await model.close();
     initTimer?.cancel();

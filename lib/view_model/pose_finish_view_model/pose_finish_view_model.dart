@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:onboarding/model/user_model.dart';
-import 'package:onboarding/repository/user_calculator_repository.dart';
+import 'package:onboarding/repository/calculator_repository.dart';
 import 'package:onboarding/shared/constants/database_keys.dart';
 import 'package:onboarding/shared/services/exercise_variables.dart';
 import 'package:onboarding/shared/services/utils.dart';
@@ -10,7 +10,7 @@ import '../../repository/user_repository.dart';
 class PoseFinishViewModel {
 
   final UserRepository userRepo;
-  final UserCalculatorRepository userCalcRepo;
+  final CalculatorRepository userCalcRepo;
   PoseFinishViewModel(this.userRepo, this.userCalcRepo);
 
   final poses = ExerciseVariables.getCurrentPoses();

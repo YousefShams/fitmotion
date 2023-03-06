@@ -21,7 +21,7 @@ class AppStyles {
   static const correctColor = Colors.blueAccent;
   static const wrongColor = Colors.pink;
 
-  static const double landmarkLineWidth = 6;
+  static const double landmarkLineWidth = 7;
   static const double landmarkCircleSize = 10;
 
 
@@ -140,8 +140,8 @@ class AppStyles {
     );
   }
 
-  static TextStyle infoMessageStyle() {
-    return TextStyle(fontSize: 25, fontWeight: FontWeight.w700, color: Colors.blueGrey[800]);
+  static TextStyle infoMessageStyle({double size = 25}) {
+    return TextStyle(fontSize: size, fontWeight: FontWeight.w700, color: Colors.blueGrey[800]);
   }
 
 

@@ -28,7 +28,7 @@ class Utils {
 
   static Map<int, Map> getPoseAngles({
     required lShoulder, required rShoulder, required lElbow, required rElbow,
-    required lWaist, required rWaist, required lKnee, required rKnee,
+    required lWaist, required rWaist, required lKnee, required rKnee, bodyHorizontal
   }) {
     return {
       11: Angle(11, lShoulder).toDatabase(),
@@ -38,7 +38,8 @@ class Utils {
       23: Angle(23, lWaist, ).toDatabase(),
       25: Angle(25, lKnee, ).toDatabase(),
       24: Angle(24, rWaist, ).toDatabase(),
-      26: Angle(26, rKnee, ).toDatabase(), };
+      26: Angle(26, rKnee, ).toDatabase(),
+    };
   }
 
 

@@ -1,6 +1,7 @@
 // ignore_for_file: non_constant_identifier_names
 import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
+import '../model/activity_direction_type.dart';
 import '../shared/services/utils.dart';
 
 List<Map<String,dynamic>> FitnessExercisesData = [
@@ -14,12 +15,11 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "calories" : 8,
     "side" : true,
     "length" : ExerciseConsts.fitnessExerciseMoves,
-    "startAngles" : Utils.getPoseAngles(lShoulder: 70.0, rShoulder: 70.0, lElbow: 160.0, rElbow: 160.0,
-        lWaist: 175.0, rWaist: 175.0, lKnee: 175.0, rKnee: 175.0,
-    ),
-
-    "endAngles" : Utils.getPoseAngles(lShoulder: 0.0, rShoulder: 0.0, lElbow: 60.0, rElbow: 60.0,
-        lWaist: 175.0, rWaist: 175.0, lKnee: 175.0, rKnee: 175.0,
+    "directionType" : DirectionType.none,
+    "startAngles" : Utils.getPoseAngles(lShoulder: 80.0, rShoulder: 80.0, lElbow: 180.0, rElbow: 180.0,
+      lWaist: 180.0, rWaist: 180.0, lKnee: 180.0, rKnee: 180.0,),
+    "endAngles" : Utils.getPoseAngles(lShoulder: 0.0, rShoulder: 0.0, lElbow: 275.0, rElbow: 275.0,
+        lWaist: 180.0, rWaist: 180.0, lKnee: 180.0, rKnee: 180.0,
     )
   },
 ];

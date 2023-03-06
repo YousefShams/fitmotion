@@ -9,8 +9,8 @@ class LoadingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       color: Colors.white,
-      child: Center(
-        child: Lottie.asset(AssetsData.loadingAnimation, frameRate: FrameRate(60)),
+      child: const Center(
+        child: CircularProgressIndicator(strokeWidth: 8),//Lottie.asset(AssetsData.loadingAnimation),
       ),
     );
   }

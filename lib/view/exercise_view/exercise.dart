@@ -7,7 +7,6 @@ import 'package:onboarding/view/exercise_view/components/exercise_timer.dart';
 import 'package:onboarding/view/exercise_view/components/exercise_top.dart';
 import 'package:onboarding/view_model/exercise_view_model/exercise_cubit.dart';
 import '../../model/activity_model.dart';
-import '../../model/yoga_activity_model.dart';
 
 
 class ExerciseScreen extends StatefulWidget {
@@ -23,7 +22,7 @@ class _ExerciseScreenState extends State<ExerciseScreen> with WidgetsBindingObse
 
   @override
   Widget build(BuildContext context) {
-    final Activity pose = ModalRoute.of(context)!.settings.arguments as YogaActivity;
+    final Activity pose = ModalRoute.of(context)!.settings.arguments as Activity;
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
     return ExerciseBloc(
@@ -33,7 +32,7 @@ class _ExerciseScreenState extends State<ExerciseScreen> with WidgetsBindingObse
         return Stack(
           children: [
             ExerciseCameraWithLandmarks(width: width, height: height, cubit: cubit),
-            ExerciseTop(currentScore: cubit.currentScore, seconds: cubit.exerciseTimerCounter, imgUrl: pose.imageUrl, poseTime: cubit.exerciseTimerSecs+0.0,),
+            ExerciseTop(currentScore: cubit.currentScore, seconds: cubit.exerciseCounter, imgUrl: pose.imageUrl, poseTime: cubit.exerciseTimerSecs+0.0,),
             ExerciseDetails(poseName: pose.name, poseTime: pose.time),
             ExerciseTimer(max: cubit.initTimerSecs.toDouble(), value: cubit.initTimerCounter.toDouble(),
               visible: !cubit.isInitTimerDone, countdownTime: cubit.initTimerSecs,)
@@ -51,7 +50,6 @@ class _ExerciseScreenState extends State<ExerciseScreen> with WidgetsBindingObse
     //so we check here if the state of the app is paused, then navigate back when we open the app again
     if(state == AppLifecycleState.paused) {
       await cubit?.close();
-      // ignore: use_build_context_synchronously
       Navigator.pop(context);
     }
   }

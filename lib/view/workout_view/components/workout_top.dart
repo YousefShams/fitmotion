@@ -22,7 +22,7 @@ class WorkoutTitleAndSearch extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
                PageTitle(
-                (isYoga) ? AppStrings.yogaTitle : AppStrings.coachesTitle,
+                (isYoga) ? AppStrings.yogaTitle : AppStrings.fitnessTitle,
                 topPadding: 10,
               ),
               SearchBar((isYoga) ? WorkoutCubit.get(context).yogaSearchEvent : WorkoutCubit.get(context).fitnessSearchEvent),

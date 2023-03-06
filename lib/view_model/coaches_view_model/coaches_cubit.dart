@@ -1,8 +1,8 @@
 // ignore_for_file: non_constant_identifier_names
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/data/remote_api.dart';
 import 'package:onboarding/repository/coaches_repository.dart';
+import 'package:onboarding/shared/constants/app_strings.dart';
 import '../../data/local_api.dart';
 import '../../model/user_model.dart';
 import '../../repository/user_repository.dart';
@@ -38,10 +38,11 @@ class CoachesCubit extends Cubit<CoachesStates> {
       emit(CoachesLoadingState());
 
       isConnected = await Utils.isConnected();
+
       if(isConnected) {
         try {
           final userData = await userRepo.getCurrentUserFromLocal();
-          final unorderedCoaches = await coachesRepo.getAllCoaches();
+          final unorderedCoaches = await coachesRepo.getAllCoaches().timeout(const Duration(seconds: 15));
           coaches = coachesRepo.formatCoaches(unorderedCoaches, userData);
           viewCoaches = coaches.toList();
           mainCubit.SetCoaches(coaches);
@@ -49,13 +50,16 @@ class CoachesCubit extends Cubit<CoachesStates> {
           emit(CoachesSuccessState());
         }
 
-        on FirebaseException catch(error) {
-          coachesErrorMessage = error.message;
+        catch(error) {
+          Utils.showToastMessage(AppStrings.connectionError);
           emit(CoachesErrorState());
         }
       }
 
-      else { emit(NoInternetState()); }
+      else {
+        Utils.showToastMessage(AppStrings.connectionError);
+        emit(NoInternetState());
+      }
 
     }
 

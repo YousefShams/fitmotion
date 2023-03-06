@@ -6,12 +6,12 @@ import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
 import 'package:onboarding/shared/constants/database_keys.dart';
 import 'package:onboarding/view_model/continue_journey_view_model/continue_journey_states.dart';
-import '../../repository/user_calculator_repository.dart';
+import '../../repository/calculator_repository.dart';
 import '../../shared/services/exercise_variables.dart';
 
 class ContinueJourneyCubit extends Cubit<ContinueJourneyState> {
   final UserRepository userRepo;
-  final UserCalculatorRepository userCalcRepo;
+  final CalculatorRepository userCalcRepo;
   ContinueJourneyCubit(this.userRepo, this.userCalcRepo) : super(ContinueJourneyInitialState());
 
   static ContinueJourneyCubit get(context) => BlocProvider.of(context);

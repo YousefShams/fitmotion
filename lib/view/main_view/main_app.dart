@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/repository/user_calculator_repository.dart';
+import 'package:onboarding/repository/calculator_repository.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
 import '../../data/local_api.dart';
 import '../../data/remote_api.dart';
@@ -18,7 +18,7 @@ class MainScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_) => MainCubit(UserCalculatorRepository(), UserRepository(LocalApi(), RemoteApi()))..GetUserLocalData()),
+        BlocProvider(create: (_) => MainCubit(CalculatorRepository(), UserRepository(LocalApi(), RemoteApi()))..GetUserLocalData()),
       ],
 
       child: BlocConsumer<MainCubit, MainState>(

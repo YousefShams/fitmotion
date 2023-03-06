@@ -1,0 +1,1 @@
+enum DirectionType { horizontal, vertical, none }

@@ -6,12 +6,12 @@ import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/view/home_view/home.dart';
 import 'package:onboarding/view_model/main_view_model/main_states.dart';
 import '../../model/user_model.dart';
-import '../../repository/user_calculator_repository.dart';
+import '../../repository/calculator_repository.dart';
 import '../../shared/constants/app_routes.dart';
 
 
 class MainCubit extends Cubit<MainState> {
-  final UserCalculatorRepository userCalcRepo;
+  final CalculatorRepository userCalcRepo;
   final UserRepository userRepo;
 
   MainCubit(this.userCalcRepo, this.userRepo) : super(MainInitialState());
@@ -50,8 +50,7 @@ class MainCubit extends Cubit<MainState> {
     final recommendedPoses = userCalcRepo.calculateProgression(userData!, userRepo);
     final recommendedPosesNames = recommendedPoses.map((pose) => pose.name).toList();
     await userRepo.saveRecommendedPosesInLocal(recommendedPosesNames);
-    // debugPrint(userData?.name);
-    // debugPrint("Recommended Poses : ${recommendedPoses.length}");
+
     emit(DatabaseSuccessState());
   }
 

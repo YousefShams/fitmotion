@@ -1,6 +1,10 @@
+import 'package:onboarding/model/activity_direction_type.dart';
 import 'package:onboarding/model/activity_type_enum.dart';
+import 'package:onboarding/repository/fitness_calculator_repository.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
+import '../repository/calculator_repository.dart';
 import 'activity_model.dart';
+import 'activity_status_enum.dart';
 import 'angle_model.dart';
 import 'angle_result_model.dart';
 
@@ -12,11 +16,13 @@ class FitnessActivity extends Activity {
 
   FitnessActivity({required this.startAngles, required this.endAngles, required int length,
     required String name, required int difficulty, required String description,
-    required String benefits, required String imageUrl, required int calories, required bool side})
+    required DirectionType directionType, required String benefits,
+    required String imageUrl, required int calories, required bool side})
 
       : super(name : name, difficulty: difficulty, benefits: benefits, side: side,
       description: description, imageUrl: imageUrl, type: "fitness", length: length,
-      calories: calories, time: ExerciseConsts.secondsPerFitnessMove*length,);
+      calories: calories, time: ExerciseConsts.secondsPerFitnessMove*length,
+      directionType: directionType);
 
 
   @override
@@ -30,6 +36,7 @@ class FitnessActivity extends Activity {
       "imageUrl": imageUrl,
       "calories" : calories,
       "side": side,
+      "directionType" : directionType,
       "startAngles": startAngles.map((index, angle) => MapEntry(index, angle.toDatabase())),
       "endAngles": endAngles.map((index, angle) => MapEntry(index, angle.toDatabase())),
       //"hAngles": hAngles
@@ -44,7 +51,7 @@ class FitnessActivity extends Activity {
       endAngles : Map<int,Angle>.from(
           json["endAngles"].map((index, angle) => MapEntry(index, Angle.fromDatabase(angle)))
       ),
-      length : json["length"], side: json["side"],
+      length : json["length"], side: json["side"], directionType: json["directionType"],
       name: json["name"], difficulty:json["difficulty"], description: json["description"],
       benefits: json["benefits"], imageUrl: json["imageUrl"], calories: json["calories"]
     );
@@ -52,8 +59,8 @@ class FitnessActivity extends Activity {
 
 
   @override
-  Map<int, AngleResult> processUserAngles(userAngles) {
-    return {};
+  Map<int, AngleResult> processUserAngles(userAngles, poseDirectionType, userDirectionType) {
+    return FitnessCalculatorRepository.processUserAngles(userAngles, startAngles, endAngles);
   }
 
   @override
@@ -61,4 +68,18 @@ class FitnessActivity extends Activity {
     return ActivityType.fitness;
   }
 
+  @override
+  double calculateScore(Map<int, AngleResult> angleResults, DateTime startTime, ActivityStatus status) {
+    return FitnessCalculatorRepository.calculateCurrentScore(angleResults, status);
+  }
+
+  @override
+  bool isMirrored() {
+    return CalculatorRepository.checkIfSideMirrored(startAngles, side);
+  }
+
+  @override
+  ActivityStatus getInitialStatus() {
+    return ActivityStatus.outOfRange;
+  }
 }

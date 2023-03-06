@@ -22,7 +22,7 @@ class AppStrings {
 
   static const homeFitness = "Fitness\nCenter";
 
-  static const coachesTitle = "Find your coach";
+  static const findCoachesTitle = "Find your coach";
 
   static const yogaTitle = "Yoga Exercises";
 
@@ -33,4 +33,11 @@ class AppStrings {
   static const errorOccurred = "Some Error Occurred, please try again.";
 
   static const cameraAccessError = "Please grant access to camera to be able to proceed.";
+
+  static const connectionError = "Check your connection";
+
+  static const faceCamera = "Please make your body face the camera while doing the exercise";
+
+  static const sideCamera = "Please make the side of your body face the camera while doing the exercise";
+
 }

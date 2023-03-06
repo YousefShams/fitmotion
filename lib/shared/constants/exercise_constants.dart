@@ -28,8 +28,12 @@ class ExerciseConsts {
   static const leftPart = [11, 23]; //part from left shoulder to the left hip
   static const rightPart = [12, 24]; //part from right shoulder to the right hip
 
-  static const scoreMultiplier = 10;
-  static const accuracyThreshold = 80; //accuracy of angles should be more than 87%
+  static const yogaScoreMultiplier = 10;
+  static const fitnessScoreAddFactor = 100;
+
+  static const accuracyThreshold = 83; //accuracy of angles should be more than 87%
+  static const purifyAngleThreshold = 30;
+
 
   static final partsToDraw = [
     leftHand1,
@@ -55,6 +59,8 @@ class ExerciseConsts {
   static const List<List<int>> points4AngleCalcs = [
      [23, 11, 13], [11, 13, 15], [24, 12, 14], [12, 14, 16], [11, 23, 25], [23, 25, 27], [12, 24, 26], [24, 26, 28],
   ];
+
+  static const directionLine = [12,24];
 
   static const Map angleThresholds = {
     11: accuracyThreshold,
@@ -85,15 +91,13 @@ class ExerciseConsts {
 
   static const maxNumOfExercises = 25;
 
-
   static const yogaExerciseTime = 30;
 
   static const averageYogaCaloriesPer30Secs = 4;
 
-
   static const fitnessExerciseMoves = 3;
 
-  static const secondsPerFitnessMove = 6;
+  static const secondsPerFitnessMove = 10;
 
 
 }

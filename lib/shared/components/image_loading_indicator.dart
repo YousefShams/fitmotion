@@ -12,7 +12,7 @@ class ImageLoadingIndicator extends StatelessWidget {
           padding: const EdgeInsets.all(7.0),
           height: 80, width: 80,
           child: CircularProgressIndicator(
-            strokeWidth: 10,
+            strokeWidth: 5,
             value: (loading?.expectedTotalBytes != null)
                 ? ((loading?.cumulativeBytesLoaded)!/(loading?.expectedTotalBytes)!)-0.004 : null,
           ),

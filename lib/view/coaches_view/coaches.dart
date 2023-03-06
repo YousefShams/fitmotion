@@ -36,7 +36,7 @@ class CoachesScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             CoachesTop(
-                                title: const PageTitle(AppStrings.coachesTitle),
+                                title: const PageTitle(AppStrings.findCoachesTitle),
                                 searchBar: SearchBar(cubit.searchChangeEvent)
                             ),
                             CoachesItems(coaches: cubit.viewCoaches),

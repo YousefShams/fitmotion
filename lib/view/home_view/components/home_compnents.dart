@@ -122,14 +122,14 @@ class HomeYoga extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return HomeBigButton(
-        color: const Color.fromARGB(255, 99, 205, 129),
-        x: 1.0,
-        text: AppStrings.homeYoga,
-        image: AssetsData.homeYogaImage,
-        textStart: true,
-        height: height,
-        shadow: Colors.green[600],
-        onPressed: changeEvent
+      color: const Color.fromARGB(255, 99, 205, 129),
+      x: 1.0,
+      text: AppStrings.homeYoga,
+      image: AssetsData.homeYogaImage,
+      textStart: true,
+      height: height,
+      shadow: Colors.green[600],
+      onPressed: changeEvent
     );
   }
 }
@@ -142,15 +142,14 @@ class HomeFitness extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return HomeBigButton(
-        color: const Color.fromARGB(255, 97, 157, 200),
-        x: -0.8,
-        text: AppStrings.homeFitness,
-        image: AssetsData.homeFitnessImage,
-        textStart: false,
-        height: height,
-        shadow: Colors.blue[800],
-        onPressed: changeEvent
-
+      color: const Color.fromARGB(255, 97, 157, 200),
+      x: -0.8,
+      text: AppStrings.homeFitness,
+      image: AssetsData.homeFitnessImage,
+      textStart: false,
+      height: height,
+      shadow: Colors.blue[800],
+      onPressed: changeEvent
     );
   }
 }

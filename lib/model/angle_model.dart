@@ -6,9 +6,10 @@ class Angle {
   late String name;
   int index;
   double value;
+  double accuracy;
 
-  Angle(this.index, this.value) {
-    name = ExerciseConsts.angelNames[index]!;
+  Angle(this.index, this.value, {this.accuracy = 100}) {
+    name = ExerciseConsts.angelNames[index].toString();
   }
 
   Map<String,dynamic> toDatabase() {

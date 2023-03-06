@@ -45,5 +45,6 @@ class MyApp extends StatelessWidget {
       onGenerateInitialRoutes: (_) => [ getInitialPage() ],
     );
   }
+
 }
 

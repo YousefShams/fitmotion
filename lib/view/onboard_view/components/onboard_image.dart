@@ -16,6 +16,7 @@ class OnBoardImage extends StatelessWidget {
           firstChild: Lottie.asset(
               cubit.onBoard[index]["image"].toString(),
               frameRate: FrameRate(45),
+              animate: true,
               fit: BoxFit.cover,
               onLoaded: (_) {
                 cubit.animationOnLoadedEvent(index);

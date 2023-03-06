@@ -3,7 +3,7 @@ import 'package:confetti/confetti.dart';
 import 'package:flutter/material.dart';
 import 'package:onboarding/data/local_api.dart';
 import 'package:onboarding/data/remote_api.dart';
-import 'package:onboarding/repository/user_calculator_repository.dart';
+import 'package:onboarding/repository/calculator_repository.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
@@ -22,7 +22,7 @@ class PoseFinishScreen extends StatefulWidget {
 
 class _PoseFinishScreenState extends State<PoseFinishScreen> {
   final confController = ConfettiController(duration: const Duration(seconds: 6));
-  final viewModel = PoseFinishViewModel(UserRepository(LocalApi(), RemoteApi()), UserCalculatorRepository());
+  final viewModel = PoseFinishViewModel(UserRepository(LocalApi(), RemoteApi()), CalculatorRepository());
 
   @override
   void initState() {

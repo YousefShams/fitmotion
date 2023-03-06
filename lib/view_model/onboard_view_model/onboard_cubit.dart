@@ -28,6 +28,7 @@ class OnboardCubit extends Cubit<OnboardStates> {
 
   int pageIndex = 0;
   List<bool> isLoaded = [false,false,false];
+
   String rightButtonText= "Next";
   String leftButtonText= "Skip";
 

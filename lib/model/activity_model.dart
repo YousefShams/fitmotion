@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
+import 'activity_direction_type.dart';
+import 'activity_status_enum.dart';
 import 'activity_type_enum.dart';
 import 'angle_result_model.dart';
 
@@ -15,10 +17,11 @@ abstract class Activity {
   final bool side;
   final int length;
   final String type;
+  final DirectionType directionType;
 
 
   Activity({required this.name, required this.difficulty, required this.description,
-    required this.benefits, required this.imageUrl, required this.calories,
+    required this.benefits, required this.imageUrl, required this.calories, required this.directionType,
     required this.time, required this.length, required this.type, required this.side});
 
   Map toDatabase ();
@@ -35,10 +38,13 @@ abstract class Activity {
     }
   }
 
-
-  Map<int, AngleResult> processUserAngles(userAngles);
+  Map<int, AngleResult> processUserAngles(userAngles, poseDirectionType, userDirectionType);
 
   ActivityType getType();
 
+  ActivityStatus getInitialStatus();
 
+  bool isMirrored();
+
+  double calculateScore(Map<int, AngleResult> angleResults, DateTime startTime, ActivityStatus status);
 }
