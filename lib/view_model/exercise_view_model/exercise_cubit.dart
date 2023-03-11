@@ -41,15 +41,15 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
   List<double> accuracies = [];
   double currentScore = 0;
-  int timesPerformed = 0;
   late ActivityStatus status;
+  final inRecommended = ExerciseVariables.isInRecommendedPoses;
 
   int initTimerSecs = ExerciseConsts.numOfSecondsBeforeExercise;
   late int initTimerCounter = initTimerSecs;
   bool isInitTimerDone = false;
 
-  int exerciseTimerSecs = 0;
   int exerciseCounter = 0;
+  int secondsElapsed = 0;
   bool isExerciseTimerDone = false;
 
   Timer? initTimer;
@@ -114,7 +114,10 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
             //comparing the calculated angles with the real pose angles
             Map<int,AngleResult> angleResults = exerciseRepo.processUserAngles(angles, pose, directionType);
-            angleResults = exerciseRepo.purifyResults(angleResults, isPoseMirrored);
+
+
+            angleResults = exerciseRepo.purifyResults(angleResults, isPoseMirrored, pose.getType());
+
 
             accuracies.add(ExerciseRepository.calculatePoseAccuracyPercentage(angleResults));
 
@@ -128,14 +131,12 @@ class ExerciseCubit extends Cubit<ExerciseState> {
             currentScore += exerciseRepo.calculateCurrentScore(angleResults, pose, startTime, status);
 
 
-            timesPerformed = exerciseRepo.updateTimesPerformed(currentScore);
-
-
             //list of positioned widgets at the position of the landmarks
             landmarksCircleWidgets = landmarkUiRepo.generateLandmarkCircleWidgets(landmarks, screenHeight, screenWidth, angles, angleResults);
 
             //list of widgets that is drawn between each two points
             landmarksLineWidgets = landmarkUiRepo.generateLandmarkLineWidgets(landmarks, screenHeight, screenWidth,angleResults);
+
 
             isDetecting = false;
             emit(ExerciseCameraSuccessState());
@@ -168,19 +169,19 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   }
 
   void startExerciseTimer(context) {
-    exerciseTimerSecs = pose.time;
-    exerciseCounter = exerciseTimerSecs;
 
     exerciseTimer = Timer.periodic(const Duration(seconds: 1), (timer){
       if(isInitTimerDone) {
-        if(exerciseCounter<=0 || timesPerformed >= pose.length) {
+        if(exerciseCounter>pose.length) {
           emit(ExerciseCameraLoadingState());
           onExerciseFinish(context);
-          // emit(ExerciseFinishState());
         }
+
         else {
-          exerciseCounter = exerciseCounter - 1;
-          emit( ExerciseExerciseCounterState() );
+          secondsElapsed++;
+          exerciseCounter = exerciseRepo.updateTimesPerformed
+            (currentScore, exerciseCounter, pose.getType(), inRecommended);
+          emit(ExerciseExerciseCounterState());
         }
       }
     });
@@ -193,6 +194,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     exerciseTimer?.cancel();
 
     ExerciseVariables.updateAccuracies(accuracies);
+    ExerciseVariables.updateSecondsSpent(secondsElapsed);
 
     if(ExerciseVariables.isInRecommendedPoses) {
 

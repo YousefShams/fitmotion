@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:onboarding/view/exercise_view/components/exercise_bloc.dart';
@@ -7,6 +9,7 @@ import 'package:onboarding/view/exercise_view/components/exercise_timer.dart';
 import 'package:onboarding/view/exercise_view/components/exercise_top.dart';
 import 'package:onboarding/view_model/exercise_view_model/exercise_cubit.dart';
 import '../../model/activity_model.dart';
+import 'components/exercise_skip.dart';
 
 
 class ExerciseScreen extends StatefulWidget {
@@ -32,10 +35,12 @@ class _ExerciseScreenState extends State<ExerciseScreen> with WidgetsBindingObse
         return Stack(
           children: [
             ExerciseCameraWithLandmarks(width: width, height: height, cubit: cubit),
-            ExerciseTop(currentScore: cubit.currentScore, seconds: cubit.exerciseCounter, imgUrl: pose.imageUrl, poseTime: cubit.exerciseTimerSecs+0.0,),
-            ExerciseDetails(poseName: pose.name, poseTime: pose.time),
+            ExerciseTop(currentScore: cubit.currentScore, currentLength: cubit.exerciseCounter, imgUrl: pose.imageUrl, poseLength: cubit.pose.time.toDouble()),
+            ExerciseSkip(onSkip: () { cubit.onExerciseFinish(context); }),
+            // ExerciseDetails(poseName: pose.name, poseTime: pose.length, poseType: pose.getType(),
+            //     inRecommended: cubit.inRecommended, onSkip: (){cubit.onExerciseFinish(context);},),
             ExerciseTimer(max: cubit.initTimerSecs.toDouble(), value: cubit.initTimerCounter.toDouble(),
-              visible: !cubit.isInitTimerDone, countdownTime: cubit.initTimerSecs,)
+              visible: !cubit.isInitTimerDone, countdownTime: cubit.initTimerSecs,),
           ],
         );
       },

@@ -5,7 +5,13 @@ import 'package:onboarding/shared/constants/assets_data.dart';
 import '../../../shared/styles/AppStyles.dart';
 
 class PoseFinishTop extends StatelessWidget {
-  const PoseFinishTop({Key? key}) : super(key: key);
+  final bool shouldCelebrate;
+  const PoseFinishTop({Key? key, required this.shouldCelebrate}) : super(key: key);
+
+  String getCongratsText() {
+    if(shouldCelebrate) return "Congratulations!";
+    return "Good try";
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +31,7 @@ class PoseFinishTop extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Lottie.asset(AssetsData.cupAnimation, height: h/1.7),
-          const Text("Congratulations!", style: TextStyle(fontSize: 23,fontWeight: FontWeight.w700,color: Colors.white)),
+          Text(getCongratsText(), style: const TextStyle(fontSize: 23,fontWeight: FontWeight.w700,color: Colors.white)),
 
         ],
       ),

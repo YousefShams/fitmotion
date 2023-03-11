@@ -95,9 +95,6 @@ class CalculatorRepository {
     if(userEndDiff > difference) userStartDiffAfter = diffFactor - userStartDiff;
     else userStartDiffAfter = diffFactor + userStartDiff;
 
-    print("userStartDiffAfter : $userStartDiffAfter");
-    print("diffAfter : $diffAfter");
-    print("inRange : $inRange");
 
 
 
@@ -105,7 +102,7 @@ class CalculatorRepository {
   }
 
   static bool userInEnd(double startAngle, double endAngle, double userAngle, double threshold) {
-    const endThreshold = 0.3;
+    const endThreshold = 0.4;
     final inRange = userInRange(startAngle,endAngle,userAngle, threshold);
     final difference = calculateAngleDifferences(startAngle,endAngle);
     final diffAfter = difference * (1+threshold);

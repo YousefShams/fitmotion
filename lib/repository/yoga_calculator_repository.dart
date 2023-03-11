@@ -9,7 +9,6 @@ import '../shared/constants/exercise_constants.dart';
 
 class YogaCalculatorRepository {
 
-
   static Map<int, AngleResult> calculateAnglesResult(userAngles, Map<int,Angle> poseAngles) {
 
     Map<int, AngleResult> anglesResults = {};
@@ -75,6 +74,5 @@ class YogaCalculatorRepository {
     }
 
   }
-
 
 }

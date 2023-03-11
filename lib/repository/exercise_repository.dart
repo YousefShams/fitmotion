@@ -31,7 +31,7 @@ class ExerciseRepository {
   }
 
 
-  Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults, mirror) {
+  Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults, mirror, ActivityType type) {
     if(!mirror) return angleResults;
 
     Map<int, AngleResult> purifiedAngles = {};
@@ -43,7 +43,9 @@ class ExerciseRepository {
         final maxError = 100 - min(angleResult.accuracyPercentage,angleResults[prevIndex]!.accuracyPercentage);
         final isError = angleResult.isError || angleResults[prevIndex]!.isError;
 
-        if(isError && (maxError < ExerciseConsts.purifyAngleThreshold)) {
+        if((isError && (maxError <= ExerciseConsts.purifyAngleThreshold) && type == ActivityType.yoga)
+          || (isError && type == ActivityType.fitness)
+        ) {
           final betterResult = (angleResult.accuracyPercentage > angleResults[prevIndex]!.accuracyPercentage) ? angleResult : angleResults[prevIndex]!;
           purifiedAngles[index] = AngleResult(angleResult.name, betterResult.accuracyPercentage,
               betterResult.isError, betterResult.status);
@@ -197,8 +199,17 @@ class ExerciseRepository {
     return poseAccuracy;
   }
 
-  int updateTimesPerformed(double currentScore) {
-    return currentScore~/ExerciseConsts.fitnessScoreAddFactor;
+  int updateTimesPerformed(currentScore, exerciseCounter, type, inRecommended) {
+    if(!inRecommended) return 0;
+
+    else {
+      if(type == ActivityType.yoga) {
+        return exerciseCounter + 1;
+      }
+      else {
+        return currentScore~/ExerciseConsts.fitnessScoreAddFactor;
+      }
+    }
   }
 
   // int updateTimesPerformed(int times, ActivityStatus old, ActivityStatus latest) {
@@ -232,20 +243,21 @@ class ExerciseRepository {
         if(value.status == ActivityStatus.end) inEnd = true;
       });
 
-      final ActivityStatus status;
-      if(outOfRange) status= ActivityStatus.outOfRange;
-      else if(inRange) status= ActivityStatus.inRange;
-      else if(inEnd && inStart) status= ActivityStatus.inRange;
-      else if(inEnd && !inStart) status= ActivityStatus.end;
-      else status= ActivityStatus.start;
-
-      if(currentStatus == ActivityStatus.start && status == ActivityStatus.end)
-        return ActivityStatus.end;
+      final ActivityStatus newStatus;
+      if(outOfRange) newStatus= ActivityStatus.outOfRange;
+      else if(inRange) newStatus= ActivityStatus.inRange;
+      else if(inEnd && inStart) newStatus= ActivityStatus.inRange;
+      else if(inEnd && !inStart) newStatus= ActivityStatus.end;
+      else newStatus= ActivityStatus.start;
 
 
-      else if(status == ActivityStatus.start) return ActivityStatus.start;
+      if(currentStatus == ActivityStatus.start && newStatus == ActivityStatus.end) return ActivityStatus.end;
 
-      else if(status == ActivityStatus.inRange) return currentStatus;
+      else if(newStatus == ActivityStatus.start) return ActivityStatus.start;
+
+      else if(newStatus == ActivityStatus.inRange && currentStatus == ActivityStatus.end) return ActivityStatus.inRange;
+
+      else if(newStatus == ActivityStatus.inRange && currentStatus == ActivityStatus.start) return ActivityStatus.start;
 
       else return ActivityStatus.outOfRange;
     }

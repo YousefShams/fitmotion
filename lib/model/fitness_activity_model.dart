@@ -75,7 +75,8 @@ class FitnessActivity extends Activity {
 
   @override
   bool isMirrored() {
-    return CalculatorRepository.checkIfSideMirrored(startAngles, side);
+    return CalculatorRepository.checkIfSideMirrored(startAngles, side)
+        && CalculatorRepository.checkIfSideMirrored(endAngles, side);
   }
 
   @override

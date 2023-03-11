@@ -8,6 +8,7 @@ import '../model/angle_result_model.dart';
 
 class FitnessCalculatorRepository {
 
+
   static Map<int, AngleResult> processUserAngles
       (Map<int, Angle> userAngles, Map<int, Angle> startAngles, Map<int, Angle> endAngles) {
 
@@ -27,8 +28,8 @@ class FitnessCalculatorRepository {
     return invertedResults;
   }
 
-  static Map<int, AngleResult> getAngleResults(
-      Map<int, Angle> userAngles, Map<int, Angle> startAngles, Map<int, Angle> endAngles) {
+  static Map<int, AngleResult> getAngleResults(Map<int, Angle> userAngles,
+      Map<int, Angle> startAngles, Map<int, Angle> endAngles) {
 
     Map<int, AngleResult> anglesResults = {};
 
@@ -52,8 +53,6 @@ class FitnessCalculatorRepository {
   }
 
 
-
-
   static bool isFitnessAngle(Angle start, Angle end) {
     final difference = CalculatorRepository.calculateAngleDifferences(start.value, end.value);
     const threshold = 20;
@@ -62,9 +61,8 @@ class FitnessCalculatorRepository {
   }
 
 
-
   static AngleResult calculateFitnessAngleResult(Angle start, Angle end, Angle user) {
-    const errorThreshold = 0.2;
+    const errorThreshold = 0.5;
     final inRange = CalculatorRepository.userInRange(start.value, end.value, user.value, errorThreshold);
     final inStart = CalculatorRepository.userInStart(start.value, end.value, user.value, errorThreshold);
     final inEnd = CalculatorRepository.userInEnd(start.value, end.value, user.value, errorThreshold);

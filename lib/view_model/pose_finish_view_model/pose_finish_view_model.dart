@@ -83,7 +83,10 @@ class PoseFinishViewModel {
   }
 
   int getSeconds() {
-    return userCalcRepo.calculateSecondsSpent(poses);
+    return ExerciseVariables.getSecondsSpent();
   }
 
+  bool shouldCelebrate() {
+    return accuracy >= 70;
+  }
 }

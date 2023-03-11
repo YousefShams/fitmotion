@@ -17,6 +17,8 @@ class ExerciseVariables {
 
   static int currentPoseIndex = 0;
 
+  static int secondsSpent = 0;
+
   static List<double> allAccuracies = [];
 
   static List<Activity> getCurrentPoses() {
@@ -52,9 +54,12 @@ class ExerciseVariables {
     return isInRecommendedPoses && (currentPoseIndex==currentPoses[isInRecommendedPoses]!.length-1);
   }
 
+  static void updateSecondsSpent(int seconds) {
+    secondsSpent += seconds;
+  }
 
   static int getSecondsSpent() {
-    return userCalcRepo.calculateSecondsSpent(getCurrentPoses());
+    return secondsSpent;
   }
 
   static void updateAccuracies (List<double> accuracies) {
@@ -70,6 +75,8 @@ class ExerciseVariables {
     currentPoses[isInRecommendedPoses]!.clear();
 
     currentPoseIndex = 0;
+
+    secondsSpent = 0;
 
     allAccuracies.clear();
   }

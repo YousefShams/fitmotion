@@ -24,9 +24,9 @@ class AppStrings {
 
   static const findCoachesTitle = "Find your coach";
 
-  static const yogaTitle = "Yoga Exercises";
+  static const yogaTitle = "Practice Yoga";
 
-  static const fitnessTitle = "Fitness Exercises";
+  static const fitnessTitle = "Practice Fitness";
 
   static const validationError = "Please enter the data correctly.";
 

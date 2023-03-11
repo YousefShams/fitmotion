@@ -1,0 +1,33 @@
+import 'package:flutter/material.dart';
+import 'package:onboarding/shared/styles/AppStyles.dart';
+
+class ExerciseSkip extends StatelessWidget {
+  final VoidCallback onSkip;
+  const ExerciseSkip({Key? key, required this.onSkip}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: const Alignment(0.5, 0.95),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: MaterialButton(
+          onPressed: onSkip,
+          elevation: 0,
+          minWidth: double.infinity,
+          splashColor: AppStyles.primaryColor.withOpacity(0.5),
+          shape: const StadiumBorder(),
+          color: Colors.white,
+          child: const Padding(
+            padding: EdgeInsets.symmetric(vertical: 5, horizontal: 20),
+            child: Text(
+              "Done",
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700,color: AppStyles.primaryColorDarker),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

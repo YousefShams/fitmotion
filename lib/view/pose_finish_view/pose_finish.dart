@@ -44,7 +44,7 @@ class _PoseFinishScreenState extends State<PoseFinishScreen> {
           appBar: FitkitAppBarWithBack(context),
           body: Column(
             children: [
-              const PoseFinishTop(),
+              PoseFinishTop(shouldCelebrate: viewModel.shouldCelebrate()),
               PoseFinishAccuracy(accuracy: viewModel.accuracy),
               PoseFinishDetails(
                 firstTitle: "Exercises", firstValue: viewModel.poses.length,
@@ -55,11 +55,14 @@ class _PoseFinishScreenState extends State<PoseFinishScreen> {
             ],
           ),
         ),
-        ConfettiWidget(
-          confettiController: confController,
-          blastDirection: -pi/2,
-          emissionFrequency: 0.02,
-          gravity: 0.1,
+        Visibility(
+          visible: viewModel.shouldCelebrate(),
+          child: ConfettiWidget(
+            confettiController: confController,
+            blastDirection: -pi/2,
+            emissionFrequency: 0.02,
+            gravity: 0.1,
+          ),
         ),
       ],
     );
