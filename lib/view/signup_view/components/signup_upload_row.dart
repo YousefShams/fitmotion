@@ -23,7 +23,10 @@ class SignupUploadImageRow extends StatelessWidget {
             height:40,
             fit: BoxFit.cover,
           )
-              : Image.network(cubit.imgUrl.toString() , height: 40,),
+              : Image.network(
+            cubit.imgUrl.toString() , height: 40,
+            loadingBuilder: (_,__,___) => const CircularProgressIndicator(strokeWidth: 5),
+          ),
         ),
         const SizedBox(width: 40)
       ],

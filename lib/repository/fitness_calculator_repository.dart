@@ -3,11 +3,12 @@ import 'package:onboarding/model/activity_status_enum.dart';
 import 'package:onboarding/repository/calculator_repository.dart';
 import 'package:onboarding/repository/yoga_calculator_repository.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
+import '../model/activity_type_enum.dart';
 import '../model/angle_model.dart';
 import '../model/angle_result_model.dart';
 
-class FitnessCalculatorRepository {
 
+class FitnessCalculatorRepository {
 
   static Map<int, AngleResult> processUserAngles
       (Map<int, Angle> userAngles, Map<int, Angle> startAngles, Map<int, Angle> endAngles) {
@@ -21,8 +22,14 @@ class FitnessCalculatorRepository {
     double totalAccuracy = 0;
     double totalAccuracyInverted = 0;
 
-    results.forEach((index, angle) { totalAccuracy+= angle.accuracyPercentage; });
-    invertedResults.forEach((index, angle) { totalAccuracyInverted+= angle.accuracyPercentage; });
+    results.forEach((index, angle) {
+      //if(angle.status != ActivityStatus.poseSuccess || angle.status != ActivityStatus.poseFailed)
+      totalAccuracy+= angle.accuracyPercentage;
+    });
+    invertedResults.forEach((index, angle) {
+      //if(angle.status != ActivityStatus.poseSuccess || angle.status != ActivityStatus.poseFailed)
+        totalAccuracyInverted+= angle.accuracyPercentage;
+    });
 
     if(totalAccuracy > totalAccuracyInverted) return results;
     return invertedResults;
@@ -53,6 +60,54 @@ class FitnessCalculatorRepository {
   }
 
 
+  static Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults, mirror, ActivityType type) {
+    if(!mirror) return angleResults;
+
+    Map<int, AngleResult> purifiedAngles = {};
+
+    angleResults.forEach((index, angleResult) {
+
+      if (index % 2 == 0) {
+        final prevIndex = index - 1;
+
+        if(angleResult.status != angleResults[prevIndex]!.status) {
+          final AngleResult betterResult;
+
+          if(angleResult.status == ActivityStatus.end || angleResults[prevIndex]!.status == ActivityStatus.end) {
+            betterResult = AngleResult("", 100, false, ActivityStatus.end);
+          }
+
+          else if(angleResult.status == ActivityStatus.inRange || angleResults[prevIndex]!.status == ActivityStatus.inRange) {
+            betterResult = AngleResult("", 100, false, ActivityStatus.inRange);
+          }
+
+          else if(angleResult.status == ActivityStatus.start || angleResults[prevIndex]!.status == ActivityStatus.start) {
+            betterResult = AngleResult("", 100, false, ActivityStatus.start);
+          }
+
+          else if(angleResult.status == ActivityStatus.poseSuccess || angleResults[prevIndex]!.status == ActivityStatus.poseSuccess) {
+            betterResult = AngleResult("", 100, false, ActivityStatus.poseSuccess);
+          }
+
+          else {
+            betterResult = (angleResult.accuracyPercentage > angleResults[prevIndex]!.accuracyPercentage) ? angleResult : angleResults[prevIndex]!;
+          }
+
+          purifiedAngles[index] = AngleResult(angleResult.name, betterResult.accuracyPercentage, betterResult.isError, betterResult.status);
+          purifiedAngles[prevIndex] = AngleResult(angleResults[prevIndex]!.name, betterResult.accuracyPercentage, betterResult.isError, betterResult.status);
+        }
+        else {
+          purifiedAngles[index] = angleResult;
+          purifiedAngles[prevIndex] = angleResults[prevIndex]!;
+        }
+      }
+
+    });
+
+    return purifiedAngles;
+  }
+
+
   static bool isFitnessAngle(Angle start, Angle end) {
     final difference = CalculatorRepository.calculateAngleDifferences(start.value, end.value);
     const threshold = 20;
@@ -66,6 +121,7 @@ class FitnessCalculatorRepository {
     final inRange = CalculatorRepository.userInRange(start.value, end.value, user.value, errorThreshold);
     final inStart = CalculatorRepository.userInStart(start.value, end.value, user.value, errorThreshold);
     final inEnd = CalculatorRepository.userInEnd(start.value, end.value, user.value, errorThreshold);
+
     final ActivityStatus status;
 
     if(!inRange && !inStart && !inEnd) status= ActivityStatus.outOfRange;
@@ -77,8 +133,11 @@ class FitnessCalculatorRepository {
     if(status != ActivityStatus.outOfRange) {
       return AngleResult(user.name, 100, false, status);
     }
-    return AngleResult(user.name, 0, true, status);
+    else {
+      return AngleResult(user.name, 0, true, status);
+    }
   }
+
 
   static double calculateCurrentScore(Map<int, AngleResult> angleResults, ActivityStatus currentStatus) {
     if(currentStatus == ActivityStatus.end) return ExerciseConsts.fitnessScoreAddFactor.toDouble();

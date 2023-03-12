@@ -15,7 +15,7 @@ class ContinueJourneyTitle extends StatelessWidget {
         color: AppStyles.navBarColor,
         height: 125,
         padding: const EdgeInsets.only(left: 20, top: 15),
-        child: const PageTitle("Continue your journey"),
+        child: const PageTitle("Daily Exercises"),
       ),
     );
   }

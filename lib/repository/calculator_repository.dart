@@ -77,12 +77,12 @@ class CalculatorRepository {
     final userEndDiff = calculateAngleDifferences(user,end);
     final diffAfter = difference * (1+threshold);
     final userTotal = userStartDiff+userEndDiff;
-    return userTotal > diffAfter ? false : true;
+    return userTotal <= diffAfter ? true : false;
   }
 
   static bool userInStart(double startAngle, double endAngle, double userAngle, double threshold) {
 
-    const startThreshold = 0.55;
+    const startThreshold = 0.53;
     final inRange = userInRange(startAngle,endAngle,userAngle, threshold);
     final difference = calculateAngleDifferences(startAngle,endAngle);
     final diffAfter = difference * (1+threshold);
@@ -102,7 +102,7 @@ class CalculatorRepository {
   }
 
   static bool userInEnd(double startAngle, double endAngle, double userAngle, double threshold) {
-    const endThreshold = 0.4;
+    const endThreshold = 0.28;
     final inRange = userInRange(startAngle,endAngle,userAngle, threshold);
     final difference = calculateAngleDifferences(startAngle,endAngle);
     final diffAfter = difference * (1+threshold);

@@ -16,7 +16,9 @@ class AppStrings {
 
   static const homeGreeting = ["Hello", "Hi", "Hola"];
 
-  static const homeContinue = "Continue\nJourney";
+  static const homeContinueJourney = "Continue\nJourney";
+  static const homeStartJourney = "Start\nJourney";
+
 
   static const homeYoga = "Yoga\nCenter";
 

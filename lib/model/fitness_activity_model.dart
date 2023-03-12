@@ -83,4 +83,9 @@ class FitnessActivity extends Activity {
   ActivityStatus getInitialStatus() {
     return ActivityStatus.outOfRange;
   }
+
+  @override
+  Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults, mirror, ActivityType type) {
+    return FitnessCalculatorRepository.purifyResults(angleResults, mirror, type);
+  }
 }

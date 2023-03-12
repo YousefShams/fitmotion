@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import '../../../model/activity_model.dart';
 import '../../../shared/styles/AppStyles.dart';
 
@@ -34,7 +35,9 @@ class ContinueJourneyItem extends StatelessWidget {
                   decoration: const BoxDecoration(shape: BoxShape.circle, color: AppStyles.navBarColor,
                   ),
                 ),
-                Image.asset(pose.imageUrl, fit: BoxFit.contain,height: h*0.09, width: h*0.09,)
+                (!pose.imageUrl.contains("json")) ?
+                Image.asset(pose.imageUrl, fit: BoxFit.contain,height: h*0.09, width: h*0.09) :
+                Lottie.asset(pose.imageUrl, fit: BoxFit.contain,height: h*0.09, width: h*0.09)
               ],
             ),
           ),

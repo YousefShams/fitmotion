@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 
 class WorkoutItemImage extends StatelessWidget {
   final String path;
@@ -9,7 +10,8 @@ class WorkoutItemImage extends StatelessWidget {
     return Expanded(
       child: Padding(
         padding: const EdgeInsets.only(bottom: 10.0),
-        child: Image.asset(path, isAntiAlias: true,),
+        child: (!path.contains("json")) ? Image.asset(path, isAntiAlias: true,) :
+        Lottie.asset(path),
       ),
     );
 

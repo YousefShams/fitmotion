@@ -97,14 +97,15 @@ class HomeBigButton extends StatelessWidget {
 
 class HomeContinue extends StatelessWidget {
   final double height;
-  const HomeContinue({Key? key, required this.height}) : super(key: key);
+  final int prevPosesLen;
+  const HomeContinue({Key? key, required this.height, required this.prevPosesLen}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return HomeBigButton(
         color: const Color.fromARGB(255, 205, 99, 169),
         x: -0.8,
-        text: AppStrings.homeContinue,
+        text: (prevPosesLen == 0) ? AppStrings.homeStartJourney : AppStrings.homeContinueJourney,
         image: AssetsData.homeContinueImage,
         textStart: false,
         height: height,

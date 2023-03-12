@@ -40,6 +40,8 @@ abstract class Activity {
 
   Map<int, AngleResult> processUserAngles(userAngles, poseDirectionType, userDirectionType);
 
+  Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults, mirror, ActivityType type);
+
   ActivityType getType();
 
   ActivityStatus getInitialStatus();

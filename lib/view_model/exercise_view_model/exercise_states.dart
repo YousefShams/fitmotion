@@ -10,6 +10,9 @@ class ExerciseFinishState extends ExerciseState {}
 
 class ExerciseCameraLoadingState extends ExerciseState {}
 
+class ExerciseCameraInitializedState extends ExerciseState {}
+
+
 class ExerciseCameraSuccessState extends ExerciseState {}
 
 class ExerciseCameraErrorState extends ExerciseState {}

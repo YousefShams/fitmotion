@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 
 class ExercisePoseImage extends StatelessWidget {
@@ -19,7 +20,8 @@ class ExercisePoseImage extends StatelessWidget {
             border: Border.all(color: AppStyles.primaryColor, width: 2),
             color: Colors.black.withOpacity(0.5)
         ),
-        child: Image.asset(imgPath, fit: BoxFit.contain,),
+        child: (!imgPath.contains("json")) ? Image.asset(imgPath, fit: BoxFit.contain) :
+        Lottie.asset(imgPath, fit: BoxFit.contain),
       ),
     );
   }

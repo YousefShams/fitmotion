@@ -13,9 +13,10 @@ class LandmarksWidgetsRepository {
   List<Widget> generateLandmarkCircleWidgets(landmarks, height, width, Map<int,Angle> angles,Map<int,AngleResult> results) {
     return List.generate(landmarks.length, (i) =>
       ExerciseCircleLandmark(
-        landmark: landmarks[i], radius: AppStyles.landmarkCircleSize, sWidth: width, sHeight: height,
-        content: /*results[i]?.accuracyPercentage.round().toString() ?? " ",*/results[angles[i]?.index]?.status.name ?? " "
-        //content: results[angles[i]?.index]?.status.name ?? " ",
+        landmark: landmarks[i], radius: 13, sWidth: width, sHeight: height,
+        //content: angles[i]?.value.round() ?? " ",
+        //content: /*results[i]?.accuracyPercentage.round().toString() ?? " ",*/
+        content: results[angles[i]?.index]?.status.name ?? " ",
       )
     );
   }

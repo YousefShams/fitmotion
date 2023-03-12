@@ -62,6 +62,11 @@ class AssetsData {
 
   static const warrior3Image = "${imagesPath}warrior3_2.png";
 
+  static const pushupImage = "${imagesPath}pushup.json";
+
+  static const squatsImage = "${imagesPath}squats.jpg";
+
+
   static const femaleSmall = "${imagesPath}female-small.jpg";
   static const femaleLarge = "${imagesPath}female-large.jpg";
 

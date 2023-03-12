@@ -1,10 +1,8 @@
 // ignore_for_file: use_build_context_synchronously
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:onboarding/view/exercise_view/components/exercise_bloc.dart';
 import 'package:onboarding/view/exercise_view/components/exercise_camera_with_landmarks.dart';
-import 'package:onboarding/view/exercise_view/components/exercise_details.dart';
 import 'package:onboarding/view/exercise_view/components/exercise_timer.dart';
 import 'package:onboarding/view/exercise_view/components/exercise_top.dart';
 import 'package:onboarding/view_model/exercise_view_model/exercise_cubit.dart';

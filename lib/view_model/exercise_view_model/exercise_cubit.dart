@@ -15,6 +15,8 @@ import '../../repository/landmarks_widgets_repository.dart';
 import '../../shared/services/exercise_variables.dart';
 import 'exercise_states.dart';
 import 'package:camera/camera.dart';
+import 'package:wakelock/wakelock.dart';
+
 
 
 class ExerciseCubit extends Cubit<ExerciseState> {
@@ -23,7 +25,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   final DetectorRepository detectorRepo;
   final LandmarksWidgetsRepository landmarkUiRepo;
 
-  ExerciseCubit(this.exerciseRepo, this.detectorRepo, this.landmarkUiRepo) : super(ExerciseInitialState());
+  ExerciseCubit(this.exerciseRepo, this.detectorRepo, this.landmarkUiRepo) : super(ExerciseCameraLoadingState());
 
   static ExerciseCubit get(context) => BlocProvider.of(context);
 
@@ -64,9 +66,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     pose = exercisePose;
     status = pose.getInitialStatus();
     final isPoseMirrored = pose.isMirrored();
+    await Wakelock.enable();
 
-
-    emit(ExerciseCameraLoadingState());
 
     try {
 
@@ -75,6 +76,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
       //initializing a camera controller with camera 1 (front camera)
       camController = CameraController(cameras[1], ResolutionPreset.medium, enableAudio: false);
+
       camController?.initialize().then((value) {
         isCamInit = true;
 
@@ -83,7 +85,9 @@ class ExerciseCubit extends Cubit<ExerciseState> {
         final sensorOrientation = camController?.description.sensorOrientation;
 
         camController?.setExposureOffset(-0.25);
-        camController?.setFocusPoint(const Offset(0.5, 0.5));
+
+        emit(ExerciseCameraInitializedState());
+
 
         //starting waiting timer before exercise
         startInitialTimer();
@@ -116,7 +120,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
             Map<int,AngleResult> angleResults = exerciseRepo.processUserAngles(angles, pose, directionType);
 
 
-            angleResults = exerciseRepo.purifyResults(angleResults, isPoseMirrored, pose.getType());
+            angleResults = exerciseRepo.purifyResults(pose, angleResults, isPoseMirrored, pose.getType());
 
 
             accuracies.add(ExerciseRepository.calculatePoseAccuracyPercentage(angleResults));
@@ -192,6 +196,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     isExerciseTimerDone = true;
 
     exerciseTimer?.cancel();
+    Wakelock.disable();
 
     ExerciseVariables.updateAccuracies(accuracies);
     ExerciseVariables.updateSecondsSpent(secondsElapsed);

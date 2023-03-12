@@ -20,7 +20,7 @@ class HomeScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 HomeTitle("${cubit.userData?.name}", context),
-                HomeContinue(height: screenHeight),
+                HomeContinue(height: screenHeight, prevPosesLen: cubit.userData!.previousPosesNames.length,),
                 HomeYoga(screenHeight, () { goToWorkoutPage(0, cubit);} ),
                 HomeFitness(screenHeight, () { goToWorkoutPage(1, cubit); } )
               ],

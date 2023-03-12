@@ -74,4 +74,9 @@ class YogaActivity extends Activity {
     return CalculatorRepository.checkIfSideMirrored(angles, side);
   }
 
+  @override
+  Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults, mirror, ActivityType type) {
+    return YogaCalculatorRepository.purifyResults(angleResults, mirror, type);
+  }
+
 }

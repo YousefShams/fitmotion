@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
 import 'package:onboarding/shared/components/default_button.dart';
@@ -27,7 +28,8 @@ class PoseDetailsScreen extends StatelessWidget {
                   style: AppStyles.infoMessageStyle(size: 12)),
             ),
             const SizedBox(height: 40),
-            Image.asset(pose.imageUrl , height: 200),
+            (!pose.imageUrl.contains("json")) ? Image.asset(pose.imageUrl , height: 200) :
+            Lottie.asset(pose.imageUrl, height: 200),
             const SizedBox(height: 40),
             DefaultButton(text: "Exercise", onPressed: (){
               Navigator.pushReplacementNamed(context, AppRoutes.exerciseRoute, arguments: pose);

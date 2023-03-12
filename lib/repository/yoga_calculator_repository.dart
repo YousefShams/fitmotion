@@ -1,8 +1,11 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
+import 'dart:math';
+
 import 'package:flutter/foundation.dart';
 import 'package:onboarding/model/activity_status_enum.dart';
 import 'package:onboarding/repository/calculator_repository.dart';
 import 'package:onboarding/repository/exercise_repository.dart';
+import '../model/activity_type_enum.dart';
 import '../model/angle_model.dart';
 import '../model/angle_result_model.dart';
 import '../shared/constants/exercise_constants.dart';
@@ -57,6 +60,38 @@ class YogaCalculatorRepository {
       if(totalAccuracy > totalAccuracyInverted) return angleResults;
       else return invertedAngleResults;
     }
+  }
+
+
+  static Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults, mirror, ActivityType type) {
+    if(!mirror) return angleResults;
+
+    Map<int, AngleResult> purifiedAngles = {};
+
+    angleResults.forEach((index, angleResult) {
+
+      if (index % 2 == 0) {
+        final prevIndex = index - 1;
+        final maxError = 100 - min(angleResult.accuracyPercentage,angleResults[prevIndex]!.accuracyPercentage);
+        final isError = angleResult.isError || angleResults[prevIndex]!.isError;
+
+        if((isError && (maxError <= ExerciseConsts.purifyAngleThreshold))) {
+          final betterResult = (angleResult.accuracyPercentage > angleResults[prevIndex]!.accuracyPercentage) ? angleResult : angleResults[prevIndex]!;
+          purifiedAngles[index] = AngleResult(angleResult.name, betterResult.accuracyPercentage,
+              betterResult.isError, betterResult.status);
+          purifiedAngles[prevIndex] = AngleResult(angleResults[prevIndex]!.name, betterResult.accuracyPercentage,
+              betterResult.isError, betterResult.status);
+        }
+
+        else {
+          purifiedAngles[index] = angleResult;
+          purifiedAngles[prevIndex] = angleResults[prevIndex]!;
+        }
+      }
+
+    });
+
+    return purifiedAngles;
   }
 
 
