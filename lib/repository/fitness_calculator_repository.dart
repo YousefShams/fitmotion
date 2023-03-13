@@ -1,4 +1,5 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
+import 'package:onboarding/model/activity_direction_type.dart';
 import 'package:onboarding/model/activity_status_enum.dart';
 import 'package:onboarding/repository/calculator_repository.dart';
 import 'package:onboarding/repository/yoga_calculator_repository.dart';
@@ -10,24 +11,27 @@ import '../model/angle_result_model.dart';
 
 class FitnessCalculatorRepository {
 
-  static Map<int, AngleResult> processUserAngles
-      (Map<int, Angle> userAngles, Map<int, Angle> startAngles, Map<int, Angle> endAngles) {
+  static Map<int, AngleResult> processUserAngles(Map<int, Angle> userAngles,
+      Map<int, Angle?> startAngles, Map<int, Angle?> endAngles, poseDirection, userDirection) {
 
     final startInverted = CalculatorRepository.calculateInvertedAngles(startAngles);
     final endInverted = CalculatorRepository.calculateInvertedAngles(endAngles);
 
     final results = getAngleResults(userAngles, startAngles, endAngles);
     final invertedResults = getAngleResults(userAngles, startInverted, endInverted);
+    final errorResults = results.map((key, value) => MapEntry(key, AngleResult(value.name, 0, true, ActivityStatus.poseFailed)));
+
+    if(poseDirection != DirectionType.none && poseDirection != userDirection) return errorResults;
 
     double totalAccuracy = 0;
     double totalAccuracyInverted = 0;
 
     results.forEach((index, angle) {
-      //if(angle.status != ActivityStatus.poseSuccess || angle.status != ActivityStatus.poseFailed)
-      totalAccuracy+= angle.accuracyPercentage;
+      if(angle.status != ActivityStatus.poseSuccess || angle.status != ActivityStatus.poseFailed)
+        totalAccuracy+= angle.accuracyPercentage;
     });
     invertedResults.forEach((index, angle) {
-      //if(angle.status != ActivityStatus.poseSuccess || angle.status != ActivityStatus.poseFailed)
+      if(angle.status != ActivityStatus.poseSuccess || angle.status != ActivityStatus.poseFailed)
         totalAccuracyInverted+= angle.accuracyPercentage;
     });
 
@@ -36,17 +40,17 @@ class FitnessCalculatorRepository {
   }
 
   static Map<int, AngleResult> getAngleResults(Map<int, Angle> userAngles,
-      Map<int, Angle> startAngles, Map<int, Angle> endAngles) {
+      Map<int, Angle?> startAngles, Map<int, Angle?> endAngles) {
 
     Map<int, AngleResult> anglesResults = {};
 
     if (userAngles.length == startAngles.length) {
       startAngles.forEach((index, startAngle) {
 
-        final isFitness = isFitnessAngle(startAngle, endAngles[index]!);
+        final isFitness = isFitnessAngle(startAngle, endAngles[index]);
 
         if(isFitness) {
-          anglesResults[index] = calculateFitnessAngleResult(startAngle, endAngles[index]!, userAngles[index]!);
+          anglesResults[index] = calculateFitnessAngleResult(startAngle!, endAngles[index]!, userAngles[index]!);
         }
 
         else {
@@ -108,7 +112,9 @@ class FitnessCalculatorRepository {
   }
 
 
-  static bool isFitnessAngle(Angle start, Angle end) {
+  static bool isFitnessAngle(Angle? start, Angle? end) {
+    if(start==null || end==null) return false;
+
     final difference = CalculatorRepository.calculateAngleDifferences(start.value, end.value);
     const threshold = 20;
     if(difference < threshold) return false;
@@ -117,7 +123,7 @@ class FitnessCalculatorRepository {
 
 
   static AngleResult calculateFitnessAngleResult(Angle start, Angle end, Angle user) {
-    const errorThreshold = 0.5;
+    const errorThreshold = 0.75;
     final inRange = CalculatorRepository.userInRange(start.value, end.value, user.value, errorThreshold);
     final inStart = CalculatorRepository.userInStart(start.value, end.value, user.value, errorThreshold);
     final inEnd = CalculatorRepository.userInEnd(start.value, end.value, user.value, errorThreshold);

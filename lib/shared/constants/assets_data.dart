@@ -66,6 +66,25 @@ class AssetsData {
 
   static const squatsImage = "${imagesPath}squats.jpg";
 
+  static const highSteppingImage = "${imagesPath}high_stepping.json";
+
+  static const legExerciseImage = "${imagesPath}leg_exercise.json";
+
+  static const legKickbackImage = "${imagesPath}leg_kickback.json";
+
+  static const bridgeImage = "${imagesPath}bridge.json";
+
+  static const absCrunchesImage = "${imagesPath}abs_crunches.json";
+
+  static const lungesImage = "${imagesPath}lunges.json";
+
+  static const russianTwistsImage = "${imagesPath}russian_twists.json";
+
+  static const upwardDogImage = "${imagesPath}upward_dog_pose.json";
+
+
+
+
 
   static const femaleSmall = "${imagesPath}female-small.jpg";
   static const femaleLarge = "${imagesPath}female-large.jpg";

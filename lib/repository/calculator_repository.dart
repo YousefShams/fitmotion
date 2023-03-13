@@ -82,7 +82,7 @@ class CalculatorRepository {
 
   static bool userInStart(double startAngle, double endAngle, double userAngle, double threshold) {
 
-    const startThreshold = 0.53;
+    const startThreshold = 0.515;
     final inRange = userInRange(startAngle,endAngle,userAngle, threshold);
     final difference = calculateAngleDifferences(startAngle,endAngle);
     final diffAfter = difference * (1+threshold);
@@ -102,7 +102,7 @@ class CalculatorRepository {
   }
 
   static bool userInEnd(double startAngle, double endAngle, double userAngle, double threshold) {
-    const endThreshold = 0.28;
+    const endThreshold = 0.3;
     final inRange = userInRange(startAngle,endAngle,userAngle, threshold);
     final difference = calculateAngleDifferences(startAngle,endAngle);
     final diffAfter = difference * (1+threshold);
@@ -119,12 +119,17 @@ class CalculatorRepository {
     return (userEndDiffAfter/diffAfter <= endThreshold) && inRange;
   }
 
-  static Map<int,Angle> calculateInvertedAngles(Map<int,Angle> poseAngles) {
+  static Map<int, Angle?> calculateInvertedAngles(Map<int, Angle?> poseAngles) {
 
-    Map<int,Angle> result = {};
+    Map<int,Angle?> result = {};
     poseAngles.forEach((index, angle) {
-      double angleInverted = (angle.value - 360).abs();
-      result[index] = Angle(index, angleInverted);
+      if(angle != null) {
+        double angleInverted = (angle.value - 360).abs();
+        result[index] = Angle(index, angleInverted);
+      }
+      else {
+        result[index] = null;
+      }
     });
 
     return result;
@@ -150,12 +155,12 @@ class CalculatorRepository {
     return sqrt(q1+q2);
   }
 
-  static bool checkIfSideMirrored(Map<int, Angle> poseAngles, bool side) {
+  static bool checkIfSideMirrored(Map<int, Angle?> poseAngles, bool side) {
     if(!side) return false;
     bool mirror = true;
     poseAngles.forEach((index, angle) {
       if(index % 2 == 0) {
-        final diff = calculateAngleDifferences(poseAngles[index]!.value, poseAngles[index-1]!.value);
+        final diff = (angle==null) ? 0 :calculateAngleDifferences(poseAngles[index]!.value, poseAngles[index-1]!.value);
         if(diff > 15) mirror = false;
       }
     });

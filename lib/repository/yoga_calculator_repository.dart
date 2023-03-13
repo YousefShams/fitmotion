@@ -12,14 +12,14 @@ import '../shared/constants/exercise_constants.dart';
 
 class YogaCalculatorRepository {
 
-  static Map<int, AngleResult> calculateAnglesResult(userAngles, Map<int,Angle> poseAngles) {
+  static Map<int, AngleResult> calculateAnglesResult(userAngles, Map<int,Angle?> poseAngles) {
 
     Map<int, AngleResult> anglesResults = {};
 
     if (userAngles.length == poseAngles.length) {
 
       poseAngles.forEach((index, poseAngle) {
-        anglesResults[poseAngle.index] = calculatePoseAngleResult(userAngles[index], poseAngle);
+        anglesResults[index] = calculatePoseAngleResult(userAngles[index], poseAngle);
       });
     }
 
@@ -27,8 +27,10 @@ class YogaCalculatorRepository {
   }
 
 
-  static AngleResult calculatePoseAngleResult(userAngle, poseAngle) {
-    double difference = CalculatorRepository.calculateAngleDifferences(poseAngle.value, userAngle!.value);
+  static AngleResult calculatePoseAngleResult(Angle userAngle, Angle? poseAngle) {
+    if(poseAngle == null) return AngleResult(userAngle.name, 100, false, ActivityStatus.poseSuccess);
+
+    double difference = CalculatorRepository.calculateAngleDifferences(poseAngle.value, userAngle.value);
 
     final accuracy = CalculatorRepository.calculatePoseAccuracy(difference, poseAngle.index);
 

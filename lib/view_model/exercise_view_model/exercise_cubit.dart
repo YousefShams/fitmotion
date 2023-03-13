@@ -84,7 +84,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
         Map<String, double?> frameDimensions = {"width" : camController?.value.previewSize!.width, "height" : camController?.value.previewSize!.height};
         final sensorOrientation = camController?.description.sensorOrientation;
 
-        camController?.setExposureOffset(-0.25);
+        camController?.setExposureOffset(-0.125);
 
         emit(ExerciseCameraInitializedState());
 

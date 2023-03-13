@@ -26,19 +26,19 @@ class Utils {
     );
   }
 
-  static Map<int, Map> getPoseAngles({
-    required lShoulder, required rShoulder, required lElbow, required rElbow,
-    required lWaist, required rWaist, required lKnee, required rKnee, bodyHorizontal
+  static Map<int, Map?> getPoseAngles({
+    required double? lShoulder, required double? rShoulder, required double? lElbow, required double? rElbow,
+    required double? lWaist, required double? rWaist, required double? lKnee, required double? rKnee,
   }) {
     return {
-      11: Angle(11, lShoulder).toDatabase(),
-      13: Angle(13, lElbow,).toDatabase(),
-      12: Angle(12, rShoulder).toDatabase(),
-      14: Angle(14, rElbow, ).toDatabase(),
-      23: Angle(23, lWaist, ).toDatabase(),
-      25: Angle(25, lKnee, ).toDatabase(),
-      24: Angle(24, rWaist, ).toDatabase(),
-      26: Angle(26, rKnee, ).toDatabase(),
+      11: (lShoulder==null) ? null : Angle(11, lShoulder).toDatabase(),
+      13: (lElbow==null) ? null : Angle(13, lElbow,).toDatabase(),
+      12: (rShoulder==null) ? null : Angle(12, rShoulder).toDatabase(),
+      14: (rElbow==null) ? null : Angle(14, rElbow, ).toDatabase(),
+      23: (lWaist==null) ? null : Angle(23, lWaist, ).toDatabase(),
+      25: (lKnee==null) ? null : Angle(25, lKnee, ).toDatabase(),
+      24: (rWaist==null) ? null : Angle(24, rWaist, ).toDatabase(),
+      26: (rKnee==null) ? null : Angle(26, rKnee, ).toDatabase(),
     };
   }
 

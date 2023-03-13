@@ -10,8 +10,8 @@ import 'angle_result_model.dart';
 
 class FitnessActivity extends Activity {
 
-  final Map<int, Angle> startAngles;
-  final Map<int, Angle> endAngles;
+  final Map<int, Angle?> startAngles;
+  final Map<int, Angle?> endAngles;
 
 
   FitnessActivity({required this.startAngles, required this.endAngles, required int length,
@@ -37,19 +37,18 @@ class FitnessActivity extends Activity {
       "calories" : calories,
       "side": side,
       "directionType" : directionType,
-      "startAngles": startAngles.map((index, angle) => MapEntry(index, angle.toDatabase())),
-      "endAngles": endAngles.map((index, angle) => MapEntry(index, angle.toDatabase())),
+      "startAngles": startAngles.map((index, angle) => MapEntry(index, (angle==null) ? null : angle.toDatabase())),
+      "endAngles": endAngles.map((index, angle) => MapEntry(index, (angle==null) ? null : angle.toDatabase())),
       //"hAngles": hAngles
     };
   }
 
   factory FitnessActivity.fromDatabase(json) {
     return FitnessActivity(
-      startAngles :Map<int,Angle>.from(
-        json["startAngles"].map((index, angle) => MapEntry(index, Angle.fromDatabase(angle)))
-      ),
-      endAngles : Map<int,Angle>.from(
-          json["endAngles"].map((index, angle) => MapEntry(index, Angle.fromDatabase(angle)))
+      startAngles :Map<int,Angle?>.from(
+        json["startAngles"].map((index, angle) => MapEntry(index, (angle==null) ? null : Angle.fromDatabase(angle)))),
+      endAngles : Map<int,Angle?>.from(
+          json["endAngles"].map((index, angle) => MapEntry(index, (angle==null) ? null : Angle.fromDatabase(angle)))
       ),
       length : json["length"], side: json["side"], directionType: json["directionType"],
       name: json["name"], difficulty:json["difficulty"], description: json["description"],
@@ -60,7 +59,7 @@ class FitnessActivity extends Activity {
 
   @override
   Map<int, AngleResult> processUserAngles(userAngles, poseDirectionType, userDirectionType) {
-    return FitnessCalculatorRepository.processUserAngles(userAngles, startAngles, endAngles);
+    return FitnessCalculatorRepository.processUserAngles(userAngles, startAngles, endAngles, directionType, userDirectionType);
   }
 
   @override

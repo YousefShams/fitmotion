@@ -1,4 +1,5 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
+import 'package:flutter/foundation.dart';
 import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/model/activity_type_enum.dart';
 import 'package:onboarding/model/angle_model.dart';
@@ -27,6 +28,7 @@ class ExerciseRepository {
         angles[points[1]] = CalculatorRepository.calculateAngle(points, landmarks);
       }
     }
+
     return angles;
   }
 
