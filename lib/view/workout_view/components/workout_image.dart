@@ -1,19 +1,46 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 
-class WorkoutItemImage extends StatelessWidget {
+class WorkoutItemImage extends StatefulWidget {
   final String path;
-  const WorkoutItemImage(this.path,{Key? key}) : super(key: key);
+  final int index;
+  const WorkoutItemImage(this.path,{Key? key, required this.index}) : super(key: key);
+
+  @override
+  State<WorkoutItemImage> createState() => _WorkoutItemImageState();
+}
+
+class _WorkoutItemImageState extends State<WorkoutItemImage> {
+
+  late final Future<LottieComposition> _composition;
 
   @override
   Widget build(BuildContext context) {
     return Expanded(
       child: Padding(
         padding: const EdgeInsets.only(bottom: 10.0),
-        child: (!path.contains("json")) ? Image.asset(path, isAntiAlias: true,) :
-        Lottie.asset(path),
+        child: (!widget.path.contains("json")) ? Image.asset(widget.path, isAntiAlias: true,) :
+        FutureBuilder<LottieComposition>(
+          future: _composition,
+          builder: (context, snapshot) {
+            var composition = snapshot.data;
+            if (composition != null) {
+              return Lottie(composition: composition, frameRate: FrameRate(20),);
+            } else {
+              return const Center(child: CircularProgressIndicator());
+            }
+          },
+        )
       ),
     );
 
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    if(widget.path.contains("json")) {
+      _composition = AssetLottie(widget.path).load();
+    }
   }
 }

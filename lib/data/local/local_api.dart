@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:hive/hive.dart';
-import 'package:onboarding/data/base_api.dart';
-import '../shared/constants/database_keys.dart';
+import 'package:onboarding/data/base/base_api.dart';
+import '../../shared/constants/database_keys.dart';
 
 class LocalApi implements BaseApi {
 

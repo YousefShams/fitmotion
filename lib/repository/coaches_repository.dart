@@ -1,6 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/widgets.dart';
-import 'package:onboarding/data/remote_api.dart';
+import 'package:onboarding/data/network/remote_api.dart';
 import '../model/user_model.dart';
 import '../shared/constants/database_keys.dart';
 
@@ -17,9 +16,8 @@ class CoachesRepository {
       return coachesUnordered;
     }
 
-    on FirebaseException catch (error) {
-      debugPrint(error.message);
-      return [];
+    on FirebaseException {
+      rethrow;
     }
 
   }

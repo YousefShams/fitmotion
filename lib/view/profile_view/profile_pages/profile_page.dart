@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/data/local_api.dart';
-import 'package:onboarding/data/remote_api.dart';
+import 'package:onboarding/data/local/local_api.dart';
+import 'package:onboarding/data/network/remote_api.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/components/loading_screen.dart';
 import 'package:onboarding/view_model/profile_view_model/profile_cubit.dart';

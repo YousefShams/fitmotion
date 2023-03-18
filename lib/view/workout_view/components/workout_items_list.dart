@@ -34,12 +34,12 @@ class WorkoutItems extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           padding: const EdgeInsets.fromLTRB(20,10,20,20),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              crossAxisSpacing: screenWidth/15,
-              mainAxisSpacing: 20,
-              mainAxisExtent: 220
+            crossAxisCount: 2,
+            crossAxisSpacing: screenWidth/15,
+            mainAxisSpacing: 20,
+            mainAxisExtent: 220
           ),
-          itemBuilder: (_, i) => WorkoutItem(posesData[i], isYoga: isYoga),
+          itemBuilder: (_, i) => WorkoutItem(posesData[i], isYoga: isYoga, index: i,),
           itemCount: posesData.length,
         ),
       );

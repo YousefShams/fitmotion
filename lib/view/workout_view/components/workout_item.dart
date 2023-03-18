@@ -10,13 +10,14 @@ import '../../../view_model/workout_view_model/workout_cubit.dart';
 class WorkoutItem extends StatelessWidget {
   final Activity pose;
   final bool isYoga;
-  const WorkoutItem(this.pose, {Key? key, required this.isYoga}) : super(key: key);
+  final int index;
+  const WorkoutItem(this.pose, {Key? key, required this.isYoga, required this.index}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return WorkoutItemContainer(
       title: WorkoutItemTitle(pose.name),
-      image:  WorkoutItemImage(pose.imageUrl),
+      image:  WorkoutItemImage(pose.imageUrl, index: index),
       details: WorkoutItemDetails(
         extraTitle: (isYoga) ?  "secs" : "times",
         extra: "${pose.length}",

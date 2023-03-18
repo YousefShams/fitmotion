@@ -1,9 +1,8 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:onboarding/model/user_model.dart';
 import 'package:onboarding/repository/user_repository.dart';
-import 'package:onboarding/shared/services/utils.dart';
-import '../data/local_api.dart';
-import '../data/remote_api.dart';
+import '../data/local/local_api.dart';
+import '../data/network/remote_api.dart';
 import '../shared/constants/database_keys.dart';
 
 
@@ -14,36 +13,38 @@ class AuthRepository {
   Future signUpUser(UserModel user)  async {
     try {
 
-      await FirebaseAuth.instance.createUserWithEmailAndPassword(email: user.email, password: user.password,);
+      await FirebaseAuth.instance.createUserWithEmailAndPassword(email: user.email, password: user.password);
       await FirebaseAuth.instance.signInWithEmailAndPassword(email: user.email, password: user.password);
 
       await userRepo.saveCurrentUserInRemote(user.toDatabase());
       await userRepo.saveCurrentUserInLocal(user.toDatabase());
 
       userRepo.saveDataInLocal(dbName: DatabaseKeys.authBoxKey, value: {DatabaseKeys.isSignedInUserKey: true});
-
-      return null;
     }
 
-    on FirebaseException catch(error) {
-      Utils.showToastMessage(error.message);
-      return error.message;
+    on FirebaseException {
+      rethrow;
     }
   }
 
   Future loginUser({email, password}) async {
     try {
       await FirebaseAuth.instance.signInWithEmailAndPassword(email: email, password: password);
-      final userJson = await userRepo.getCurrentUserFromRemote();
-      await userRepo.saveCurrentUserInLocal(userJson.toDatabase());
-      userRepo.saveDataInLocal(dbName: DatabaseKeys.authBoxKey,
-          value: {DatabaseKeys.isSignedInUserKey : true});
-      return null;
+
+      userRepo.getCurrentUserFromRemote().then((userJson) async {
+        await userRepo.saveCurrentUserInLocal(userJson!.toDatabase());
+        userRepo.saveDataInLocal(
+            dbName: DatabaseKeys.authBoxKey, value: {DatabaseKeys.isSignedInUserKey : true}
+        );
+      }).onError((error, stackTrace) async {
+        await FirebaseAuth.instance.signOut();
+        throw FirebaseException(plugin: "", message: error.toString());
+      });
+
     }
 
-    on FirebaseAuthException catch (error) {
-      Utils.showToastMessage(error.message);
-      return error.message;
+    on FirebaseException {
+      rethrow;
     }
   }
 
@@ -54,12 +55,10 @@ class AuthRepository {
       userRepo.saveDataInLocal(dbName: DatabaseKeys.authBoxKey,
           value: {DatabaseKeys.isSignedInUserKey : false});
 
-      return null;
     }
 
-    on FirebaseAuthException catch (error) {
-      Utils.showToastMessage(error.message);
-      return error.message;
+    on FirebaseAuthException {
+      rethrow;
     }
   }
 

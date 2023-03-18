@@ -55,7 +55,7 @@ class MainCubit extends Cubit<MainState> {
   }
 
 
-  void SetCoaches(coaches) {
+  void SetCoaches(List<UserModel> coaches) {
     allCoaches = coaches.toList();
   }
 

@@ -1,9 +1,6 @@
 // ignore_for_file: non_constant_identifier_names
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/data/local_api.dart';
-import 'package:onboarding/data/remote_api.dart';
-import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
 import 'package:onboarding/shared/services/utils.dart';
 import '../../repository/authentication_repository.dart';
@@ -27,34 +24,17 @@ class LoginCubit extends Cubit<LoginStates> {
 
     if(formKey.currentState!.validate()) {
       emit(AuthLoadingState());
-      String? errorMessage = await authRepo.loginUser(email: emailController.text, password: passwordController.text);
 
-      if(errorMessage == null) {
-        await getUserData();
-        Navigator.pushReplacementNamed(context, AppRoutes.mainRoute);
+      authRepo.loginUser(email: emailController.text, password: passwordController.text).then((value) async {
+
+        Navigator.pushNamedAndRemoveUntil(context, AppRoutes.mainRoute, (_) => false);
         emit(AuthSuccessState());
-      }
 
-      else {
-        emit(AuthErrorState(errorMessage));
-      }
+      }).onError((error, _) {
+        Utils.showToastMessage(error.toString());
+        emit(AuthErrorState(error.toString()));
+      });
 
-    }
-  }
-
-  Future getUserData() async {
-    final userRepo = UserRepository(LocalApi(), RemoteApi());
-
-    try {
-      final userData = await userRepo.getCurrentUserFromLocal();
-      if(userData == null) {
-        final user = await userRepo.getCurrentUserFromRemote().timeout(const Duration(seconds:10), onTimeout: (){throw Exception();});
-        await userRepo.saveCurrentUserInLocal(user.toDatabase());
-      }
-    }
-
-    catch(error) {
-      Utils.showToastMessage("check your internet connection");
     }
   }
 

@@ -1,9 +1,11 @@
 // ignore_for_file: non_constant_identifier_names
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/data/remote_api.dart';
+import 'package:onboarding/data/network/remote_api.dart';
 import 'package:onboarding/repository/coaches_repository.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
-import '../../data/local_api.dart';
+import '../../data/local/local_api.dart';
+import '../../data/response/api_response_model.dart';
+import '../../data/response/response_status.dart';
 import '../../model/user_model.dart';
 import '../../repository/user_repository.dart';
 import '../../shared/services/utils.dart';
@@ -17,15 +19,11 @@ class CoachesCubit extends Cubit<CoachesStates> {
   static CoachesCubit get(context) => BlocProvider.of(context);
 
   //STATES
-  List<UserModel> coaches = [];
+  ApiResponse<List<UserModel>> coaches = ApiResponse.loading();
 
   List<UserModel> viewCoaches = [];
 
-  String? coachesErrorMessage;
-
   bool isSearchedCoachesFound = true;
-
-  bool isConnected = true;
 
   final coachesRepo = CoachesRepository(RemoteApi());
 
@@ -37,58 +35,54 @@ class CoachesCubit extends Cubit<CoachesStates> {
 
       emit(CoachesLoadingState());
 
-      isConnected = await Utils.isConnected();
 
-      if(isConnected) {
-        try {
-          final userData = await userRepo.getCurrentUserFromLocal();
-          final unorderedCoaches = await coachesRepo.getAllCoaches().timeout(const Duration(seconds: 15));
-          coaches = coachesRepo.formatCoaches(unorderedCoaches, userData);
-          viewCoaches = coaches.toList();
-          mainCubit.SetCoaches(coaches);
-          coachesErrorMessage = null;
-          emit(CoachesSuccessState());
-        }
+      final user = await userRepo.getCurrentUserFromLocal();
 
-        catch(error) {
-          Utils.showToastMessage(AppStrings.connectionError);
-          emit(CoachesErrorState());
-        }
-      }
+      coachesRepo.getAllCoaches().then((value) {
 
-      else {
+        coaches = ApiResponse<List<UserModel>>.success(data: coachesRepo.formatCoaches(value, user));
+        viewCoaches = coaches.data!.toList();
+        mainCubit.SetCoaches(coaches.data!);
+        emit(CoachesSuccessState());
+
+      }).onError((error, _) {
+
         Utils.showToastMessage(AppStrings.connectionError);
-        emit(NoInternetState());
-      }
+        coaches = ApiResponse<List<UserModel>>.error(message: error.toString());
+        emit(CoachesErrorState());
+
+      });
 
     }
 
     else {
-      coaches = List<UserModel>.from(mainCubit.allCoaches.toList());
-      viewCoaches = coaches.toList();
+      coaches = ApiResponse<List<UserModel>>.success(data:List<UserModel>.from(mainCubit.allCoaches.toList()));
+      viewCoaches = coaches.data!.toList();
     }
 
   }
 
+
   void searchChangeEvent(String searchText) {
+    if(coaches.status == ResponseStatus.success) {
+      isSearchedCoachesFound = true;
 
-    isSearchedCoachesFound = true;
-
-    List<UserModel> searchedCoaches = coaches.where((coach) =>
-        coach.name.toLowerCase().contains(searchText.toLowerCase())).toList();
+      List<UserModel> searchedCoaches = coaches.data!.where((coach) =>
+          coach.name.toLowerCase().contains(searchText.toLowerCase())).toList();
 
 
-    if (searchText.isNotEmpty && searchedCoaches.isEmpty) {
-      isSearchedCoachesFound = false;
+      if (searchText.isNotEmpty && searchedCoaches.isEmpty) {
+        isSearchedCoachesFound = false;
+      }
+
+      else if (searchText.isNotEmpty && searchedCoaches.isNotEmpty) {
+        viewCoaches = searchedCoaches.toList();
+      }
+
+      else { viewCoaches = coaches.data!.toList(); }
+
+      emit(SearchChangeState());
     }
-
-    else if (searchText.isNotEmpty && searchedCoaches.isNotEmpty) {
-      viewCoaches = searchedCoaches.toList();
-    }
-
-    else { viewCoaches = coaches.toList(); }
-
-    emit(SearchChangeState());
   }
 
 }

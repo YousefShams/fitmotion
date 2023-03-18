@@ -2,13 +2,13 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/data/local_api.dart';
+import 'package:onboarding/data/local/local_api.dart';
 import 'package:onboarding/shared/components/loading_screen.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
 import 'package:onboarding/shared/services/utils.dart';
 import 'package:onboarding/view_model/profile_view_model/profile_cubit.dart';
 import 'package:onboarding/view_model/profile_view_model/profile_states.dart';
-import '../../../data/remote_api.dart';
+import '../../../data/network/remote_api.dart';
 import '../../../repository/user_repository.dart';
 import '../../../shared/components/app_bar.dart';
 import '../../../shared/components/default_button_2.dart';

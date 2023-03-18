@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/shared/components/loading_screen.dart';
-import 'package:onboarding/shared/constants/app_routes.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/view/signup_view/components/signup_wokplace_loaction_button.dart';
 import '../../shared/services/utils.dart';
@@ -30,7 +29,6 @@ class SignupScreen extends StatelessWidget {
       child: BlocConsumer<SignupCubit, SignupState>(
         listener: (context, state) {
           if (state is SignUpSuccessState) {
-            Navigator.pushReplacementNamed(context, AppRoutes.mainRoute);
           }
           else if (state is SignUpErrorState) {
             Utils.showToastMessage(state.error.toString());
@@ -72,7 +70,7 @@ class SignupScreen extends StatelessWidget {
                                   SignupUploadImageRow(cubit),
                                   SignupLocationButton(context),
                                   const SizedBox(height: 50),
-                                  SignupButton(cubit.submitFormEvent),
+                                  SignupButton((){cubit.submitFormEvent(context);}),
                                   const SizedBox(height: 30),
                                 ],
                               )

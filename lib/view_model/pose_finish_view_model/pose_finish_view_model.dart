@@ -1,5 +1,4 @@
 import 'dart:math';
-
 import 'package:onboarding/model/user_model.dart';
 import 'package:onboarding/repository/calculator_repository.dart';
 import 'package:onboarding/shared/constants/database_keys.dart';
@@ -66,13 +65,13 @@ class PoseFinishViewModel {
 
 
   Future _sendStatsToRemote() async {
-    try {
-      await userRepo.saveCurrentUserInRemote(newUserData.toDatabase()).timeout(const Duration(seconds: 15));
-    }
 
-    catch(error) {
+    userRepo.saveCurrentUserInRemote(newUserData.toDatabase()).then((value) {
+      Utils.showToastMessage("Data sent to the cloud", isSuccess: true);
+    }).onError((error,_) {
       Utils.showToastMessage("Couldn't send data to the cloud", isInfo: true);
-    }
+    });
+
   }
 
   Future _reset() async {

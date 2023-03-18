@@ -10,6 +10,7 @@ import '../../model/user_model.dart';
 import '../../repository/authentication_repository.dart';
 import 'signup_states.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:onboarding/shared/constants/app_routes.dart';
 import 'dart:io';
 
 
@@ -112,7 +113,7 @@ class SignupCubit extends Cubit<SignupState> {
   }
 
   // Event that runs whenever we press Signup button
-  Future submitFormEvent() async{
+  Future submitFormEvent(context) async{
 
     if((formKey.currentState!.validate() && type==DatabaseKeys.remoteTraineeKey)
         || (formKey.currentState!.validate() && type!=DatabaseKeys.remoteTraineeKey && location.latitude!=0)) {
@@ -138,11 +139,13 @@ class SignupCubit extends Cubit<SignupState> {
         lng: location.longitude
       );
 
-      String? errorMessage = await authRepo.signUpUser(user);
+      authRepo.signUpUser(user).then((value) {
+        Navigator.pushNamedAndRemoveUntil(context, AppRoutes.mainRoute, (_) => false);
+        emit(SignUpSuccessState());
+      }).onError((error, _) {
+        emit(SignUpErrorState(error.toString()));
+      });
 
-      if(errorMessage == null) { emit(SignUpSuccessState()); }
-
-      else { emit(SignUpErrorState(errorMessage)); }
     }
 
     else {

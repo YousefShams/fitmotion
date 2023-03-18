@@ -4,7 +4,7 @@ import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/model/user_model.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
-import '../data/poses_data.dart';
+import '../data/exercises/poses_data.dart';
 import '../model/angle_model.dart';
 import '../model/landmark_model.dart';
 import '../model/yoga_activity_model.dart';

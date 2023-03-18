@@ -1,0 +1,79 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:onboarding/data/base/base_api.dart';
+
+import '../../shared/constants/app_strings.dart';
+
+class RemoteApi implements BaseApi {
+
+  RemoteApi._internal();
+
+  static final instance = RemoteApi._internal();
+
+  factory RemoteApi() => instance;
+
+  static final firestoreInstance = FirebaseFirestore.instance;
+
+  final timeoutException = FirebaseException(plugin: "Connection Timeout", message: AppStrings.connectionError);
+
+
+  @override
+  Future<Map<String,dynamic>?> getData({databaseName, id}) async {
+    try {
+      final doc = await firestoreInstance.collection(databaseName).doc(id).get()
+          .timeout(const Duration(seconds: 10), onTimeout: (){throw timeoutException;});
+      return doc.data();
+    }
+    on FirebaseException {
+      rethrow;
+    }
+  }
+
+
+  Future updateData({required id, required key,required value, required databaseName}) async {
+    try {
+      await firestoreInstance.collection(databaseName).doc(id).update({key : value})
+          // ignore: void_checks
+          .timeout(const Duration(seconds: 10), onTimeout: (){throw timeoutException;});
+    }
+
+    on FirebaseException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<List<Map<String,dynamic>>> getAllData(databaseName) async {
+    try {
+      final collection = await firestoreInstance.collection(databaseName).get()
+          .timeout(const Duration(seconds: 10), onTimeout: (){throw timeoutException;});
+
+      List<Map<String,dynamic>> data = [];
+      final docs = collection.docs;
+
+      for (var doc in docs) {
+        data.add(doc.data());
+      }
+
+      return data;
+    }
+
+    on FirebaseException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future saveData({required id, required value, required databaseName}) async {
+    try {
+      await firestoreInstance.collection(databaseName).doc(id).set(value)
+          // ignore: void_checks
+          .timeout(const Duration(seconds: 10), onTimeout: (){throw timeoutException;});
+    }
+
+    on FirebaseException {
+      rethrow;
+    }
+  }
+
+
+}

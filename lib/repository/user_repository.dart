@@ -1,7 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/foundation.dart';
-import 'package:onboarding/data/local_api.dart';
-import 'package:onboarding/data/remote_api.dart';
+import 'package:onboarding/data/local/local_api.dart';
+import 'package:onboarding/data/network/remote_api.dart';
 import 'package:onboarding/model/recommended_poses.dart';
 import 'package:onboarding/model/user_model.dart';
 import '../shared/constants/database_keys.dart';
@@ -36,10 +35,15 @@ class UserRepository {
     return UserModel.fromDatabase(userData);
   }
 
-  Future<UserModel> getCurrentUserFromRemote() async {
-    final userId = FirebaseAuth.instance.currentUser?.email;
-    final userData = await remoteApi.getData(databaseName: DatabaseKeys.userBoxKey, id: "$userId");
-    return UserModel.fromDatabase(userData);
+  Future<UserModel?> getCurrentUserFromRemote() async {
+    try {
+      final userId = FirebaseAuth.instance.currentUser?.email;
+      final userData = await remoteApi.getData(databaseName: DatabaseKeys.userBoxKey, id: "$userId");
+      return UserModel.fromDatabase(userData);
+    }
+    on FirebaseException {
+      rethrow;
+    }
   }
 
   Future saveCurrentUserInLocal(Map<String,dynamic> userJson) async {
@@ -55,8 +59,8 @@ class UserRepository {
       }
     }
 
-    on FirebaseException catch (error) {
-      debugPrint(error.message);
+    on FirebaseException {
+      rethrow;
     }
 
   }
@@ -80,16 +84,6 @@ class UserRepository {
       }
     }
 
-
-    // else {
-    //   final RecommendedPoses prevRecommended = RecommendedPoses.fromDatabase(prevRecommendedJson);
-    //   if(editMode) date = prevRecommended.getDate();
-    //   currRecommended = RecommendedPoses(posesNames, date.year, date.month, date.day);
-    //   //final isSameDay = recommendedPoses.getDate().difference(prevRecommended.getDate()).inDays==0;
-    //   if(prevRecommended.poseNames.isEmpty && !editMode /*&& !isSameDay*/ || prevRecommended.poseNames.isNotEmpty && editMode ) {
-    //     await localApi.saveData(databaseName: dbName, value: currRecommended.toDatabase());
-    //   }
-    // }
   }
 
   Future updateCurrentUserInRemote({required key,required value}) async {
@@ -106,8 +100,8 @@ class UserRepository {
       }
     }
 
-    on FirebaseException catch (error) {
-      debugPrint(error.message);
+    on FirebaseException {
+      rethrow;
     }
 
   }

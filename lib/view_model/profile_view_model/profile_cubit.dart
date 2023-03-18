@@ -1,3 +1,5 @@
+// ignore_for_file: curly_braces_in_flow_control_structures
+
 import 'dart:io';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
@@ -55,28 +57,41 @@ class ProfileCubit extends Cubit<ProfileStates>
 
   Future onSave() async {
     emit(ProfileLoadingState());
-    try {
-      if(pickedImage != null) {
+    bool imageDone = false;
+    bool nameDone = false;
 
-        final ref = FirebaseStorage.instance.ref().child(user.email);
-        final upload = ref.putFile(File(pickedImage!.path));
-        final snapshot = await upload.whenComplete((){});
-        imgUrl = await snapshot.ref.getDownloadURL();
+    if(pickedImage == null) imageDone = true;
+    if(controller.text.isEmpty) nameDone = true;
 
-        await userRepo.saveDataInLocal(dbName: DatabaseKeys.userBoxKey, value: {DatabaseKeys.imgUrlUserKey: imgUrl,});
-        await userRepo.updateCurrentUserInRemote(key: DatabaseKeys.imgUrlUserKey, value: imgUrl);
-      }
+    if(pickedImage != null) {
 
-      if(controller.text.isNotEmpty) {
-        await userRepo.saveDataInLocal(dbName: DatabaseKeys.userBoxKey, value: {DatabaseKeys.nameUserKey: controller.text});
-        await userRepo.updateCurrentUserInRemote(key: DatabaseKeys.nameUserKey, value: controller.text);
-      }
-      emit(ProfileSaveSuccessState());
+      final ref = FirebaseStorage.instance.ref().child(user.email);
+      final upload = ref.putFile(File(pickedImage!.path));
+      final snapshot = await upload.whenComplete((){});
+      imgUrl = await snapshot.ref.getDownloadURL();
+
+      await userRepo.saveDataInLocal(dbName: DatabaseKeys.userBoxKey, value: {DatabaseKeys.imgUrlUserKey: imgUrl,});
+
+      userRepo.updateCurrentUserInRemote(key: DatabaseKeys.imgUrlUserKey, value: imgUrl).then((_){
+        imageDone = true;
+        if(nameDone && imageDone) emit(ProfileSaveSuccessState());
+      }).onError((error, _){
+        Utils.showToastMessage("Couldn't send data to the cloud");
+        emit(ProfileErrorState());
+      });
     }
 
-    catch(error) {
-      emit(ProfileErrorState());
+    if(controller.text.isNotEmpty) {
+      await userRepo.saveDataInLocal(dbName: DatabaseKeys.userBoxKey, value: {DatabaseKeys.nameUserKey: controller.text});
+      await userRepo.updateCurrentUserInRemote(key: DatabaseKeys.nameUserKey, value: controller.text).then((_){
+        nameDone = true;
+        if(nameDone && imageDone) emit(ProfileSaveSuccessState());
+      }).onError((error, _){
+        Utils.showToastMessage("Couldn't send data to the cloud");
+        emit(ProfileErrorState());
+      });
     }
+
   }
 
   Future getUser() async {

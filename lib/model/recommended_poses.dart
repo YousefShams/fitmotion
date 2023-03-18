@@ -1,4 +1,4 @@
-import 'package:onboarding/data/poses_data.dart';
+import 'package:onboarding/data/exercises/poses_data.dart';
 
 import 'yoga_activity_model.dart';
 

@@ -1,27 +1,28 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/model/yoga_activity_model.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
 import 'package:onboarding/view_model/workout_view_model/workout_states.dart';
-import '../../data/fitness_data.dart';
-import '../../data/poses_data.dart';
+import '../../data/exercises/fitness_data.dart';
+import '../../data/exercises/poses_data.dart';
 import '../../model/activity_model.dart';
 import '../../model/fitness_activity_model.dart';
 import '../../shared/services/exercise_variables.dart';
 
 
-final List<Activity> yogaData = YogaExercisesData.map((pose) => YogaActivity.fromDatabase(pose)).toList();
-final List<Activity> fitnessData = FitnessExercisesData.map((exercise) => FitnessActivity.fromDatabase(exercise)).toList();
-
 class WorkoutCubit extends Cubit<WorkoutState> {
-  WorkoutCubit() : super(WorkoutInitialState());
+  WorkoutCubit() : super(WorkoutLoadingState());
 
   static WorkoutCubit get(context) => BlocProvider.of(context);
 
 
   //STATES
-  List<Activity> yogaDataView = yogaData.toList();
-  List<Activity> fitnessDataView = fitnessData.toList();
+  late List<Activity> yogaData;
+  late List<Activity> fitnessData;
+
+  late List<Activity> yogaDataView;
+  late List<Activity> fitnessDataView;
 
   final Map difficultyDisplay = {1 : "easy", 2:"med", 3: "hard"};
 
@@ -29,6 +30,22 @@ class WorkoutCubit extends Cubit<WorkoutState> {
   bool isYogaPoseFound = true;
 
   //EVENTS
+  Future getExercises() async {
+    final result = await compute(_loadExercises, null);
+    yogaData = result[0];
+    fitnessData = result[1];
+    yogaDataView = yogaData.toList();
+    fitnessDataView = fitnessData.toList();
+    emit(WorkoutSuccessState());
+  }
+
+  List _loadExercises(_) {
+    List exercises = [];
+    exercises.add(YogaExercisesData.map((pose) => YogaActivity.fromDatabase(pose)).toList());
+    exercises.add(FitnessExercisesData.map((exercise) => FitnessActivity.fromDatabase(exercise)).toList());
+    return exercises;
+  }
+
   Map searchEvent(String searchText, List<Activity> activityData) {
 
     List<Activity> searchedPoses = activityData.where((pose) => pose.name.toLowerCase().contains(searchText)).toList();
@@ -47,7 +64,6 @@ class WorkoutCubit extends Cubit<WorkoutState> {
     }
     return result;
   }
-
 
   void yogaSearchEvent(String searchText) {
     Map result = searchEvent(searchText, yogaData);
@@ -70,5 +86,7 @@ class WorkoutCubit extends Cubit<WorkoutState> {
     ExerciseVariables.setPoses([pose]);
     Navigator.pushNamed(context, AppRoutes.poseDetailsRoute, arguments: pose);
   }
+
+
 }
 

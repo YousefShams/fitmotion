@@ -4,9 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import '../../model/angle_model.dart';
 
-enum AppType {admin , reception}
-
-
 class Utils {
 
 
@@ -16,8 +13,8 @@ class Utils {
     else if(isSuccess) { color = Colors.green; }
 
     Fluttertoast.showToast(
-        msg: text,
-        toastLength: Toast.LENGTH_SHORT,
+        msg: isError ? formatError(text) : text,
+        toastLength: Toast.LENGTH_LONG,
         gravity: ToastGravity.BOTTOM,
         timeInSecForIosWeb: 3,
         backgroundColor: color.withOpacity(0.92),
@@ -77,6 +74,12 @@ class Utils {
     return minutes.toString();
   }
 
+  static String formatError(String error) {
+    final index = error.indexOf("]");
+    if(index != -1) return error.substring(index+2);
+    return error;
+  }
+
   static bool isInDateRange(DateTime date , DateTimeRange range) {
     return (date.isBefore(range.end) && date.isAfter(range.start));
   }
@@ -85,7 +88,6 @@ class Utils {
     List<String> days =["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
     return days[DateTime.now().weekday-1];
   }
-
 
   static Future isConnected() async {
     try {
@@ -99,7 +101,6 @@ class Utils {
     }
 
   }
-
 
   static String capitalizeText(String text, {getFirst = false}) {
     final String result;
@@ -123,8 +124,6 @@ class Utils {
   }
 
 }
-
-
 
 
 
