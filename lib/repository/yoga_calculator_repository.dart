@@ -26,8 +26,6 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
     final invertedAngles = CalculatorRepository.calculateInvertedAngles(poseAngles);
     final invertedAngleResults = calculateAllAnglesResult(userAngles, invertedAngles);
 
-    print(poseAngles);
-    print(invertedAngles);
 
     double totalAccuracy = 0;
     double totalAccuracyInverted = 0;

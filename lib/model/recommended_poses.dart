@@ -1,5 +1,8 @@
 import 'package:onboarding/data/exercises/poses_data.dart';
+import 'package:onboarding/model/activity_model.dart';
 
+import '../data/exercises/fitness_data.dart';
+import 'fitness_activity_model.dart';
 import 'yoga_activity_model.dart';
 
 class RecommendedPoses {
@@ -34,14 +37,19 @@ class RecommendedPoses {
    return DateTime(year,month,day);
   }
 
-  List<YogaActivity> getPoses() {
-    final allPoses = List<YogaActivity>.from(YogaExercisesData.map((pose) => YogaActivity.fromDatabase(pose)).toList());
-    List<YogaActivity> recommendedPoses = [];
+  List<Activity> getPoses() {
+    final yoga = YogaExercisesData.map((pose) => YogaActivity.fromDatabase(pose)).toList();
+    final fitness = FitnessExercisesData.map((exercise) => FitnessActivity.fromDatabase(exercise)).toList();
+    final allPoses =  [...yoga, ...fitness];
+
+    List<Activity> recommendedPoses = [];
+
     for (var poseName in poseNames) {
-      for (var pose in allPoses) {
+      for (Activity pose in allPoses) {
         if(poseName == pose.name) recommendedPoses.add(pose);
       }
     }
+
     return recommendedPoses;
   }
 

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
+import 'package:onboarding/model/activity_type_enum.dart';
+import 'package:onboarding/shared/services/utils.dart';
 import '../../../model/activity_model.dart';
 import '../../../shared/styles/AppStyles.dart';
 
@@ -14,7 +16,7 @@ class ContinueJourneyItem extends StatelessWidget {
       decoration: BoxDecoration(
           border: Border(bottom: BorderSide(color: AppStyles.greyBorderColor!, width: 1))
       ),
-      padding: const EdgeInsets.symmetric(vertical: 20),
+      padding: const EdgeInsets.fromLTRB(0, 20, 20 , 20),
       child: Row(
         children: [
           Container(
@@ -52,7 +54,10 @@ class ContinueJourneyItem extends StatelessWidget {
                     )
                 ),
                 const SizedBox(height: 10),
-                const Text("00:30", style: TextStyle(fontSize: 12,fontWeight: FontWeight.w500, color: Colors.blueGrey), )
+                (pose.getCalculator().getType() == ActivityType.fitness) ?
+                Text("${pose.length} times", style: const TextStyle(fontSize: 12,fontWeight: FontWeight.w500, color: Colors.blueGrey), )
+                : Text("${Utils.formatSeconds(pose.length)} seconds", style: const TextStyle(fontSize: 12,fontWeight: FontWeight.w500, color: Colors.blueGrey), )
+                
               ],
             ),
           )

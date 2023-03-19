@@ -182,7 +182,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
     exerciseTimer = Timer.periodic(const Duration(seconds: 1), (timer){
       if(isInitTimerDone) {
-        if(exerciseCounter>pose.length) {
+        if(exerciseCounter>=pose.length) {
           emit(ExerciseCameraLoadingState());
           onExerciseFinish(context);
         }

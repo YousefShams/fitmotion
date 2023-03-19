@@ -25,6 +25,8 @@ class ContinueJourneyCubit extends Cubit<ContinueJourneyState> {
     final recommendedPosesJson = await userRepo.getAllDataFromLocal(DatabaseKeys.recommendedPosesBoxKey);
     final recommendedPoses = RecommendedPoses.fromDatabase(recommendedPosesJson);
     poses = recommendedPoses.getPoses();
+    print("Poses : ${poses}");
+
     emit(ContinueJourneySuccessState());
   }
 
