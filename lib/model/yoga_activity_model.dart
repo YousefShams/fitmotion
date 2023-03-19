@@ -1,11 +1,8 @@
 import 'package:onboarding/model/activity_model.dart';
-import 'package:onboarding/repository/calculator_repository.dart';
+import 'package:onboarding/repository/base_exercise_calculator_repository.dart';
 import 'package:onboarding/repository/yoga_calculator_repository.dart';
-import 'activity_direction_type.dart';
-import 'activity_status_enum.dart';
-import 'activity_type_enum.dart';
+import 'activity_direction_enum.dart';
 import 'angle_model.dart';
-import 'angle_result_model.dart';
 
 class YogaActivity extends Activity {
 
@@ -45,38 +42,12 @@ class YogaActivity extends Activity {
       time: json["time"], side: json["side"], directionType: json["directionType"],
     );
   }
-
-
-
-  @override
-  Map<int, AngleResult> processUserAngles(userAngles, poseDirectionType, userDirectionType) {
-    return YogaCalculatorRepository.processUserAngles(userAngles, angles, poseDirectionType, userDirectionType);
-  }
-
+  
+  
 
   @override
-  ActivityType getType() {
-    return ActivityType.yoga;
-  }
-
-  @override
-  double calculateScore(Map<int, AngleResult> angleResults, DateTime startTime, status) {
-    return YogaCalculatorRepository.calculateCurrentScore(angleResults, startTime);
-  }
-
-  @override
-  ActivityStatus getInitialStatus() {
-    return ActivityStatus.poseFailed;
-  }
-
-  @override
-  bool isMirrored() {
-    return CalculatorRepository.checkIfSideMirrored(angles, side);
-  }
-
-  @override
-  Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults, mirror, ActivityType type) {
-    return YogaCalculatorRepository.purifyResults(angleResults, mirror, type);
+  BaseExerciseExerciseRepository getCalculator() {
+    return YogaExerciseRepository(angles, directionType, side);
   }
 
 }

@@ -1,1 +1,1 @@
-enum ActivityStatus {start, end, inRange, outOfRange, poseSuccess, poseFailed}
+enum ActivityStatus {start, end, inRange, outOfRange, poseSuccess, poseFailed, none}

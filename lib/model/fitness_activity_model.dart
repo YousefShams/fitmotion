@@ -1,12 +1,10 @@
-import 'package:onboarding/model/activity_direction_type.dart';
-import 'package:onboarding/model/activity_type_enum.dart';
+import 'package:onboarding/model/activity_direction_enum.dart';
 import 'package:onboarding/repository/fitness_calculator_repository.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
-import '../repository/calculator_repository.dart';
+import '../repository/base_exercise_calculator_repository.dart';
 import 'activity_model.dart';
-import 'activity_status_enum.dart';
 import 'angle_model.dart';
-import 'angle_result_model.dart';
+
 
 class FitnessActivity extends Activity {
 
@@ -55,36 +53,12 @@ class FitnessActivity extends Activity {
       benefits: json["benefits"], imageUrl: json["imageUrl"], calories: json["calories"]
     );
   }
-
-
-  @override
-  Map<int, AngleResult> processUserAngles(userAngles, poseDirectionType, userDirectionType) {
-    return FitnessCalculatorRepository.processUserAngles(userAngles, startAngles, endAngles, directionType, userDirectionType);
-  }
+  
+  
 
   @override
-  ActivityType getType() {
-    return ActivityType.fitness;
+  BaseExerciseExerciseRepository getCalculator() {
+    return FitnessExerciseRepository(startAngles, endAngles, directionType, side);
   }
-
-  @override
-  double calculateScore(Map<int, AngleResult> angleResults, DateTime startTime, ActivityStatus status) {
-    return FitnessCalculatorRepository.calculateCurrentScore(angleResults, status);
-  }
-
-  @override
-  bool isMirrored() {
-    return CalculatorRepository.checkIfSideMirrored(startAngles, side)
-        && CalculatorRepository.checkIfSideMirrored(endAngles, side);
-  }
-
-  @override
-  ActivityStatus getInitialStatus() {
-    return ActivityStatus.outOfRange;
-  }
-
-  @override
-  Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults, mirror, ActivityType type) {
-    return FitnessCalculatorRepository.purifyResults(angleResults, mirror, type);
-  }
+  
 }

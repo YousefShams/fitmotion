@@ -1,24 +1,56 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
-import 'package:onboarding/model/activity_direction_type.dart';
+import 'package:onboarding/model/activity_direction_enum.dart';
 import 'package:onboarding/model/activity_status_enum.dart';
-import 'package:onboarding/repository/calculator_repository.dart';
-import 'package:onboarding/repository/yoga_calculator_repository.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
 import '../model/activity_type_enum.dart';
 import '../model/angle_model.dart';
 import '../model/angle_result_model.dart';
+import 'base_exercise_calculator_repository.dart';
+import 'exercise_repository.dart';
 
 
-class FitnessCalculatorRepository {
+class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
+  
+  final Map<int, Angle?> poseStartAngles;
+  final Map<int, Angle?> poseEndAngles;
+  final DirectionType poseDirection;
+  final bool side;
 
-  static Map<int, AngleResult> processUserAngles(Map<int, Angle> userAngles,
-      Map<int, Angle?> startAngles, Map<int, Angle?> endAngles, poseDirection, userDirection) {
+  FitnessExerciseRepository(this.poseStartAngles, this.poseEndAngles, this.poseDirection, this.side);
 
-    final startInverted = CalculatorRepository.calculateInvertedAngles(startAngles);
-    final endInverted = CalculatorRepository.calculateInvertedAngles(endAngles);
+  @override
+  Map<int, AngleResult> calculateAllAnglesResult(userAngles, Map<int,Angle?> startAngles, {endAngles}) {
 
-    final results = getAngleResults(userAngles, startAngles, endAngles);
-    final invertedResults = getAngleResults(userAngles, startInverted, endInverted);
+    Map<int, AngleResult> anglesResults = {};
+
+    if (userAngles.length == startAngles.length) {
+      startAngles.forEach((index, startAngle) {
+
+        final isFitness = isFitnessAngle(startAngle, endAngles[index]);
+
+        if(isFitness) {
+          anglesResults[index] = calculateAngleResult(userAngles[index]!, startAngle!, fitnessEnd:endAngles[index]!);
+        }
+
+        else {
+          anglesResults[index] = CalculatorRepository.calculatePoseAngleResult(userAngles[index]!, startAngle);
+        }
+
+      });
+    }
+
+    return anglesResults;
+  }
+
+
+  @override
+  Map<int, AngleResult> processUserAngles(userAngles, userDirection) {
+
+    final startInverted = CalculatorRepository.calculateInvertedAngles(poseStartAngles);
+    final endInverted = CalculatorRepository.calculateInvertedAngles(poseEndAngles);
+
+    final results = calculateAllAnglesResult(userAngles, poseStartAngles, endAngles: poseEndAngles);
+    final invertedResults = calculateAllAnglesResult(userAngles, startInverted, endAngles: endInverted);
     final errorResults = results.map((key, value) => MapEntry(key, AngleResult(value.name, 0, true, ActivityStatus.poseFailed)));
 
     if(poseDirection != DirectionType.none && poseDirection != userDirection) return errorResults;
@@ -39,32 +71,34 @@ class FitnessCalculatorRepository {
     return invertedResults;
   }
 
-  static Map<int, AngleResult> getAngleResults(Map<int, Angle> userAngles,
-      Map<int, Angle?> startAngles, Map<int, Angle?> endAngles) {
 
-    Map<int, AngleResult> anglesResults = {};
 
-    if (userAngles.length == startAngles.length) {
-      startAngles.forEach((index, startAngle) {
+  @override
+  AngleResult calculateAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd}) {
+    const errorThreshold = 0.75;
+    final inRange = userInRange(startAngle!.value, fitnessEnd.value, userAngle.value, errorThreshold);
+    final inStart = userInStart(startAngle.value, fitnessEnd.value, userAngle.value, errorThreshold);
+    final inEnd = userInEnd(startAngle.value, fitnessEnd.value, userAngle.value, errorThreshold);
 
-        final isFitness = isFitnessAngle(startAngle, endAngles[index]);
 
-        if(isFitness) {
-          anglesResults[index] = calculateFitnessAngleResult(startAngle!, endAngles[index]!, userAngles[index]!);
-        }
+    final ActivityStatus status;
+    if(!inRange && !inStart && !inEnd) status= ActivityStatus.outOfRange;
+    else if(inRange && !inStart && !inEnd) status = ActivityStatus.inRange;
+    else if(inEnd) status= ActivityStatus.end;
+    else if(inStart) status= ActivityStatus.start;
+    else status= ActivityStatus.inRange;
 
-        else {
-          anglesResults[index] = YogaCalculatorRepository.calculatePoseAngleResult(userAngles[index]!, startAngle);
-        }
-
-      });
+    if(status != ActivityStatus.outOfRange) {
+      return AngleResult(userAngle.name, 100, false, status);
     }
-
-    return anglesResults;
+    else {
+      return AngleResult(userAngle.name, 0, true, status);
+    }
   }
 
 
-  static Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults, mirror, ActivityType type) {
+  @override
+  Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults, mirror) {
     if(!mirror) return angleResults;
 
     Map<int, AngleResult> purifiedAngles = {};
@@ -112,6 +146,18 @@ class FitnessCalculatorRepository {
   }
 
 
+  @override
+  double calculateCurrentScore(Map<int, AngleResult> angleResults, DateTime frameStartTime, currStatus) {
+    if(currStatus == ActivityStatus.end) return ExerciseConsts.fitnessScoreAddFactor.toDouble();
+    return 0;
+  }
+
+  @override
+  bool isMirrored() {
+    return CalculatorRepository.checkIfSideMirrored(poseStartAngles, side)
+        && CalculatorRepository.checkIfSideMirrored(poseEndAngles, side);
+  }
+
   static bool isFitnessAngle(Angle? start, Angle? end) {
     if(start==null || end==null) return false;
 
@@ -122,32 +168,62 @@ class FitnessCalculatorRepository {
   }
 
 
-  static AngleResult calculateFitnessAngleResult(Angle start, Angle end, Angle user) {
-    const errorThreshold = 0.75;
-    final inRange = CalculatorRepository.userInRange(start.value, end.value, user.value, errorThreshold);
-    final inStart = CalculatorRepository.userInStart(start.value, end.value, user.value, errorThreshold);
-    final inEnd = CalculatorRepository.userInEnd(start.value, end.value, user.value, errorThreshold);
-
-    final ActivityStatus status;
-
-    if(!inRange && !inStart && !inEnd) status= ActivityStatus.outOfRange;
-    else if(inRange && !inStart && !inEnd) status = ActivityStatus.inRange;
-    else if(inEnd) status= ActivityStatus.end;
-    else if(inStart) status= ActivityStatus.start;
-    else status= ActivityStatus.inRange;
-
-    if(status != ActivityStatus.outOfRange) {
-      return AngleResult(user.name, 100, false, status);
-    }
-    else {
-      return AngleResult(user.name, 0, true, status);
-    }
+  @override
+  ActivityStatus getInitialStatus() {
+    return ActivityStatus.outOfRange;
   }
 
+  @override
+  ActivityType getType() {
+    return ActivityType.fitness;
+  }
+  
+  static bool userInRange(start,end,user, double threshold) {
+    final difference = CalculatorRepository.calculateAngleDifferences(start,end);
+    final userStartDiff = CalculatorRepository.calculateAngleDifferences(user,start);
+    final userEndDiff = CalculatorRepository.calculateAngleDifferences(user,end);
+    final diffAfter = difference * (1+threshold);
+    final userTotal = userStartDiff+userEndDiff;
+    return userTotal <= diffAfter ? true : false;
+  }
 
-  static double calculateCurrentScore(Map<int, AngleResult> angleResults, ActivityStatus currentStatus) {
-    if(currentStatus == ActivityStatus.end) return ExerciseConsts.fitnessScoreAddFactor.toDouble();
-    return 0;
+  static bool userInStart(double startAngle, double endAngle, double userAngle, double threshold) {
+
+    const startThreshold = 0.515;
+    final inRange = userInRange(startAngle,endAngle,userAngle, threshold);
+    final difference = CalculatorRepository.calculateAngleDifferences(startAngle,endAngle);
+    final diffAfter = difference * (1+threshold);
+
+    final diffFactor = difference * threshold * 0.5;
+    final userStartDiff = CalculatorRepository.calculateAngleDifferences(userAngle,startAngle);
+    final userEndDiff = CalculatorRepository.calculateAngleDifferences(userAngle,endAngle);
+
+    final double userStartDiffAfter;
+    if(userEndDiff > difference) userStartDiffAfter = diffFactor - userStartDiff;
+    else userStartDiffAfter = diffFactor + userStartDiff;
+
+
+
+
+    return (userStartDiffAfter/diffAfter <= startThreshold) && inRange;
+  }
+
+  static bool userInEnd(double startAngle, double endAngle, double userAngle, double threshold) {
+    const endThreshold = 0.3;
+    final inRange = userInRange(startAngle,endAngle,userAngle, threshold);
+    final difference = CalculatorRepository.calculateAngleDifferences(startAngle,endAngle);
+    final diffAfter = difference * (1+threshold);
+
+    final diffFactor = difference * threshold * 0.5;
+    final userStartDiff = CalculatorRepository.calculateAngleDifferences(userAngle,startAngle);
+    final userEndDiff = CalculatorRepository.calculateAngleDifferences(userAngle,endAngle);
+
+    final double userEndDiffAfter;
+    if(userStartDiff > difference) userEndDiffAfter = diffFactor - userEndDiff;
+    else userEndDiffAfter = diffFactor + userEndDiff;
+
+
+    return (userEndDiffAfter/diffAfter <= endThreshold) && inRange;
   }
 
 }

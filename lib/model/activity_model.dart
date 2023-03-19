@@ -1,9 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:onboarding/shared/styles/AppStyles.dart';
-import 'activity_direction_type.dart';
-import 'activity_status_enum.dart';
-import 'activity_type_enum.dart';
-import 'angle_result_model.dart';
+import '../repository/base_exercise_calculator_repository.dart';
+import 'activity_direction_enum.dart';
+
 
 abstract class Activity {
 
@@ -26,27 +23,6 @@ abstract class Activity {
 
   Map toDatabase ();
 
-  Color getDifficultyColor() {
-    if(difficulty == 1) {
-      return AppStyles.primaryColor;
-    }
-    else if(difficulty == 2) {
-      return Colors.deepOrangeAccent.withOpacity(0.7);
-    }
-    else {
-      return Colors.redAccent;
-    }
-  }
-
-  Map<int, AngleResult> processUserAngles(userAngles, poseDirectionType, userDirectionType);
-
-  Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults, mirror, ActivityType type);
-
-  ActivityType getType();
-
-  ActivityStatus getInitialStatus();
-
-  bool isMirrored();
-
-  double calculateScore(Map<int, AngleResult> angleResults, DateTime startTime, ActivityStatus status);
+  
+  BaseExerciseExerciseRepository getCalculator();
 }

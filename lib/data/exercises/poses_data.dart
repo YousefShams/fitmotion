@@ -1,5 +1,5 @@
 // ignore_for_file: non_constant_identifier_names
-import 'package:onboarding/model/activity_direction_type.dart';
+import 'package:onboarding/model/activity_direction_enum.dart';
 import 'package:onboarding/shared/constants/assets_data.dart';
 import '../../shared/services/utils.dart';
 

@@ -3,7 +3,6 @@ import 'package:confetti/confetti.dart';
 import 'package:flutter/material.dart';
 import 'package:onboarding/data/local/local_api.dart';
 import 'package:onboarding/data/network/remote_api.dart';
-import 'package:onboarding/repository/calculator_repository.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
@@ -12,6 +11,8 @@ import 'package:onboarding/view/pose_finish_view/components/pose_finish_button.d
 import 'package:onboarding/view/pose_finish_view/components/pose_finish_details.dart';
 import 'package:onboarding/view/pose_finish_view/components/pose_finish_top.dart';
 import 'package:onboarding/view_model/pose_finish_view_model/pose_finish_view_model.dart';
+import '../../repository/exercise_repository.dart';
+
 
 class PoseFinishScreen extends StatefulWidget {
   const PoseFinishScreen({Key? key}) : super(key: key);

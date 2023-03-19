@@ -1,12 +1,12 @@
 import 'package:collection/collection.dart';
 import '../../model/activity_model.dart';
-import '../../repository/calculator_repository.dart';
+import '../../repository/exercise_repository.dart';
 
 class ExerciseVariables {
 
   static bool isInRecommendedPoses = true;
 
-  static final userCalcRepo = CalculatorRepository();
+  static final exerciseRepo = CalculatorRepository();
 
   static Map<bool, List<Activity>> currentPoses = {
     true: [],

@@ -1,62 +1,48 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 import 'dart:math';
-
-import 'package:flutter/foundation.dart';
 import 'package:onboarding/model/activity_status_enum.dart';
-import 'package:onboarding/repository/calculator_repository.dart';
+import 'package:onboarding/repository/base_exercise_calculator_repository.dart';
 import 'package:onboarding/repository/exercise_repository.dart';
+import '../model/activity_direction_enum.dart';
 import '../model/activity_type_enum.dart';
 import '../model/angle_model.dart';
 import '../model/angle_result_model.dart';
 import '../shared/constants/exercise_constants.dart';
 
-class YogaCalculatorRepository {
 
-  static Map<int, AngleResult> calculateAnglesResult(userAngles, Map<int,Angle?> poseAngles) {
+class YogaExerciseRepository implements BaseExerciseExerciseRepository {
 
-    Map<int, AngleResult> anglesResults = {};
+  final Map<int, Angle?> poseAngles;
+  final DirectionType poseDirection;
+  final bool side;
 
-    if (userAngles.length == poseAngles.length) {
+  YogaExerciseRepository(this.poseAngles, this.poseDirection, this.side);
 
-      poseAngles.forEach((index, poseAngle) {
-        anglesResults[index] = calculatePoseAngleResult(userAngles[index], poseAngle);
-      });
-    }
+  @override
+  Map<int, AngleResult> processUserAngles(userAngles, directionType) {
 
-    return anglesResults;
-  }
-
-
-  static AngleResult calculatePoseAngleResult(Angle userAngle, Angle? poseAngle) {
-    if(poseAngle == null) return AngleResult(userAngle.name, 100, false, ActivityStatus.poseSuccess);
-
-    double difference = CalculatorRepository.calculateAngleDifferences(poseAngle.value, userAngle.value);
-
-    final accuracy = CalculatorRepository.calculatePoseAccuracy(difference, poseAngle.index);
-
-    bool isError = CalculatorRepository.calculateError(accuracy, poseAngle.index);
-
-    final status = isError ? ActivityStatus.poseFailed : ActivityStatus.poseSuccess;
-
-    return AngleResult(poseAngle.name, accuracy, isError, status);
-  }
-
-
-  static Map<int, AngleResult> processUserAngles(userAngles, poseAngles, poseDirectionType, directionType) {
-
-    final angleResults = calculateAnglesResult(userAngles, poseAngles);
+    final angleResults = calculateAllAnglesResult(userAngles, poseAngles);
 
     final invertedAngles = CalculatorRepository.calculateInvertedAngles(poseAngles);
-    final invertedAngleResults = calculateAnglesResult(userAngles, invertedAngles);
+    final invertedAngleResults = calculateAllAnglesResult(userAngles, invertedAngles);
+
+    print(poseAngles);
+    print(invertedAngles);
 
     double totalAccuracy = 0;
     double totalAccuracyInverted = 0;
 
-    angleResults.forEach((index, angle) { totalAccuracy+= angle.accuracyPercentage; });
-    invertedAngleResults.forEach((index, angle) { totalAccuracyInverted+= angle.accuracyPercentage; });
-    final errorResults = angleResults.map((key, value) => MapEntry(key, AngleResult(value.name, 0, true, ActivityStatus.poseFailed)));
+    angleResults.forEach((index, angle) {
+      totalAccuracy+= angle.accuracyPercentage;
+    });
+    invertedAngleResults.forEach((index, angle) {
+      totalAccuracyInverted+= angle.accuracyPercentage;
+    });
 
-    if(poseDirectionType != directionType) return errorResults;
+    if(poseDirection != directionType) {
+      final errorResults = angleResults.map((key, value) => MapEntry(key, AngleResult(value.name, 0, true, ActivityStatus.poseFailed)));
+      return errorResults;
+    }
 
     else {
       if(totalAccuracy > totalAccuracyInverted) return angleResults;
@@ -65,7 +51,8 @@ class YogaCalculatorRepository {
   }
 
 
-  static Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults, mirror, ActivityType type) {
+  @override
+  Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults, mirror) {
     if(!mirror) return angleResults;
 
     Map<int, AngleResult> purifiedAngles = {};
@@ -97,19 +84,54 @@ class YogaCalculatorRepository {
   }
 
 
-  static double calculateCurrentScore(Map<int, AngleResult> angleResults, DateTime frameStartTime) {
+  @override
+  double calculateCurrentScore(Map<int, AngleResult> angleResults, DateTime frameStartTime, currStatus) {
 
-    final poseAccuracy = ExerciseRepository.calculatePoseAccuracyPercentage(angleResults);
+    final poseAccuracy = CalculatorRepository.calculatePoseAccuracyPercentage(angleResults);
 
-    if(poseAccuracy < ExerciseConsts.accuracyThreshold) { return 0; }
+    if(poseAccuracy < ExerciseConsts.accuracyThreshold)  return 0;
 
     else {
       final frameTime = DateTime.now().difference(frameStartTime).inMilliseconds;
       final double score = poseAccuracy/20.0 * frameTime/1000.0 *ExerciseConsts.yogaScoreMultiplier;
-      debugPrint("Score: $score");
       return score;
     }
 
   }
+
+  @override
+  AngleResult calculateAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd}) {
+    return CalculatorRepository.calculatePoseAngleResult(userAngle, startAngle);
+  }
+
+  @override
+  Map<int, AngleResult> calculateAllAnglesResult(userAngles, Map<int,Angle?> angles, {endAngles}) {
+
+    Map<int, AngleResult> anglesResults = {};
+
+    if (userAngles.length == angles.length) {
+      angles.forEach((index, poseAngle) {
+        anglesResults[index] = CalculatorRepository.calculatePoseAngleResult(userAngles[index], poseAngle);
+      });
+    }
+
+    return anglesResults;
+  }
+
+  @override
+  bool isMirrored() {
+    return CalculatorRepository.checkIfSideMirrored(poseAngles, side);
+  }
+
+  @override
+  ActivityStatus getInitialStatus() {
+    return ActivityStatus.poseFailed;
+  }
+
+  @override
+  ActivityType getType() {
+    return ActivityType.yoga;
+  }
+  
 
 }

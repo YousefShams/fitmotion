@@ -1,7 +1,12 @@
+import 'dart:math';
 import 'package:camera/camera.dart';
 import 'package:flutter/services.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
+import '../model/angle_model.dart';
 import '../model/landmark_model.dart';
+import '../shared/constants/exercise_constants.dart';
+import 'exercise_repository.dart';
+
 
 class DetectorRepository {
 
@@ -61,6 +66,21 @@ class DetectorRepository {
       break;
     }
     return landmarks.toList();
+  }
+
+  Map<int, Angle> calculateAnglesFromLandmarks(List<Landmark> landmarks) {
+
+    Map<int, Angle> angles = {};
+
+    //List<int> points  --> each 3 points to calculate angle from
+
+    for (List<int> points in ExerciseConsts.points4AngleCalcs) {
+      if (max(points.first, points.last) < landmarks.length) {
+        angles[points[1]] = CalculatorRepository.calculateAngle(points, landmarks);
+      }
+    }
+
+    return angles;
   }
 
 }

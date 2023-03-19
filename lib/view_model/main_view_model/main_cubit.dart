@@ -6,15 +6,15 @@ import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/view/home_view/home.dart';
 import 'package:onboarding/view_model/main_view_model/main_states.dart';
 import '../../model/user_model.dart';
-import '../../repository/calculator_repository.dart';
+import '../../repository/recommendation_repository.dart';
 import '../../shared/constants/app_routes.dart';
 
 
 class MainCubit extends Cubit<MainState> {
-  final CalculatorRepository userCalcRepo;
+  final RecommendationRepository recommendationRepo;
   final UserRepository userRepo;
 
-  MainCubit(this.userCalcRepo, this.userRepo) : super(MainInitialState());
+  MainCubit(this.recommendationRepo, this.userRepo) : super(MainInitialState());
 
   static MainCubit get(context) => BlocProvider.of(context);
 
@@ -47,7 +47,7 @@ class MainCubit extends Cubit<MainState> {
 
     userData = await userRepo.getCurrentUserFromLocal();
 
-    final recommendedPoses = userCalcRepo.calculateProgression(userData!, userRepo);
+    final recommendedPoses = recommendationRepo.calculateProgression(userData!, userRepo);
     final recommendedPosesNames = recommendedPoses.map((pose) => pose.name).toList();
     await userRepo.saveRecommendedPosesInLocal(recommendedPosesNames);
 

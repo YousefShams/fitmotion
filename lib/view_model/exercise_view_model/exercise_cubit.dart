@@ -5,6 +5,7 @@ import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 import 'package:onboarding/model/activity_status_enum.dart';
 import 'package:onboarding/model/angle_result_model.dart';
 import 'package:onboarding/repository/exercise_repository.dart';
+import 'package:onboarding/repository/status_calculator_repository.dart';
 import 'package:onboarding/shared/constants/app_routes.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
@@ -21,11 +22,12 @@ import 'package:wakelock/wakelock.dart';
 
 class ExerciseCubit extends Cubit<ExerciseState> {
 
-  final ExerciseRepository exerciseRepo;
+  final CalculatorRepository calculatorRepo;
   final DetectorRepository detectorRepo;
+  final StatusCalculatorRepository statusRepo;
   final LandmarksWidgetsRepository landmarkUiRepo;
 
-  ExerciseCubit(this.exerciseRepo, this.detectorRepo, this.landmarkUiRepo) : super(ExerciseCameraLoadingState());
+  ExerciseCubit(this.calculatorRepo, this.detectorRepo, this.landmarkUiRepo, this.statusRepo) : super(ExerciseCameraLoadingState());
 
   static ExerciseCubit get(context) => BlocProvider.of(context);
 
@@ -64,8 +66,9 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   void processCameraFrames(exercisePose, context, screenHeight, screenWidth) async {
 
     pose = exercisePose;
-    status = pose.getInitialStatus();
-    final isPoseMirrored = pose.isMirrored();
+    status = pose.getCalculator().getInitialStatus();
+    final isPoseMirrored = pose.getCalculator().isMirrored();
+    final poseCalculator = pose.getCalculator();
     await Wakelock.enable();
 
 
@@ -100,6 +103,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
           if(isInitTimerDone && !isDetecting) {
 
             isDetecting = true;
+
             final startTime = DateTime.now();
 
 
@@ -111,28 +115,28 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
 
             //calculating the angles from the landmarks by using an equation
-            final angles = exerciseRepo.calculateAnglesFromLandmarks(landmarks);
+            final angles = detectorRepo.calculateAnglesFromLandmarks(landmarks);
 
 
-            final directionType = exerciseRepo.calculateDirectionType(landmarks, pose.directionType);
+            final directionType = calculatorRepo.calculateDirectionType(landmarks, pose.directionType);
 
             //comparing the calculated angles with the real pose angles
-            Map<int,AngleResult> angleResults = exerciseRepo.processUserAngles(angles, pose, directionType);
+            Map<int,AngleResult> angleResults = poseCalculator.processUserAngles(angles, directionType);
 
 
-            angleResults = exerciseRepo.purifyResults(pose, angleResults, isPoseMirrored, pose.getType());
+            angleResults = poseCalculator.purifyResults(angleResults, isPoseMirrored);
 
 
-            accuracies.add(ExerciseRepository.calculatePoseAccuracyPercentage(angleResults));
+            accuracies.add(CalculatorRepository.calculatePoseAccuracyPercentage(angleResults));
 
 
-            final newStatus = exerciseRepo.updateStatus(angleResults, pose, status);
+            final newStatus = statusRepo.updateStatus(angleResults, pose, status);
 
 
             status = newStatus;
 
 
-            currentScore += exerciseRepo.calculateCurrentScore(angleResults, pose, startTime, status);
+            currentScore += poseCalculator.calculateCurrentScore(angleResults, startTime, status);
 
 
             //list of positioned widgets at the position of the landmarks
@@ -149,7 +153,9 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
         emit(ExerciseCameraSuccessState());
 
-      }).catchError((e){handleCameraError(context);});
+      }).catchError((e){
+        handleCameraError(context);
+      });
 
 
     }
@@ -183,8 +189,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
         else {
           secondsElapsed++;
-          exerciseCounter = exerciseRepo.updateTimesPerformed
-            (currentScore, exerciseCounter, pose.getType(), inRecommended);
+          exerciseCounter = calculatorRepo.updateTimesPerformed
+            (currentScore, exerciseCounter, pose.getCalculator().getType(), inRecommended);
           emit(ExerciseExerciseCounterState());
         }
       }

@@ -1,0 +1,62 @@
+
+// ignore_for_file: curly_braces_in_flow_control_structures
+
+import 'package:onboarding/repository/exercise_repository.dart';
+
+import '../model/activity_model.dart';
+import '../model/activity_status_enum.dart';
+import '../model/activity_type_enum.dart';
+import '../model/angle_result_model.dart';
+import '../shared/constants/exercise_constants.dart';
+
+class StatusCalculatorRepository {
+
+  ActivityStatus updateStatus(Map<int, AngleResult> angleResults, Activity pose, ActivityStatus currentStatus) {
+
+    if(pose.getCalculator().getType() == ActivityType.yoga) {
+      final accuracy = CalculatorRepository.calculatePoseAccuracyPercentage(angleResults);
+      return accuracy < ExerciseConsts.accuracyThreshold ? ActivityStatus.poseFailed : ActivityStatus.poseSuccess;
+    }
+
+    else {
+      bool outOfRange = false;
+      bool inRange = false;
+      bool inStart = false;
+      bool inEnd = false;
+
+      angleResults.forEach((key, value) {
+        if(value.status == ActivityStatus.outOfRange) outOfRange = true;
+        if(value.status == ActivityStatus.poseFailed) outOfRange = true;
+        if(value.status == ActivityStatus.inRange) inRange = true;
+        if(value.status == ActivityStatus.start) inStart = true;
+        if(value.status == ActivityStatus.end) inEnd = true;
+      });
+
+      final ActivityStatus newStatus;
+      if(outOfRange) newStatus= ActivityStatus.outOfRange;
+      else if(inRange) newStatus= ActivityStatus.inRange;
+      else if(inEnd && inStart) newStatus= ActivityStatus.inRange;
+      else if(inEnd && !inStart) newStatus= ActivityStatus.end;
+      else newStatus= ActivityStatus.start;
+
+
+      if(currentStatus == ActivityStatus.start && newStatus == ActivityStatus.end)
+        return ActivityStatus.end;
+
+      else if(newStatus == ActivityStatus.start)
+        return ActivityStatus.start;
+
+      else if(currentStatus == ActivityStatus.end && newStatus == ActivityStatus.inRange)
+        return ActivityStatus.inRange;
+
+      else if(currentStatus == ActivityStatus.start && newStatus == ActivityStatus.inRange)
+        return ActivityStatus.start;
+
+      else
+        return ActivityStatus.outOfRange;
+    }
+  }
+
+
+
+}

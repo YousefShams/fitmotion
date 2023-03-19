@@ -31,15 +31,11 @@ class AuthRepository {
     try {
       await FirebaseAuth.instance.signInWithEmailAndPassword(email: email, password: password);
 
-      userRepo.getCurrentUserFromRemote().then((userJson) async {
-        await userRepo.saveCurrentUserInLocal(userJson!.toDatabase());
-        userRepo.saveDataInLocal(
-            dbName: DatabaseKeys.authBoxKey, value: {DatabaseKeys.isSignedInUserKey : true}
-        );
-      }).onError((error, stackTrace) async {
-        await FirebaseAuth.instance.signOut();
-        throw FirebaseException(plugin: "", message: error.toString());
-      });
+      final userJson = await userRepo.getCurrentUserFromRemote();
+      await userRepo.saveCurrentUserInLocal(userJson!.toDatabase());
+      await userRepo.saveDataInLocal(
+          dbName: DatabaseKeys.authBoxKey, value: {DatabaseKeys.isSignedInUserKey : true}
+      );
 
     }
 

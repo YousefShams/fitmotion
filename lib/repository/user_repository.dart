@@ -3,6 +3,7 @@ import 'package:onboarding/data/local/local_api.dart';
 import 'package:onboarding/data/network/remote_api.dart';
 import 'package:onboarding/model/recommended_poses.dart';
 import 'package:onboarding/model/user_model.dart';
+import 'package:onboarding/shared/services/utils.dart';
 import '../shared/constants/database_keys.dart';
 
 
@@ -24,7 +25,13 @@ class UserRepository {
   }
 
   Future saveDataInLocal({required dbName, required Map<String,dynamic> value}) async {
-    await localApi.saveData(databaseName: dbName, value: value);
+    try {
+      await localApi.saveData(databaseName: dbName, value: value);
+    }
+
+    catch(e) {
+      Utils.showToastMessage(e.toString());
+    }
   }
 
   Future<UserModel?> getCurrentUserFromLocal() async {
@@ -47,7 +54,12 @@ class UserRepository {
   }
 
   Future saveCurrentUserInLocal(Map<String,dynamic> userJson) async {
-    await localApi.saveData(databaseName:DatabaseKeys.userBoxKey, value:userJson);
+    try {
+      await localApi.saveData(databaseName:DatabaseKeys.userBoxKey, value:userJson);
+    }
+    catch(e) {
+      Utils.showToastMessage(e.toString());
+    }
   }
 
   Future saveCurrentUserInRemote(userJson) async {
