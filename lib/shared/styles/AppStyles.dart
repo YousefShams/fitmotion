@@ -141,7 +141,7 @@ class AppStyles {
   }
 
   static TextStyle infoMessageStyle() {
-    return TextStyle(fontSize: 25, fontWeight: FontWeight.w700, color: Colors.blueGrey[800]);
+    return TextStyle(fontSize: 25, fontWeight: FontWeight.w700, color: Colors.black);
   }
 
 
