@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/model/recommended_poses.dart';
 import 'package:onboarding/repository/user_repository.dart';
-import 'package:onboarding/shared/constants/app_routes.dart';
+import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/shared/constants/database_keys.dart';
 import 'package:onboarding/view_model/continue_journey_view_model/continue_journey_states.dart';
 import '../../repository/exercise_repository.dart';
@@ -22,10 +22,18 @@ class ContinueJourneyCubit extends Cubit<ContinueJourneyState> {
 
   //EVENTS
   Future getRecommendedPoses() async {
+    final now = DateTime.now();
     final recommendedPosesJson = await userRepo.getAllDataFromLocal(DatabaseKeys.recommendedPosesBoxKey);
     final recommendedPoses = RecommendedPoses.fromDatabase(recommendedPosesJson);
-    poses = recommendedPoses.getPoses();
-    print("Poses : ${poses}");
+    final recommendedDate = DateTime(recommendedPoses.year,recommendedPoses.month,recommendedPoses.day);
+
+    if(now.difference(recommendedDate).inDays != 0) {
+      poses = recommendedPoses.getPoses();
+    }
+
+    else {
+      poses = [];
+    }
 
     emit(ContinueJourneySuccessState());
   }
@@ -35,8 +43,8 @@ class ContinueJourneyCubit extends Cubit<ContinueJourneyState> {
   }
 
   void onStartPressed(context) {
-    ExerciseVariables.setIsInRecommendedPoses(true);
-    ExerciseVariables.setPoses(poses);
+    ExerciseVariables.setIsInRecommendedExercises(true);
+    ExerciseVariables.setExercises(poses);
     
     Navigator.pushNamed(context, AppRoutes.restRoute, arguments: true);
     super.close();

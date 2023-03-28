@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 import 'package:onboarding/model/activity_status_enum.dart';
-import 'package:onboarding/model/angle_result_model.dart';
+import 'package:onboarding/repository/error_display_repository.dart';
 import 'package:onboarding/repository/exercise_repository.dart';
 import 'package:onboarding/repository/status_calculator_repository.dart';
-import 'package:onboarding/shared/constants/app_routes.dart';
+import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
 import 'package:onboarding/shared/services/utils.dart';
@@ -19,15 +19,15 @@ import 'package:camera/camera.dart';
 import 'package:wakelock/wakelock.dart';
 
 
-
 class ExerciseCubit extends Cubit<ExerciseState> {
 
   final CalculatorRepository calculatorRepo;
+  final ErrorDisplayRepository errorDisplayRepo;
   final DetectorRepository detectorRepo;
   final StatusCalculatorRepository statusRepo;
   final LandmarksWidgetsRepository landmarkUiRepo;
 
-  ExerciseCubit(this.calculatorRepo, this.detectorRepo, this.landmarkUiRepo, this.statusRepo) : super(ExerciseCameraLoadingState());
+  ExerciseCubit(this.calculatorRepo, this.detectorRepo, this.landmarkUiRepo, this.statusRepo, this.errorDisplayRepo) : super(ExerciseCameraLoadingState());
 
   static ExerciseCubit get(context) => BlocProvider.of(context);
 
@@ -38,7 +38,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
 
   bool isDetecting = false;
-  late Activity pose;
+  late Activity exercise;
 
   List<Widget> landmarksCircleWidgets = [];
   List<Widget> landmarksLineWidgets = [];
@@ -46,7 +46,10 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   List<double> accuracies = [];
   double currentScore = 0;
   late ActivityStatus status;
-  final inRecommended = ExerciseVariables.isInRecommendedPoses;
+  final inRecommended = ExerciseVariables.isInRecommendedExercises;
+
+  Map<int,int> speechErrors = ExerciseConsts.angelNames.map((key, value)=> MapEntry(key, 0));
+  Map<int,int> reportErrors = ExerciseConsts.angelNames.map((key, value)=> MapEntry(key, 0));
 
   int initTimerSecs = ExerciseConsts.numOfSecondsBeforeExercise;
   late int initTimerCounter = initTimerSecs;
@@ -60,15 +63,16 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   Timer? exerciseTimer;
 
   bool isCamInit = false;
+  DateTime lastSpeak = DateTime(2000);
 
 
   //EVENTS
   void processCameraFrames(exercisePose, context, screenHeight, screenWidth) async {
 
-    pose = exercisePose;
-    status = pose.getCalculator().getInitialStatus();
-    final isPoseMirrored = pose.getCalculator().isMirrored();
-    final poseCalculator = pose.getCalculator();
+    exercise = exercisePose;
+    status = exercise.getCalculator().getInitialStatus();
+    final isPoseMirrored = exercise.getCalculator().isMirrored();
+    final poseCalculator = exercise.getCalculator();
     await Wakelock.enable();
 
 
@@ -118,19 +122,19 @@ class ExerciseCubit extends Cubit<ExerciseState> {
             final angles = detectorRepo.calculateAnglesFromLandmarks(landmarks);
 
 
-            final directionType = calculatorRepo.calculateDirectionType(landmarks, pose.directionType);
+            final directionType = calculatorRepo.calculateDirectionType(landmarks, exercise.directionType);
 
             //comparing the calculated angles with the real pose angles
-            Map<int,AngleResult> angleResults = poseCalculator.processUserAngles(angles, directionType);
+            final angleResultsUnpurified = poseCalculator.processUserAngles(angles, directionType);
 
 
-            angleResults = poseCalculator.purifyResults(angleResults, isPoseMirrored);
+            final angleResults = poseCalculator.purifyResults(angleResultsUnpurified, isPoseMirrored);
 
 
-            accuracies.add(CalculatorRepository.calculatePoseAccuracyPercentage(angleResults));
+            accuracies.add( CalculatorRepository.calculatePoseAccuracyPercentage(angleResults) );
 
 
-            final newStatus = statusRepo.updateStatus(angleResults, pose, status);
+            final newStatus = statusRepo.updateStatus(angleResults, exercise, status);
 
 
             status = newStatus;
@@ -146,6 +150,15 @@ class ExerciseCubit extends Cubit<ExerciseState> {
             landmarksLineWidgets = landmarkUiRepo.generateLandmarkLineWidgets(landmarks, screenHeight, screenWidth,angleResults);
 
 
+            speechErrors = errorDisplayRepo.calculateReportErrors(angleResults, speechErrors, startTime, isSpeech: true);
+
+
+            reportErrors = errorDisplayRepo.calculateReportErrors(angleResults, reportErrors, startTime, isSpeech: false);
+
+
+            lastSpeak = errorDisplayRepo.displayReportErrors(speechErrors, lastSpeak);
+
+
             isDetecting = false;
             emit(ExerciseCameraSuccessState());
           }
@@ -157,7 +170,6 @@ class ExerciseCubit extends Cubit<ExerciseState> {
         handleCameraError(context);
       });
 
-
     }
 
     on CameraException catch (error) {
@@ -165,6 +177,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
       emit(ExerciseCameraErrorState());
     }
   }
+
 
   void startInitialTimer() {
     initTimerCounter = initTimerSecs;
@@ -178,24 +191,26 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     });
   }
 
+
   void startExerciseTimer(context) {
 
     exerciseTimer = Timer.periodic(const Duration(seconds: 1), (timer){
       if(isInitTimerDone) {
-        if(exerciseCounter>=pose.length) {
+        if(exerciseCounter>=exercise.length) {
           emit(ExerciseCameraLoadingState());
           onExerciseFinish(context);
         }
 
         else {
           secondsElapsed++;
-          exerciseCounter = calculatorRepo.updateTimesPerformed
-            (currentScore, exerciseCounter, pose.getCalculator().getType(), inRecommended);
+          exerciseCounter = calculatorRepo.updateTimesPerformed(currentScore,
+              exerciseCounter, exercise.getCalculator().getType(), inRecommended);
           emit(ExerciseExerciseCounterState());
         }
       }
     });
   }
+
 
   void onExerciseFinish(context) {
 
@@ -205,16 +220,18 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     Wakelock.disable();
 
     ExerciseVariables.updateAccuracies(accuracies);
+    ExerciseVariables.updateCalories(exercise, secondsElapsed);
     ExerciseVariables.updateSecondsSpent(secondsElapsed);
+    ExerciseVariables.updateReportErrors(reportErrors);
 
-    if(ExerciseVariables.isInRecommendedPoses) {
+    if(ExerciseVariables.isInRecommendedExercises) {
 
-      if(ExerciseVariables.isLastRecommendedPose()) {
+      if(ExerciseVariables.isLastRecommendedExercise()) {
         Navigator.pushReplacementNamed(context, AppRoutes.poseFinishRoute);
       }
 
       else {
-        final nextPose = ExerciseVariables.getNextPose();
+        final nextPose = ExerciseVariables.getNextExercise();
         Navigator.pushReplacementNamed(context, AppRoutes.restRoute, arguments: nextPose);
       }
     }
@@ -224,23 +241,18 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     }
   }
 
+
   void handleCameraError(context){
     isCamInit = false;
     Future.delayed(const Duration(seconds: 1), (){Utils.showToastMessage(AppStrings.cameraAccessError);});
     Navigator.pushReplacementNamed(context, AppRoutes.mainRoute);
   }
 
-  void clearLists() {
-    landmarksCircleWidgets.clear();
-    landmarksLineWidgets.clear();
-    accuracies.clear();
-  }
 
   @override
   // close is a built-in cubit function that we override to perform some function
   //when the cubit is close, or in another words when the screen that has that cubit is closed
   Future<void> close() async {
-    clearLists();
     if(isCamInit) {
       await camController?.stopImageStream();
       final CameraController? oldController = camController;

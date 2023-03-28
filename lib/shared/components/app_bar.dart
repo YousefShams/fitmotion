@@ -16,7 +16,8 @@ AppBar FitkitAppBar () => AppBar(
 // ignore: non_constant_identifier_names
 AppBar FitkitAppBarWithBack (context, {backRoute}) => AppBar(
   leading: IconButton(
-    icon: const Icon(Icons.arrow_left_rounded, color: Colors.black, size: 40,),
+    padding: EdgeInsets.zero,
+    icon: const Icon(Icons.arrow_left_rounded, color: Colors.black, size: 55),
     onPressed: (){
       if(backRoute != null) {
         Navigator.pushReplacementNamed(context, backRoute);

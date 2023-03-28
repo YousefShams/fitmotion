@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/components/page_transition.dart';
+import 'package:onboarding/view/coach_report_view/coach_report.dart';
 import 'package:onboarding/view/continue_journey_view/continue_journey.dart';
 import 'package:onboarding/view/exercise_view/exercise.dart';
 import 'package:onboarding/view/pose_details_view/pose_details.dart';
@@ -22,7 +23,7 @@ import '../../view/main_view/main_app.dart';
 import '../../view/onboard_view/onboard.dart';
 import '../../view/signup_view/signup.dart';
 import '../../view/workout_view/workout.dart';
-import 'database_keys.dart';
+import '../constants/database_keys.dart';
 
 
 class AppRoutes {
@@ -47,6 +48,8 @@ class AppRoutes {
   static String continueJourneyRoute = '/continueJourney';
   static String restRoute = '/rest';
   static String poseFinishRoute = '/poseFinish';
+  static String coachReportRoute = '/coachReport';
+
 
 
 
@@ -71,7 +74,8 @@ class AppRoutes {
     settingsRoute: const SettingsPage(),
     continueJourneyRoute: const ContinueJourneyScreen(),
     restRoute: const RestScreen(),
-    poseFinishRoute: const PoseFinishScreen()
+    poseFinishRoute: const PoseFinishScreen(),
+    coachReportRoute: const CoachReportScreen()
   };
 
   //routes

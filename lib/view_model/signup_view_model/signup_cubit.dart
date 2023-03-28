@@ -10,7 +10,7 @@ import '../../model/user_model.dart';
 import '../../repository/authentication_repository.dart';
 import 'signup_states.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:onboarding/shared/constants/app_routes.dart';
+import 'package:onboarding/shared/routes/app_routes.dart';
 import 'dart:io';
 
 

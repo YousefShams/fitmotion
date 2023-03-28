@@ -5,7 +5,7 @@ import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import '../../../shared/components/page_title.dart';
-import '../../../shared/constants/app_routes.dart';
+import '../../../shared/routes/app_routes.dart';
 import '../../../shared/services/utils.dart';
 
 class HomeTitle extends StatelessWidget {

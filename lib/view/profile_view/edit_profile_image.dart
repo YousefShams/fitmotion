@@ -95,8 +95,6 @@ class EditProfileImage extends StatelessWidget {
                               //SizedBox(width: width,),
                             ],
                           ),
-
-
                         ),
                       );
                     });

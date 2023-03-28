@@ -11,7 +11,7 @@ class YogaActivity extends Activity {
   YogaActivity(this.angles, {required String name, required int difficulty,
     required int time, required String description, required String benefits,
     required DirectionType directionType, required String imageUrl,
-    required int calories, required bool side})
+    required double calories, required bool side})
 
       : super(name : name, difficulty: difficulty, benefits: benefits,
       length: time, description: description, imageUrl: imageUrl,  directionType: directionType,

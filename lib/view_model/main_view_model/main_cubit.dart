@@ -7,7 +7,7 @@ import 'package:onboarding/view/home_view/home.dart';
 import 'package:onboarding/view_model/main_view_model/main_states.dart';
 import '../../model/user_model.dart';
 import '../../repository/recommendation_repository.dart';
-import '../../shared/constants/app_routes.dart';
+import '../../shared/routes/app_routes.dart';
 
 
 class MainCubit extends Cubit<MainState> {
@@ -21,7 +21,7 @@ class MainCubit extends Cubit<MainState> {
 
   // STATE VARIABLES
   UserModel? userData;
-  int navBarIndex = 2; //Home
+  int navBarIndex = 2;
   int workoutCurrentTapIndex = 0;
   List<UserModel> allCoaches = [];
   dynamic body = const HomeScreen();

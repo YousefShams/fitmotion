@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../../shared/components/image_loading_indicator.dart';
@@ -20,19 +21,14 @@ class CoachPhoto extends StatelessWidget {
         borderRadius: BorderRadius.circular(15),
         child: (imgUrl == null) ?
          getPlaceholderImage() :
-        Image.network(
-          imgUrl.toString(),
+        CachedNetworkImage(
+          imageUrl: imgUrl.toString(),
           height: 80,
           width: 80,
           fit: BoxFit.cover,
-          isAntiAlias: true,
-          errorBuilder: (BuildContext context, object, trace) {
-            return getPlaceholderImage();
-          },
-          loadingBuilder: (BuildContext context, Widget child, ImageChunkEvent? loading) {
-            if (loading == null) return child;
-            return ImageLoadingIndicator(loading: loading);
-          },
+          progressIndicatorBuilder: (context, string, downloadProgress) =>
+              ImageLoadingIndicator(progress: downloadProgress.progress)
+
         )
     );
   }

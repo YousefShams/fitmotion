@@ -41,6 +41,7 @@ class RecommendationRepository {
     return user.getPreviousPoses().map((e) => e.name).toList();
   }
 
+
   int _getNumberOfPerformedLevelExercises(UserModel user) {
     int numOfPerformedLevelPoses = 0;
     List<String> prevPoseNames = [];
@@ -55,11 +56,13 @@ class RecommendationRepository {
     return numOfPerformedLevelPoses;
   }
 
+
   List<Activity> _getExercises() {
     final yoga = YogaExercisesData.map((pose) => YogaActivity.fromDatabase(pose)).toList();
     final fitness = FitnessExercisesData.map((exercise) => FitnessActivity.fromDatabase(exercise)).toList();
     return [...yoga, ...fitness];
   }
+
 
   int _getNumberOfCurrentLevelExercises(List<Activity> exercises , UserModel user) {
     int numOfCurrentLevelExercises = 0;
@@ -70,6 +73,7 @@ class RecommendationRepository {
     }
     return numOfCurrentLevelExercises;
   }
+
 
   List<Activity> _getNotPerformedCurrentLevelExercises(List<Activity> exercises , UserModel user,
       List<String> prevExercisesNames, int numOfCurrentLevelExercises, int numOfPerformedLevelExercises) {
@@ -98,6 +102,7 @@ class RecommendationRepository {
     return currLevelPosesNotPerformed.toList();
   }
 
+
   int _getProgressionNumber(UserModel user) {
     int progressionNum = ExerciseConsts.progressionNumberAddFactor;
 
@@ -106,6 +111,7 @@ class RecommendationRepository {
     }
     return progressionNum;
   }
+
 
   List<Activity> _getRandomNotPerformedCurrentLevelExercise(List currLevelPosesNotPerformed) {
     var random = Random();
@@ -118,6 +124,7 @@ class RecommendationRepository {
     }
     return recommendedPoses.toList();
   }
+
 
   List<Activity> _getRandomRecommendedExerciseBelowUserLevel(num progressionNumTemp,
       List<Activity> recommendedPoses, List<Activity> exercises, UserModel user) {

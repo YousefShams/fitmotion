@@ -2,7 +2,7 @@ import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:onboarding/shared/components/page_transition.dart';
-import 'package:onboarding/shared/constants/app_routes.dart';
+import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/shared/observer/bloc_observer.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:firebase_core/firebase_core.dart';

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 class ImageLoadingIndicator extends StatelessWidget {
-  final ImageChunkEvent? loading;
-  const ImageLoadingIndicator({Key? key, this.loading}) : super(key: key);
+  final double? progress;
+  const ImageLoadingIndicator({Key? key, this.progress = 0}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -13,8 +13,7 @@ class ImageLoadingIndicator extends StatelessWidget {
           height: 80, width: 80,
           child: CircularProgressIndicator(
             strokeWidth: 5,
-            value: (loading?.expectedTotalBytes != null)
-                ? ((loading?.cumulativeBytesLoaded)!/(loading?.expectedTotalBytes)!)-0.004 : null,
+            value: progress
           ),
         ),
       ),

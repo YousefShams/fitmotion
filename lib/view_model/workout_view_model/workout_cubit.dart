@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/model/yoga_activity_model.dart';
-import 'package:onboarding/shared/constants/app_routes.dart';
+import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/view_model/workout_view_model/workout_states.dart';
 import '../../data/exercises/fitness_data.dart';
 import '../../data/exercises/poses_data.dart';
@@ -82,8 +82,8 @@ class WorkoutCubit extends Cubit<WorkoutState> {
   }
 
   void onPosePressed(context, pose) {
-    ExerciseVariables.setIsInRecommendedPoses(false);
-    ExerciseVariables.setPoses([pose]);
+    ExerciseVariables.setIsInRecommendedExercises(false);
+    ExerciseVariables.setExercises([pose]);
     Navigator.pushNamed(context, AppRoutes.poseDetailsRoute, arguments: pose);
   }
 

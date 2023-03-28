@@ -5,13 +5,14 @@ import 'package:onboarding/data/local/local_api.dart';
 import 'package:onboarding/data/network/remote_api.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
-import 'package:onboarding/shared/constants/app_routes.dart';
+import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/view/pose_finish_view/components/pose_finish_accuracy.dart';
 import 'package:onboarding/view/pose_finish_view/components/pose_finish_button.dart';
 import 'package:onboarding/view/pose_finish_view/components/pose_finish_details.dart';
 import 'package:onboarding/view/pose_finish_view/components/pose_finish_top.dart';
 import 'package:onboarding/view_model/pose_finish_view_model/pose_finish_view_model.dart';
 import '../../repository/exercise_repository.dart';
+import 'components/pose_finish_report_button.dart';
 
 
 class PoseFinishScreen extends StatefulWidget {
@@ -52,7 +53,12 @@ class _PoseFinishScreenState extends State<PoseFinishScreen> {
                 secondTitle: "Seconds", secondValue: viewModel.getSeconds()
               ),
               const Spacer(),
-              PoseFinishButton(onPressed: (){Navigator.pushReplacementNamed(context, AppRoutes.mainRoute);})
+              Row(
+                children: [
+                  PoseFinishReportButton(onPressed: (){Navigator.pushNamed(context, AppRoutes.coachReportRoute);}),
+                  PoseFinishButton(onPressed: (){Navigator.pushReplacementNamed(context, AppRoutes.mainRoute);})
+                ],
+              )
             ],
           ),
         ),

@@ -10,9 +10,9 @@ class DefaultButton extends StatelessWidget {
   final double elevation;
   final bool expanded;
   final IconData? icon;
-
+  final Color? color;
   const DefaultButton({required this.text, required this.onPressed, this.size = 15,
-    this.elevation =0, this.expanded= false, this.icon, super.key});
+    this.elevation =0, this.color = AppStyles.primaryColorDarker, this.expanded= false, this.icon, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +21,7 @@ class DefaultButton extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(10),
       ),
-      color: AppStyles.primaryColorDarker,
+      color: color,
       textColor: Colors.white,
       splashColor: Colors.blue,
       elevation: elevation,

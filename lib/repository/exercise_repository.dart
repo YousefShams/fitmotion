@@ -71,8 +71,8 @@ class CalculatorRepository {
     return false;
   }
 
-  static double calculateAngleDifferences(double startAngle, double endAngle) {
-    double phi = ((startAngle-endAngle) % 360).abs();
+  static double calculateAngleDifferences(double first, double second) {
+    double phi = ((first-second) % 360).abs();
     double error = phi > 180 ? 360 - phi : phi;
     return error;
   }

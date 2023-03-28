@@ -20,7 +20,7 @@ class ProfileCubit extends Cubit<ProfileStates>
 
   final UserRepository userRepo;
   ProfileCubit(this.userRepo) : super(ProfileInitialState());
-  final poses = ExerciseVariables.getCurrentPoses();
+  final poses = ExerciseVariables.getCurrentExercises();
   late UserModel newUserData;
 
 

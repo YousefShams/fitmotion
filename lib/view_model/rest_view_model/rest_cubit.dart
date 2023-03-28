@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/shared/constants/app_routes.dart';
+import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/shared/services/exercise_variables.dart';
 import '../../model/activity_model.dart';
 import 'rest_states.dart';
@@ -17,8 +17,8 @@ class RestCubit extends Cubit<RestState> {
   int restCounter = 20;
   Timer? restTimer;
   int restTimeAddFactor = 20;
-  Activity pose = ExerciseVariables.getCurrentPose();
-  bool isFirstPose = ExerciseVariables.isFirstRecommendedPose();
+  Activity pose = ExerciseVariables.getCurrentExercise();
+  bool isFirstPose = ExerciseVariables.isFirstRecommendedExercise();
 
   //EVENTS
   void startCounter(context) {

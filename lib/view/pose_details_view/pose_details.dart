@@ -3,7 +3,7 @@ import 'package:lottie/lottie.dart';
 import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
 import 'package:onboarding/shared/components/default_button.dart';
-import 'package:onboarding/shared/constants/app_routes.dart';
+import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 

@@ -102,7 +102,7 @@ class Utils {
 
   }
 
-  static String capitalizeText(String text, {getFirst = false}) {
+  static String capitalizeText(String text, {getFirst = false, getFirstAndSecond=false}) {
     final String result;
 
     List<String> textArray = text.trim().split(" ").map((word) {
@@ -111,7 +111,14 @@ class Utils {
 
     result = textArray.join(" ");
 
-    return (getFirst) ? textArray[0] : result;
+    if(getFirst) return textArray[0];
+    else if(getFirstAndSecond || (getFirst && getFirstAndSecond)) {
+      if(textArray.length > 1) return "${textArray[0]} ${textArray[1]}";
+      else return textArray[0];
+    }
+    else {
+      return result;
+    }
   }
 
   static String formatSeconds(int totalSeconds) {

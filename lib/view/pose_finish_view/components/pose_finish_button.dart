@@ -7,10 +7,11 @@ class PoseFinishButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final pw = MediaQuery.of(context).size.width * 0.1;
-    return Padding(
-      padding: EdgeInsets.fromLTRB(pw,0,pw,20),
-      child: DefaultButton(text: "Done", onPressed: onPressed, expanded: true, size: 20,),
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(10,0,10,20),
+        child: DefaultButton(text: "Done", onPressed: onPressed, size: 20,),
+      ),
     );
   }
 }

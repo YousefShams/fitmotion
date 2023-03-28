@@ -9,7 +9,7 @@ abstract class Activity {
   final String description;
   final String benefits;
   final String imageUrl;
-  final int calories;
+  final double calories;
   final int time;
   final bool side;
   final int length;

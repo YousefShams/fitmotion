@@ -4,6 +4,7 @@ import 'components/continue_journey_bar.dart';
 import 'components/continue_journey_bloc.dart';
 import 'components/continue_journey_button.dart';
 import 'components/continue_journey_items_list.dart';
+import 'components/continue_journey_no_poses.dart';
 import 'components/continue_journey_title.dart';
 
 
@@ -13,20 +14,23 @@ class ContinueJourneyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ContinueJourneyBloc(
-      builder : (cubit) =>
-          Scaffold(
-            appBar: FitkitAppBarWithBack(context),
-            body: SingleChildScrollView(
-              child: Column(
-                children: [
-                  const ContinueJourneyTitle(),
-                  ContinueJourneyBar(exercisesSeconds: cubit.getSeconds(), exercisesLength: cubit.poses.length,),
-                  ContinueJourneyItemsView(poses: cubit.poses),
-                ],
-              ),
+      builder : (cubit) {
+        final noPoses = cubit.poses.isEmpty;
+        return Scaffold(
+          appBar: FitkitAppBarWithBack(context),
+          bottomNavigationBar: (!noPoses) ? ContinueJourneyButton(onPressed: cubit.onStartPressed) : null,
+          body: SingleChildScrollView(
+            child: Column(
+              children: [
+                const ContinueJourneyTitle(),
+                (!noPoses) ? ContinueJourneyBar(exercisesSeconds: cubit.getSeconds(), exercisesLength: cubit.poses.length,) : const SizedBox.shrink(),
+                (!noPoses) ? ContinueJourneyItemsView(poses: cubit.poses) : const SizedBox.shrink(),
+                (noPoses)  ? const ContinueJourneyNoPoses() : const SizedBox.shrink(),
+              ],
             ),
-            bottomNavigationBar: ContinueJourneyButton(onPressed: cubit.onStartPressed,),
-          )
+          ),
+        );
+      }
     );
   }
 }

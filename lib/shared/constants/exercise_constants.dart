@@ -85,19 +85,24 @@ class ExerciseConsts {
     26 : "Right knee",
   };
 
-  static const numOfSecondsBeforeExercise = 5;
+  static const numOfSecondsBeforeExercise = 7;
 
   static const progressionNumberAddFactor = 1;
 
   static const maxNumOfExercises = 25;
 
-  static const yogaExerciseTime = 30;
+  static const yogaExerciseTime = 50;
 
-  static const averageYogaCaloriesPer30Secs = 4;
+  static const averageYogaCaloriesPerMin = 7;
 
-  static const fitnessExerciseMoves = 3;
+  static const averageFitnessCaloriesPerMin = 9;
+
+  static const fitnessExerciseMoves = 5;
 
   static const secondsPerFitnessMove = 10;
 
+  static const errorDurationForSpeech = 5;
+
+  static const speakEverySeconds = 7;
 
 }

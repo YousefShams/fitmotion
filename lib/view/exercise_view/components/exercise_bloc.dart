@@ -7,6 +7,7 @@ import 'package:onboarding/repository/status_calculator_repository.dart';
 import 'package:onboarding/view_model/exercise_view_model/exercise_cubit.dart';
 import 'package:onboarding/view_model/exercise_view_model/exercise_states.dart';
 import '../../../model/activity_model.dart';
+import '../../../repository/error_display_repository.dart';
 import '../../../shared/components/loading_screen.dart';
 
 //I made a separate widget for the cubit of the screen so the code is more clean
@@ -24,7 +25,8 @@ class ExerciseBloc extends StatelessWidget {
 
     return BlocProvider(
       create: (context) => ExerciseCubit(
-          CalculatorRepository(), DetectorRepository(), LandmarksWidgetsRepository(), StatusCalculatorRepository()
+          CalculatorRepository(), DetectorRepository(), LandmarksWidgetsRepository(),
+          StatusCalculatorRepository(), ErrorDisplayRepository()
       )..processCameraFrames(pose, context, height,width),
 
       child: BlocConsumer<ExerciseCubit, ExerciseState>(

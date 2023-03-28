@@ -12,7 +12,7 @@ class PoseFinishViewModel {
   final CalculatorRepository userCalcRepo;
   PoseFinishViewModel(this.userRepo, this.userCalcRepo);
 
-  final poses = ExerciseVariables.getCurrentPoses();
+  final poses = ExerciseVariables.getCurrentExercises();
   int accuracy = ExerciseVariables.getAccuracy();
   int maxPoseLevel = 1;
   int progressionNum = 0;
@@ -71,8 +71,8 @@ class PoseFinishViewModel {
   }
 
   Future _reset() async {
-    ExerciseVariables.reset();
-    if(ExerciseVariables.isInRecommendedPoses) {
+    //ExerciseVariables.reset();
+    if(ExerciseVariables.isInRecommendedExercises) {
       await userRepo.saveDataInLocal(dbName: DatabaseKeys.recommendedPosesBoxKey, value: {DatabaseKeys.posesNamesKey: <String>[]});
     }
   }

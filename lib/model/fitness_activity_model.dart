@@ -15,7 +15,7 @@ class FitnessActivity extends Activity {
   FitnessActivity({required this.startAngles, required this.endAngles, required int length,
     required String name, required int difficulty, required String description,
     required DirectionType directionType, required String benefits,
-    required String imageUrl, required int calories, required bool side})
+    required String imageUrl, required double calories, required bool side})
 
       : super(name : name, difficulty: difficulty, benefits: benefits, side: side,
       description: description, imageUrl: imageUrl, type: "fitness", length: length,

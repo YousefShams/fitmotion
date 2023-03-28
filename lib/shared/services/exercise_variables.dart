@@ -1,69 +1,92 @@
 import 'package:collection/collection.dart';
 import '../../model/activity_model.dart';
 import '../../repository/exercise_repository.dart';
+import '../constants/exercise_constants.dart';
 
 class ExerciseVariables {
 
-  static bool isInRecommendedPoses = true;
+  static bool isInRecommendedExercises = true;
 
   static final exerciseRepo = CalculatorRepository();
 
-  static Map<bool, List<Activity>> currentPoses = {
+  static Map<bool, List<Activity>> currentExercises = {
     true: [],
     false: [],
   };
 
-  static int initialCurrentPoseIndex = 0;
+  static int initialExercisePoseIndex = 0;
 
-  static int currentPoseIndex = 0;
+  static int currentExerciseIndex = 0;
 
   static int secondsSpent = 0;
 
+  static double calories = 0;
+
+  static Map<int,int> reportErrors = {};
+
   static List<double> allAccuracies = [];
 
-  static List<Activity> getCurrentPoses() {
-    return currentPoses[isInRecommendedPoses]!;
+  static List<Activity> getCurrentExercises() {
+    return currentExercises[isInRecommendedExercises]!;
   }
 
-  static void setIsInRecommendedPoses(bool value) {
-    isInRecommendedPoses = value;
-    currentPoseIndex = initialCurrentPoseIndex;
-    allAccuracies.clear();
+  static void setIsInRecommendedExercises(bool value) {
+    isInRecommendedExercises = value;
+    currentExerciseIndex = initialExercisePoseIndex;
+    //allAccuracies.clear();
+    reset();
   }
 
-  static void setPoses(List<Activity> poses) {
-    currentPoses[isInRecommendedPoses] = poses;
-  }
-
-
-  static Activity getCurrentPose() {
-    return currentPoses[isInRecommendedPoses]![currentPoseIndex];
-  }
-
-  static Activity getNextPose() {
-    currentPoseIndex = currentPoseIndex + 1;
-    return currentPoses[isInRecommendedPoses]![currentPoseIndex];
+  static void setExercises(List<Activity> poses) {
+    currentExercises[isInRecommendedExercises] = poses;
   }
 
 
-  static bool isFirstRecommendedPose() {
-    return isInRecommendedPoses && (currentPoseIndex==0);
+  static Activity getCurrentExercise() {
+    return currentExercises[isInRecommendedExercises]![currentExerciseIndex];
   }
 
-  static bool isLastRecommendedPose() {
-    return isInRecommendedPoses && (currentPoseIndex==currentPoses[isInRecommendedPoses]!.length-1);
+  static Activity getNextExercise() {
+    currentExerciseIndex = currentExerciseIndex + 1;
+    return currentExercises[isInRecommendedExercises]![currentExerciseIndex];
+  }
+
+
+  static bool isFirstRecommendedExercise() {
+    return isInRecommendedExercises && (currentExerciseIndex==0);
+  }
+
+
+  static bool isLastRecommendedExercise() {
+    return isInRecommendedExercises && (currentExerciseIndex==currentExercises[isInRecommendedExercises]!.length-1);
   }
 
   static void updateSecondsSpent(int seconds) {
     secondsSpent += seconds;
   }
 
-  static int getSecondsSpent() {
-    return secondsSpent;
+  static void updateReportErrors(Map<int,int> errors) {
+    Map<int,int> newErrors = reportErrors;
+    errors.forEach((index, error) {
+      newErrors[index] = newErrors[index]! + error;
+    });
+    reportErrors = newErrors;
   }
 
   static void updateAccuracies (List<double> accuracies) {
     allAccuracies.addAll(accuracies);
+  }
+
+  static void updateCalories (Activity exercise, int seconds) {
+    calories += seconds/60 * exercise.calories;
+  }
+
+  static double getCalories() {
+    return calories;
+  }
+
+  static int getSecondsSpent() {
+    return secondsSpent;
   }
 
   static int getAccuracy() {
@@ -71,14 +94,28 @@ class ExerciseVariables {
     return allAccuracies.average.toInt();
   }
 
-  static void reset() {
-    currentPoses[isInRecommendedPoses]!.clear();
+  static Map<int,int> getReportErrors() {
+    if(reportErrors.isEmpty) {
+      return ExerciseConsts.angelNames.map((key, value)=> MapEntry(key, 0));
+    }
+    else {
+      return reportErrors;
+    }
+  }
 
-    currentPoseIndex = 0;
+
+  static void reset() {
+    currentExercises[isInRecommendedExercises]!.clear();
+
+    currentExerciseIndex = 0;
 
     secondsSpent = 0;
 
+    calories = 0;
+
     allAccuracies.clear();
+
+    reportErrors = ExerciseConsts.angelNames.map((key, value)=> MapEntry(key, 0));
   }
 
 }
