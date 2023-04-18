@@ -1,42 +1,121 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:lottie/lottie.dart';
-import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
 import 'package:onboarding/shared/components/default_button.dart';
-import 'package:onboarding/shared/routes/app_routes.dart';
-import 'package:onboarding/shared/constants/app_strings.dart';
+import 'package:onboarding/shared/components/page_title.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
+import '../../../shared/components/wave_shape.dart';
+import '../../shared/routes/app_routes.dart';
 
 class PoseDetailsScreen extends StatelessWidget {
+
+
   const PoseDetailsScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    final Activity pose = ModalRoute.of(context)!.settings.arguments as Activity;
+
+    final Map difficultyDisplay = {1 : "easy", 2:"med", 3: "hard"};
+
+    final Map data = ModalRoute.of(context)!.settings.arguments as Map;
+    final pose = data["pose"];
+    final visible = data["visible"];
+
     return Scaffold(
       appBar: FitkitAppBarWithBack(context),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Text(pose.name, style: AppStyles.infoMessageStyle()),
-            const SizedBox(height: 40),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Text(pose.side ? AppStrings.sideCamera : AppStrings.faceCamera, textAlign: TextAlign.center,
-                  style: AppStyles.infoMessageStyle(size: 12)),
+      body: ListView(
+        children: [
+          Center(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                WavyConatiner(
+                  child: Container(
+                    width: double.infinity,
+                    color: AppStyles.navBarColor,
+                    height: 125,
+                    padding: const EdgeInsets.only(left: 20, top: 20),
+                    child:PageTitle(pose.name),
+                  ),
+                ),
+                 const SizedBox(height: 25,),
+                Stack(
+                  children: [
+                    Center(
+                      child: Lottie.asset(
+                        'assets/images/pose_bubble.json', animate: true,height: 270,
+                      ),
+                    ),
+                    Center(child:
+                        (!pose.imageUrl.contains("json")) ?
+                        Image.asset(pose.imageUrl , height: 200,) :
+                        Lottie.asset(pose.imageUrl , height: 200,)
+                    ),
+                  ],
+                ),
+              ],
             ),
-            const SizedBox(height: 40),
-            (!pose.imageUrl.contains("json")) ? Image.asset(pose.imageUrl , height: 200) :
-            Lottie.asset(pose.imageUrl, height: 200),
-            const SizedBox(height: 40),
-            DefaultButton(text: "Exercise", onPressed: (){
-              Navigator.pushReplacementNamed(context, AppRoutes.exerciseRoute, arguments: pose);
-            })
-          ],
-        ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(15.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+               const Text('Difficulty ',style: TextStyle(fontSize: 19,fontFamily: 'Poppins-Bold',fontWeight: FontWeight.w800),),
+               const SizedBox(height: 10,),
+               Row(
+                   children:  [
+                     Padding (
+                       padding:  const EdgeInsets.only(left: 12,top: 10, bottom:10,right: 8),
+                       child: Icon(FontAwesomeIcons.dumbbell,color: pose.getDifficultyColor(),size: 18,),
+                     ),
+                     Padding(
+                       padding:const EdgeInsets.only(left: 10,top: 10, bottom:10,right: 8),
+                       child: Icon(FontAwesomeIcons.dumbbell,color:  pose.getDifficultyColor(),size: 18,),
+                     ),
+                     Padding(
+                       padding: const EdgeInsets.only(left: 10,top: 10, bottom:10,right: 8),
+                       child:Icon(FontAwesomeIcons.dumbbell,color:  pose.getDifficultyColor(),size: 18,),
+                     ),
+                   const SizedBox(width: 100,),
+                     Text("${difficultyDisplay[pose.difficulty]}", style: const TextStyle(fontSize: 14, color: Colors.blueGrey),),
+                   ],
+                 ),
+                const SizedBox(height: 10,),
+                const Text('Description',style: TextStyle(fontSize: 19,fontFamily: 'Poppins-Bold',fontWeight: FontWeight.w800),),
+                const SizedBox(height: 10,),
+                Padding(
+                  padding: const EdgeInsets.all(10.0),
+                  child: Text(pose.description),
+                ),
+                const SizedBox(height: 10,),
+                const Text('Benefits',style: TextStyle(fontSize: 19,fontFamily: 'Poppins-Bold',fontWeight: FontWeight.w800),),
+                const SizedBox(height: 10,),
+                Padding(
+                  padding: const EdgeInsets.all(10.0),
+                  child: Text(pose.benefits),
+                ),
+              ],
+            ),
+          ),
+
+        ],
       ),
+
+        bottomNavigationBar:
+        Visibility(
+          visible: visible,
+            child: Container(
+              height: MediaQuery.of(context).size.height*0.1,
+              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
+              decoration: BoxDecoration(border: Border(top: BorderSide(color: AppStyles.greyBorderColor!, width: 2))),
+              child: DefaultButton(text: "Start",expanded: true,size: 20, onPressed: (){
+                Navigator.pushReplacementNamed(context, AppRoutes.exerciseRoute,
+                    arguments: pose);
+              }),
+            )
+        ),
     );
   }
 }

@@ -215,25 +215,15 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   void onExerciseFinish(context) {
 
     isExerciseTimerDone = true;
-
     exerciseTimer?.cancel();
     Wakelock.disable();
 
-    ExerciseVariables.updateAccuracies(accuracies);
-    ExerciseVariables.updateCalories(exercise, secondsElapsed);
-    ExerciseVariables.updateSecondsSpent(secondsElapsed);
-    ExerciseVariables.updateReportErrors(reportErrors);
+    ExerciseVariables.update(secondsElapsed, reportErrors, accuracies, exercise);
 
-    if(ExerciseVariables.isInRecommendedExercises) {
 
-      if(ExerciseVariables.isLastRecommendedExercise()) {
-        Navigator.pushReplacementNamed(context, AppRoutes.poseFinishRoute);
-      }
-
-      else {
-        final nextPose = ExerciseVariables.getNextExercise();
-        Navigator.pushReplacementNamed(context, AppRoutes.restRoute, arguments: nextPose);
-      }
+    if(!ExerciseVariables.isLastExercise()) {
+      final nextPose = ExerciseVariables.getNextExercise();
+      Navigator.pushReplacementNamed(context, AppRoutes.restRoute, arguments: nextPose);
     }
 
     else {
@@ -253,6 +243,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   // close is a built-in cubit function that we override to perform some function
   //when the cubit is close, or in another words when the screen that has that cubit is closed
   Future<void> close() async {
+
     if(isCamInit) {
       await camController?.stopImageStream();
       final CameraController? oldController = camController;
@@ -261,6 +252,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
         await oldController.dispose();
       }
     }
+
     await model.close();
     initTimer?.cancel();
     exerciseTimer?.cancel();

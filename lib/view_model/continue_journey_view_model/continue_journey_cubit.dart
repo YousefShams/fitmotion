@@ -42,12 +42,13 @@ class ContinueJourneyCubit extends Cubit<ContinueJourneyState> {
     return exerciseRepo.calculateSecondsSpent(poses);
   }
 
-  void onStartPressed(context) {
+  Future onStartPressed(context) async {
+    await getRecommendedPoses();
+
     ExerciseVariables.setIsInRecommendedExercises(true);
     ExerciseVariables.setExercises(poses);
     
     Navigator.pushNamed(context, AppRoutes.restRoute, arguments: true);
-    super.close();
   }
 
 }

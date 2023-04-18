@@ -52,13 +52,20 @@ class ExerciseVariables {
   }
 
 
-  static bool isFirstRecommendedExercise() {
-    return isInRecommendedExercises && (currentExerciseIndex==0);
+  static bool isFirstExercise() {
+    return  currentExerciseIndex==0;
   }
 
 
-  static bool isLastRecommendedExercise() {
-    return isInRecommendedExercises && (currentExerciseIndex==currentExercises[isInRecommendedExercises]!.length-1);
+  static bool isLastExercise() {
+    return currentExerciseIndex==currentExercises[isInRecommendedExercises]!.length-1;
+  }
+
+  static void update(int seconds, Map<int,int> errors, List<double> accuracies, Activity exercise) {
+    updateAccuracies(accuracies);
+    updateCalories(exercise, seconds);
+    updateSecondsSpent(seconds);
+    updateReportErrors(errors);
   }
 
   static void updateSecondsSpent(int seconds) {

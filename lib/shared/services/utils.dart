@@ -2,7 +2,12 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:onboarding/model/activity_model.dart';
+import '../../data/exercises/fitness_data.dart';
+import '../../data/exercises/poses_data.dart';
 import '../../model/angle_model.dart';
+import '../../model/fitness_activity_model.dart';
+import '../../model/yoga_activity_model.dart';
 
 class Utils {
 
@@ -40,6 +45,12 @@ class Utils {
   }
 
 
+  static List<List<Activity>> loadExercises(_) {
+    List<List<Activity>> exercises = [];
+    exercises.add(YogaExercisesData.map((pose) => YogaActivity.fromDatabase(pose)).toList());
+    exercises.add(FitnessExercisesData.map((exercise) => FitnessActivity.fromDatabase(exercise)).toList());
+    return exercises;
+  }
 
   static String formatCompleteDate(date) {
     if(date == null) return "";

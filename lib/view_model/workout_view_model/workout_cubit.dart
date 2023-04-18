@@ -1,13 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/model/yoga_activity_model.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
+import 'package:onboarding/shared/services/utils.dart';
 import 'package:onboarding/view_model/workout_view_model/workout_states.dart';
-import '../../data/exercises/fitness_data.dart';
-import '../../data/exercises/poses_data.dart';
 import '../../model/activity_model.dart';
-import '../../model/fitness_activity_model.dart';
 import '../../shared/services/exercise_variables.dart';
 
 
@@ -31,7 +28,7 @@ class WorkoutCubit extends Cubit<WorkoutState> {
 
   //EVENTS
   Future getExercises() async {
-    final result = await compute(_loadExercises, null);
+    final result = await compute(Utils.loadExercises, null);
     yogaData = result[0];
     fitnessData = result[1];
     yogaDataView = yogaData.toList();
@@ -39,12 +36,6 @@ class WorkoutCubit extends Cubit<WorkoutState> {
     emit(WorkoutSuccessState());
   }
 
-  List _loadExercises(_) {
-    List exercises = [];
-    exercises.add(YogaExercisesData.map((pose) => YogaActivity.fromDatabase(pose)).toList());
-    exercises.add(FitnessExercisesData.map((exercise) => FitnessActivity.fromDatabase(exercise)).toList());
-    return exercises;
-  }
 
   Map searchEvent(String searchText, List<Activity> activityData) {
 
@@ -84,7 +75,7 @@ class WorkoutCubit extends Cubit<WorkoutState> {
   void onPosePressed(context, pose) {
     ExerciseVariables.setIsInRecommendedExercises(false);
     ExerciseVariables.setExercises([pose]);
-    Navigator.pushNamed(context, AppRoutes.poseDetailsRoute, arguments: pose);
+    Navigator.pushNamed(context, AppRoutes.poseDetailsRoute, arguments: {"pose":pose, "visible" : true});
   }
 
 

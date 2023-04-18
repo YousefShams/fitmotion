@@ -1,0 +1,36 @@
+import 'package:flutter/material.dart';
+import 'package:onboarding/shared/components/app_bar.dart';
+import '../../model/activity_model.dart';
+import 'exercise_list_bar.dart';
+import 'exercise_list_button.dart';
+import 'exercise_list_items_list.dart';
+import 'exercise_list_no_poses.dart';
+import 'exercise_list_title.dart';
+
+
+
+class ExerciseListScreen extends StatelessWidget {
+  final List<Activity> poses;
+  final Function onStartPressed;
+  final int seconds;
+  const ExerciseListScreen({Key? key, required this.poses, required this.onStartPressed, required this.seconds}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    final noPoses = poses.isEmpty;
+    return Scaffold(
+      appBar: FitkitAppBarWithBack(context),
+      bottomNavigationBar: (!noPoses) ? ExerciseListButton(onPressed: onStartPressed) : null,
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            const ExerciseListTitle(),
+            (!noPoses) ? ExerciseListBar(exercisesSeconds: seconds, exercisesLength: poses.length,) : const SizedBox.shrink(),
+            (!noPoses) ? ExerciseListItemsView(poses: poses) : const SizedBox.shrink(),
+            (noPoses)  ? const ExerciseListNoPoses() : const SizedBox.shrink(),
+          ],
+        ),
+      ),
+    );
+  }
+}

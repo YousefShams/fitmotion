@@ -28,9 +28,6 @@ class _PoseFinishScreenState extends State<PoseFinishScreen> {
 
   @override
   void initState() {
-    // WidgetsBinding.instance.addPostFrameCallback((_){
-    //   viewModel.sendStats();
-    // });
     super.initState();
     confController.play();
     viewModel.sendStats();
@@ -46,7 +43,7 @@ class _PoseFinishScreenState extends State<PoseFinishScreen> {
           appBar: FitkitAppBarWithBack(context),
           body: Column(
             children: [
-              PoseFinishTop(shouldCelebrate: viewModel.shouldCelebrate()),
+              PoseFinishTop(celebrateTitle: viewModel.getCelebrationTitle()),
               PoseFinishAccuracy(accuracy: viewModel.accuracy),
               PoseFinishDetails(
                 firstTitle: "Exercises", firstValue: viewModel.poses.length,

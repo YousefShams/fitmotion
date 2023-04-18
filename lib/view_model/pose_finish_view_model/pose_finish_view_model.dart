@@ -82,6 +82,21 @@ class PoseFinishViewModel {
   }
 
   bool shouldCelebrate() {
-    return accuracy >= 70;
+    if (accuracy >= 70) {
+      return true;
+    }
+    return false;
   }
+
+  String getCelebrationTitle() {
+    if (shouldCelebrate()) {
+      return "Congratulations!";
+    }
+    return "Good try";
+  }
+
+  void speakTitle() {
+    //TODO: text to speech applied to the getCelebrationTitle()
+  }
+
 }

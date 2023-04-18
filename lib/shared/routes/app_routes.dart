@@ -5,6 +5,7 @@ import 'package:onboarding/shared/components/page_transition.dart';
 import 'package:onboarding/view/coach_report_view/coach_report.dart';
 import 'package:onboarding/view/continue_journey_view/continue_journey.dart';
 import 'package:onboarding/view/exercise_view/exercise.dart';
+import 'package:onboarding/view/explore_view/explore.dart';
 import 'package:onboarding/view/pose_details_view/pose_details.dart';
 import 'package:onboarding/view/pose_finish_view/pose_finish.dart';
 import 'package:onboarding/view/profile_view/profile_pages/edit_profile_page.dart';
@@ -12,6 +13,7 @@ import 'package:onboarding/view/profile_view/profile_pages/notifications%20_page
 import 'package:onboarding/view/profile_view/profile_pages/profile_page.dart';
 import 'package:onboarding/view/profile_view/profile_pages/progress_page.dart';
 import 'package:onboarding/view/profile_view/profile_pages/settings_page.dart';
+import 'package:onboarding/view/program_exercises_view/program_exercises.dart';
 import 'package:onboarding/view/rest_view/rest.dart';
 import '../../data/local/local_api.dart';
 import '../../data/network/remote_api.dart';
@@ -49,6 +51,9 @@ class AppRoutes {
   static String restRoute = '/rest';
   static String poseFinishRoute = '/poseFinish';
   static String coachReportRoute = '/coachReport';
+  static String programExercisesRoute = '/programExercises';
+
+
 
 
 
@@ -75,7 +80,8 @@ class AppRoutes {
     continueJourneyRoute: const ContinueJourneyScreen(),
     restRoute: const RestScreen(),
     poseFinishRoute: const PoseFinishScreen(),
-    coachReportRoute: const CoachReportScreen()
+    coachReportRoute: const CoachReportScreen(),
+    programExercisesRoute: const ProgramExercisesScreen()
   };
 
   //routes
@@ -116,12 +122,12 @@ class AppRoutes {
 
   }
 
-  static Map <String,Widget> navBarScreens(index) {
+  static Map <String,Widget> navBarScreens() {
      return {
        "leaderboards" :  const LeaderboardsScreen(),
        "coaches" :  const CoachesScreen(),
        "home" :  const HomeScreen(),
-       "workout" : (index==0) ? const WorkoutScreen(0) :const WorkoutScreen(1),
+       "programExercises" : const ExploreScreen(),
        "profile" :  const ProfilePage(),
      };
 

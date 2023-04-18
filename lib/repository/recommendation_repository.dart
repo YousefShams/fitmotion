@@ -50,8 +50,8 @@ class RecommendationRepository {
       bool isContainName = prevPoseNames.contains(prevPose.name);
 
       if (prevPose.difficulty == user.level && !isContainName ) numOfPerformedLevelPoses++;
-
       prevPoseNames.add(prevPose.name);
+
     }
     return numOfPerformedLevelPoses;
   }

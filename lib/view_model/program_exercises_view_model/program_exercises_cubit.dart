@@ -1,0 +1,50 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:onboarding/model/activity_categories_enum.dart';
+import 'package:onboarding/model/activity_model.dart';
+import 'package:onboarding/repository/user_repository.dart';
+import 'package:onboarding/shared/routes/app_routes.dart';
+import 'package:onboarding/shared/services/utils.dart';
+import 'package:onboarding/view_model/program_exercises_view_model/program_exercises_states.dart';
+import '../../repository/exercise_repository.dart';
+import '../../shared/services/exercise_variables.dart';
+
+
+class ProgramExercisesCubit extends Cubit<ProgramExercisesState> {
+  final UserRepository userRepo;
+  final CalculatorRepository exerciseRepo;
+  ProgramExercisesCubit(this.userRepo, this.exerciseRepo) : super(ProgramExercisesInitialState());
+
+  static ProgramExercisesCubit get(context) => BlocProvider.of(context);
+
+  //VARIABLES
+  List<Activity> poses = [];
+
+
+  //EVENTS
+  void getPoses(ActivityCategory exercisesCategory) {
+    final yogaAndFitnessLists = Utils.loadExercises(null);
+    final allExercises = [...yogaAndFitnessLists[0], ...yogaAndFitnessLists[1]];
+
+    for (var exercise in allExercises) {
+      if(exercise.categories.contains(exercisesCategory)) {
+        poses.add(exercise);
+      }
+    }
+    emit(ProgramExercisesSuccessState());
+  }
+
+
+  int getSeconds() {
+    return exerciseRepo.calculateSecondsSpent(poses);
+  }
+
+  Future onStartPressed(context) async {
+
+    ExerciseVariables.setIsInRecommendedExercises(false);
+    ExerciseVariables.setExercises(poses);
+    
+    Navigator.pushNamed(context, AppRoutes.restRoute, arguments: true);
+  }
+
+}

@@ -18,10 +18,17 @@ class RestCubit extends Cubit<RestState> {
   Timer? restTimer;
   int restTimeAddFactor = 20;
   Activity pose = ExerciseVariables.getCurrentExercise();
-  bool isFirstPose = ExerciseVariables.isFirstRecommendedExercise();
+  bool isFirstPose = ExerciseVariables.isFirstExercise();
 
   //EVENTS
+  void speakPoseDetails() {
+    //TODO: text to speech applied to the pose name and the pose length
+  }
+
+
   void startCounter(context) {
+
+    speakPoseDetails();
 
     restTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
 
@@ -52,11 +59,11 @@ class RestCubit extends Cubit<RestState> {
     }
   }
 
-
   void onTimerFinish(context) {
     restTimer?.cancel();
     Navigator.pushReplacementNamed(context, AppRoutes.exerciseRoute, arguments: pose);
   }
+
 
 
   @override

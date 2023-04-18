@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 
-class ContinueJourneyNoPoses extends StatelessWidget {
-  const ContinueJourneyNoPoses({Key? key}) : super(key: key);
+class ExerciseListNoPoses extends StatelessWidget {
+  const ExerciseListNoPoses({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

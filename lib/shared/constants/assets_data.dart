@@ -84,8 +84,19 @@ class AssetsData {
 
 
 
+  //Explore
+  static const morningExercises = "${imagesPath}morning_exercises.json";
+
+  static const bedtimeExercises = "${imagesPath}bedtime_exercises.json";
+
+  static const upperExercises = pushupImage;
+
+  static const lowerExercises = bridgeImage;
+
+  static const fullBodyExercises = absCrunchesImage;
 
 
+  //User
   static const femaleSmall = "${imagesPath}female-small.jpg";
   static const femaleLarge = "${imagesPath}female-large.jpg";
 

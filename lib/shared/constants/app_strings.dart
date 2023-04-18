@@ -42,4 +42,19 @@ class AppStrings {
 
   static const sideCamera = "Please make the side of your body face the camera while doing the exercise";
 
+  static const exploreMorningTitle = "Morning Exercises";
+  static const exploreMorningSubtitle = "Wake up and\nfeel good";
+
+  static const exploreBedtimeTitle = "Bedtime Exercises";
+  static const exploreBedtimeSubtitle = "bedtime exercises\nfor a good sleep";
+
+  static const exploreUpperBodyTitle = "Upper-Body";
+  static const exploreUpperBodySubtitle = "exercises for improving\nyour upper-body";
+
+  static const exploreLowerBodyTitle = "Lower-Body";
+  static const exploreLowerBodySubtitle = "exercises for improving\nyour lower-body";
+
+  static const exploreFullBodyTitle = "Full-Body";
+  static const exploreFullBodySubtitle = "exercises for improving\nyour full-body";
+
 }

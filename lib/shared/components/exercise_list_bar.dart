@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:onboarding/shared/services/utils.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 
-class ContinueJourneyBar extends StatelessWidget {
+class ExerciseListBar extends StatelessWidget {
   final int exercisesLength;
   final int exercisesSeconds;
-  const ContinueJourneyBar({Key? key, required this.exercisesSeconds, required this.exercisesLength}) : super(key: key);
+  const ExerciseListBar({Key? key, required this.exercisesSeconds, required this.exercisesLength}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

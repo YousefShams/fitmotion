@@ -1,4 +1,9 @@
+// ignore_for_file: curly_braces_in_flow_control_structures
+
+import 'package:flutter/material.dart';
+import 'package:onboarding/shared/styles/AppStyles.dart';
 import '../repository/base_exercise_calculator_repository.dart';
+import 'activity_categories_enum.dart';
 import 'activity_direction_enum.dart';
 
 
@@ -15,14 +20,23 @@ abstract class Activity {
   final int length;
   final String type;
   final DirectionType directionType;
+  final List<ActivityCategory> categories;
 
 
   Activity({required this.name, required this.difficulty, required this.description,
     required this.benefits, required this.imageUrl, required this.calories, required this.directionType,
-    required this.time, required this.length, required this.type, required this.side});
+    required this.time, required this.length, required this.type,
+    required this.side, required this.categories,});
 
   Map toDatabase ();
 
   
   BaseExerciseExerciseRepository getCalculator();
+
+
+  Color getDifficultyColor() {
+    if(difficulty == 3) return Colors.red;
+    else if(difficulty ==2) return Colors.deepOrangeAccent;
+    else return AppStyles.primaryColor;
+  }
 }

@@ -21,7 +21,7 @@ class WorkoutItem extends StatelessWidget {
       details: WorkoutItemDetails(
         extraTitle: (isYoga) ?  "secs" : "times",
         extra: "${pose.length}",
-        cals: "${pose.calories}",
+        cals: "${pose.calories.ceil()}",
         difficulty: WorkoutCubit.get(context).difficultyDisplay[pose.difficulty]),
       pose: pose,
       width: 140,

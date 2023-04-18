@@ -14,7 +14,7 @@ class CoachReportCubit extends Cubit<CoachReportState> {
   //VARIABLES
   final timeSpent = ExerciseVariables.getSecondsSpent();
   final exercisesLength = ExerciseVariables.getCurrentExercises().length;
-  final calories = ExerciseVariables.getSecondsSpent()* 0.3;
+  final calories = ExerciseVariables.getCalories();
   final accuracy = ExerciseVariables.getAccuracy();
   final reportErrors = ExerciseVariables.getReportErrors();
   String mostErrorAngle = "";

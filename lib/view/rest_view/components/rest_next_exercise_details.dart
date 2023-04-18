@@ -1,18 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
+import 'package:onboarding/model/activity_type_enum.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
-
+import '../../../model/activity_model.dart';
+import '../../../shared/routes/app_routes.dart';
 import '../../../shared/services/utils.dart';
 
 class RestNextExerciseDetails extends StatelessWidget {
   final String exerciseName;
   final String imgPath;
   final int exerciseTime;
-  const RestNextExerciseDetails({Key? key, required this.exerciseName, required this.imgPath, required this.exerciseTime}) : super(key: key);
+  final Activity pose;
+  const RestNextExerciseDetails({Key? key, required this.exerciseName, required this.imgPath, required this.exerciseTime, required this.pose}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    const style = TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700);
-    final nextStyle = TextStyle(color: Colors.white.withOpacity(0.84), fontSize: 19, fontWeight: FontWeight.w700);
+    const style = TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w700);
+    final nextStyle = TextStyle(color: Colors.white.withOpacity(0.84), fontSize: 18, fontWeight: FontWeight.w700);
     const radius = Radius.circular(20);
     final h = MediaQuery.of(context).size.height*0.27;
     
@@ -23,22 +27,27 @@ class RestNextExerciseDetails extends StatelessWidget {
           const Spacer(),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 17),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text("Next", style: nextStyle),
+            child:Column(
+
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children:[
+                  Text("Next", style: nextStyle),
+                  Row(children: [
                     Text(exerciseName, style: style),
-                  ],
-                ),
-                const Spacer(),
-                Text(Utils.formatSeconds(exerciseTime), style: style),
-              ],
-            ),
+                    const SizedBox(width: 1,),
+                    IconButton(
+                      onPressed: (){Navigator.pushNamed(context, AppRoutes.poseDetailsRoute,arguments: {"pose": pose, "visible" : false});},
+                      icon:const Icon(Icons.help_outline_outlined,size: 20,color: Colors.white,),
+                    ),
+                    const Spacer(),
+                    (pose.getCalculator().getType() == ActivityType.yoga) ?
+                    Text(Utils.formatSeconds(pose.length), style: style) :
+                    Text("${pose.length} times", style: style),
+                  ],),
+                ]),
+
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height:2),
           Container(
             width: double.infinity,
             height: h,
@@ -60,7 +69,9 @@ class RestNextExerciseDetails extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                 ),
-                Image.asset(imgPath, height: h*0.85,)
+                (!imgPath.contains("json")) ?
+                Image.asset(imgPath, height: h*0.85,) :
+                Lottie.asset(imgPath,height: h*0.85,)
               ],
             ),
           )

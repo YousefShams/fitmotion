@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../../shared/components/default_button.dart';
-import '../../../shared/styles/AppStyles.dart';
+import 'default_button.dart';
+import '../styles/AppStyles.dart';
 
-class ContinueJourneyButton extends StatelessWidget {
+class ExerciseListButton extends StatelessWidget {
   final Function onPressed;
-  const ContinueJourneyButton({Key? key, required this.onPressed}) : super(key: key);
+  const ExerciseListButton({Key? key, required this.onPressed}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

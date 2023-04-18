@@ -14,8 +14,8 @@ class PageTitle extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(top: topPadding, bottom: 10),
       child: Text(
-          text,
-          style: AppStyles.titleStyle()
+        text,
+        style: AppStyles.titleStyle()
       ),
     );
   }

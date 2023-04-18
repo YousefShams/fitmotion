@@ -2,6 +2,7 @@ import 'package:onboarding/model/activity_direction_enum.dart';
 import 'package:onboarding/repository/fitness_calculator_repository.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
 import '../repository/base_exercise_calculator_repository.dart';
+import 'activity_categories_enum.dart';
 import 'activity_model.dart';
 import 'angle_model.dart';
 
@@ -15,12 +16,13 @@ class FitnessActivity extends Activity {
   FitnessActivity({required this.startAngles, required this.endAngles, required int length,
     required String name, required int difficulty, required String description,
     required DirectionType directionType, required String benefits,
-    required String imageUrl, required double calories, required bool side})
+    required String imageUrl, required double calories, required bool side,
+    required List<ActivityCategory> categories})
 
       : super(name : name, difficulty: difficulty, benefits: benefits, side: side,
       description: description, imageUrl: imageUrl, type: "fitness", length: length,
       calories: calories, time: ExerciseConsts.secondsPerFitnessMove*length,
-      directionType: directionType);
+      directionType: directionType, categories : categories ,);
 
 
   @override
@@ -33,6 +35,7 @@ class FitnessActivity extends Activity {
       "benefits" : benefits,
       "imageUrl": imageUrl,
       "calories" : calories,
+      "categories": categories,
       "side": side,
       "directionType" : directionType,
       "startAngles": startAngles.map((index, angle) => MapEntry(index, (angle==null) ? null : angle.toDatabase())),
@@ -50,7 +53,8 @@ class FitnessActivity extends Activity {
       ),
       length : json["length"], side: json["side"], directionType: json["directionType"],
       name: json["name"], difficulty:json["difficulty"], description: json["description"],
-      benefits: json["benefits"], imageUrl: json["imageUrl"], calories: json["calories"]
+      benefits: json["benefits"], imageUrl: json["imageUrl"], calories: json["calories"],
+      categories: json["categories"]
     );
   }
   

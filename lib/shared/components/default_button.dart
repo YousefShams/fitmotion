@@ -36,7 +36,7 @@ class DefaultButton extends StatelessWidget {
               text,
               textAlign: TextAlign.center,
               style: TextStyle(
-                  fontSize: size,
+                  fontSize: size/1.1,
                   fontWeight: FontWeight.w700
               ),
             ),

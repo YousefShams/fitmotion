@@ -22,7 +22,6 @@ class MainCubit extends Cubit<MainState> {
   // STATE VARIABLES
   UserModel? userData;
   int navBarIndex = 2;
-  int workoutCurrentTapIndex = 0;
   List<UserModel> allCoaches = [];
   dynamic body = const HomeScreen();
   final navBarKey = GlobalKey<CurvedNavigationBarState>();
@@ -32,14 +31,11 @@ class MainCubit extends Cubit<MainState> {
   // EVENTS
   void ToggleNavBar(index, context) {
     navBarIndex = index;
-    body = AppRoutes.navBarScreens(workoutCurrentTapIndex).values.toList()[navBarIndex];
+    body = AppRoutes.navBarScreens().values.toList()[navBarIndex];
     emit(PageChangeState());
   }
 
-  void ChangeWorkoutTab(index) {
-    workoutCurrentTapIndex = index;
-    emit(WorkoutChangeState());
-  }
+
 
 
   void GetUserLocalData() async {

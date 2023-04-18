@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/components/animated_opacity_widget.dart';
+import 'package:onboarding/shared/components/page_transition.dart';
+import 'package:onboarding/view/workout_view/workout.dart';
 import 'package:onboarding/view_model/main_view_model/main_cubit.dart';
-import '../../view_model/home_view_model/home_cubit.dart';
 import 'components/home_compnents.dart';
 
 
@@ -21,8 +22,8 @@ class HomeScreen extends StatelessWidget {
               children: [
                 HomeTitle("${cubit.userData?.name}", context),
                 HomeContinue(height: screenHeight, prevPosesLen: cubit.userData!.previousPosesNames.length,),
-                HomeYoga(screenHeight, () { goToWorkoutPage(0, cubit);} ),
-                HomeFitness(screenHeight, () { goToWorkoutPage(1, cubit); } )
+                HomeYoga(screenHeight, () { Navigator.push(context, PageTransition(const WorkoutScreen(0)));} ),
+                HomeFitness(screenHeight, () {  Navigator.push(context, PageTransition(const WorkoutScreen(1))); } )
               ],
             ),
         ),

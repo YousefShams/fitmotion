@@ -5,9 +5,9 @@ import 'package:onboarding/shared/services/utils.dart';
 import '../../../model/activity_model.dart';
 import '../../../shared/styles/AppStyles.dart';
 
-class ContinueJourneyItem extends StatelessWidget {
+class ExerciseListItem extends StatelessWidget {
   final Activity pose;
-  const ContinueJourneyItem({Key? key, required this.pose}) : super(key: key);
+  const ExerciseListItem({Key? key, required this.pose}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +56,7 @@ class ContinueJourneyItem extends StatelessWidget {
                 const SizedBox(height: 10),
                 (pose.getCalculator().getType() == ActivityType.fitness) ?
                 Text("${pose.length} times", style: const TextStyle(fontSize: 12,fontWeight: FontWeight.w500, color: Colors.blueGrey), )
-                : Text("${Utils.formatSeconds(pose.length)} seconds", style: const TextStyle(fontSize: 12,fontWeight: FontWeight.w500, color: Colors.blueGrey), )
+                : Text(Utils.formatSeconds(pose.length), style: const TextStyle(fontSize: 12,fontWeight: FontWeight.w500, color: Colors.blueGrey), )
                 
               ],
             ),
