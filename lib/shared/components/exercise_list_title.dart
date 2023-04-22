@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:onboarding/shared/components/wavy_title.dart';
 
 class ExerciseListTitle extends StatelessWidget {
-  const ExerciseListTitle({Key? key}) : super(key: key);
+  final bool isRecommendedList;
+  const ExerciseListTitle({Key? key, required this.isRecommendedList}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return const WavyTitle(
-      title: "Daily Exercises",
+    return WavyTitle(
+      title: (isRecommendedList) ? "Daily Exercises" : "Plan Exercises",
     );
   }
 }

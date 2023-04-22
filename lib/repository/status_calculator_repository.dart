@@ -4,16 +4,16 @@
 import 'package:onboarding/repository/exercise_repository.dart';
 
 import '../model/activity_model.dart';
-import '../model/activity_status_enum.dart';
-import '../model/activity_type_enum.dart';
 import '../model/angle_result_model.dart';
 import '../shared/constants/exercise_constants.dart';
+import '../shared/enums/activity_status_enum.dart';
+import '../shared/enums/activity_type_enum.dart';
 
 class StatusCalculatorRepository {
 
   ActivityStatus updateStatus(Map<int, AngleResult> angleResults, Activity pose, ActivityStatus currentStatus) {
 
-    if(pose.getCalculator().getType() == ActivityType.yoga) {
+    if(pose.calculator.getType() == ActivityType.yoga) {
       final accuracy = CalculatorRepository.calculatePoseAccuracyPercentage(angleResults);
       return accuracy < ExerciseConsts.accuracyThreshold ? ActivityStatus.poseFailed : ActivityStatus.poseSuccess;
     }

@@ -1,8 +1,7 @@
-
-import '../model/activity_status_enum.dart';
-import '../model/activity_type_enum.dart';
 import '../model/angle_model.dart';
 import '../model/angle_result_model.dart';
+import '../shared/enums/activity_status_enum.dart';
+import '../shared/enums/activity_type_enum.dart';
 
 abstract class BaseExerciseExerciseRepository {
   

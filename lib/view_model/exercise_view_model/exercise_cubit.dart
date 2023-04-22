@@ -2,7 +2,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
-import 'package:onboarding/model/activity_status_enum.dart';
 import 'package:onboarding/repository/error_display_repository.dart';
 import 'package:onboarding/repository/exercise_repository.dart';
 import 'package:onboarding/repository/status_calculator_repository.dart';
@@ -13,6 +12,7 @@ import 'package:onboarding/shared/services/utils.dart';
 import '../../model/activity_model.dart';
 import '../../repository/detector_repository.dart';
 import '../../repository/landmarks_widgets_repository.dart';
+import '../../shared/enums/activity_status_enum.dart';
 import '../../shared/services/exercise_variables.dart';
 import 'exercise_states.dart';
 import 'package:camera/camera.dart';
@@ -70,9 +70,9 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   void processCameraFrames(exercisePose, context, screenHeight, screenWidth) async {
 
     exercise = exercisePose;
-    status = exercise.getCalculator().getInitialStatus();
-    final isPoseMirrored = exercise.getCalculator().isMirrored();
-    final poseCalculator = exercise.getCalculator();
+    status = exercise.calculator.getInitialStatus();
+    final isPoseMirrored = exercise.calculator.isMirrored();
+    final poseCalculator = exercise.calculator;
     await Wakelock.enable();
 
 
@@ -204,7 +204,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
         else {
           secondsElapsed++;
           exerciseCounter = calculatorRepo.updateTimesPerformed(currentScore,
-              exerciseCounter, exercise.getCalculator().getType(), inRecommended);
+              exerciseCounter, exercise.calculator.getType(), inRecommended);
           emit(ExerciseExerciseCounterState());
         }
       }

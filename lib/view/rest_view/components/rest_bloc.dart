@@ -11,7 +11,7 @@ class RestBloc extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => RestCubit()..startCounter(context),
+      create: (context) => RestCubit()..speakPoseDetails()..startCounter(context),
       child: BlocBuilder<RestCubit,RestState>(
         builder: (context, state) {
          RestCubit cubit = RestCubit.get(context);

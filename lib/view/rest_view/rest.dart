@@ -28,7 +28,7 @@ class RestScreen extends StatelessWidget {
                   onSkipPressed: cubit.skipRestTime,
                   timeAddFactor: cubit.restTimeAddFactor,
                 ),
-                RestNextExerciseDetails(
+                RestExerciseDetails(
                     exerciseName: cubit.pose.name,
                     imgPath: cubit.pose.imageUrl, exerciseTime: cubit.pose.time, pose: cubit.pose,
                 ),

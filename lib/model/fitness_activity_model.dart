@@ -1,8 +1,7 @@
-import 'package:onboarding/model/activity_direction_enum.dart';
 import 'package:onboarding/repository/fitness_calculator_repository.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
-import '../repository/base_exercise_calculator_repository.dart';
-import 'activity_categories_enum.dart';
+import '../shared/enums/activity_categories_enum.dart';
+import '../shared/enums/activity_direction_enum.dart';
 import 'activity_model.dart';
 import 'angle_model.dart';
 
@@ -22,7 +21,9 @@ class FitnessActivity extends Activity {
       : super(name : name, difficulty: difficulty, benefits: benefits, side: side,
       description: description, imageUrl: imageUrl, type: "fitness", length: length,
       calories: calories, time: ExerciseConsts.secondsPerFitnessMove*length,
-      directionType: directionType, categories : categories ,);
+      directionType: directionType, categories : categories,
+      calculator: FitnessExerciseRepository(startAngles, endAngles, directionType, side)
+    );
 
 
   @override
@@ -58,11 +59,5 @@ class FitnessActivity extends Activity {
     );
   }
   
-  
 
-  @override
-  BaseExerciseExerciseRepository getCalculator() {
-    return FitnessExerciseRepository(startAngles, endAngles, directionType, side);
-  }
-  
 }

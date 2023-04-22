@@ -1,9 +1,15 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 import '../model/angle_result_model.dart';
 import '../shared/constants/exercise_constants.dart';
+import '../shared/services/utils.dart';
 
 
 class ErrorDisplayRepository {
+
+  // static const coachAdvices = [
+  //   "Perform the exercise slowly for better results",
+  // ];
+
 
   Map<int,int> calculateReportErrors(Map<int, AngleResult> angleResults, Map<int, int> prevErrors,
       DateTime frameStart, {required bool isSpeech}) {
@@ -26,9 +32,8 @@ class ErrorDisplayRepository {
   DateTime displayReportErrors(Map<int, int> reportErrors, DateTime lastSpeak) {
     List<String> errorAngles = [];
     const anglesNames = ExerciseConsts.angelNames;
-    final now = DateTime.now();
 
-    if(now.difference(lastSpeak).inSeconds > ExerciseConsts.speakEverySeconds) {
+    if(DateTime.now().difference(lastSpeak).inSeconds > ExerciseConsts.speakEverySeconds) {
 
       reportErrors.forEach((index, millis) {
         if(millis/1000 > ExerciseConsts.errorDurationForSpeech)
@@ -36,16 +41,22 @@ class ErrorDisplayRepository {
       });
 
       if(errorAngles.length == 1) {
+        final errorString = "Please adjust your ${errorAngles[0]}";
+        Utils.showToastMessage(errorString, long: false, isInfo: true);
         //TODO: Display error
+        return DateTime.now();
       }
 
       else if(errorAngles.length > 1) {
+        final errorString = "Please adjust the following body parts: ${errorAngles.join(", ")}";
+        Utils.showToastMessage(errorString, long: false, isInfo: true);
         //TODO: Display errors
+        return DateTime.now();
       }
 
-      return now;
-
+      return lastSpeak;
     }
+
     return lastSpeak;
   }
 

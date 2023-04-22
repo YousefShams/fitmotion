@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/model/activity_categories_enum.dart';
+import 'package:onboarding/shared/enums/activity_categories_enum.dart';
 import '../../../shared/routes/app_routes.dart';
 import 'explore_button_image_container.dart';
 import 'explore_button_text.dart';

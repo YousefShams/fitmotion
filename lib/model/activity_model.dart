@@ -3,8 +3,8 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import '../repository/base_exercise_calculator_repository.dart';
-import 'activity_categories_enum.dart';
-import 'activity_direction_enum.dart';
+import '../shared/enums/activity_categories_enum.dart';
+import '../shared/enums/activity_direction_enum.dart';
 
 
 abstract class Activity {
@@ -19,19 +19,18 @@ abstract class Activity {
   final bool side;
   final int length;
   final String type;
+  final BaseExerciseExerciseRepository calculator;
   final DirectionType directionType;
   final List<ActivityCategory> categories;
 
 
-  Activity({required this.name, required this.difficulty, required this.description,
+  Activity({required this.calculator, required this.name, required this.difficulty, required this.description,
     required this.benefits, required this.imageUrl, required this.calories, required this.directionType,
     required this.time, required this.length, required this.type,
     required this.side, required this.categories,});
 
-  Map toDatabase ();
 
-  
-  BaseExerciseExerciseRepository getCalculator();
+  Map toDatabase ();
 
 
   Color getDifficultyColor() {

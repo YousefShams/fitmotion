@@ -11,7 +11,8 @@ class ContinueJourneyScreen extends StatelessWidget {
     return ContinueJourneyBloc(
       builder : (cubit) {
         return ExerciseListScreen(
-            poses: cubit.poses, onStartPressed: cubit.onStartPressed, seconds: cubit.getSeconds()
+          poses: cubit.poses, onStartPressed: cubit.onStartPressed, seconds: cubit.getSeconds(),
+          isRecommendedList: true,
         );
       }
     );

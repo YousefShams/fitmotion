@@ -9,8 +9,8 @@ import 'package:firebase_core/firebase_core.dart';
 import 'data/local/local_api.dart';
 import 'firebase_options.dart';
 
-void main() async {
 
+void main() async {
   // This ensures that every line before runApp() is executed completely before running runApp
   WidgetsFlutterBinding.ensureInitialized();
 

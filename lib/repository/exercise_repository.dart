@@ -1,14 +1,14 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 import 'package:onboarding/model/activity_model.dart';
-import 'package:onboarding/model/activity_type_enum.dart';
 import 'package:onboarding/model/angle_result_model.dart';
 import 'package:onboarding/model/landmark_model.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
 import 'dart:math';
 import 'dart:core';
-import '../model/activity_direction_enum.dart';
-import '../model/activity_status_enum.dart';
 import '../model/angle_model.dart';
+import '../shared/enums/activity_direction_enum.dart';
+import '../shared/enums/activity_status_enum.dart';
+import '../shared/enums/activity_type_enum.dart';
 
 //Repositories are only made for clean code purposes
 //Here we have the functions that we use in the exercise screen
@@ -26,16 +26,12 @@ class CalculatorRepository {
     // if(angle > 180.0) angle = 360 - angle;
 
     //my way to compute angles
-
     double angle = ( atan2(y3 - y2, x3 - x2) - atan2(y1 - y2, x1 - x2)) * 180 / pi;
     if(angle < 0) angle += 360;
 
-    double accuracy = (landmarks[ points[0] ].accuracy + landmarks[ points[1] ].accuracy + landmarks[ points[2] ].accuracy)/3;
-    //Direction calculation
-    // final xDifference = landmarks[points[2]].x - landmarks[points[1]].x;
-    // final yDifference = landmarks[points[2]].y - landmarks[points[1]].y;
-    // double direction = (atan2(yDifference, xDifference)) * 180.0/pi;
-    // if(direction.isNegative) direction = 360 + direction;
+    double accuracy = (landmarks[ points[0] ].accuracy +
+        landmarks[ points[1] ].accuracy + landmarks[ points[2] ].accuracy)/3;
+
 
     return Angle(points[1], angle, accuracy: accuracy);
   }
@@ -118,7 +114,7 @@ class CalculatorRepository {
     throw Exception("This angle index is not found in exercise constants");
   }
 
-  static double calculateDistance(Landmark first, Landmark second) {
+  static double calculateDistanceBetweenTwoLandmarks(Landmark first, Landmark second) {
     double q1 = pow((second.y - first.y), 2).toDouble();
     double q2 = pow((second.x - first.x), 2).toDouble();
     return sqrt(q1+q2);
@@ -139,11 +135,13 @@ class CalculatorRepository {
     return mirror;
   }
 
+
   dynamic calculateSecondsSpent(List<Activity> previousPoses) {
     int totalSeconds = 0;
     for (var pose in previousPoses) { totalSeconds += pose.time; }
     return totalSeconds;
   }
+
 
   DirectionType calculateDirectionType(List<Landmark> landmarks, poseDirectionType) {
     if(poseDirectionType == DirectionType.none) return DirectionType.none;
@@ -158,6 +156,7 @@ class CalculatorRepository {
       return poseDirectionType;
     }
   }
+
 
   static double calculatePoseAccuracyPercentage(Map<int, AngleResult> angleResults) {
 
@@ -177,6 +176,7 @@ class CalculatorRepository {
 
     return poseAccuracy;
   }
+
 
   int updateTimesPerformed(currentScore, exerciseCounter, type, inRecommended) {
     if(!inRecommended) return 0;

@@ -1,8 +1,7 @@
 import 'package:onboarding/model/activity_model.dart';
-import 'package:onboarding/repository/base_exercise_calculator_repository.dart';
 import 'package:onboarding/repository/yoga_calculator_repository.dart';
-import 'activity_categories_enum.dart';
-import 'activity_direction_enum.dart';
+import '../shared/enums/activity_categories_enum.dart';
+import '../shared/enums/activity_direction_enum.dart';
 import 'angle_model.dart';
 
 class YogaActivity extends Activity {
@@ -17,7 +16,8 @@ class YogaActivity extends Activity {
 
       : super(name : name, difficulty: difficulty, benefits: benefits,
       length: time, description: description, imageUrl: imageUrl,  directionType: directionType,
-      calories : calories, time: time, side : side, categories : categories , type: "yoga" );
+      calories : calories, time: time, side : side, categories : categories , type: "yoga",
+      calculator:  YogaExerciseRepository(angles, directionType, side) );
 
   @override
   Map toDatabase () {
@@ -45,13 +45,6 @@ class YogaActivity extends Activity {
       time: json["time"], side: json["side"], directionType: json["directionType"],
       categories: json["categories"]
     );
-  }
-  
-  
-
-  @override
-  BaseExerciseExerciseRepository getCalculator() {
-    return YogaExerciseRepository(angles, directionType, side);
   }
 
 }

@@ -1,4 +1,4 @@
-import 'activity_status_enum.dart';
+import '../shared/enums/activity_status_enum.dart';
 
 class AngleResult {
 

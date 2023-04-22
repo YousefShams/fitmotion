@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/model/activity_categories_enum.dart';
+import 'package:onboarding/shared/enums/activity_categories_enum.dart';
 import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';

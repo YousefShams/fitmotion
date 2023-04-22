@@ -13,7 +13,8 @@ class ExerciseListScreen extends StatelessWidget {
   final List<Activity> poses;
   final Function onStartPressed;
   final int seconds;
-  const ExerciseListScreen({Key? key, required this.poses, required this.onStartPressed, required this.seconds}) : super(key: key);
+  final bool isRecommendedList;
+  const ExerciseListScreen({Key? key, required this.poses, required this.onStartPressed, required this.seconds, required this.isRecommendedList}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -24,10 +25,10 @@ class ExerciseListScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            const ExerciseListTitle(),
+            ExerciseListTitle(isRecommendedList: isRecommendedList),
             (!noPoses) ? ExerciseListBar(exercisesSeconds: seconds, exercisesLength: poses.length,) : const SizedBox.shrink(),
             (!noPoses) ? ExerciseListItemsView(poses: poses) : const SizedBox.shrink(),
-            (noPoses)  ? const ExerciseListNoPoses() : const SizedBox.shrink(),
+            (noPoses)  ? ExerciseListNoPoses(isRecommendedList: isRecommendedList) : const SizedBox.shrink(),
           ],
         ),
       ),

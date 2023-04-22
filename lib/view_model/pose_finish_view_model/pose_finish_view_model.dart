@@ -4,6 +4,7 @@ import 'package:onboarding/shared/constants/database_keys.dart';
 import 'package:onboarding/shared/services/exercise_variables.dart';
 import '../../repository/exercise_repository.dart';
 import '../../repository/user_repository.dart';
+import '../../shared/services/utils.dart';
 
 
 class PoseFinishViewModel {
@@ -21,6 +22,7 @@ class PoseFinishViewModel {
   late UserModel newUserData;
 
   Future sendStats() async {
+    speakTitle();
     _calculateStats();
     await _combineStats();
     await _sendStatsToLocal();
@@ -97,6 +99,8 @@ class PoseFinishViewModel {
 
   void speakTitle() {
     //TODO: text to speech applied to the getCelebrationTitle()
+    final text = getCelebrationTitle();
+    Utils.showToastMessage(text, long: false, isInfo: true);
   }
 
 }

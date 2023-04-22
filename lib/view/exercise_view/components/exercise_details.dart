@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/model/activity_type_enum.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
-
+import '../../../shared/enums/activity_type_enum.dart';
 import 'exercise_skip.dart';
 
 class ExerciseDetails extends StatelessWidget {
