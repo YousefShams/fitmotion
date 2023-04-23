@@ -85,7 +85,9 @@ class ExerciseConsts {
     26 : "Right knee",
   };
 
-  static const numOfSecondsBeforeExercise = 5;
+  static const restTime = 20;
+
+  static const countdownTime = 5;
 
   static const progressionNumberAddFactor = 1;
 

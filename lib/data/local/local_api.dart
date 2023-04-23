@@ -15,12 +15,15 @@ class LocalApi implements BaseApi {
   static Future init() async {
     databases[DatabaseKeys.userBoxKey] = await Hive.openBox(DatabaseKeys.userBoxKey);
     databases[DatabaseKeys.authBoxKey] = await Hive.openBox(DatabaseKeys.authBoxKey);
+    databases[DatabaseKeys.settingsBoxKey] = await Hive.openBox(DatabaseKeys.settingsBoxKey);
     databases[DatabaseKeys.recommendedPosesBoxKey] = await Hive.openBox(DatabaseKeys.recommendedPosesBoxKey);
 
     debugPrint(databases[DatabaseKeys.userBoxKey]!.keys.toList().toString());
     debugPrint(databases[DatabaseKeys.userBoxKey]!.values.toList().toString());
     debugPrint(databases[DatabaseKeys.recommendedPosesBoxKey]!.keys.toList().toString());
     debugPrint(databases[DatabaseKeys.recommendedPosesBoxKey]!.values.toList().toString());
+    debugPrint(databases[DatabaseKeys.settingsBoxKey]!.keys.toList().toString());
+    debugPrint(databases[DatabaseKeys.settingsBoxKey]!.values.toList().toString());
   }
   
   factory LocalApi() => instance;
@@ -43,7 +46,7 @@ class LocalApi implements BaseApi {
 
 
   @override
-  Future<Map> getData({required databaseName, required id}) async {
+  Future getData({required databaseName, required id}) async {
     final Box database = databases[databaseName]!;
     return database.get(id);
   }

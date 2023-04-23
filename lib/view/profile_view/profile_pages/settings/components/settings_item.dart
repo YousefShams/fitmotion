@@ -1,0 +1,45 @@
+import 'package:flutter/material.dart';
+import 'package:onboarding/shared/styles/AppStyles.dart';
+
+class SettingsItem extends StatelessWidget {
+  final IconData iconData;
+  final String text;
+  final Widget? child;
+  final Function onTap;
+  const SettingsItem({Key? key, required this.iconData, required this.text, this.child, required this.onTap}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: (){onTap();},
+      child: Container(
+        height: 80,
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          border: Border.symmetric(horizontal: BorderSide(width: 1, color: Colors.grey[50]!))
+        ),
+        child: Row(
+          children: [
+            Icon(iconData, color: AppStyles.primaryColorDarker),
+            const SizedBox(width: 15),
+            Expanded(flex:6, child: Text(text, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w300))),
+            const Spacer(),
+            (child !=null) ? child! : Container(
+              width: 30,
+              height: 30,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(100),
+                color: Colors.grey.withOpacity(0.1),
+              ),
+              child: const Icon(
+                Icons.arrow_forward_ios,
+                color: Colors.grey,
+                size: 18,
+              )
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}

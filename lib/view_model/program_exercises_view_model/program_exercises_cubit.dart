@@ -19,18 +19,26 @@ class ProgramExercisesCubit extends Cubit<ProgramExercisesState> {
 
   //VARIABLES
   List<Activity> poses = [];
+  late ActivityCategory category;
 
 
   //EVENTS
   void getPoses(ActivityCategory exercisesCategory) {
+    category = exercisesCategory;
+
     final yogaAndFitnessLists = Utils.loadExercises(null);
     final allExercises = [...yogaAndFitnessLists[0], ...yogaAndFitnessLists[1]];
+    List<Activity> exercises = [];
+
 
     for (var exercise in allExercises) {
       if(exercise.categories.contains(exercisesCategory)) {
-        poses.add(exercise);
+        exercises.add(exercise);
       }
     }
+
+    poses = exercises;
+
     emit(ProgramExercisesSuccessState());
   }
 
@@ -40,7 +48,7 @@ class ProgramExercisesCubit extends Cubit<ProgramExercisesState> {
   }
 
   Future onStartPressed(context) async {
-
+    getPoses(category);
     ExerciseVariables.setIsInRecommendedExercises(false);
     ExerciseVariables.setExercises(poses);
     

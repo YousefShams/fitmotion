@@ -8,12 +8,12 @@ import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/shared/services/utils.dart';
 import 'package:onboarding/view_model/profile_view_model/profile_cubit.dart';
 import 'package:onboarding/view_model/profile_view_model/profile_states.dart';
-import '../../../data/network/remote_api.dart';
-import '../../../repository/user_repository.dart';
-import '../../../shared/components/app_bar.dart';
-import '../../../shared/components/default_button_2.dart';
-import '../../../shared/components/default_form_field.dart';
-import '../edit_profile_image.dart';
+import '../../../../data/network/remote_api.dart';
+import '../../../../repository/user_repository.dart';
+import '../../../../shared/components/app_bar.dart';
+import '../../../../shared/components/default_button_2.dart';
+import '../../../../shared/components/default_form_field.dart';
+import 'edit_profile_image.dart';
 
 
 class EditProfilePage extends StatelessWidget {
@@ -53,18 +53,20 @@ class EditProfilePage extends StatelessWidget {
                           type: TextInputType.text, label: 'Full Name', prefix: Icons.person,
                         ),
                         const SizedBox(height: 75,),
-                        DefaultButton2(
-                          onPressed: () async {
-                            await cubit.onSave().timeout(const Duration(seconds: 15),
-                                onTimeout: (){Utils.showToastMessage("Check your connection");});
-                            Navigator.pushReplacementNamed(context, AppRoutes.mainRoute);
-                          },
-                          text: 'Save',
-                          size: 20,
-                        ),
-
                       ],
                     )
+                ),
+                bottomNavigationBar: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 30, horizontal: 20),
+                  child: DefaultButton2(
+                    onPressed: () async {
+                      await cubit.onSave().timeout(const Duration(seconds: 15),
+                          onTimeout: (){Utils.showToastMessage("Check your connection");});
+                      Navigator.pushReplacementNamed(context, AppRoutes.mainRoute);
+                    },
+                    text: 'Save',
+                    size: 20,
+                  ),
                 ),
               ),
             );

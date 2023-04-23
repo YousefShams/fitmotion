@@ -31,6 +31,14 @@ class DatabaseKeys {
   static const posesNamesKey = "poseNames";
 
 
+  static const settingsBoxKey = "settings";
+  static const reminderTimeKey = "reminderTime";
+  static const allowNotificationsKey = "allowNotifications";
+  static const restSecondsKey = "restSeconds";
+  static const countdownSecondsKey = "countdownSeconds";
+
+
+
   static const remoteUsersKey = "users";
   static const remoteTraineeKey = "trainee";
   static const remoteCoachesKey = "coaches";

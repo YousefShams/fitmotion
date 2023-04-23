@@ -7,8 +7,8 @@ import 'package:onboarding/shared/components/loading_screen.dart';
 import 'package:onboarding/view_model/profile_view_model/profile_cubit.dart';
 import 'package:onboarding/view_model/profile_view_model/profile_states.dart';
 
-import '../profile_page_components/profile_page_body.dart';
-import '../profile_page_components/upper_profile_page.dart';
+import 'profile_page_components/profile_page_body.dart';
+import 'profile_page_components/upper_profile_page.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({Key? key}) : super(key: key);

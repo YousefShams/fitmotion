@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
+import 'package:onboarding/data/local/local_api.dart';
 import 'package:onboarding/repository/error_display_repository.dart';
 import 'package:onboarding/repository/exercise_repository.dart';
 import 'package:onboarding/repository/status_calculator_repository.dart';
@@ -12,6 +13,7 @@ import 'package:onboarding/shared/services/utils.dart';
 import '../../model/activity_model.dart';
 import '../../repository/detector_repository.dart';
 import '../../repository/landmarks_widgets_repository.dart';
+import '../../shared/constants/database_keys.dart';
 import '../../shared/enums/activity_status_enum.dart';
 import '../../shared/services/exercise_variables.dart';
 import 'exercise_states.dart';
@@ -51,8 +53,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   Map<int,int> speechErrors = ExerciseConsts.angelNames.map((key, value)=> MapEntry(key, 0));
   Map<int,int> reportErrors = ExerciseConsts.angelNames.map((key, value)=> MapEntry(key, 0));
 
-  int initTimerSecs = ExerciseConsts.numOfSecondsBeforeExercise;
-  late int initTimerCounter = initTimerSecs;
+  int initTimerSecs = ExerciseConsts.countdownTime;
+  int initTimerCounter = ExerciseConsts.countdownTime;
   bool isInitTimerDone = false;
 
   int exerciseCounter = 0;
@@ -180,7 +182,6 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
 
   void startInitialTimer() {
-    initTimerCounter = initTimerSecs;
     initTimer = Timer.periodic(const Duration(seconds: 1), (timer){
       if(initTimerCounter==0) {
         isInitTimerDone = true;
@@ -236,6 +237,14 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     isCamInit = false;
     Future.delayed(const Duration(seconds: 1), (){Utils.showToastMessage(AppStrings.cameraAccessError);});
     Navigator.pushReplacementNamed(context, AppRoutes.mainRoute);
+  }
+
+  Future getLocalCountdownTime() async {
+    final localApi = LocalApi();
+    const dbName = DatabaseKeys.settingsBoxKey;
+    const countdownKey = DatabaseKeys.countdownSecondsKey;
+    final result = await localApi.getData(databaseName: dbName, id: countdownKey);
+    initTimerCounter = result == null ? initTimerCounter : (result as int);
   }
 
 

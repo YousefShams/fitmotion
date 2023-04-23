@@ -28,7 +28,7 @@ class UserLevel extends StatelessWidget{
          boxShadow: [BoxShadow(
            color: Colors.grey.withOpacity(0.5),
            spreadRadius: 1,
-           blurRadius: 1,
+           blurRadius: 3,
            offset: const Offset(0, 3),
          )],
          // color: Colors.yellow[100],
@@ -94,7 +94,7 @@ class TimeSpent extends StatelessWidget{
           boxShadow: [BoxShadow(
             color: Colors.grey.withOpacity(0.5),
             spreadRadius: 1,
-            blurRadius: 1,
+            blurRadius: 3,
             offset: const Offset(0, 3),
           )],
           // color: Colors.yellow[100],
@@ -168,7 +168,7 @@ class Calories extends StatelessWidget{
           boxShadow: [BoxShadow(
             color: Colors.grey.withOpacity(0.5),
             spreadRadius: 1,
-            blurRadius: 1,
+            blurRadius: 3,
             offset: const Offset(0, 3),
           )],
           // color: Colors.yellow[100],

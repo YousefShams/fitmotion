@@ -31,6 +31,17 @@ class AppStyles {
       //useMaterial3: true,
       primaryColor: primaryColor,
       errorColor: Colors.red,
+      inputDecorationTheme: InputDecorationTheme(
+        enabledBorder: OutlineInputBorder(
+          // width: 0.0 produces a thin "hairline" border
+          borderRadius: BorderRadius.circular(20),
+          borderSide: const BorderSide(color: Colors.transparent, width: 2.0),
+        ),
+        border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(20)
+        ),
+        prefixIconColor: Colors.greenAccent,
+      ),
       appBarTheme: const AppBarTheme(
         centerTitle: true,
         shadowColor: appBarShadowColor,
