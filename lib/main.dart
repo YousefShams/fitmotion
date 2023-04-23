@@ -1,6 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/adapters.dart';
+import 'package:onboarding/repository/notification_repository.dart';
 import 'package:onboarding/shared/components/page_transition.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/shared/observer/bloc_observer.dart';
@@ -18,6 +19,8 @@ void main() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await Hive.initFlutter();
   await LocalApi.init();
+  await NotificationRepository.initialize();
+  await NotificationRepository.scheduleNotification();
   Bloc.observer = MyBlocObserver();
 
   //Initializing the initial route
