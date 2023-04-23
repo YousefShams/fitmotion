@@ -8,11 +8,10 @@ import 'package:onboarding/view/exercise_view/exercise.dart';
 import 'package:onboarding/view/explore_view/explore.dart';
 import 'package:onboarding/view/pose_details_view/pose_details.dart';
 import 'package:onboarding/view/pose_finish_view/pose_finish.dart';
-import 'package:onboarding/view/profile_view/profile_pages/edit_profile_page.dart';
-import 'package:onboarding/view/profile_view/profile_pages/notifications%20_page.dart';
-import 'package:onboarding/view/profile_view/profile_pages/profile_page.dart';
-import 'package:onboarding/view/profile_view/profile_pages/progress_page.dart';
-import 'package:onboarding/view/profile_view/profile_pages/settings_page.dart';
+import 'package:onboarding/view/profile_view/profile_pages/edit_profile/edit_profile_page.dart';
+import 'package:onboarding/view/profile_view/profile_page.dart';
+import 'package:onboarding/view/profile_view/profile_pages/progress/progress_page.dart';
+import 'package:onboarding/view/profile_view/profile_pages/settings/settings_page.dart';
 import 'package:onboarding/view/program_exercises_view/program_exercises.dart';
 import 'package:onboarding/view/rest_view/rest.dart';
 import '../../data/local/local_api.dart';
@@ -45,8 +44,7 @@ class AppRoutes {
   static String poseDetailsRoute = "/pose-details";
   static String editProfileRoute = '/EditProfilePage';
   static String progressRoute= '/progressPage';
-  static String notificationRoute= '/NotificationsPage';
-  static String settingsRoute = '/settings';
+  static String settingsRoute= '/settings';
   static String continueJourneyRoute = '/continueJourney';
   static String restRoute = '/rest';
   static String poseFinishRoute = '/poseFinish';
@@ -75,7 +73,6 @@ class AppRoutes {
     poseDetailsRoute: const PoseDetailsScreen(),
     editProfileRoute: const EditProfilePage(),
     progressRoute: const ProgressPage(),
-    notificationRoute: const NotificationsPage(),
     settingsRoute: const SettingsPage(),
     continueJourneyRoute: const ContinueJourneyScreen(),
     restRoute: const RestScreen(),

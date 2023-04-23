@@ -21,6 +21,7 @@ void main() async {
   await LocalApi.init();
   await NotificationRepository.initialize();
   await NotificationRepository.scheduleNotification();
+
   Bloc.observer = MyBlocObserver();
 
   //Initializing the initial route
