@@ -3,10 +3,8 @@ import '../model/angle_result_model.dart';
 import '../shared/enums/activity_status_enum.dart';
 import '../shared/enums/activity_type_enum.dart';
 
-abstract class BaseExerciseExerciseRepository {
-  
-  
 
+abstract class BaseExerciseExerciseRepository {
 
   Map<int, AngleResult> processUserAngles(userAngles, directionType);
 

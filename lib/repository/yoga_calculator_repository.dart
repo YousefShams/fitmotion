@@ -62,7 +62,7 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
         final maxError = 100 - min(angleResult.accuracyPercentage,angleResults[prevIndex]!.accuracyPercentage);
         final isError = angleResult.isError || angleResults[prevIndex]!.isError;
 
-        if( (isError /*&& (maxError <= ExerciseConsts.purifyAngleThreshold)*/) ) {
+        if( isError /*&& (maxError <= ExerciseConsts.purifyAngleThreshold)*/ )  {
           final betterResult = (angleResult.accuracyPercentage > angleResults[prevIndex]!.accuracyPercentage) ? angleResult : angleResults[prevIndex]!;
 
           purifiedAngles[index] = AngleResult(angleResult.name, betterResult.accuracyPercentage,
