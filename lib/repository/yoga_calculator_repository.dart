@@ -31,10 +31,12 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
     double totalAccuracyInverted = 0;
 
     angleResults.forEach((index, angle) {
-      totalAccuracy+= angle.accuracyPercentage;
+      if(!angle.isError)
+      totalAccuracy+= 1;
     });
     invertedAngleResults.forEach((index, angle) {
-      totalAccuracyInverted+= angle.accuracyPercentage;
+      if(!angle.isError)
+      totalAccuracyInverted+= 1;
     });
 
     if(poseDirection != directionType) {
@@ -62,7 +64,7 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
         final maxError = 100 - min(angleResult.accuracyPercentage,angleResults[prevIndex]!.accuracyPercentage);
         final isError = angleResult.isError || angleResults[prevIndex]!.isError;
 
-        if( isError /*&& (maxError <= ExerciseConsts.purifyAngleThreshold)*/ )  {
+        if( isError && (maxError <= ExerciseConsts.purifyAngleThreshold) )  {
           final betterResult = (angleResult.accuracyPercentage > angleResults[prevIndex]!.accuracyPercentage) ? angleResult : angleResults[prevIndex]!;
 
           purifiedAngles[index] = AngleResult(angleResult.name, betterResult.accuracyPercentage,

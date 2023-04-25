@@ -55,31 +55,45 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
 
     if(poseDirection != DirectionType.none && poseDirection != userDirection) return errorResults;
 
+    double totalNoErrors = 0;
+    double totalNoErrorsInverted = 0;
     double totalAccuracy = 0;
     double totalAccuracyInverted = 0;
 
     results.forEach((index, angle) {
-      if(angle.status != ActivityStatus.poseSuccess || angle.status != ActivityStatus.poseFailed)
-        totalAccuracy+= angle.accuracyPercentage;
+      if(!angle.isError)
+        totalNoErrors+= 1;
+      totalAccuracy+=angle.accuracyPercentage;
     });
     invertedResults.forEach((index, angle) {
-      if(angle.status != ActivityStatus.poseSuccess || angle.status != ActivityStatus.poseFailed)
-        totalAccuracyInverted+= angle.accuracyPercentage;
+      if(!angle.isError)
+        totalNoErrorsInverted+= 1;
+      totalAccuracyInverted+=angle.accuracyPercentage;
     });
 
-    if(totalAccuracy > totalAccuracyInverted) return results;
-    return invertedResults;
+    if(totalNoErrors > totalNoErrorsInverted) return results;
+
+    else if(totalNoErrors == totalNoErrorsInverted) {
+      if(totalAccuracy>=totalAccuracyInverted) return results;
+      else return invertedResults;
+    }
+
+    else return invertedResults;
+
+
   }
 
 
 
   @override
   AngleResult calculateAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd}) {
-    const errorThreshold = 0.75;
+    final diff = (180-CalculatorRepository.calculateAngleDifferences(startAngle!.value,fitnessEnd.value));
+    final errorThreshold = (diff*0.75/90) * (1+ (diff/450));
     final inRange = userInRange(startAngle!.value, fitnessEnd.value, userAngle.value, errorThreshold);
     final inStart = userInStart(startAngle.value, fitnessEnd.value, userAngle.value, errorThreshold);
     final inEnd = userInEnd(startAngle.value, fitnessEnd.value, userAngle.value, errorThreshold);
-
+    print(inRange.toString()+ ", ${ExerciseConsts.angelNames[userAngle.index]}");
+    print("${startAngle.value}, ${userAngle.value}, ${fitnessEnd.value}");
 
     final ActivityStatus status;
     if(!inRange && !inStart && !inEnd) status= ActivityStatus.outOfRange;
@@ -162,7 +176,7 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
     if(start==null || end==null) return false;
 
     final difference = CalculatorRepository.calculateAngleDifferences(start.value, end.value);
-    const threshold = 20;
+    const threshold = 12;
     if(difference < threshold) return false;
     return true;
   }
@@ -189,7 +203,7 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
 
   static bool userInStart(double startAngle, double endAngle, double userAngle, double threshold) {
 
-    const startThreshold = 0.515;
+    const startThreshold = 0.47;
     final inRange = userInRange(startAngle,endAngle,userAngle, threshold);
     final difference = CalculatorRepository.calculateAngleDifferences(startAngle,endAngle);
     final diffAfter = difference * (1+threshold);
@@ -203,13 +217,11 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
     else userStartDiffAfter = diffFactor + userStartDiff;
 
 
-
-
     return (userStartDiffAfter/diffAfter <= startThreshold) && inRange;
   }
 
   static bool userInEnd(double startAngle, double endAngle, double userAngle, double threshold) {
-    const endThreshold = 0.3;
+    const endThreshold = 0.38;
     final inRange = userInRange(startAngle,endAngle,userAngle, threshold);
     final difference = CalculatorRepository.calculateAngleDifferences(startAngle,endAngle);
     final diffAfter = difference * (1+threshold);

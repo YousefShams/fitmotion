@@ -6,7 +6,7 @@ import 'angle_model.dart';
 
 class YogaActivity extends Activity {
 
-  final Map<int, Angle> angles;
+  final Map<int, Angle?> angles;
 
   YogaActivity(this.angles, {required String name, required int difficulty,
     required int time, required String description, required String benefits,
@@ -32,14 +32,14 @@ class YogaActivity extends Activity {
       "directionType" : directionType,
       "calories" : calories,
       "categories": categories,
-      "angles": angles.map((index, angle) => MapEntry(index, angle.toDatabase())),
+      "angles": angles.map((index, angle) => MapEntry(index, (angle==null) ? null : angle.toDatabase())),
       //"hAngles": hAngles
     };
   }
 
   factory YogaActivity.fromDatabase(json) {
     return YogaActivity(
-      Map<int,Angle>.from(json["angles"].map((index, angle) => MapEntry(index, Angle.fromDatabase(angle)))),
+      Map<int,Angle?>.from(json["angles"].map((index, angle) => MapEntry(index, (angle==null) ? null : Angle.fromDatabase(angle)))),
       name: json["name"], difficulty:json["difficulty"], description: json["description"],
       benefits: json["benefits"], imageUrl: json["imageUrl"], calories : json["calories"],
       time: json["time"], side: json["side"], directionType: json["directionType"],

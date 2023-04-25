@@ -32,6 +32,7 @@ class CalculatorRepository {
     double accuracy = (landmarks[ points[0] ].accuracy +
         landmarks[ points[1] ].accuracy + landmarks[ points[2] ].accuracy)/3;
 
+    final calcAngle = Angle(points[1], angle, accuracy: accuracy);
 
     return Angle(points[1], angle, accuracy: accuracy);
   }
@@ -53,7 +54,6 @@ class CalculatorRepository {
     final accuracy = calculatePoseAccuracy(difference, poseAngle.index);
 
     bool isError = calculateError(accuracy, poseAngle.index);
-
     final status = isError ? ActivityStatus.poseFailed : ActivityStatus.poseSuccess;
 
     return AngleResult(poseAngle.name, accuracy, isError, status);
@@ -76,6 +76,7 @@ class CalculatorRepository {
   static double calculatePoseAccuracy(double error, int angleIndex) {
     double maxError = 180;
     double errorPercentage = error*ExerciseConsts.angleThresholds[angleIndex]/maxError;
+
     double accuracyPercentage = (100.0 - errorPercentage);
     return accuracyPercentage;
   }

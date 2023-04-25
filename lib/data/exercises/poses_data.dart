@@ -99,9 +99,9 @@ List<Map<String,dynamic>> YogaExercisesData = [
   {
     "name" : "Half Moon",
     "imageUrl" : AssetsData.halfMoonImage,
-    "description":"From a standing position one leg is straight while the other is extended back parallel to the earth (or a little above parallel) and one hand is on the earth (beyond the little-toe side of the foot, about 12 inches) while the other hand is extended up toward the sky. The shoulder blades are squeezed together and the fingers move outward in opposing directions. The weight of the body is supported mostly by the standing leg while the bottom hand has very little weight on it but is used intelligently to regulate balance. The upper torso is rotated open to the sky. Both hips are externally rotated. Energy is extended actively through the flexed toes to keep the raised leg strong. The inner ankle of the standing foot is lifted strongly upward, as if drawing energy from the earth. The sacrum and scapulae are firmly pressed against the back torso and lengthen the coccyx toward the raised foot. The gaze is either up or down, depending on the condition of the neck. If injured the gaze is down.",
+    "description":"From a standing position the right leg is straight while the left leg is extended back parallel to the earth (or a little above parallel) and the right hand is on the earth (beyond the little-toe side of the foot, about 12 inches) while the left hand is extended up toward the sky. The shoulder blades are squeezed together and the fingers move outward in opposing directions. The weight of the body is supported mostly by the standing leg while the bottom hand has very little weight on it but is used intelligently to regulate balance. The upper torso is rotated open to the sky. Both hips are externally rotated. Energy is extended actively through the flexed toes to keep the raised leg strong. The inner ankle of the standing foot is lifted strongly upward, as if drawing energy from the earth. The sacrum and scapulae are firmly pressed against the back torso and lengthen the coccyx toward the raised foot. The gaze is either up or down, depending on the condition of the neck. If injured the gaze is down.",
     "benefits": "Improves posture. Strengthens thighs, knees, and ankles. Firms abdomen and buttocks. Relieves sciatica. Reduces flat feet.",
-    "difficulty": 2,
+    "difficulty": 3,
     "side": false,
     "calories" : ExerciseConsts.averageYogaCaloriesPerMin,
     "categories": <ActivityCategory>[ActivityCategory.morning, ActivityCategory.lowerBody],
@@ -125,9 +125,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "time" : ExerciseConsts.yogaExerciseTime,
     "directionType" : DirectionType.none,
     "angles" : Utils.getPoseAngles(lShoulder: 329.0, rShoulder: 29.0, lElbow: 165.0, rElbow: 190.0,
-        lWaist: 175.0, rWaist: 175.0, lKnee: 175.0, rKnee: 175.0,
-
-    ),
+        lWaist: 175.0, rWaist: 175.0, lKnee: 175.0, rKnee: 175.0,),
   },
 
 
@@ -195,12 +193,25 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "side": false,
     "time" : ExerciseConsts.yogaExerciseTime,
     "directionType" : DirectionType.none,
-    "angles" : Utils.getPoseAngles(lShoulder: 300.0, rShoulder: 43.0, lElbow: 324.0, rElbow: 41.0,
-        lWaist: 175.0, rWaist: 250.0, lKnee: 175.0, rKnee: 40.0,
-
-    ),
+    "angles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
+        lWaist: 175.0, rWaist: 250.0, lKnee: 175.0, rKnee: 40.0,),
   },
 
+  {
+    "name" : "Warrior I",
+    "imageUrl" : AssetsData.warrior1Image,
+    "description": "From a standing position, the legs are in a wide stance with the feet aligned and flat on the earth. The back foot is in a 60-degree angle toward the front. The hips are squared. The inner thighs are rotated toward each other. The front knee is bent in a 90-degree angle directly above the ankle. The arms extend up to the sky with the biceps by the ears. The hands can be together or separated and facing each other with the fingers spread wide. The ribcage is lifted and the pelvis tucked. The gaze is forward.",
+    "benefits": "Stretches the chest, lungs, shoulders, neck, belly and groin. Strengthens the shoulders, arms and back muscles. Strengthens and stretches the thighs, calves and ankles.",
+    "difficulty": 1,
+    "side": true,
+    "calories" : ExerciseConsts.averageYogaCaloriesPerMin,
+    "categories": <ActivityCategory>[ActivityCategory.morning,ActivityCategory.lowerBody],
+    "time" : ExerciseConsts.yogaExerciseTime,
+    "directionType" : DirectionType.none,
+    "angles" : Utils.getPoseAngles(lShoulder: 180.0, rShoulder: 180.0, lElbow: 180.0, rElbow: 180.0,
+      lWaist: 130.0, rWaist: 265.0, lKnee: 180.0, rKnee: 100.0,
+    ),
+  },
 
   {
     "name" : "Warrior II",

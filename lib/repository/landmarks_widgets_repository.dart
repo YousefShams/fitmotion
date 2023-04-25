@@ -15,8 +15,8 @@ class LandmarksWidgetsRepository {
       ExerciseCircleLandmark(
         landmark: landmarks[i], radius: 15, sWidth: width, sHeight: height,
         //content: angles[i]?.value.round() ?? " ",
-        //content: /*results[i]?.accuracyPercentage.round().toString() ?? " ",*/
         content: results[angles[i]?.index]?.status.name[0].toUpperCase() ?? " ",
+        //content: "${results[i]?.accuracyPercentage.round().toString() ?? " "}",
       )
     );
   }

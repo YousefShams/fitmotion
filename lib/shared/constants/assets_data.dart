@@ -82,6 +82,18 @@ class AssetsData {
 
   static const upwardDogImage = "${imagesPath}upward_dog_pose.json";
 
+  static const warrior1Image = "${imagesPath}warrior1_1.png";
+
+  static const tPlankImage = "${imagesPath}t_plank.json";
+
+  static const reverseCrunchesImage = "${imagesPath}reverse_crunches.json";
+
+  static const jumpingJacksImage = "${imagesPath}jumping_jacks.json";
+
+  static const tricepsDipsImage = "${imagesPath}triceps_dips.json";
+
+
+
 
 
   //Explore

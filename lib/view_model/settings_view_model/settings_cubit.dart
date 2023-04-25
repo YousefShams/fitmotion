@@ -24,6 +24,7 @@ class SettingsCubit extends Cubit<SettingsState> {
   late TimeOfDay chosenReminderTime;
   late int restTime;
   late int countdownTime;
+  bool reminderUpdated = false;
 
   //EVENTS
   Future getLocalSettings() async {
@@ -50,12 +51,9 @@ class SettingsCubit extends Cubit<SettingsState> {
   }
 
   Future updateReminderTime(context) async {
-    final pickedTime = await showTimePicker(
-      context: context,
-      initialTime: const TimeOfDay(hour: 9, minute: 0),
-    );
+    final pickedTime = await showTimePicker(context: context, initialTime: const TimeOfDay(hour: 9, minute: 0),);
     chosenReminderTime = pickedTime ?? chosenReminderTime;
-    print("chosenReminderTime :${chosenReminderTime.hour}");
+    reminderUpdated = true;
     emit(SettingsSuccessState());
   }
 
@@ -75,7 +73,7 @@ class SettingsCubit extends Cubit<SettingsState> {
       await NotificationRepository.clearNotifications();
     }
 
-    else {
+    else if (allowNotifications && reminderUpdated) {
       await NotificationRepository.scheduleNotification(
           reminderHour: chosenReminderTime.hour, forceSchedule: true);
     }

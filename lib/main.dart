@@ -1,6 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/adapters.dart';
+import 'package:onboarding/data/exercises/fitness_data.dart';
 import 'package:onboarding/repository/notification_repository.dart';
 import 'package:onboarding/shared/components/page_transition.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
@@ -28,6 +29,8 @@ void main() async {
   String initialRoute = await AppRoutes.initialRoute();
 
   runApp(MyApp(initialRoute));
+
+
 }
 
 
