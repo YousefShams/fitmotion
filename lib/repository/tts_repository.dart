@@ -14,4 +14,8 @@ class TtsRepository{
     await _ttsObject.stop();
   }
 
+  static Future setVoice(double pitch, double speechRate) async {
+    await _ttsObject.setPitch(pitch);
+    await _ttsObject.setSpeechRate(speechRate);
+  }
 }

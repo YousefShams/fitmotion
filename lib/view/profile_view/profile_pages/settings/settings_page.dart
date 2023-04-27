@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
 import 'package:onboarding/shared/constants/general_constants.dart';
+import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:onboarding/view/profile_view/profile_pages/settings/components/setting_title.dart';
 import 'package:onboarding/view/profile_view/profile_pages/settings/components/settings_bloc.dart';
@@ -45,6 +46,12 @@ class SettingsPage extends StatelessWidget {
                         onAdd: (){cubit.updateCountdownTime(isAdd: true);},
                         onMinus: (){cubit.updateCountdownTime(isAdd: false);},
                       )
+                  ),
+                  const SettingSubtitle(subtitle: "Coach Voice"),
+                  SettingsItem(
+                    iconData: Icons.record_voice_over_rounded,
+                    text: "Change the coach voice",
+                    onTap: (){ Navigator.pushNamed(context, AppRoutes.settingTtsRoute); },
                   ),
                   const SettingSubtitle(subtitle: "Notifications"),
                   SettingsItem(

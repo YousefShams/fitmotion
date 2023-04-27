@@ -22,6 +22,7 @@ import '../../view/leaderboards_view/leaderboards.dart';
 import '../../view/login_view/login.dart';
 import '../../view/main_view/main_app.dart';
 import '../../view/onboard_view/onboard.dart';
+import '../../view/profile_view/profile_pages/settings/components/setting_tts_page.dart';
 import '../../view/signup_view/signup.dart';
 import '../../view/workout_view/workout.dart';
 import '../constants/database_keys.dart';
@@ -50,6 +51,7 @@ class AppRoutes {
   static String poseFinishRoute = '/poseFinish';
   static String coachReportRoute = '/coachReport';
   static String programExercisesRoute = '/programExercises';
+  static String settingTtsRoute = '/settingTts';
 
 
 
@@ -78,7 +80,8 @@ class AppRoutes {
     restRoute: const RestScreen(),
     poseFinishRoute: const PoseFinishScreen(),
     coachReportRoute: const CoachReportScreen(),
-    programExercisesRoute: const ProgramExercisesScreen()
+    programExercisesRoute: const ProgramExercisesScreen(),
+    settingTtsRoute: const SettingTtsScreen()
   };
 
   //routes

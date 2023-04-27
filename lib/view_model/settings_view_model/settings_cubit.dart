@@ -1,12 +1,13 @@
 // ignore_for_file: non_constant_identifier_names
-
 import 'dart:math';
-
+import 'package:flutter_tts/flutter_tts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/repository/notification_repository.dart';
+import 'package:onboarding/repository/tts_repository.dart';
 import 'package:onboarding/shared/constants/database_keys.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
+import 'package:onboarding/shared/services/utils.dart';
 import 'package:onboarding/view_model/settings_view_model/settings_states.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../data/local/local_api.dart';
