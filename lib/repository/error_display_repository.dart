@@ -1,4 +1,6 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
+import 'package:onboarding/repository/tts_repository.dart';
+
 import '../model/angle_result_model.dart';
 import '../shared/constants/exercise_constants.dart';
 import '../shared/services/utils.dart';
@@ -40,19 +42,21 @@ class ErrorDisplayRepository {
           errorAngles.add(anglesNames[index]!);
       });
 
-      if(errorAngles.length == 1) {
+      if (errorAngles.length == 1) {
         final errorString = "Please adjust your ${errorAngles[0]}";
-        Utils.showToastMessage(errorString, long: false, isInfo: true);
-        //TODO: Display error
+         TtsRepository.speak(errorString);
         return DateTime.now();
       }
 
-      else if(errorAngles.length > 1) {
+      //TODO: Display error
+
+      else if (errorAngles.length > 1) {
         final errorString = "Please adjust the following body parts: ${errorAngles.join(", ")}";
-        Utils.showToastMessage(errorString, long: false, isInfo: true);
-        //TODO: Display errors
+         TtsRepository.speak(errorString);
         return DateTime.now();
       }
+
+      //TODO: Display errors
 
       return lastSpeak;
     }

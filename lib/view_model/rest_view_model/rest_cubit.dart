@@ -9,6 +9,7 @@ import 'package:onboarding/shared/services/exercise_variables.dart';
 import 'package:onboarding/shared/services/utils.dart';
 import '../../data/local/local_api.dart';
 import '../../model/activity_model.dart';
+import '../../repository/tts_repository.dart';
 import 'rest_states.dart';
 
 
@@ -28,7 +29,10 @@ class RestCubit extends Cubit<RestState> {
   //EVENTS
   void speakPoseDetails() {
     final lengthType = pose.calculator.getType() == ActivityType.yoga ? "seconds" : "times";
-    Utils.showToastMessage("The Upcoming pose is : ${pose.name}, ${pose.length} $lengthType", isInfo: true);
+    final text = "The Upcoming pose is: ${pose.name}, ${pose.length} $lengthType";
+
+    TtsRepository.speak(text);
+
     //TODO: text to speech applied to the pose name and the pose length
   }
 
@@ -39,10 +43,14 @@ class RestCubit extends Cubit<RestState> {
 
     restTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
 
-      if(restCounter <= 5 && restCounter != 0) {
-        //TODO: text to speech applied to restCounter number
-        Utils.showToastMessage("$restCounter", long: false, isInfo: true);
+      if (restCounter <= 5 && restCounter != 0) {
+        final text = "$restCounter";
+         TtsRepository.speak(text);
       }
+      // if(restCounter <= 5 && restCounter != 0) {
+      //   //TODO: text to speech applied to restCounter number
+      //   Utils.showToastMessage("$restCounter", long: false, isInfo: true);
+      // }
 
       if(restCounter > 0) {
         restCounter--;
