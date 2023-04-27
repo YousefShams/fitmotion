@@ -65,8 +65,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   Timer? exerciseTimer;
 
   bool isCamInit = false;
-  DateTime lastSpeak = DateTime(2000);
-
+  late DateTime lastSpeak;
 
   //EVENTS
   void processCameraFrames(exercisePose, context, screenHeight, screenWidth) async {
@@ -103,6 +102,10 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
         //then, starting exercise timer
         startExerciseTimer(context);
+
+        final now  = DateTime.now();
+        lastSpeak = now;
+
 
         //getting live frames from camera
         camController?.startImageStream((currentFrame) async {
@@ -158,7 +161,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
             reportErrors = errorDisplayRepo.calculateReportErrors(angleResults, reportErrors, startTime, isSpeech: false);
 
 
-            lastSpeak = errorDisplayRepo.displayReportErrors(speechErrors, lastSpeak);
+            lastSpeak = await errorDisplayRepo.displayReportErrors(speechErrors, lastSpeak);
 
 
             isDetecting = false;

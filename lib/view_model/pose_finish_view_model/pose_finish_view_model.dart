@@ -98,8 +98,7 @@ class PoseFinishViewModel {
 
   void speakTitle() async {
     final text = getCelebrationTitle();
-     TtsRepository.speak(text);
-   // Utils.showToastMessage(text, long: false, isInfo: true);
+    Future.delayed(const Duration(milliseconds: 2500), (){ TtsRepository.speak(text); });
   }
 
 

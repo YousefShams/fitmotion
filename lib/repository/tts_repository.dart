@@ -13,4 +13,5 @@ class TtsRepository{
   static Future<void> stop() async {
     await _ttsObject.stop();
   }
+
 }
