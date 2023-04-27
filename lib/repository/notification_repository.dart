@@ -40,8 +40,6 @@ class NotificationRepository {
       const notificationDetails = NotificationDetails(android: androidDetails, iOS: iOSDetails);
 
       tz_latest.initializeTimeZones();
-      final nowLocal = DateTime.now().timeZoneOffset;
-      final minsOffset = nowLocal.isNegative ? -1 * nowLocal.inMinutes.abs() : nowLocal.inMinutes;
       final now = DateTime.now();
       final scheduleTime = tz.TZDateTime.from(DateTime(now.year,now.month,now.day,reminderHour,reminderMins), tz.local);
 
