@@ -4,8 +4,7 @@ import 'package:onboarding/shared/constants/database_keys.dart';
 import 'package:onboarding/shared/services/exercise_variables.dart';
 import '../../repository/exercise_repository.dart';
 import '../../repository/user_repository.dart';
-import '../../shared/services/utils.dart';
-
+import '../../repository/tts_repository.dart';
 
 class PoseFinishViewModel {
 
@@ -97,10 +96,11 @@ class PoseFinishViewModel {
     return "Good try";
   }
 
-  void speakTitle() {
-    //TODO: text to speech applied to the getCelebrationTitle()
+  void speakTitle() async {
     final text = getCelebrationTitle();
-    Utils.showToastMessage(text, long: false, isInfo: true);
+     TtsRepository.speak(text);
+   // Utils.showToastMessage(text, long: false, isInfo: true);
   }
+
 
 }

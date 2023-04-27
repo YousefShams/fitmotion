@@ -87,13 +87,14 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
 
   @override
   AngleResult calculateAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd}) {
-    final diff = (180-CalculatorRepository.calculateAngleDifferences(startAngle!.value,fitnessEnd.value));
-    final errorThreshold = (diff*0.75/90) * (1+ (diff/450));
-    final inRange = userInRange(startAngle!.value, fitnessEnd.value, userAngle.value, errorThreshold);
+    final diff = CalculatorRepository.calculateAngleDifferences(startAngle!.value,fitnessEnd.value);
+    const factor = 0.008;
+    final thresh = (180-diff)*factor;
+    final errorThreshold = thresh * (1+ (thresh / (diff/23)));
+    final inRange = userInRange(startAngle.value, fitnessEnd.value, userAngle.value, errorThreshold);
     final inStart = userInStart(startAngle.value, fitnessEnd.value, userAngle.value, errorThreshold);
+    print(userAngle.name);
     final inEnd = userInEnd(startAngle.value, fitnessEnd.value, userAngle.value, errorThreshold);
-    print(inRange.toString()+ ", ${ExerciseConsts.angelNames[userAngle.index]}");
-    print("${startAngle.value}, ${userAngle.value}, ${fitnessEnd.value}");
 
     final ActivityStatus status;
     if(!inRange && !inStart && !inEnd) status= ActivityStatus.outOfRange;
@@ -203,10 +204,10 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
 
   static bool userInStart(double startAngle, double endAngle, double userAngle, double threshold) {
 
-    const startThreshold = 0.47;
+    const startThreshold = 0.5;
     final inRange = userInRange(startAngle,endAngle,userAngle, threshold);
     final difference = CalculatorRepository.calculateAngleDifferences(startAngle,endAngle);
-    final diffAfter = difference * (1+threshold);
+    //final diffAfter = difference * (1+threshold);
 
     final diffFactor = difference * threshold * 0.5;
     final userStartDiff = CalculatorRepository.calculateAngleDifferences(userAngle,startAngle);
@@ -216,15 +217,17 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
     if(userEndDiff > difference) userStartDiffAfter = diffFactor - userStartDiff;
     else userStartDiffAfter = diffFactor + userStartDiff;
 
-
-    return (userStartDiffAfter/diffAfter <= startThreshold) && inRange;
+    final maxStartDiff = diffFactor + (difference*startThreshold);
+    print(userStartDiffAfter);
+    print(maxStartDiff);
+    return (userStartDiffAfter <= maxStartDiff) && inRange;
   }
 
   static bool userInEnd(double startAngle, double endAngle, double userAngle, double threshold) {
-    const endThreshold = 0.38;
+    const endThreshold = 0.34;
     final inRange = userInRange(startAngle,endAngle,userAngle, threshold);
     final difference = CalculatorRepository.calculateAngleDifferences(startAngle,endAngle);
-    final diffAfter = difference * (1+threshold);
+    //final diffAfter = difference * (1+threshold);
 
     final diffFactor = difference * threshold * 0.5;
     final userStartDiff = CalculatorRepository.calculateAngleDifferences(userAngle,startAngle);
@@ -233,9 +236,10 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
     final double userEndDiffAfter;
     if(userStartDiff > difference) userEndDiffAfter = diffFactor - userEndDiff;
     else userEndDiffAfter = diffFactor + userEndDiff;
-
-
-    return (userEndDiffAfter/diffAfter <= endThreshold) && inRange;
+    final maxEndDiff = diffFactor + (difference*endThreshold);
+    print(userEndDiffAfter);
+    print(maxEndDiff);
+    return (userEndDiffAfter <= maxEndDiff) && inRange;
   }
 
 }
