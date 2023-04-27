@@ -23,7 +23,8 @@ class NotificationRepository {
     await notificationsPlugin.initialize(initSettings);
   }
 
-  static Future scheduleNotification({int reminderHour = dailyNotificationHour, bool forceSchedule = false}) async {
+  static Future scheduleNotification({int reminderHour = dailyNotificationHour,
+    int reminderMins = 0, bool forceSchedule = false}) async {
 
     final pendingNotifications = await notificationsPlugin.pendingNotificationRequests();
     print("pendingNotifications: ${pendingNotifications.length}");
@@ -39,12 +40,10 @@ class NotificationRepository {
       const notificationDetails = NotificationDetails(android: androidDetails, iOS: iOSDetails);
 
       tz_latest.initializeTimeZones();
-      final now = tz.TZDateTime.now(tz.local);
       final nowLocal = DateTime.now().timeZoneOffset;
       final minsOffset = nowLocal.isNegative ? -1 * nowLocal.inMinutes.abs() : nowLocal.inMinutes;
-
-      final scheduleTime = tz.TZDateTime(tz.local, now.year, now.month,
-          now.day, reminderHour+24, 0-minsOffset);
+      final now = DateTime.now();
+      final scheduleTime = tz.TZDateTime.from(DateTime(now.year,now.month,now.day,reminderHour,reminderMins), tz.local);
 
       debugPrint(scheduleTime.toString());
 
@@ -54,8 +53,8 @@ class NotificationRepository {
           dailyNotificationBody,
           scheduleTime,
           notificationDetails,
-          androidAllowWhileIdle: false,
-          uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,
+          androidAllowWhileIdle: true,
+          uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.wallClockTime,
           matchDateTimeComponents: DateTimeComponents.time
       );
     }

@@ -77,7 +77,7 @@ class SettingsCubit extends Cubit<SettingsState> {
 
     else {
       await NotificationRepository.scheduleNotification(
-          reminderHour: chosenReminderTime.hour, forceSchedule: true);
+          reminderHour: chosenReminderTime.hour, reminderMins: chosenReminderTime.minute, forceSchedule: true);
     }
   }
 
