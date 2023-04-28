@@ -32,8 +32,6 @@ class CalculatorRepository {
     double accuracy = (landmarks[ points[0] ].accuracy +
         landmarks[ points[1] ].accuracy + landmarks[ points[2] ].accuracy)/3;
 
-    final calcAngle = Angle(points[1], angle, accuracy: accuracy);
-
     return Angle(points[1], angle, accuracy: accuracy);
   }
 

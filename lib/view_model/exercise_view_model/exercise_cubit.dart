@@ -3,9 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 import 'package:onboarding/data/local/local_api.dart';
-import 'package:onboarding/repository/error_display_repository.dart';
+import 'package:onboarding/repository/error_speech_repository.dart';
 import 'package:onboarding/repository/exercise_repository.dart';
 import 'package:onboarding/repository/status_calculator_repository.dart';
+import 'package:onboarding/repository/success_speech_repository.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
@@ -24,12 +25,13 @@ import 'package:wakelock/wakelock.dart';
 class ExerciseCubit extends Cubit<ExerciseState> {
 
   final CalculatorRepository calculatorRepo;
-  final ErrorDisplayRepository errorDisplayRepo;
+  final ErrorSpeechRepository errorDisplayRepo;
   final DetectorRepository detectorRepo;
   final StatusCalculatorRepository statusRepo;
+  final SuccessSpeechRepository successSpeechRepo;
   final LandmarksWidgetsRepository landmarkUiRepo;
 
-  ExerciseCubit(this.calculatorRepo, this.detectorRepo, this.landmarkUiRepo, this.statusRepo, this.errorDisplayRepo) : super(ExerciseCameraLoadingState());
+  ExerciseCubit(this.calculatorRepo, this.detectorRepo, this.landmarkUiRepo, this.statusRepo, this.errorDisplayRepo, this.successSpeechRepo) : super(ExerciseCameraLoadingState());
 
   static ExerciseCubit get(context) => BlocProvider.of(context);
 
@@ -46,6 +48,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   List<Widget> landmarksLineWidgets = [];
 
   List<double> accuracies = [];
+  double prevCurrentScore = 0;
   double currentScore = 0;
   late ActivityStatus status;
   final inRecommended = ExerciseVariables.isInRecommendedExercises;
@@ -58,6 +61,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   bool isInitTimerDone = false;
 
   int exerciseCounter = 0;
+
   int secondsElapsed = 0;
   bool isExerciseTimerDone = false;
 
@@ -92,7 +96,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
         Map<String, double?> frameDimensions = {"width" : camController?.value.previewSize!.width, "height" : camController?.value.previewSize!.height};
         final sensorOrientation = camController?.description.sensorOrientation;
 
-        camController?.setExposureOffset(-0.125);
+        //camController?.setExposureOffset(-0.125);
 
         emit(ExerciseCameraInitializedState());
 
@@ -145,6 +149,9 @@ class ExerciseCubit extends Cubit<ExerciseState> {
             status = newStatus;
 
 
+            prevCurrentScore = currentScore;
+
+
             currentScore += poseCalculator.calculateCurrentScore(angleResults, startTime, status);
 
 
@@ -163,6 +170,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
             lastSpeak = await errorDisplayRepo.displayReportErrors(speechErrors, lastSpeak);
 
+
+            lastSpeak = await successSpeechRepo.speakCheers(lastSpeak, prevCurrentScore, currentScore);
 
             isDetecting = false;
             emit(ExerciseCameraSuccessState());
@@ -244,8 +253,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
   Future getLocalCountdownTime() async {
     final localApi = LocalApi();
-    const dbName = DatabaseKeys.settingsBoxKey;
-    const countdownKey = DatabaseKeys.countdownSecondsKey;
+    const dbName = DBKeys.settingsBoxKey;
+    const countdownKey = DBKeys.countdownSecondsKey;
     final result = await localApi.getData(databaseName: dbName, id: countdownKey);
     initTimerCounter = result == null ? initTimerCounter : (result as int);
   }

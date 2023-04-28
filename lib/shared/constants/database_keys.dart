@@ -1,4 +1,4 @@
-class DatabaseKeys {
+class DBKeys {
 
   static const userBoxKey = "user";
   static const nameUserKey = "name";
@@ -36,6 +36,10 @@ class DatabaseKeys {
   static const allowNotificationsKey = "allowNotifications";
   static const restSecondsKey = "restSeconds";
   static const countdownSecondsKey = "countdownSeconds";
+  static const ttsPitchKey = "ttsPitch";
+  static const ttsSpeedKey = "ttsSpeed";
+  static const prevCompletedRecommendedExercisesKey = "prevCompletedRecommended";
+
 
 
 

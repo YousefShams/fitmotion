@@ -1,8 +1,8 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/adapters.dart';
-import 'package:onboarding/data/exercises/fitness_data.dart';
 import 'package:onboarding/repository/notification_repository.dart';
+import 'package:onboarding/repository/tts_repository.dart';
 import 'package:onboarding/shared/components/page_transition.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/shared/observer/bloc_observer.dart';
@@ -22,6 +22,7 @@ void main() async {
   await LocalApi.init();
   await NotificationRepository.initialize();
   await NotificationRepository.scheduleNotification();
+  await TtsRepository.initialize();
 
   Bloc.observer = MyBlocObserver();
 

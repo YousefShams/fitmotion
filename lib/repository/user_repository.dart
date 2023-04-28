@@ -39,7 +39,7 @@ class UserRepository {
 
 
   Future<UserModel?> getCurrentUserFromLocal() async {
-    Map userData = await localApi.getAllData(DatabaseKeys.userBoxKey);
+    Map userData = await localApi.getAllData(DBKeys.userBoxKey);
     if(userData.isEmpty) {
       return null;
     }
@@ -50,7 +50,7 @@ class UserRepository {
   Future<UserModel?> getCurrentUserFromRemote() async {
     try {
       final userId = FirebaseAuth.instance.currentUser?.email;
-      final userData = await remoteApi.getData(databaseName: DatabaseKeys.userBoxKey, id: "$userId");
+      final userData = await remoteApi.getData(databaseName: DBKeys.userBoxKey, id: "$userId");
       return UserModel.fromDatabase(userData);
     }
     on FirebaseException {
@@ -61,7 +61,7 @@ class UserRepository {
 
   Future saveCurrentUserInLocal(Map<String,dynamic> userJson) async {
     try {
-      await localApi.saveData(databaseName:DatabaseKeys.userBoxKey, value:userJson);
+      await localApi.saveData(databaseName:DBKeys.userBoxKey, value:userJson);
     }
     catch(e) {
       Utils.showToastMessage(e.toString());
@@ -72,9 +72,9 @@ class UserRepository {
   Future saveCurrentUserInRemote(userJson) async {
 
     try {
-      await remoteApi.saveData(databaseName: DatabaseKeys.userBoxKey, id: userJson[DatabaseKeys.idUserKey], value: userJson);
-      if(userJson[DatabaseKeys.typeUserKey] != DatabaseKeys.remoteTraineeKey) {
-        await remoteApi.saveData(databaseName: DatabaseKeys.remoteCoachesKey, id: userJson[DatabaseKeys.idUserKey], value: userJson);
+      await remoteApi.saveData(databaseName: DBKeys.userBoxKey, id: userJson[DBKeys.idUserKey], value: userJson);
+      if(userJson[DBKeys.typeUserKey] != DBKeys.remoteTraineeKey) {
+        await remoteApi.saveData(databaseName: DBKeys.remoteCoachesKey, id: userJson[DBKeys.idUserKey], value: userJson);
       }
     }
 
@@ -87,15 +87,15 @@ class UserRepository {
   
   Future saveRecommendedPosesInLocal(List<String> posesNames) async {
 
-    DateTime today = DateTime.now();
-    const dbName = DatabaseKeys.recommendedPosesBoxKey;
+    DateTime now = DateTime.now();
+    const dbName = DBKeys.recommendedPosesBoxKey;
 
     final prevRecommendedJson = await localApi.getAllData(dbName);
     final RecommendedPoses currRecommended;
 
     // if there is no records for recommended poses in local (null)
     if(prevRecommendedJson.isEmpty) {
-      currRecommended = RecommendedPoses(posesNames, today.year, today.month, today.day);
+      currRecommended = RecommendedPoses(posesNames, now.year, now.month, now.day);
       await localApi.saveData(databaseName: dbName, value: currRecommended.toDatabase());
     }
 
@@ -103,15 +103,43 @@ class UserRepository {
     else {
       final prevRecommended = RecommendedPoses.fromDatabase(prevRecommendedJson);
       final prevRecommendedDate = DateTime(prevRecommended.year,prevRecommended.month,prevRecommended.day);
-      final isSameDay = (prevRecommendedDate.difference(today).inDays == 0);
-      final newDate =  isSameDay ? DateTime(today.year, today.month, today.day+1) : today;
+      final isSameDay = (prevRecommendedDate.difference(now).inDays == 0);
+      final newDate =  isSameDay ? DateTime(now.year, now.month, now.day+1) : now;
 
       if(prevRecommended.poseNames.isEmpty) {
         currRecommended = RecommendedPoses(posesNames, newDate.year, newDate.month, newDate.day);
         await localApi.saveData(databaseName: dbName, value: currRecommended.toDatabase());
       }
+
     }
 
+  }
+
+  Future saveCompletedRecommendedPosesInLocal() async {
+
+    final recommendedPosesFromDB = await localApi.getData(databaseName: DBKeys.recommendedPosesBoxKey,
+        id: DBKeys.posesNamesKey);
+
+    final prevRecommendedPosesFromDB = await localApi.getData(databaseName: DBKeys.settingsBoxKey,
+        id: DBKeys.prevCompletedRecommendedExercisesKey);
+
+    final recommendedPoses = (recommendedPosesFromDB==null)?[]:recommendedPosesFromDB;
+
+    final prevRecommendedPoses = (prevRecommendedPosesFromDB==null)?[]:prevRecommendedPosesFromDB;
+
+    final allPrevRecommended = [...prevRecommendedPoses, ...recommendedPoses];
+
+    await localApi.saveData(databaseName: DBKeys.settingsBoxKey,
+        value: {DBKeys.prevCompletedRecommendedExercisesKey: allPrevRecommended});
+    }
+
+
+  Future<List<String>> getCompletedRecommendedPosesFromLocal() async {
+
+    final prevRecommendedPoses = await localApi.getData(databaseName: DBKeys.settingsBoxKey,
+        id: DBKeys.prevCompletedRecommendedExercisesKey);
+    final result = (prevRecommendedPoses==null) ? [] : prevRecommendedPoses;
+    return List<String>.from(result);
   }
 
 
@@ -119,12 +147,12 @@ class UserRepository {
 
     try {
       final currentUserId = FirebaseAuth.instance.currentUser?.email;
-      await remoteApi.updateData(databaseName: DatabaseKeys.userBoxKey,
+      await remoteApi.updateData(databaseName: DBKeys.userBoxKey,
           id: currentUserId, key: key, value: value);
       final user = await getCurrentUserFromLocal();
 
-      if(user!.type != DatabaseKeys.remoteTraineeKey) {
-        await remoteApi.updateData(databaseName: DatabaseKeys.remoteCoachesKey,
+      if(user!.type != DBKeys.remoteTraineeKey) {
+        await remoteApi.updateData(databaseName: DBKeys.remoteCoachesKey,
             id: currentUserId, key: key, value: value);
       }
     }

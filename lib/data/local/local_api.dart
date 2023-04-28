@@ -13,17 +13,17 @@ class LocalApi implements BaseApi {
 
   
   static Future init() async {
-    databases[DatabaseKeys.userBoxKey] = await Hive.openBox(DatabaseKeys.userBoxKey);
-    databases[DatabaseKeys.authBoxKey] = await Hive.openBox(DatabaseKeys.authBoxKey);
-    databases[DatabaseKeys.settingsBoxKey] = await Hive.openBox(DatabaseKeys.settingsBoxKey);
-    databases[DatabaseKeys.recommendedPosesBoxKey] = await Hive.openBox(DatabaseKeys.recommendedPosesBoxKey);
+    databases[DBKeys.userBoxKey] = await Hive.openBox(DBKeys.userBoxKey);
+    databases[DBKeys.authBoxKey] = await Hive.openBox(DBKeys.authBoxKey);
+    databases[DBKeys.settingsBoxKey] = await Hive.openBox(DBKeys.settingsBoxKey);
+    databases[DBKeys.recommendedPosesBoxKey] = await Hive.openBox(DBKeys.recommendedPosesBoxKey);
 
-    debugPrint(databases[DatabaseKeys.userBoxKey]!.keys.toList().toString());
-    debugPrint(databases[DatabaseKeys.userBoxKey]!.values.toList().toString());
-    debugPrint(databases[DatabaseKeys.recommendedPosesBoxKey]!.keys.toList().toString());
-    debugPrint(databases[DatabaseKeys.recommendedPosesBoxKey]!.values.toList().toString());
-    debugPrint(databases[DatabaseKeys.settingsBoxKey]!.keys.toList().toString());
-    debugPrint(databases[DatabaseKeys.settingsBoxKey]!.values.toList().toString());
+    debugPrint(databases[DBKeys.userBoxKey]!.keys.toList().toString());
+    debugPrint(databases[DBKeys.userBoxKey]!.values.toList().toString());
+    debugPrint(databases[DBKeys.recommendedPosesBoxKey]!.keys.toList().toString());
+    debugPrint(databases[DBKeys.recommendedPosesBoxKey]!.values.toList().toString());
+    debugPrint(databases[DBKeys.settingsBoxKey]!.keys.toList().toString());
+    debugPrint(databases[DBKeys.settingsBoxKey]!.values.toList().toString());
   }
   
   factory LocalApi() => instance;

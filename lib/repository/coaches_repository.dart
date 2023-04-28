@@ -11,7 +11,7 @@ class CoachesRepository {
   Future<List<UserModel>> getAllCoaches() async {
 
     try {
-      List<Map<String,dynamic>> coachesJson = await remoteApi.getAllData(DatabaseKeys.remoteCoachesKey);
+      List<Map<String,dynamic>> coachesJson = await remoteApi.getAllData(DBKeys.remoteCoachesKey);
       List<UserModel> coachesUnordered = coachesJson.map((coach) => UserModel.fromDatabase(coach)).toList();
       return coachesUnordered;
     }

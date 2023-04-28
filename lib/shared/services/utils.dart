@@ -52,6 +52,22 @@ class Utils {
     return exercises;
   }
 
+  static List<Activity> getPosesFromNames(List<String> poseNames) {
+    final yoga = YogaExercisesData.map((pose) => YogaActivity.fromDatabase(pose)).toList();
+    final fitness = FitnessExercisesData.map((exercise) => FitnessActivity.fromDatabase(exercise)).toList();
+    final allPoses =  [...yoga, ...fitness];
+
+    List<Activity> recommendedPoses = [];
+
+    for (var poseName in poseNames) {
+      for (Activity pose in allPoses) {
+        if(poseName == pose.name) recommendedPoses.add(pose);
+      }
+    }
+
+    return recommendedPoses;
+  }
+
   static String formatCompleteDate(date) {
     if(date == null) return "";
     //return date.toString().substring(0,16).replaceAll("-", "/").replaceFirst(" ", "  ");

@@ -89,15 +89,17 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
   @override
   double calculateCurrentScore(Map<int, AngleResult> angleResults, DateTime frameStartTime, currStatus) {
 
-    final poseAccuracy = CalculatorRepository.calculatePoseAccuracyPercentage(angleResults);
-
-    if(poseAccuracy < ExerciseConsts.accuracyThreshold)  return 0;
-
-    else {
-      final frameTime = DateTime.now().difference(frameStartTime).inMilliseconds;
-      final double score = poseAccuracy/20.0 * frameTime/1000.0 *ExerciseConsts.yogaScoreMultiplier;
-      return score;
+    final resultsKeys = angleResults.keys.toList();
+    for(final key in resultsKeys) {
+      if(angleResults[key]!.isError) {
+        return 0;
+      }
     }
+
+    final poseAccuracy = CalculatorRepository.calculatePoseAccuracyPercentage(angleResults);
+    final frameTime = DateTime.now().difference(frameStartTime).inMilliseconds;
+    final double score = poseAccuracy/20.0 * frameTime/1000.0  *ExerciseConsts.yogaScoreMultiplier;
+    return score;
 
   }
 

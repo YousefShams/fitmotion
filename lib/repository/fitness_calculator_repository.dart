@@ -93,7 +93,6 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
     final errorThreshold = thresh * (1+ (thresh / (diff/23)));
     final inRange = userInRange(startAngle.value, fitnessEnd.value, userAngle.value, errorThreshold);
     final inStart = userInStart(startAngle.value, fitnessEnd.value, userAngle.value, errorThreshold);
-    print(userAngle.name);
     final inEnd = userInEnd(startAngle.value, fitnessEnd.value, userAngle.value, errorThreshold);
 
     final ActivityStatus status;
@@ -218,8 +217,7 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
     else userStartDiffAfter = diffFactor + userStartDiff;
 
     final maxStartDiff = diffFactor + (difference*startThreshold);
-    print(userStartDiffAfter);
-    print(maxStartDiff);
+
     return (userStartDiffAfter <= maxStartDiff) && inRange;
   }
 
@@ -237,8 +235,6 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
     if(userStartDiff > difference) userEndDiffAfter = diffFactor - userEndDiff;
     else userEndDiffAfter = diffFactor + userEndDiff;
     final maxEndDiff = diffFactor + (difference*endThreshold);
-    print(userEndDiffAfter);
-    print(maxEndDiff);
     return (userEndDiffAfter <= maxEndDiff) && inRange;
   }
 

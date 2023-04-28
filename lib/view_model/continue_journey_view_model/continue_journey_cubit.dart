@@ -5,6 +5,7 @@ import 'package:onboarding/model/recommended_poses.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/shared/constants/database_keys.dart';
+import 'package:onboarding/shared/services/utils.dart';
 import 'package:onboarding/view_model/continue_journey_view_model/continue_journey_states.dart';
 import '../../repository/exercise_repository.dart';
 import '../../shared/services/exercise_variables.dart';
@@ -22,13 +23,15 @@ class ContinueJourneyCubit extends Cubit<ContinueJourneyState> {
 
   //EVENTS
   Future getRecommendedPoses() async {
-    final now = DateTime.now();
-    final recommendedPosesJson = await userRepo.getAllDataFromLocal(DatabaseKeys.recommendedPosesBoxKey);
+    final nowDate = DateTime.now();
+    final recommendedPosesJson = await userRepo.getAllDataFromLocal(DBKeys.recommendedPosesBoxKey);
     final recommendedPoses = RecommendedPoses.fromDatabase(recommendedPosesJson);
     final recommendedDate = DateTime(recommendedPoses.year,recommendedPoses.month,recommendedPoses.day);
-
-    if(now.difference(recommendedDate).inDays != 0) {
-      poses = recommendedPoses.getPoses();
+    final now = DateTime(nowDate.year,nowDate.month,nowDate.day,recommendedDate.hour+1);
+    print("now : ${now.toString()}");
+    print("recommendedDate : ${recommendedDate.toString()}");
+    if(now.isAfter(recommendedDate)) {
+      poses = Utils.getPosesFromNames(recommendedPoses.poseNames);
     }
 
     else {

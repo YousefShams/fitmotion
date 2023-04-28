@@ -3,6 +3,7 @@ import 'package:onboarding/data/exercises/fitness_data.dart';
 import 'package:onboarding/model/fitness_activity_model.dart';
 import 'package:onboarding/model/user_model.dart';
 import 'package:onboarding/repository/user_repository.dart';
+import 'package:onboarding/shared/services/utils.dart';
 import '../model/activity_model.dart';
 import '../model/yoga_activity_model.dart';
 import '../data/exercises/poses_data.dart';
@@ -11,20 +12,21 @@ import '../shared/constants/exercise_constants.dart';
 
 class RecommendationRepository {
 
-  List<Activity> calculateProgression(UserModel user, UserRepository userRepo) {
+  Future<List<Activity>> calculateProgression(UserModel user, UserRepository userRepo) async {
 
     final List<Activity> exercises = _getExercises();
 
-    final prevExercisesNames = _getPreviousExercisesNames(user);
+    final prevRecommendedExercises = await _getPreviousRecommendedExercises(userRepo);
 
-    int numOfPerformedLevelExercises = _getNumberOfPerformedLevelExercises(user);
+    int numOfPerformedLevelExercises = _getNumberOfPerformedLevelExercises(user,prevRecommendedExercises);
 
-    int numOfCurrentLevelExercises = _getNumberOfCurrentLevelExercises(exercises , user);
+    int numOfCurrentLevelExercises = _getNumberOfCurrentLevelExercises(exercises, user);
 
     List<Activity> currLevelPosesNotPerformed = _getNotPerformedCurrentLevelExercises(
-        exercises , user, prevExercisesNames, numOfCurrentLevelExercises, numOfPerformedLevelExercises);
+        exercises , user, prevRecommendedExercises.map((e) => e.name).toList(),
+        numOfCurrentLevelExercises, numOfPerformedLevelExercises);
 
-    int progressionNum = _getProgressionNumber(user);
+    int progressionNum = _getProgressionNumber(user, prevRecommendedExercises);
 
     num progressionNumTemp = progressionNum;
 
@@ -37,22 +39,22 @@ class RecommendationRepository {
   }
 
 
-  List<String> _getPreviousExercisesNames(UserModel user) {
-    return user.getPreviousPoses().map((e) => e.name).toList();
+  Future<List<Activity>> _getPreviousRecommendedExercises(UserRepository userRepo) async {
+    final prevRecommended = await userRepo.getCompletedRecommendedPosesFromLocal();
+    return Utils.getPosesFromNames(prevRecommended);
   }
 
 
-  int _getNumberOfPerformedLevelExercises(UserModel user) {
+  int _getNumberOfPerformedLevelExercises(UserModel user, List<Activity> prevRecommendedExercises) {
     int numOfPerformedLevelPoses = 0;
     List<String> prevPoseNames = [];
 
-    for (Activity prevPose in user.getPreviousPoses()) {
-      bool isContainName = prevPoseNames.contains(prevPose.name);
-
-      if (prevPose.difficulty == user.level && !isContainName ) numOfPerformedLevelPoses++;
-      prevPoseNames.add(prevPose.name);
-
+    for (Activity prevRecommended in prevRecommendedExercises) {
+      bool isContainName = prevPoseNames.contains(prevRecommended.name);
+      if (prevRecommended.difficulty == user.level && !isContainName ) numOfPerformedLevelPoses++;
+      prevPoseNames.add(prevRecommended.name);
     }
+
     return numOfPerformedLevelPoses;
   }
 
@@ -103,10 +105,10 @@ class RecommendationRepository {
   }
 
 
-  int _getProgressionNumber(UserModel user) {
+  int _getProgressionNumber(UserModel user, List<Activity> prevRecommendedExercises) {
     int progressionNum = ExerciseConsts.progressionNumberAddFactor;
 
-    for (var exercise in user.getPreviousPoses()) {
+    for (var exercise in prevRecommendedExercises) {
       progressionNum += exercise.difficulty;
     }
     return progressionNum;

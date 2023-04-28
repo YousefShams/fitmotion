@@ -10,10 +10,12 @@ import 'exercise_list_title.dart';
 
 
 class ExerciseListScreen extends StatelessWidget {
+
   final List<Activity> poses;
   final Function onStartPressed;
   final int seconds;
   final bool isRecommendedList;
+
   const ExerciseListScreen({Key? key, required this.poses, required this.onStartPressed, required this.seconds, required this.isRecommendedList}) : super(key: key);
 
   @override

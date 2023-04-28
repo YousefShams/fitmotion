@@ -70,9 +70,9 @@ class ProfileCubit extends Cubit<ProfileStates>
       final snapshot = await upload.whenComplete((){});
       imgUrl = await snapshot.ref.getDownloadURL();
 
-      await userRepo.saveDataInLocal(dbName: DatabaseKeys.userBoxKey, value: {DatabaseKeys.imgUrlUserKey: imgUrl,});
+      await userRepo.saveDataInLocal(dbName: DBKeys.userBoxKey, value: {DBKeys.imgUrlUserKey: imgUrl,});
 
-      userRepo.updateCurrentUserInRemote(key: DatabaseKeys.imgUrlUserKey, value: imgUrl).then((_){
+      userRepo.updateCurrentUserInRemote(key: DBKeys.imgUrlUserKey, value: imgUrl).then((_){
         imageDone = true;
         if(nameDone && imageDone) emit(ProfileSaveSuccessState());
       }).onError((error, _){
@@ -82,8 +82,8 @@ class ProfileCubit extends Cubit<ProfileStates>
     }
 
     if(controller.text.isNotEmpty) {
-      await userRepo.saveDataInLocal(dbName: DatabaseKeys.userBoxKey, value: {DatabaseKeys.nameUserKey: controller.text});
-      await userRepo.updateCurrentUserInRemote(key: DatabaseKeys.nameUserKey, value: controller.text).then((_){
+      await userRepo.saveDataInLocal(dbName: DBKeys.userBoxKey, value: {DBKeys.nameUserKey: controller.text});
+      await userRepo.updateCurrentUserInRemote(key: DBKeys.nameUserKey, value: controller.text).then((_){
         nameDone = true;
         if(nameDone && imageDone) emit(ProfileSaveSuccessState());
       }).onError((error, _){

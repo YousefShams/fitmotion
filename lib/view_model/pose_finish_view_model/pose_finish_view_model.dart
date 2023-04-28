@@ -18,6 +18,7 @@ class PoseFinishViewModel {
   int progressionNum = 0;
   int secondsSpent = 0;
   int totalScore = 0;
+  bool isInRecommended = ExerciseVariables.isInRecommendedExercises;
   late UserModel newUserData;
 
   Future sendStats() async {
@@ -43,14 +44,16 @@ class PoseFinishViewModel {
 
   Future _combineStats() async {
     final user = (await userRepo.getCurrentUserFromLocal())!;
-    //progressionNum, level, secondsSpent ,previousPoses, totalScore, accuracy
-    final currentProgressionNum = user.progressionNum + progressionNum;
-    final currentLevel = max(maxPoseLevel, user.level);
+
+    final currentProgressionNum = (isInRecommended) ? user.progressionNum + progressionNum : user.progressionNum;
+    final currentLevel = (isInRecommended) ? max(maxPoseLevel, user.level) : user.level;
     final currentSecondsSpent = user.secondsSpent + secondsSpent;
     final posesNames = List<String>.from(poses.map((pose) => pose.name).toList());
     final List<String> currentPreviousPosesNames = [...user.previousPosesNames, ...posesNames];
-    final currentAccuracy = ((user.accuracy * user.previousPosesNames.length) + (accuracy*poses.length)) /
-        (user.previousPosesNames.length + poses.length);
+    final currentAccuracy =
+    (isInRecommended) ? ((user.accuracy * user.previousPosesNames.length) + (accuracy*poses.length)) /
+      (user.previousPosesNames.length + poses.length)
+    : user.accuracy;
     final currentTotalScore = user.totalScore + totalScore;
 
     newUserData = user.copyWith(
@@ -62,19 +65,19 @@ class PoseFinishViewModel {
 
   Future _sendStatsToLocal() async {
     await userRepo.saveCurrentUserInLocal(newUserData.toDatabase());
+    if(isInRecommended) await userRepo.saveCompletedRecommendedPosesInLocal();
   }
 
 
   Future _sendStatsToRemote() async {
-
     userRepo.saveCurrentUserInRemote(newUserData.toDatabase());
-
   }
 
   Future _reset() async {
     //ExerciseVariables.reset();
+    //print(ExerciseVariables.isInRecommendedExercises);
     if(ExerciseVariables.isInRecommendedExercises) {
-      await userRepo.saveDataInLocal(dbName: DatabaseKeys.recommendedPosesBoxKey, value: {DatabaseKeys.posesNamesKey: <String>[]});
+      await userRepo.saveDataInLocal(dbName: DBKeys.recommendedPosesBoxKey, value: {DBKeys.posesNamesKey: <String>[]});
     }
   }
 
@@ -98,6 +101,7 @@ class PoseFinishViewModel {
 
   void speakTitle() async {
     final text = getCelebrationTitle();
+    await TtsRepository.stop();
     Future.delayed(const Duration(milliseconds: 2500), (){ TtsRepository.speak(text); });
   }
 

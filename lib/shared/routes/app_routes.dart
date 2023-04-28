@@ -104,9 +104,9 @@ class AppRoutes {
   static Future<String> initialRoute() async {
     final userRepo = UserRepository(LocalApi(), RemoteApi());
 
-    final Map authData = await userRepo.getAllDataFromLocal(DatabaseKeys.authBoxKey);
-    final isOnBoard = authData[DatabaseKeys.isOnBoardUserKey];
-    final isSignedIn = authData[DatabaseKeys.isSignedInUserKey];
+    final Map authData = await userRepo.getAllDataFromLocal(DBKeys.authBoxKey);
+    final isOnBoard = authData[DBKeys.isOnBoardUserKey];
+    final isSignedIn = authData[DBKeys.isSignedInUserKey];
 
     if (isOnBoard==null) {
       return onBoardRoute;

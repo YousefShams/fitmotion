@@ -68,8 +68,8 @@ class OnboardCubit extends Cubit<OnboardStates> {
     // if the page number is 2 (last page) then we go to the login page
     else {
       //Navigate to Login Page
-      userRepo.saveDataInLocal(dbName: DatabaseKeys.authBoxKey,
-          value: {DatabaseKeys.isOnBoardUserKey: false});
+      userRepo.saveDataInLocal(dbName: DBKeys.authBoxKey,
+          value: {DBKeys.isOnBoardUserKey: false});
       Navigator.pushReplacementNamed(context, AppRoutes.loginRoute);
     }
 
@@ -86,8 +86,8 @@ class OnboardCubit extends Cubit<OnboardStates> {
 
     // if the page number is 2 (last page) then we go to the signup page
     else if ( pageIndex == onBoard.length-1 ) {
-      userRepo.saveDataInLocal(dbName: DatabaseKeys.authBoxKey,
-          value: {DatabaseKeys.isOnBoardUserKey: false});
+      userRepo.saveDataInLocal(dbName: DBKeys.authBoxKey,
+          value: {DBKeys.isOnBoardUserKey: false});
       Navigator.pushReplacementNamed(context, AppRoutes.signupRoute);
     }
 

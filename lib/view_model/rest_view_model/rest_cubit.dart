@@ -6,7 +6,6 @@ import 'package:onboarding/shared/constants/exercise_constants.dart';
 import 'package:onboarding/shared/enums/activity_type_enum.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/shared/services/exercise_variables.dart';
-import 'package:onboarding/shared/services/utils.dart';
 import '../../data/local/local_api.dart';
 import '../../model/activity_model.dart';
 import '../../repository/tts_repository.dart';
@@ -86,8 +85,8 @@ class RestCubit extends Cubit<RestState> {
 
   Future getLocalRestTime() async {
     emit(RestLoadingState());
-    const dbName = DatabaseKeys.settingsBoxKey;
-    const restKey = DatabaseKeys.restSecondsKey;
+    const dbName = DBKeys.settingsBoxKey;
+    const restKey = DBKeys.restSecondsKey;
     final result = await localApi.getData(databaseName: dbName, id: restKey);
     restCounter = result == null ? restCounter : (result as int);
     emit(RestSuccessState());

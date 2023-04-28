@@ -45,6 +45,7 @@ class SignupCubit extends Cubit<SignupState> {
   String? imgUrl;
   LatLng location = const LatLng(0, 0);
   bool isOnMap = false;
+  bool imageLoading = false;
 
   // EVENTS
   // Event that runs whenever we change the value of gender radio button
@@ -73,21 +74,24 @@ class SignupCubit extends Cubit<SignupState> {
 
   // Event that runs whenever we press the upload profile photo button
   void uploadProfilePhotoEvent() async {
+    imageLoading = true;
     emit(ImageUploadLoadingState());
 
     try {
-      XFile? image = await ImagePicker().pickImage(source: ImageSource.gallery);
+      XFile? image = await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 50);
       final ref = FirebaseStorage.instance.ref().child(image!.name);
       debugPrint(image.path);
       final upload = ref.putFile(File(image.path));
       final snapshot = await upload.whenComplete((){});
       imgUrl = await snapshot.ref.getDownloadURL();
       debugPrint(imgUrl);
+      imageLoading = false;
       emit(ImageUploadSuccessState());
     }
 
     catch(error) {
       Utils.showToastMessage(AppStrings.errorOccurred);
+      imageLoading = false;
       emit(ImageUploadErrorState());
     }
   }
@@ -115,8 +119,8 @@ class SignupCubit extends Cubit<SignupState> {
   // Event that runs whenever we press Signup button
   Future submitFormEvent(context) async{
 
-    if((formKey.currentState!.validate() && type==DatabaseKeys.remoteTraineeKey)
-        || (formKey.currentState!.validate() && type!=DatabaseKeys.remoteTraineeKey && location.latitude!=0)) {
+    if((formKey.currentState!.validate() && type==DBKeys.remoteTraineeKey)
+        || (formKey.currentState!.validate() && type!=DBKeys.remoteTraineeKey && location.latitude!=0)) {
 
       emit(SignUpLoadingState());
 

@@ -27,10 +27,9 @@ class NotificationRepository {
     int reminderMins = 0, bool forceSchedule = false}) async {
 
     final pendingNotifications = await notificationsPlugin.pendingNotificationRequests();
-    print("pendingNotifications: ${pendingNotifications.length}");
 
-    dynamic allowNotifications = await localApi.getData(databaseName: DatabaseKeys.settingsBoxKey,
-        id: DatabaseKeys.allowNotificationsKey);
+    dynamic allowNotifications = await localApi.getData(databaseName: DBKeys.settingsBoxKey,
+        id: DBKeys.allowNotificationsKey);
     allowNotifications = (allowNotifications==null) ? true : allowNotifications;
 
     if(allowNotifications && (pendingNotifications.isEmpty || forceSchedule)) {

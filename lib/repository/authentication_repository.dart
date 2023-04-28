@@ -19,7 +19,7 @@ class AuthRepository {
       await userRepo.saveCurrentUserInRemote(user.toDatabase());
       await userRepo.saveCurrentUserInLocal(user.toDatabase());
 
-      userRepo.saveDataInLocal(dbName: DatabaseKeys.authBoxKey, value: {DatabaseKeys.isSignedInUserKey: true});
+      userRepo.saveDataInLocal(dbName: DBKeys.authBoxKey, value: {DBKeys.isSignedInUserKey: true});
     }
 
     on FirebaseException {
@@ -34,7 +34,7 @@ class AuthRepository {
       final userJson = await userRepo.getCurrentUserFromRemote();
       await userRepo.saveCurrentUserInLocal(userJson!.toDatabase());
       await userRepo.saveDataInLocal(
-          dbName: DatabaseKeys.authBoxKey, value: {DatabaseKeys.isSignedInUserKey : true}
+          dbName: DBKeys.authBoxKey, value: {DBKeys.isSignedInUserKey : true}
       );
 
     }
@@ -48,8 +48,8 @@ class AuthRepository {
     try {
       await FirebaseAuth.instance.signOut();
 
-      userRepo.saveDataInLocal(dbName: DatabaseKeys.authBoxKey,
-          value: {DatabaseKeys.isSignedInUserKey : false});
+      userRepo.saveDataInLocal(dbName: DBKeys.authBoxKey,
+          value: {DBKeys.isSignedInUserKey : false});
 
     }
 
