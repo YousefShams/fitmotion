@@ -29,7 +29,7 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
         final isFitness = isFitnessAngle(startAngle, endAngles[index]);
 
         if(isFitness) {
-          anglesResults[index] = calculateAngleResult(userAngles[index]!, startAngle!, fitnessEnd:endAngles[index]!);
+          anglesResults[index] = calculateSingleAngleResult(userAngles[index]!, startAngle!, fitnessEnd:endAngles[index]!);
         }
 
         else {
@@ -44,7 +44,7 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
 
 
   @override
-  Map<int, AngleResult> processUserAngles(userAngles, userDirection) {
+  Map<int, AngleResult> getResults(Map<int,Angle> userAngles, userDirection) {
 
     final startInverted = CalculatorRepository.calculateInvertedAngles(poseStartAngles);
     final endInverted = CalculatorRepository.calculateInvertedAngles(poseEndAngles);
@@ -65,6 +65,7 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
         totalNoErrors+= 1;
       totalAccuracy+=angle.accuracyPercentage;
     });
+
     invertedResults.forEach((index, angle) {
       if(!angle.isError)
         totalNoErrorsInverted+= 1;
@@ -79,14 +80,12 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
     }
 
     else return invertedResults;
-
-
   }
 
 
 
   @override
-  AngleResult calculateAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd}) {
+  AngleResult calculateSingleAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd}) {
     final diff = CalculatorRepository.calculateAngleDifferences(startAngle!.value,fitnessEnd.value);
     const factor = 0.008;
     final thresh = (180-diff)*factor;
@@ -96,13 +95,14 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
     final inEnd = userInEnd(startAngle.value, fitnessEnd.value, userAngle.value, errorThreshold);
 
     final ActivityStatus status;
-    if(!inRange && !inStart && !inEnd) status= ActivityStatus.outOfRange;
-    else if(inRange && !inStart && !inEnd) status = ActivityStatus.inRange;
-    else if(inEnd) status= ActivityStatus.end;
-    else if(inStart) status= ActivityStatus.start;
-    else status= ActivityStatus.inRange;
+    if(!inRange && !inStart && !inEnd) { status= ActivityStatus.outOfRange; }
+    else if(inRange && !inStart && !inEnd) { status = ActivityStatus.inRange; }
+    else if(inEnd) { status= ActivityStatus.end;}
+    else if(inStart) { status= ActivityStatus.start; }
+    else { status= ActivityStatus.inRange; }
 
     if(status != ActivityStatus.outOfRange) {
+      print("${userAngle.name} out of range : ${userAngle.value}");
       return AngleResult(userAngle.name, 100, false, status);
     }
     else {
@@ -112,17 +112,18 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
 
 
   @override
-  Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults, mirror) {
-    if(!mirror) return angleResults;
+  Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults,
+      Map<int,bool> mirror) {
 
     Map<int, AngleResult> purifiedAngles = {};
+
 
     angleResults.forEach((index, angleResult) {
 
       if (index % 2 == 0) {
         final prevIndex = index - 1;
 
-        if(angleResult.status != angleResults[prevIndex]!.status) {
+        if(mirror[index] == true && mirror[prevIndex] == true) {
           final AngleResult betterResult;
 
           if(angleResult.status == ActivityStatus.end || angleResults[prevIndex]!.status == ActivityStatus.end) {
@@ -152,6 +153,7 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
           purifiedAngles[index] = angleResult;
           purifiedAngles[prevIndex] = angleResults[prevIndex]!;
         }
+
       }
 
     });
@@ -167,9 +169,20 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
   }
 
   @override
-  bool isMirrored() {
-    return CalculatorRepository.checkIfSideMirrored(poseStartAngles, side)
-        && CalculatorRepository.checkIfSideMirrored(poseEndAngles, side);
+  Map<int,bool> isMirrored() {
+    final isMirrorStart = CalculatorRepository.checkIfSideMirrored(poseStartAngles, side);
+    final isMirrorEnd = CalculatorRepository.checkIfSideMirrored(poseEndAngles, side);
+    Map<int,bool> isMirror = {};
+
+    for(final index in ExerciseConsts.angelNames.keys.toList()) {
+
+      if(isMirrorStart[index]==true && isMirrorEnd[index]==true) {
+        isMirror[index] = true;
+      }
+
+      else { isMirror[index] = false; }
+    }
+    return isMirror;
   }
 
   static bool isFitnessAngle(Angle? start, Angle? end) {
@@ -198,6 +211,7 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
     final userEndDiff = CalculatorRepository.calculateAngleDifferences(user,end);
     final diffAfter = difference * (1+threshold);
     final userTotal = userStartDiff+userEndDiff;
+
     return userTotal <= diffAfter ? true : false;
   }
 

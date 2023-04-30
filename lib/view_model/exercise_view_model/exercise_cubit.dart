@@ -7,6 +7,7 @@ import 'package:onboarding/repository/error_speech_repository.dart';
 import 'package:onboarding/repository/exercise_repository.dart';
 import 'package:onboarding/repository/status_calculator_repository.dart';
 import 'package:onboarding/repository/success_speech_repository.dart';
+import 'package:onboarding/repository/tts_repository.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
@@ -134,8 +135,9 @@ class ExerciseCubit extends Cubit<ExerciseState> {
             final directionType = calculatorRepo.calculateDirectionType(landmarks, exercise.directionType);
 
             //comparing the calculated angles with the real pose angles
-            final angleResultsUnpurified = poseCalculator.processUserAngles(angles, directionType);
+            final angleResultsUnpurified = poseCalculator.getResults(angles, directionType);
 
+            print("angleResultsUnpurified : $angleResultsUnpurified");
 
             final angleResults = poseCalculator.purifyResults(angleResultsUnpurified, isPoseMirrored);
 
@@ -194,10 +196,12 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
 
   void startInitialTimer() {
+    TtsRepository.speak("Get Ready");
     initTimer = Timer.periodic(const Duration(seconds: 1), (timer){
       if(initTimerCounter==0) {
         isInitTimerDone = true;
         timer.cancel();
+        TtsRepository.speak("Start");
       }
       initTimerCounter--;
       emit(ExerciseCounterState());

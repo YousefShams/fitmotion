@@ -15,17 +15,20 @@ class WorkoutItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return WorkoutItemContainer(
-      title: WorkoutItemTitle(pose.name),
-      image:  WorkoutItemImage(pose.imageUrl, index: index),
-      details: WorkoutItemDetails(
-        extraTitle: (isYoga) ?  "secs" : "times",
-        extra: "${pose.length}",
-        cals: "${pose.calories.ceil()}",
-        difficulty: WorkoutCubit.get(context).difficultyDisplay[pose.difficulty]),
-      pose: pose,
-      width: 140,
-      height: 210,
+    final double screenWidth = MediaQuery.of(context).size.width;
+    return SingleChildScrollView(
+      child: WorkoutItemContainer(
+        title: WorkoutItemTitle(pose.name),
+        image:  WorkoutItemImage(pose.imageUrl, index: index),
+        details: WorkoutItemDetails(
+          extraTitle: (isYoga) ?  "secs" : "times",
+          extra: "${pose.length}",
+          cals: "${pose.calories.ceil()}",
+          difficulty: WorkoutCubit.get(context).difficultyDisplay[pose.difficulty]),
+        pose: pose,
+        width: screenWidth*0.7,
+        height: screenWidth,
+      ),
     );
   }
 }

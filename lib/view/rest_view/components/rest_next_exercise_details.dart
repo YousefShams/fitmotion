@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lottie/lottie.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import '../../../model/activity_model.dart';
@@ -11,7 +12,8 @@ class RestExerciseDetails extends StatelessWidget {
   final String imgPath;
   final int exerciseTime;
   final Activity pose;
-  const RestExerciseDetails({Key? key, required this.exerciseName, required this.imgPath, required this.exerciseTime, required this.pose}) : super(key: key);
+  final Function onPressed;
+  const RestExerciseDetails({Key? key, required this.exerciseName, required this.imgPath, required this.exerciseTime, required this.pose, required this.onPressed}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +38,7 @@ class RestExerciseDetails extends StatelessWidget {
                     Text(exerciseName, style: style),
                     const SizedBox(width: 1,),
                     IconButton(
-                      onPressed: (){Navigator.pushNamed(context, AppRoutes.poseDetailsRoute,arguments: {"pose": pose, "visible" : false});},
+                      onPressed: (){ onPressed(context); },
                       icon:const Icon(Icons.help_outline_outlined,size: 20,color: Colors.white,),
                     ),
                     const Spacer(),

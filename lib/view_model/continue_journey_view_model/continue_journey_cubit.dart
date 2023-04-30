@@ -28,8 +28,7 @@ class ContinueJourneyCubit extends Cubit<ContinueJourneyState> {
     final recommendedPoses = RecommendedPoses.fromDatabase(recommendedPosesJson);
     final recommendedDate = DateTime(recommendedPoses.year,recommendedPoses.month,recommendedPoses.day);
     final now = DateTime(nowDate.year,nowDate.month,nowDate.day,recommendedDate.hour+1);
-    print("now : ${now.toString()}");
-    print("recommendedDate : ${recommendedDate.toString()}");
+
     if(now.isAfter(recommendedDate)) {
       poses = Utils.getPosesFromNames(recommendedPoses.poseNames);
     }

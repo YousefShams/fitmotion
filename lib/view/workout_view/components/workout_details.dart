@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-final boldStyle = TextStyle(fontWeight: FontWeight.w700, fontSize: 10, color: Colors.blueGrey[800]);
-final lightStyle = TextStyle(fontWeight: FontWeight.w500, fontSize: 10, color: Colors.blueGrey[700]);
 
 
 class WorkoutItemDetails extends StatelessWidget {
@@ -13,6 +11,9 @@ class WorkoutItemDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final boldStyle = TextStyle(fontWeight: FontWeight.w700, fontSize:  13, color: Colors.blueGrey[800]);
+    final lightStyle = TextStyle(fontWeight: FontWeight.w500, fontSize: 13, color: Colors.blueGrey[700]);
+
     return Padding(
       padding: const EdgeInsets.only(bottom: 5, top: 7),
       child: Row(

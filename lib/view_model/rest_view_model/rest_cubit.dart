@@ -1,11 +1,13 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:onboarding/shared/components/page_transition.dart';
 import 'package:onboarding/shared/constants/database_keys.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
 import 'package:onboarding/shared/enums/activity_type_enum.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/shared/services/exercise_variables.dart';
+import 'package:onboarding/view/pose_details_view/pose_details.dart';
 import '../../data/local/local_api.dart';
 import '../../model/activity_model.dart';
 import '../../repository/tts_repository.dart';
@@ -33,22 +35,24 @@ class RestCubit extends Cubit<RestState> {
   }
 
 
-  Future startCounter(context) async {
+  Future startCounter(context, {int? counter}) async {
 
-    await getLocalRestTime();
+    if(counter==null) {
+      await getLocalRestTime();
+    } else {
+      restCounter = counter;
+      emit(RestSuccessState());
+    }
 
     restTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
 
-      if (restCounter <= 5 && restCounter != 0) {
-        final text = "$restCounter";
+      if (restCounter <= 6 && restCounter > 1) {
+        final text = "${restCounter - 1}";
          TtsRepository.speak(text);
       }
-      // if(restCounter <= 5 && restCounter != 0) {
-      //   //TODO: text to speech applied to restCounter number
-      //   Utils.showToastMessage("$restCounter", long: false, isInfo: true);
-      // }
 
-      if(restCounter > 0) {
+
+      if(restCounter > 1) {
         restCounter--;
       }
 
@@ -80,6 +84,13 @@ class RestCubit extends Cubit<RestState> {
   void onTimerFinish(context) {
     restTimer?.cancel();
     Navigator.pushReplacementNamed(context, AppRoutes.exerciseRoute, arguments: pose);
+  }
+
+  void onNavigateToDetails(context) async {
+    restTimer?.cancel();
+    await Navigator.pushNamed(context, AppRoutes.poseDetailsRoute,arguments: {"pose": pose, "visible" : false});
+    startCounter(context, counter: restCounter);
+    emit(RestSuccessState());
   }
 
 

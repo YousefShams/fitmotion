@@ -209,7 +209,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "time" : ExerciseConsts.yogaExerciseTime,
     "directionType" : DirectionType.none,
     "angles" : Utils.getPoseAngles(lShoulder: 180.0, rShoulder: 180.0, lElbow: 180.0, rElbow: 180.0,
-      lWaist: 130.0, rWaist: 265.0, lKnee: 180.0, rKnee: 100.0,
+      rWaist: 130.0, lWaist: 265.0, rKnee: 180.0, lKnee: 100.0,
     ),
   },
 

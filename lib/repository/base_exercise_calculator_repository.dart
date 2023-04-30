@@ -6,17 +6,17 @@ import '../shared/enums/activity_type_enum.dart';
 
 abstract class BaseExerciseExerciseRepository {
 
-  Map<int, AngleResult> processUserAngles(userAngles, directionType);
+  Map<int, AngleResult> getResults(Map<int, Angle> userAngles, directionType);
 
   Map<int, AngleResult> calculateAllAnglesResult(userAngles, Map<int,Angle?> startAngles, {endAngles});
 
-  AngleResult calculateAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd});
+  AngleResult calculateSingleAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd});
 
-  Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults, mirror);
+  Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults, Map<int,bool> mirror);
 
   double calculateCurrentScore(Map<int, AngleResult> angleResults, DateTime frameStartTime, currStatus);
 
-  bool isMirrored();
+  Map<int,bool> isMirrored();
 
   ActivityType getType();
 

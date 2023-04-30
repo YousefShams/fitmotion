@@ -22,7 +22,8 @@ class WorkoutScreen extends StatelessWidget {
           builder: (context, state) {
             var cubit = WorkoutCubit.get(context);
             if(state is WorkoutLoadingState) return const LoadingScreen();
-            else return Scaffold(
+            else {
+              return Scaffold(
               appBar: FitkitAppBarWithBack(context),
               body: DefaultTabController(
                 initialIndex: selectedPage,
@@ -35,9 +36,11 @@ class WorkoutScreen extends StatelessWidget {
                           WorkoutPagesContainer(yogaData: cubit.yogaDataView, fitnessData: cubit.fitnessDataView,),
                         ],
                       ),
+                      resizeToAvoidBottomInset: false,
                     )),
               ),
             );
+            }
           }
       ),
     );

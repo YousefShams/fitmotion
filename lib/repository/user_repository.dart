@@ -14,18 +14,15 @@ class UserRepository {
 
   UserRepository(this.localApi, this.remoteApi);
 
-
   Future<Map> getAllDataFromLocal(dbName) async {
     final data = await localApi.getAllData(dbName);
     return data;
   }
 
-
   Future<dynamic> getRecordFromLocal(dbName, id) async {
     final data = await localApi.getData(databaseName: dbName, id: id);
     return data;
   }
-
 
   Future saveDataInLocal({required dbName, required Map<String,dynamic> value}) async {
     try {
@@ -37,7 +34,6 @@ class UserRepository {
     }
   }
 
-
   Future<UserModel?> getCurrentUserFromLocal() async {
     Map userData = await localApi.getAllData(DBKeys.userBoxKey);
     if(userData.isEmpty) {
@@ -45,7 +41,6 @@ class UserRepository {
     }
     return UserModel.fromDatabase(userData);
   }
-
 
   Future<UserModel?> getCurrentUserFromRemote() async {
     try {
@@ -58,6 +53,19 @@ class UserRepository {
     }
   }
 
+  Future<List<UserModel>> getAllUsersFromRemote() async {
+    try {
+      final usersData = await remoteApi.getAllData(DBKeys.userBoxKey);
+
+      final users = List<UserModel>.from(usersData.map((userMap) =>
+          UserModel.fromDatabase(userMap)).toList());
+
+      return users;
+    }
+    on FirebaseException {
+      rethrow;
+    }
+  }
 
   Future saveCurrentUserInLocal(Map<String,dynamic> userJson) async {
     try {
@@ -67,7 +75,6 @@ class UserRepository {
       Utils.showToastMessage(e.toString());
     }
   }
-
 
   Future saveCurrentUserInRemote(userJson) async {
 
@@ -114,6 +121,8 @@ class UserRepository {
     }
 
   }
+
+
 
   Future saveCompletedRecommendedPosesInLocal() async {
 

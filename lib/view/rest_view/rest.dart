@@ -30,6 +30,7 @@ class RestScreen extends StatelessWidget {
                 ),
                 RestExerciseDetails(
                     exerciseName: cubit.pose.name,
+                    onPressed: cubit.onNavigateToDetails,
                     imgPath: cubit.pose.imageUrl, exerciseTime: cubit.pose.time, pose: cubit.pose,
                 ),
               ],

@@ -86,14 +86,14 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "side" : true,
     "length" : ExerciseConsts.fitnessExerciseMoves,
     "directionType" : DirectionType.horizontal,
-    "startAngles" : Utils.getPoseAngles(lShoulder: 70, rShoulder: 70, lElbow: 200, rElbow: 200,
-        lWaist: 240.0, rWaist: 240.0, lKnee: 105.0, rKnee: 105.0),
-    "endAngles" : Utils.getPoseAngles(lShoulder: 70, rShoulder: 70, lElbow: 200, rElbow: 200,
-        lWaist: 240.0, rWaist: 175.0, lKnee: 105.0, rKnee: 180.0),
+    "startAngles" : Utils.getPoseAngles(lShoulder: 67, rShoulder: 67, lElbow: 200, rElbow: 200,
+        lWaist: 232.0, rWaist: 232.0, lKnee: 105.0, rKnee: 105.0),
+    "endAngles" : Utils.getPoseAngles(lShoulder: 67, rShoulder: 67, lElbow: 200, rElbow: 200,
+        lWaist: 232.0, rWaist: 175.0, lKnee: 105.0, rKnee: 180.0),
   },
 
   {
-    "name"      : "Leg Exercise",
+    "name" : "Leg Exercise",
     "imageUrl" : AssetsData.legExerciseImage,
     "description": "An exercise that targets the entire lower body, such as a squat, lunge, or deadlift.",
     "benefits": "Improves lower body strength, stability, and balance, and can also help to increase bone density and reduce the risk of injury.",
@@ -157,7 +157,7 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
         lWaist: 185.0, rWaist: 185.0, lKnee: 185.0, rKnee: 185.0),
     "endAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
-        lWaist: 180.0, rWaist: 270.0, lKnee: 105.0, rKnee: 80.0),
+        lWaist: 265.0, rWaist: 185.0, lKnee: 80.0, rKnee: 105.0),
   },
 
   {
@@ -174,7 +174,7 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
         lWaist: 185.0, rWaist: 185.0, lKnee: 185.0, rKnee: 185.0),
     "endAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
-        lWaist: 265.0, rWaist: 185.0, lKnee: 80.0, rKnee: 105.0),
+        lWaist: 180.0, rWaist: 270.0, lKnee: 105.0, rKnee: 80.0),
   },
 
   {

@@ -21,7 +21,7 @@ class WorkoutCubit extends Cubit<WorkoutState> {
   late List<Activity> yogaDataView;
   late List<Activity> fitnessDataView;
 
-  final Map difficultyDisplay = {1 : "easy", 2:"med", 3: "hard"};
+  final Map difficultyDisplay = {1 : "easy", 2:"medium", 3: "hard"};
 
   bool isFitnessPoseFound = true;
   bool isYogaPoseFound = true;

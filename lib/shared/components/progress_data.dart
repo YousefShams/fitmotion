@@ -12,10 +12,10 @@ class UserLevel extends StatelessWidget{
 
   Color getLevelColor() {
     if(level == 1) {
-      return Colors.orangeAccent;
+      return AppStyles.primaryColor.withOpacity(0.5);
     }
     else if(level == 2) {
-      return Colors.indigoAccent;
+      return AppStyles.primaryColorDarker;
     }
     return AppStyles.primaryColor;
   }

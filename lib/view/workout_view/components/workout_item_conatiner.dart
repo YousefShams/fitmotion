@@ -3,8 +3,7 @@ import 'package:onboarding/view_model/workout_view_model/workout_cubit.dart';
 import '../../../model/activity_model.dart';
 import '../../../shared/styles/AppStyles.dart';
 
-const borderRadius = BorderRadius.only(bottomRight: Radius.circular(25), bottomLeft: Radius.circular(25), topLeft: Radius.circular(100), topRight: Radius.circular(100)
-);
+
 
 class WorkoutItemContainer extends StatelessWidget {
   final Activity pose;
@@ -17,6 +16,7 @@ class WorkoutItemContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const borderRadius = BorderRadius.only(bottomRight: Radius.circular(25), bottomLeft: Radius.circular(25), topLeft: Radius.circular(130), topRight: Radius.circular(130));
     return InkWell(
       onTap: (){ WorkoutCubit.get(context).onPosePressed(context,pose); },
       borderRadius: borderRadius,

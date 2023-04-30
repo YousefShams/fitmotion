@@ -15,22 +15,28 @@ import '../shared/enums/activity_type_enum.dart';
 
 class CalculatorRepository {
 
+
   static Angle calculateAngle(List<int> points, List<Landmark> landmarks) {
 
     double x1 = landmarks[ points[0] ].x;  double y1 = landmarks[ points[0] ].y;
     double x2 = landmarks[ points[1] ].x;  double y2 = landmarks[ points[1] ].y;
     double x3 = landmarks[ points[2] ].x;  double y3 = landmarks[ points[2] ].y;
 
+
     //Google's way to compute angles
     // double angle = (( atan2(y3 - y2, x3 - x2) - atan2(y1 - y2, x1 - x2)) * 180 / pi).abs();
     // if(angle > 180.0) angle = 360 - angle;
 
     //my way to compute angles
+
+
     double angle = ( atan2(y3 - y2, x3 - x2) - atan2(y1 - y2, x1 - x2)) * 180 / pi;
     if(angle < 0) angle += 360;
 
     double accuracy = (landmarks[ points[0] ].accuracy +
         landmarks[ points[1] ].accuracy + landmarks[ points[2] ].accuracy)/3;
+
+    //print("${Angle(points[1], angle, accuracy: accuracy).name}: ${Angle(points[1], angle, accuracy: accuracy).value}");
 
     return Angle(points[1], angle, accuracy: accuracy);
   }
@@ -119,19 +125,28 @@ class CalculatorRepository {
     return sqrt(q1+q2);
   }
 
-  static bool checkIfSideMirrored(Map<int, Angle?> poseAngles, bool side) {
-    if(!side) return false;
-    bool mirror = true;
-    poseAngles.forEach((index, angle) {
-      if(index % 2 == 0) {
+  static Map<int,bool> checkIfSideMirrored(Map<int, Angle?> poseAngles, bool side) {
+    Map<int,bool> isMirror = {};
+    for(final index in ExerciseConsts.angelNames.keys.toList()) {
+      isMirror[index] = false;
+    }
 
-        final diff = (angle==null || poseAngles[index-1]==null) ? 0 :
-        calculateAngleDifferences(poseAngles[index]!.value, poseAngles[index-1]!.value);
+    if(!side) {
+      return isMirror;
+    }
 
-        if(diff > 15) mirror = false;
-      }
-    });
-    return mirror;
+    else {
+      poseAngles.forEach((index, angle) {
+        if(index % 2 == 0) {
+
+          final diff = (angle==null || poseAngles[index-1]==null) ? 0 :
+          calculateAngleDifferences(poseAngles[index]!.value, poseAngles[index-1]!.value);
+
+          if(diff < 15) isMirror[index] = true;
+        }
+      });
+    }
+    return isMirror;
   }
 
 

@@ -19,7 +19,7 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
   YogaExerciseRepository(this.poseAngles, this.poseDirection, this.side);
 
   @override
-  Map<int, AngleResult> processUserAngles(userAngles, directionType) {
+  Map<int, AngleResult> getResults(userAngles, directionType) {
 
     final angleResults = calculateAllAnglesResult(userAngles, poseAngles);
 
@@ -52,8 +52,7 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
 
 
   @override
-  Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults, mirror) {
-    if(!mirror) return angleResults;
+  Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults, Map<int,bool> mirror) {
 
     Map<int, AngleResult> purifiedAngles = {};
 
@@ -61,10 +60,10 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
 
       if (index % 2 == 0) {
         final prevIndex = index - 1;
-        final maxError = 100 - min(angleResult.accuracyPercentage,angleResults[prevIndex]!.accuracyPercentage);
+        final maxError = (angleResult.accuracyPercentage - angleResults[prevIndex]!.accuracyPercentage).abs();
         final isError = angleResult.isError || angleResults[prevIndex]!.isError;
 
-        if( isError && (maxError <= ExerciseConsts.purifyAngleThreshold) )  {
+        if( mirror[index]! && isError && (maxError <= ExerciseConsts.purifyAngleThreshold) )  {
           final betterResult = (angleResult.accuracyPercentage > angleResults[prevIndex]!.accuracyPercentage) ? angleResult : angleResults[prevIndex]!;
 
           purifiedAngles[index] = AngleResult(angleResult.name, betterResult.accuracyPercentage,
@@ -78,6 +77,7 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
           purifiedAngles[index] = angleResult;
           purifiedAngles[prevIndex] = angleResults[prevIndex]!;
         }
+          print("${purifiedAngles[index]?.name} : ${purifiedAngles[index]?.accuracyPercentage} , ${purifiedAngles[prevIndex]?.accuracyPercentage}");
       }
 
     });
@@ -104,7 +104,7 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
   }
 
   @override
-  AngleResult calculateAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd}) {
+  AngleResult calculateSingleAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd}) {
     return CalculatorRepository.calculatePoseAngleResult(userAngle, startAngle);
   }
 
@@ -123,7 +123,7 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
   }
 
   @override
-  bool isMirrored() {
+  Map<int,bool> isMirrored() {
     return CalculatorRepository.checkIfSideMirrored(poseAngles, side);
   }
 

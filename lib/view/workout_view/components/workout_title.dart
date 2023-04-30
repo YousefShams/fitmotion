@@ -7,16 +7,16 @@ class WorkoutItemTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20,4,20,9),
+      padding:  const EdgeInsets.fromLTRB(30,20,30,9),
       child: Text(
           title,
           textAlign: TextAlign.center,
           maxLines: 2,
           style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
-              color: Colors.blueGrey[900],
-              shadows: const [Shadow(color: Color.fromARGB(255, 22, 233, 143), offset: Offset(1, 2))]
+            fontSize: 24+ MediaQuery.of(context).viewInsets.bottom,
+            fontWeight: FontWeight.w700,
+            color: Colors.blueGrey[900],
+            shadows: const [Shadow(color: Color.fromARGB(255, 22, 233, 143), offset: Offset(1, 2))]
           )),
     );
   }

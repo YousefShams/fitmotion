@@ -10,16 +10,16 @@ class WorkoutFitness extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-          children: [
-            const WorkoutTitleAndSearch(false),
-            WorkoutItems(
+    return Column(
+        children: [
+          const WorkoutTitleAndSearch(false),
+          Expanded(
+            child: WorkoutItems(
               posesData: fitnessData,
               isYoga: false,
               isFound: WorkoutCubit.get(context).isFitnessPoseFound,),
-          ],
-        ),
-    );
+          ),
+        ],
+      );
   }
 }

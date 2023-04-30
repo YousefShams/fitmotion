@@ -28,16 +28,17 @@ class WorkoutItems extends StatelessWidget {
 
     else {
       return Padding(
-        padding: const EdgeInsets.only(bottom: 50),
+        padding: EdgeInsets.only(top: screenWidth/8),
         child: GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(20,10,20,20),
+          //shrinkWrap: true,
+          physics: const BouncingScrollPhysics(),
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.fromLTRB(20,10,20,0),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            crossAxisSpacing: screenWidth/15,
-            mainAxisSpacing: 20,
-            mainAxisExtent: 220
+            crossAxisCount: 1,
+            crossAxisSpacing: screenWidth/30,
+            mainAxisSpacing: 40,
+            mainAxisExtent: screenWidth/1.45
           ),
           itemBuilder: (_, i) => WorkoutItem(posesData[i], isYoga: isYoga, index: i,),
           itemCount: posesData.length,
