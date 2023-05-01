@@ -24,15 +24,13 @@ class ExerciseListScreen extends StatelessWidget {
     return Scaffold(
       appBar: FitkitAppBarWithBack(context),
       bottomNavigationBar: (!noPoses) ? ExerciseListButton(onPressed: onStartPressed) : null,
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            ExerciseListTitle(isRecommendedList: isRecommendedList),
-            (!noPoses) ? ExerciseListBar(exercisesSeconds: seconds, exercisesLength: poses.length,) : const SizedBox.shrink(),
-            (!noPoses) ? ExerciseListItemsView(poses: poses) : const SizedBox.shrink(),
-            (noPoses)  ? ExerciseListNoPoses(isRecommendedList: isRecommendedList) : const SizedBox.shrink(),
-          ],
-        ),
+      body: Column(
+        children: [
+          ExerciseListTitle(isRecommendedList: isRecommendedList),
+          (!noPoses) ? ExerciseListBar(exercisesSeconds: seconds, exercisesLength: poses.length,) : const SizedBox.shrink(),
+          (!noPoses) ? ExerciseListItemsView(poses: poses) : const SizedBox.shrink(),
+          (noPoses)  ? ExerciseListNoPoses(isRecommendedList: isRecommendedList) : const SizedBox.shrink(),
+        ],
       ),
     );
   }

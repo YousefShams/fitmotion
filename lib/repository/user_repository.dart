@@ -4,6 +4,7 @@ import 'package:onboarding/data/network/remote_api.dart';
 import 'package:onboarding/model/recommended_poses.dart';
 import 'package:onboarding/model/user_model.dart';
 import 'package:onboarding/shared/services/utils.dart';
+import '../model/exercise_chart_model.dart';
 import '../shared/constants/database_keys.dart';
 
 
@@ -91,7 +92,6 @@ class UserRepository {
 
   }
 
-  
   Future saveRecommendedPosesInLocal(List<String> posesNames) async {
 
     DateTime now = DateTime.now();
@@ -122,8 +122,6 @@ class UserRepository {
 
   }
 
-
-
   Future saveCompletedRecommendedPosesInLocal() async {
 
     final recommendedPosesFromDB = await localApi.getData(databaseName: DBKeys.recommendedPosesBoxKey,
@@ -142,7 +140,6 @@ class UserRepository {
         value: {DBKeys.prevCompletedRecommendedExercisesKey: allPrevRecommended});
     }
 
-
   Future<List<String>> getCompletedRecommendedPosesFromLocal() async {
 
     final prevRecommendedPoses = await localApi.getData(databaseName: DBKeys.settingsBoxKey,
@@ -151,6 +148,55 @@ class UserRepository {
     return List<String>.from(result);
   }
 
+  Future saveExerciseTrackerInLocal({int exercisesLen=1}) async {
+
+    final exerciseTrackers = await localApi.getData(databaseName: DBKeys.settingsBoxKey,
+        id: DBKeys.exerciseTrackerKey);
+
+    final todayKey = DateTime.now().toString().substring(0,10);
+
+    if(exerciseTrackers==null) {
+      Map<String, int> tracker = { todayKey: exercisesLen };
+      await localApi.saveData(value: { DBKeys.exerciseTrackerKey: tracker }
+          , databaseName: DBKeys.settingsBoxKey);
+    }
+
+    else {
+      if(exerciseTrackers[todayKey] == null) {
+        exerciseTrackers[todayKey] = exercisesLen;
+      }
+      else {
+        exerciseTrackers[todayKey] = exercisesLen + exerciseTrackers[todayKey];
+      }
+      await localApi.saveData(value: {DBKeys.exerciseTrackerKey: exerciseTrackers}
+          , databaseName: DBKeys.settingsBoxKey);
+    }
+
+    }
+
+  Future<List<ExerciseChartModel>> getExerciseTrackerFromLocal() async {
+    const lastNumOfDays = 7;
+    final exerciseTrackers = await localApi.getData(databaseName: DBKeys.settingsBoxKey,
+        id: DBKeys.exerciseTrackerKey);
+
+    final today = DateTime.now();
+
+    List<ExerciseChartModel> trackers = [];
+    for(int i = 0 ; i < lastNumOfDays ; i++) {
+      final date = DateTime(today.year, today.month, today.day-i);
+      final dateKey = date.toString().substring(0,10);
+
+      if(exerciseTrackers==null) {
+        trackers.add(ExerciseChartModel(date.day, 0));
+      }
+      else {
+        final exercisesNum = exerciseTrackers[dateKey] ?? 0;
+        trackers.add(ExerciseChartModel(date.day, exercisesNum));
+      }
+    }
+
+    return trackers.reversed.toList();
+  }
 
   Future updateCurrentUserInRemote({required key,required value}) async {
 

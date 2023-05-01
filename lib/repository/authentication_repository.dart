@@ -10,11 +10,11 @@ class AuthRepository {
 
   final userRepo = UserRepository(LocalApi(), RemoteApi());
 
-  Future signUpUser(UserModel user)  async {
-    try {
+  Future signUpUser(UserModel user, String password)  async {
 
-      await FirebaseAuth.instance.createUserWithEmailAndPassword(email: user.email, password: user.password);
-      await FirebaseAuth.instance.signInWithEmailAndPassword(email: user.email, password: user.password);
+    try {
+      await FirebaseAuth.instance.createUserWithEmailAndPassword(email: user.email, password: password);
+      await FirebaseAuth.instance.signInWithEmailAndPassword(email: user.email, password: password);
 
       await userRepo.saveCurrentUserInRemote(user.toDatabase());
       await userRepo.saveCurrentUserInLocal(user.toDatabase());

@@ -102,7 +102,6 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
     else { status= ActivityStatus.inRange; }
 
     if(status != ActivityStatus.outOfRange) {
-      print("${userAngle.name} out of range : ${userAngle.value}");
       return AngleResult(userAngle.name, 100, false, status);
     }
     else {

@@ -65,6 +65,7 @@ class PoseFinishViewModel {
 
   Future _sendStatsToLocal() async {
     await userRepo.saveCurrentUserInLocal(newUserData.toDatabase());
+    await userRepo.saveExerciseTrackerInLocal(exercisesLen: poses.length);
     if(isInRecommended) await userRepo.saveCompletedRecommendedPosesInLocal();
   }
 

@@ -1,11 +1,14 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 
 import 'dart:io';
+import 'dart:math';
+import 'package:collection/collection.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:onboarding/model/exercise_chart_model.dart';
 import 'package:onboarding/model/user_model.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/constants/assets_data.dart';
@@ -15,13 +18,14 @@ import 'package:onboarding/view_model/profile_view_model/profile_states.dart';
 import '../../shared/services/exercise_variables.dart';
 
 
-class ProfileCubit extends Cubit<ProfileStates>
-{
+class ProfileCubit extends Cubit<ProfileStates> {
 
   final UserRepository userRepo;
   ProfileCubit(this.userRepo) : super(ProfileInitialState());
   final poses = ExerciseVariables.getCurrentExercises();
+  List<ExerciseChartModel> trackers = [];
   late UserModel newUserData;
+  int maxExercisePerformed = 0;
 
 
 
@@ -106,6 +110,12 @@ class ProfileCubit extends Cubit<ProfileStates>
      emit(ProfileUserUpdateState());
   }
 
+  Future getExerciseChartTrackers() async {
+    trackers = await userRepo.getExerciseTrackerFromLocal();
+    final exercisesNumbers = trackers.map((e) => e.exercisesPerDay).toList();
+    maxExercisePerformed = max(exercisesNumbers.max,1);
+    emit(ProfileSuccessState());
+  }
   @override
   Future close() async {
     controller.dispose();

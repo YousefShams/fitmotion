@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:onboarding/repository/encryption_repository.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/constants/database_keys.dart';
 import 'package:onboarding/shared/services/utils.dart';
@@ -130,7 +131,7 @@ class SignupCubit extends Cubit<SignupState> {
         name: nameController.text,
         email: emailController.text,
         id: emailController.text,
-        password: passwordController.text,
+        password: EncryptionRepository.encryptPassword(passwordController.text),
         phone: phoneNumber,
         city: cityController.text,
         gender: gender,
@@ -143,7 +144,7 @@ class SignupCubit extends Cubit<SignupState> {
         lng: location.longitude
       );
 
-      authRepo.signUpUser(user).then((value) {
+      authRepo.signUpUser(user, passwordController.text).then((value) {
         Navigator.pushNamedAndRemoveUntil(context, AppRoutes.mainRoute, (_) => false);
         emit(SignUpSuccessState());
       }).onError((error, _) {
@@ -153,8 +154,8 @@ class SignupCubit extends Cubit<SignupState> {
     }
 
     else {
-        autoValidate = true;
-        emit(ValidationErrorState());
+      autoValidate = true;
+      emit(ValidationErrorState());
     }
   }
 

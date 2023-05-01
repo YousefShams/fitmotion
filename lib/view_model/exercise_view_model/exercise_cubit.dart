@@ -137,7 +137,6 @@ class ExerciseCubit extends Cubit<ExerciseState> {
             //comparing the calculated angles with the real pose angles
             final angleResultsUnpurified = poseCalculator.getResults(angles, directionType);
 
-            print("angleResultsUnpurified : $angleResultsUnpurified");
 
             final angleResults = poseCalculator.purifyResults(angleResultsUnpurified, isPoseMirrored);
 
@@ -246,6 +245,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     else {
       Navigator.pushReplacementNamed(context, AppRoutes.poseFinishRoute);
     }
+
+
   }
 
 

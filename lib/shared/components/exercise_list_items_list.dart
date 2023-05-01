@@ -8,11 +8,11 @@ class ExerciseListItemsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      physics: const NeverScrollableScrollPhysics(),
-      shrinkWrap: true,
-      itemBuilder: (_,i)=> ExerciseListItem(pose: poses[i], key: UniqueKey()),//Key(poses[i].name),),
-      itemCount: poses.length,
+    return Expanded(
+      child: ListView.builder(
+        itemBuilder: (_,i)=> ExerciseListItem(pose: poses[i], key: UniqueKey()),//Key(poses[i].name),),
+        itemCount: poses.length,
+      ),
     );
   }
 }

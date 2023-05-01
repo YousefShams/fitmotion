@@ -4,6 +4,7 @@ import 'package:onboarding/data/local/local_api.dart';
 import 'package:onboarding/data/network/remote_api.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
+import 'package:onboarding/view/profile_view/profile_pages/progress/exercise_chart.dart';
 
 import '../../../../shared/components/loading_screen.dart';
 import '../../../../shared/components/page_title.dart';
@@ -20,48 +21,46 @@ class ProgressPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return  BlocProvider(create: (BuildContext context)=>
-    ProfileCubit(UserRepository(LocalApi(),RemoteApi()))..getUser(),
-      child:  BlocConsumer<ProfileCubit,ProfileStates>(
-        listener:(context, state){} ,
+    ProfileCubit(UserRepository(LocalApi(),RemoteApi()))..getUser()
+      ..getExerciseChartTrackers(),
+      child:  BlocBuilder<ProfileCubit,ProfileStates>(
         builder: (context, state){
-
           ProfileCubit cubit = ProfileCubit.get(context); //call object from bloc
-          if(state is ProfileLoadingState)
-          {
-            return const LoadingScreen();
-          }
-          else
-          {
+          if(state is ProfileLoadingState) { return const LoadingScreen(); }
+          else {
             return Scaffold(
               appBar: FitkitAppBarWithBack(context),
-              body: Column(
-                  children: [
-                    WavyConatiner(
-                      child: Container(
-                        width: double.infinity,
-                        color: AppStyles.navBarColor,
-                        height: 115,
-                        padding: const EdgeInsets.only(left: 20, top: 15),
-                        child: const PageTitle("Progress"),
+              body: SingleChildScrollView(
+                child: Column(
+                    children: [
+                      WavyConatiner(
+                        child: Container(
+                          width: double.infinity,
+                          color: AppStyles.navBarColor,
+                          height: 115,
+                          padding: const EdgeInsets.only(left: 20, top: 15),
+                          child: const PageTitle("Progress"),
+                        ),
                       ),
-                    ),
-                   Padding(
-                     padding: const EdgeInsets.fromLTRB(20,0,20,20),
-                     child: Column(
-                       children: [
-                         const SizedBox(height: 40,),
-                         UserAccuracy(accuracy: cubit.user.accuracy,),
-                         const SizedBox(height: 70,),
-                         UserLevel(icon: Icons.leaderboard, text: 'Your Level',level:cubit.user.level.toDouble(),),
-                         const SizedBox(height: 30,),
-                         TimeSpent(icon: Icons.access_time_rounded, text: 'Time Spent', duration: cubit.user.secondsSpent,),
-                         const SizedBox(height: 30,),
-                         Calories( icon: Icons.light_mode_outlined,text: 'Calories Burnt', secondsSpent: cubit.user.secondsSpent, ),
-                       ],
-                     ),
-                   )
-                  ]
-              ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(20,0,20,20),
+                        child: Column(
+                          children: [
+                            const SizedBox(height: 40,),
+                            UserAccuracy(accuracy: cubit.user.accuracy,),
+                            const SizedBox(height: 70,),
+                            UserLevel(icon: Icons.leaderboard, text: 'Your Level',level:cubit.user.level.toDouble(),),
+                            const SizedBox(height: 30,),
+                            TimeSpent(icon: Icons.access_time_rounded, text: 'Time Spent', duration: cubit.user.secondsSpent,),
+                            const SizedBox(height: 30,),
+                            Calories( icon: Icons.light_mode_outlined,text: 'Calories Burnt', secondsSpent: cubit.user.secondsSpent, ),
+                          ],
+                        ),
+                      ),
+                      ExerciseChart(data: cubit.trackers, maxValue: cubit.maxExercisePerformed.toDouble(),)
+                    ]
+                ),
+              )
             );
           }
 

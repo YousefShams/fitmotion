@@ -1,5 +1,4 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
-import 'dart:math';
 import 'package:onboarding/repository/base_exercise_calculator_repository.dart';
 import 'package:onboarding/repository/exercise_repository.dart';
 import '../model/angle_model.dart';
@@ -77,7 +76,6 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
           purifiedAngles[index] = angleResult;
           purifiedAngles[prevIndex] = angleResults[prevIndex]!;
         }
-          print("${purifiedAngles[index]?.name} : ${purifiedAngles[index]?.accuracyPercentage} , ${purifiedAngles[prevIndex]?.accuracyPercentage}");
       }
 
     });

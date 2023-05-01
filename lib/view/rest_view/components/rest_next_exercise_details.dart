@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lottie/lottie.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import '../../../model/activity_model.dart';
 import '../../../shared/enums/activity_type_enum.dart';
-import '../../../shared/routes/app_routes.dart';
 import '../../../shared/services/utils.dart';
 
 class RestExerciseDetails extends StatelessWidget {

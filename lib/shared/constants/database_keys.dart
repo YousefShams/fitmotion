@@ -39,6 +39,7 @@ class DBKeys {
   static const ttsPitchKey = "ttsPitch";
   static const ttsSpeedKey = "ttsSpeed";
   static const prevCompletedRecommendedExercisesKey = "prevCompletedRecommended";
+  static const exerciseTrackerKey = "exerciseTracker";
 
 
 

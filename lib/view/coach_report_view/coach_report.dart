@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
+import 'package:onboarding/view/coach_report_view/components/coach_bottom_sheet.dart';
 import 'package:onboarding/view/coach_report_view/components/coach_report_analytics_info.dart';
 import 'package:onboarding/view/coach_report_view/components/coach_report_stats.dart';
 import 'package:onboarding/view/coach_report_view/components/coach_report_subtitle.dart';
@@ -30,7 +31,10 @@ class CoachReportScreen extends StatelessWidget {
                     caloriesBurnt: cubit.calories.toInt()
                   ),
                   const SizedBox(height: 15),
-                  const CoachReportSubtitle(subtitle: "Session Analytics"),
+                  CoachReportSubtitle(subtitle: "Session Analytics",
+                  icon: Icons.analytics, onPressed: () async {
+                     await showChartBottomSheet(context, cubit.getErrorForChart());
+                    }),
                   CoachReportAnalyticsInfo(
                     color: Colors.pink,
                     title: "Part needs improvement",

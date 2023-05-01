@@ -22,14 +22,14 @@ class ContinueJourneyCubit extends Cubit<ContinueJourneyState> {
 
 
   //EVENTS
-  Future getRecommendedPoses() async {
+  Future getRecommendedPoses({bool ignoreDate = false}) async {
     final nowDate = DateTime.now();
     final recommendedPosesJson = await userRepo.getAllDataFromLocal(DBKeys.recommendedPosesBoxKey);
     final recommendedPoses = RecommendedPoses.fromDatabase(recommendedPosesJson);
     final recommendedDate = DateTime(recommendedPoses.year,recommendedPoses.month,recommendedPoses.day);
     final now = DateTime(nowDate.year,nowDate.month,nowDate.day,recommendedDate.hour+1);
 
-    if(now.isAfter(recommendedDate)) {
+    if(now.isAfter(recommendedDate) || ignoreDate) {
       poses = Utils.getPosesFromNames(recommendedPoses.poseNames);
     }
 
@@ -37,6 +37,11 @@ class ContinueJourneyCubit extends Cubit<ContinueJourneyState> {
       poses = [];
     }
 
+    emit(ContinueJourneySuccessState());
+  }
+
+  Future showExercises() async {
+    await getRecommendedPoses(ignoreDate: true);
     emit(ContinueJourneySuccessState());
   }
 

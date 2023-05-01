@@ -64,7 +64,7 @@ class AssetsData {
 
   static const pushupImage = "${imagesPath}pushup.json";
 
-  static const squatsImage = "${imagesPath}squats.jpg";
+  static const squatsImage = "${imagesPath}squats.json";
 
   static const highSteppingImage = "${imagesPath}high_stepping.json";
 
@@ -92,6 +92,10 @@ class AssetsData {
 
   static const tricepsDipsImage = "${imagesPath}triceps_dips.json";
 
+
+
+  //Continue Journey
+  static const continueJourneyBreakImage = "${imagesPath}continue_journey_break.json";
 
 
 

@@ -44,6 +44,20 @@ class CoachReportCubit extends Cubit<CoachReportState> {
     mostAccurateAngle = ExerciseConsts.angelNames[currentBestAngle]!;
   }
 
+ List<Map<String, dynamic>> getErrorForChart() {
+    final errors = reportErrors.map((key, value) =>
+        MapEntry(ExerciseConsts.angelNames[key]!, (value/1000).ceil()));
+
+    List<Map<String,dynamic>> errorsForChart = [];
+
+    errors.forEach((name, errorTime) {
+      final text = name.split(" ");
+      errorsForChart.add({"name": "${text[0][0].toUpperCase()}-${text[1]}", "errorTime": errorTime});
+    });
+
+    return errorsForChart;
+  }
+
   @override
   Future close() {
     return super.close();
