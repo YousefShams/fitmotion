@@ -20,6 +20,19 @@ class UserRepository {
     return data;
   }
 
+  Future<List<UserModel>>getAllUsersFromRemote() async {
+    try{
+      final usersData=await remoteApi.getAllData(DatabaseKeys.userBoxKey);
+
+      final users = List<UserModel>.from(usersData.map((userMap)=>
+      UserModel.fromDatabase(userMap)).toList());
+      return users;
+    }
+    on FirebaseException{
+      rethrow;
+    }
+  }
+
 
   Future<dynamic> getRecordFromLocal(dbName, id) async {
     final data = await localApi.getData(databaseName: dbName, id: id);

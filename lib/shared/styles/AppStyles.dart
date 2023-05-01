@@ -16,6 +16,7 @@ class AppStyles {
   static const restScreenColor = Color(0xFF00FC91);
   static final greyBorderColor = Colors.blueGrey[100];
 
+
   //Exercise Colors
   static const perfectPoseColor = primaryColor;
   static const correctColor = Colors.blueAccent;
