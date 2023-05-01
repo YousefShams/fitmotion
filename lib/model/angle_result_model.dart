@@ -3,7 +3,7 @@ import '../shared/enums/activity_status_enum.dart';
 class AngleResult {
 
   String name;
-  double accuracyPercentage;
+  double? accuracyPercentage;
   bool isError;
   ActivityStatus status;
 

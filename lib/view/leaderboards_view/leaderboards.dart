@@ -9,6 +9,7 @@ import '../../view_model/leaderboards_view_model/leaderboards_states.dart';
 import 'components/buttons_scrolling_row.dart';
 import 'components/leaderboards_current_user_info.dart';
 import 'components/leaderboards_title.dart';
+import 'components/other_users.dart';
 
 
 
@@ -29,17 +30,18 @@ class LeaderboardsScreen extends StatelessWidget {
             return const LoadingScreen();
           } else {
             return Scaffold(
-            body: ListView(
-              children: [
-                const LeaderboardsTitle(),
-                LeaderboardsCurrentUserInfo(userName: cubit.currentUser!.name,
-                  userImgPath: cubit.userImgPath, totalScore: cubit.currentUser!.totalScore,),
-                const SizedBox(height: 20,),
-                const ButtonsScrollingRow(),
-                //TODO: Listview of OtherUsers
-              ],
-            ),
-          );
+              body: Column(
+                children: [
+                  const LeaderboardsTitle(),
+                  LeaderboardsCurrentUserInfo(userName: cubit.currentUser!.name,
+                    userImgPath: cubit.userImgPath, totalScore: cubit.currentUser!.totalScore,),
+                  const SizedBox(height: 20,),
+                  const ButtonsScrollingRow(),
+                  OtherUsers(users: cubit.viewUsers),
+
+                ],
+              ),
+            );
           }
         },
       ),

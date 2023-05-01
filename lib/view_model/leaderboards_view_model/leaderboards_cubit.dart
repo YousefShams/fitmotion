@@ -7,6 +7,7 @@ import 'leaderboards_states.dart';
 class LeaderboardsCubit extends Cubit<LeaderboardsState> {
   static LeaderboardsCubit get(context) => BlocProvider.of(context);
 
+  List<UserModel> leaderboardUsers = [];
   List<UserModel> allUsers = [];
   List<UserModel> viewUsers = [];
   UserModel? currentUser;
@@ -21,10 +22,18 @@ class LeaderboardsCubit extends Cubit<LeaderboardsState> {
       currentUser = await userRepo.getCurrentUserFromLocal();
       userImgPath = getUserImagePath(currentUser?.imgUrl, currentUser!.gender);
       final users = await userRepo.getAllUsersFromRemote();
-      allUsers = users.toList();
-      viewUsers = users.toList();
+
+      //start
+      List<UserModel> sortedUsers = List.from(users);
+      sortedUsers.sort((a,b)=> b.totalScore.compareTo(a.totalScore));
+      leaderboardUsers = sortedUsers.toList();
+      viewUsers = sortedUsers.toList();
+      //end
+
       emit(LeaderboardsSuccessState());
-    } catch (error) {
+    }
+
+    catch (error) {
       debugPrint(error.toString());
       emit(LeaderboardsErrorState());
     }
@@ -46,4 +55,7 @@ class LeaderboardsCubit extends Cubit<LeaderboardsState> {
       return imgPath;
     }
   }
+
+
+
 }

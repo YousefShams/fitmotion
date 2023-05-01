@@ -98,6 +98,8 @@ class AssetsData {
   static const continueJourneyBreakImage = "${imagesPath}continue_journey_break.json";
 
 
+  //Exercise
+  static const scoreIncreaseImage = "${imagesPath}score_increase.json";
 
 
   //Explore

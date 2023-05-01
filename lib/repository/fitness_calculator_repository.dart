@@ -29,7 +29,7 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
         final isFitness = isFitnessAngle(startAngle, endAngles[index]);
 
         if(isFitness) {
-          anglesResults[index] = calculateSingleAngleResult(userAngles[index]!, startAngle!, fitnessEnd:endAngles[index]!);
+          anglesResults[index] = calculateFitnessPoseAngleResult(userAngles[index]!, startAngle!, fitnessEnd:endAngles[index]!);
         }
 
         else {
@@ -51,7 +51,11 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
 
     final results = calculateAllAnglesResult(userAngles, poseStartAngles, endAngles: poseEndAngles);
     final invertedResults = calculateAllAnglesResult(userAngles, startInverted, endAngles: endInverted);
-    final errorResults = results.map((key, value) => MapEntry(key, AngleResult(value.name, 0, true, ActivityStatus.poseFailed)));
+
+    final errorResults = results.map((key, value) {
+      final acc = (value.accuracyPercentage==null) ? null : 0.0;
+      return MapEntry(key, AngleResult(value.name, acc, true, ActivityStatus.poseFailed));
+    });
 
     if(poseDirection != DirectionType.none && poseDirection != userDirection) return errorResults;
 
@@ -61,15 +65,13 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
     double totalAccuracyInverted = 0;
 
     results.forEach((index, angle) {
-      if(!angle.isError)
-        totalNoErrors+= 1;
-      totalAccuracy+=angle.accuracyPercentage;
+      if(!angle.isError) totalNoErrors+= 1;
+      if(angle.accuracyPercentage != null) totalAccuracy+=angle.accuracyPercentage!;
     });
 
     invertedResults.forEach((index, angle) {
-      if(!angle.isError)
-        totalNoErrorsInverted+= 1;
-      totalAccuracyInverted+=angle.accuracyPercentage;
+      if(!angle.isError)  totalNoErrorsInverted+= 1;
+      if(angle.accuracyPercentage != null) totalAccuracyInverted+=angle.accuracyPercentage!;
     });
 
     if(totalNoErrors > totalNoErrorsInverted) return results;
@@ -85,7 +87,12 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
 
 
   @override
-  AngleResult calculateSingleAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd}) {
+  AngleResult calculateFitnessPoseAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd}) {
+
+    if(userAngle.predAccuracy < 25)
+      return AngleResult(userAngle.name, null, true, ActivityStatus.outOfRange);
+
+
     final diff = CalculatorRepository.calculateAngleDifferences(startAngle!.value,fitnessEnd.value);
     const factor = 0.008;
     final thresh = (180-diff)*factor;
@@ -122,7 +129,9 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
       if (index % 2 == 0) {
         final prevIndex = index - 1;
 
-        if(mirror[index] == true && mirror[prevIndex] == true) {
+        if(mirror[index] == true && mirror[prevIndex] == true && angleResult.accuracyPercentage!=null
+            && angleResults[prevIndex]?.accuracyPercentage!=null
+        ) {
           final AngleResult betterResult;
 
           if(angleResult.status == ActivityStatus.end || angleResults[prevIndex]!.status == ActivityStatus.end) {
@@ -142,7 +151,7 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
           }
 
           else {
-            betterResult = (angleResult.accuracyPercentage > angleResults[prevIndex]!.accuracyPercentage) ? angleResult : angleResults[prevIndex]!;
+            betterResult = (angleResult.accuracyPercentage! > angleResults[prevIndex]!.accuracyPercentage!) ? angleResult : angleResults[prevIndex]!;
           }
 
           purifiedAngles[index] = AngleResult(angleResult.name, betterResult.accuracyPercentage, betterResult.isError, betterResult.status);

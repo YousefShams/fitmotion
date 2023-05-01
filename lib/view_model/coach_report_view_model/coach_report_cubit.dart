@@ -40,8 +40,9 @@ class CoachReportCubit extends Cubit<CoachReportState> {
       }
     });
 
-    mostErrorAngle = ExerciseConsts.angelNames[currentWorstAngle]!;
-    mostAccurateAngle = ExerciseConsts.angelNames[currentBestAngle]!;
+    mostErrorAngle = (highestErrorTime!=0)? ExerciseConsts.angelNames[currentWorstAngle]! :"None";
+    mostAccurateAngle = (highestErrorTime==leastErrorTime && leastErrorTime==0)
+        ? "All" : ExerciseConsts.angelNames[currentBestAngle]!;
   }
 
  List<Map<String, dynamic>> getErrorForChart() {

@@ -39,7 +39,7 @@ class LeaderboardsCurrentUserInfo extends StatelessWidget {
                  totalScore.toString(),
                   style: const TextStyle(
                     fontSize: 17.0,
-                    fontWeight: FontWeight.w500,
+                    fontWeight: FontWeight.w700,
                     color: Colors.blueGrey,
                   ),
                 ),
@@ -49,7 +49,6 @@ class LeaderboardsCurrentUserInfo extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 21.0,
                     fontWeight: FontWeight.w700,
-
                   ),
                 ),
 

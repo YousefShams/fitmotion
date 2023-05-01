@@ -46,7 +46,7 @@ class ContinueJourneyCubit extends Cubit<ContinueJourneyState> {
   }
 
   int getSeconds() {
-    return exerciseRepo.calculateSecondsSpent(poses);
+    return exerciseRepo.calculateExerciseEstimatedTime(poses);
   }
 
   Future onStartPressed(context) async {

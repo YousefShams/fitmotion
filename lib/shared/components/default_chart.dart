@@ -11,10 +11,11 @@ class DefaultChart extends StatelessWidget {
   final double? maxValue;
   final String xKey;
   final String yKey;
+  final Color color;
   final String? subtitle;
   final double pV;
   const DefaultChart({Key? key, this.maxValue, required this.data, required this.xKey, required this.yKey, required this.title, required this.xAxisTitle, required this.yAxisTitle, this.subtitle
-  , this.pV = 50.0}) : super(key: key);
+  , this.pV = 50.0, this.color = AppStyles.primaryColorDarker}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +75,7 @@ class DefaultChart extends StatelessWidget {
                 ),
                 series: <ChartSeries<Map<String,dynamic>, String>>[
                   LineSeries<Map<String,dynamic>, String>(
-                      color: AppStyles.primaryColorDarker,
+                      color: color,
                       dataSource: data,
                       xValueMapper: (Map<String,dynamic> trackers, _) => trackers[xKey].toString(),
                       yValueMapper: (Map<String,dynamic> trackers, _) => trackers[yKey],

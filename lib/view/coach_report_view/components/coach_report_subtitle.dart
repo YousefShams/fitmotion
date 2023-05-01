@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/styles/AppStyles.dart';
 
 class CoachReportSubtitle extends StatelessWidget {
   final String subtitle;

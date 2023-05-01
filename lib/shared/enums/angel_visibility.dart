@@ -1,0 +1,1 @@
+enum AngleVisibility {visible , invisible}

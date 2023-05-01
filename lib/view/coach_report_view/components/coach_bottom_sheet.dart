@@ -1,6 +1,4 @@
-
 import 'package:flutter/material.dart';
-
 import '../../../shared/components/default_chart.dart';
 
 Future showChartBottomSheet(context, List<Map<String,dynamic>> data) async {
@@ -24,7 +22,7 @@ Future showChartBottomSheet(context, List<Map<String,dynamic>> data) async {
                        children: [
                          const Spacer(),
                          IconButton(onPressed: (){Navigator.pop(context);},
-                             icon: const Icon(Icons.arrow_drop_down_rounded ,size: 35,)
+                             icon: const Icon(Icons.arrow_drop_down_rounded ,size: 40,)
                          )
                        ],
                      ),
@@ -32,13 +30,14 @@ Future showChartBottomSheet(context, List<Map<String,dynamic>> data) async {
 
                 DefaultChart(
                   data: data,
-                  xKey  :     "name",
-                  yKey  :     "errorTime",
+                  xKey  : "name",
+                  yKey  :  "errorTime",
                   title:  "Exercise Error Tracker",
                   xAxisTitle: "Body part name",
                   yAxisTitle: "Error duration (seconds)",
-                  subtitle: "* you can zoom in for more details",
+                  subtitle: "*you can zoom in for more details",
                   pV: 0,
+                  color: Colors.redAccent,
                 ),
                 const SizedBox(height: 50,)
               ],

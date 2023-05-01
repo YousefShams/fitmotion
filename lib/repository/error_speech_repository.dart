@@ -6,21 +6,17 @@ import '../shared/constants/exercise_constants.dart';
 
 class ErrorSpeechRepository {
 
-  // static const coachAdvices = [
-  //   "Perform the exercise slowly for better results",
-  // ];
 
-
-  Map<int,int> calculateReportErrors(Map<int, AngleResult> angleResults, Map<int, int> prevErrors,
-      DateTime frameStart, {required bool isSpeech}) {
+  Map<int,int> calculateReportErrors(Map<int, AngleResult> angleResults,
+      Map<int, int> prevErrors, DateTime frameStart, {required bool isSpeech}) {
 
     Map<int,int> errors = prevErrors;
     final frameTimeMillis = DateTime.now().difference(frameStart).inMilliseconds;
 
     angleResults.forEach((index, angleResult) {
-      if(angleResult.isError) errors[index] = errors[index]! + frameTimeMillis;
-
-      else {
+      if(angleResult.isError && angleResult.accuracyPercentage!=null) {
+        errors[index] = errors[index]! + frameTimeMillis;
+      } else {
         if(isSpeech) errors[index] = 0;
       }
     });
@@ -34,7 +30,6 @@ class ErrorSpeechRepository {
     const anglesNames = ExerciseConsts.angelNames;
 
     if(DateTime.now().difference(lastSpeak).inSeconds > ExerciseConsts.speakEverySeconds) {
-
 
       reportErrors.forEach((index, millis) {
         if(millis/1000 > ExerciseConsts.errorDurationForSpeech)

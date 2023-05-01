@@ -71,6 +71,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
   bool isCamInit = false;
   late DateTime lastSpeak;
+  bool animationVisible = false;
 
   //EVENTS
   void processCameraFrames(exercisePose, context, screenHeight, screenWidth) async {
@@ -141,7 +142,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
             final angleResults = poseCalculator.purifyResults(angleResultsUnpurified, isPoseMirrored);
 
 
-            accuracies.add( CalculatorRepository.calculatePoseAccuracyPercentage(angleResults) );
+            final accuracy = CalculatorRepository.calculateAccuracyPercentage(angleResults);
+            if(accuracy!=null) accuracies.add(accuracy);
 
 
             final newStatus = statusRepo.updateStatus(angleResults, exercise, status);
@@ -155,6 +157,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
             currentScore += poseCalculator.calculateCurrentScore(angleResults, startTime, status);
 
+
+            handleAnimation();
 
             //list of positioned widgets at the position of the landmarks
             landmarksCircleWidgets = landmarkUiRepo.generateLandmarkCircleWidgets(landmarks, screenHeight, screenWidth, angles, angleResults);
@@ -249,6 +253,14 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
   }
 
+  void handleAnimation() {
+    if(!animationVisible) {
+      if(currentScore> prevCurrentScore) {
+        animationVisible = true;
+        Future.delayed(const Duration(seconds: 2), (){ animationVisible = false; });
+      }
+    }
+  }
 
   void handleCameraError(context){
     isCamInit = false;

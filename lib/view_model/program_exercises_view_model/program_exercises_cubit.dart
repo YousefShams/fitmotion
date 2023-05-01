@@ -44,7 +44,7 @@ class ProgramExercisesCubit extends Cubit<ProgramExercisesState> {
 
 
   int getSeconds() {
-    return exerciseRepo.calculateSecondsSpent(poses);
+    return exerciseRepo.calculateExerciseEstimatedTime(poses);
   }
 
   Future onStartPressed(context) async {

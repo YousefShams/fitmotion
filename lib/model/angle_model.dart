@@ -6,9 +6,9 @@ class Angle {
   late String name;
   int index;
   double value;
-  double accuracy;
+  double predAccuracy;
 
-  Angle(this.index, this.value, {this.accuracy = 100}) {
+  Angle(this.index, this.value, {this.predAccuracy = 100}) {
     name = ExerciseConsts.angelNames[index].toString();
   }
 

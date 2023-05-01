@@ -54,6 +54,7 @@ class DetectorRepository {
 
     for (Pose pose in poses) {
       pose.landmarks.forEach((_, landmark) {
+
         landmarks.add(
             Landmark(
               landmark.x / frameDimensions["height"],

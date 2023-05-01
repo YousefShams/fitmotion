@@ -23,35 +23,22 @@ class CalculatorRepository {
     double x3 = landmarks[ points[2] ].x;  double y3 = landmarks[ points[2] ].y;
 
 
-    //Google's way to compute angles
-    // double angle = (( atan2(y3 - y2, x3 - x2) - atan2(y1 - y2, x1 - x2)) * 180 / pi).abs();
-    // if(angle > 180.0) angle = 360 - angle;
-
-    //my way to compute angles
-
-
     double angle = ( atan2(y3 - y2, x3 - x2) - atan2(y1 - y2, x1 - x2)) * 180 / pi;
     if(angle < 0) angle += 360;
 
-    double accuracy = (landmarks[ points[0] ].accuracy +
-        landmarks[ points[1] ].accuracy + landmarks[ points[2] ].accuracy)/3;
+    double accuracy = min(landmarks[ points[0] ].accuracy,
+        min(landmarks[ points[1] ].accuracy,landmarks[ points[2] ].accuracy));
 
-    //print("${Angle(points[1], angle, accuracy: accuracy).name}: ${Angle(points[1], angle, accuracy: accuracy).value}");
-
-    return Angle(points[1], angle, accuracy: accuracy);
-  }
-
-  static double calculateDirection(List<int> points, List<Landmark> landmarks) {
-    //Direction calculation
-    final xDifference = landmarks[points[1]].x - landmarks[points[0]].x;
-    final yDifference = landmarks[points[1]].y - landmarks[points[0]].y;
-    double direction = (atan2(yDifference, xDifference)) * 180.0/pi;
-    if(direction.isNegative) direction = 360 + direction;
-    return direction;
+    return Angle(points[1], angle, predAccuracy: accuracy);
   }
 
   static AngleResult calculatePoseAngleResult(Angle userAngle, Angle? poseAngle) {
-    if(poseAngle == null) return AngleResult(userAngle.name, 100, false, ActivityStatus.none);
+
+    if(poseAngle == null)
+      return AngleResult(userAngle.name, null, false, ActivityStatus.poseFailed);
+
+    if(userAngle.predAccuracy < 25)
+      return AngleResult(userAngle.name, null, true, ActivityStatus.poseFailed);
 
     double difference = calculateAngleDifferences(poseAngle.value, userAngle.value);
 
@@ -63,12 +50,26 @@ class CalculatorRepository {
     return AngleResult(poseAngle.name, accuracy, isError, status);
   }
 
-  static bool isDirectionHorizontal(double direction) {
-    const factor = 30;
-    if(direction <= factor && direction >= 0) return true;
-    else if(direction <= 360 && direction >= 360-factor) return true;
-    else if(direction <= 180+factor && direction >= 180-factor) return true;
-    return false;
+  static double? calculateAccuracyPercentage(Map<int, AngleResult> angleResults) {
+
+    double poseAccuracy = 0;
+    bool found = false;
+    int len = angleResults.length;
+
+    angleResults.forEach((angleIndex, angle) {
+
+      if(!(angle.isError)) {
+        if(angle.accuracyPercentage != null) {
+          found = true;
+          poseAccuracy += angle.accuracyPercentage!;
+        }
+        else len -= 1;
+      }
+    });
+
+
+    return (len > 0 && found) ? poseAccuracy/len : null;
+
   }
 
   static double calculateAngleDifferences(double first, double second) {
@@ -105,7 +106,8 @@ class CalculatorRepository {
     return result;
   }
 
-  static Angle calculateInvertedAngle(Angle poseAngle) {
+  static Angle calculateInvertedAngle(Angle poseAngle)
+  {
     Angle result = Angle(poseAngle.index,(poseAngle.value - 360).abs());
     return result;
   }
@@ -126,7 +128,9 @@ class CalculatorRepository {
   }
 
   static Map<int,bool> checkIfSideMirrored(Map<int, Angle?> poseAngles, bool side) {
+
     Map<int,bool> isMirror = {};
+
     for(final index in ExerciseConsts.angelNames.keys.toList()) {
       isMirror[index] = false;
     }
@@ -150,12 +154,20 @@ class CalculatorRepository {
   }
 
 
-  dynamic calculateSecondsSpent(List<Activity> previousPoses) {
+  dynamic calculateExerciseEstimatedTime(List<Activity> previousPoses) {
     int totalSeconds = 0;
     for (var pose in previousPoses) { totalSeconds += pose.time; }
     return totalSeconds;
   }
 
+  static double calculateDirection(List<int> points, List<Landmark> landmarks) {
+    //Direction calculation
+    final xDifference = landmarks[points[1]].x - landmarks[points[0]].x;
+    final yDifference = landmarks[points[1]].y - landmarks[points[0]].y;
+    double direction = (atan2(yDifference, xDifference)) * 180.0/pi;
+    if(direction.isNegative) direction = 360 + direction;
+    return direction;
+  }
 
   DirectionType calculateDirectionType(List<Landmark> landmarks, poseDirectionType) {
     if(poseDirectionType == DirectionType.none) return DirectionType.none;
@@ -171,26 +183,13 @@ class CalculatorRepository {
     }
   }
 
-
-  static double calculatePoseAccuracyPercentage(Map<int, AngleResult> angleResults) {
-
-    double poseAccuracy = 0;
-
-    int len = angleResults.length;
-
-    angleResults.forEach((angleIndex, angle) {
-      if(!(angle.isError)) {
-        if(angle.status != ActivityStatus.none) poseAccuracy += angle.accuracyPercentage;
-        else len -= 1;
-      }
-    });
-
-
-    poseAccuracy = (len > 0) ? poseAccuracy/len : 0;
-
-    return poseAccuracy;
+  static bool isDirectionHorizontal(double direction) {
+    const factor = 30;
+    if(direction <= factor && direction >= 0) return true;
+    else if(direction <= 360 && direction >= 360-factor) return true;
+    else if(direction <= 180+factor && direction >= 180-factor) return true;
+    return false;
   }
-
 
   int updateTimesPerformed(currentScore, exerciseCounter, type, inRecommended) {
     if(!inRecommended) return 0;

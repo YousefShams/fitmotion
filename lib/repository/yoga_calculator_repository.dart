@@ -59,11 +59,15 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
 
       if (index % 2 == 0) {
         final prevIndex = index - 1;
-        final maxError = (angleResult.accuracyPercentage - angleResults[prevIndex]!.accuracyPercentage).abs();
+
+        final maxError = (angleResult.accuracyPercentage!=null && angleResults[prevIndex]?.accuracyPercentage!=null) ?
+        (angleResult.accuracyPercentage! - angleResults[prevIndex]!.accuracyPercentage!).abs() : 180;
+
         final isError = angleResult.isError || angleResults[prevIndex]!.isError;
 
-        if( mirror[index]! && isError && (maxError <= ExerciseConsts.purifyAngleThreshold) )  {
-          final betterResult = (angleResult.accuracyPercentage > angleResults[prevIndex]!.accuracyPercentage) ? angleResult : angleResults[prevIndex]!;
+        if( mirror[index]! && isError && (maxError <= ExerciseConsts.purifyAngleThreshold)
+          && angleResult.accuracyPercentage!=null && angleResults[prevIndex]?.accuracyPercentage!=null)  {
+          final betterResult = (angleResult.accuracyPercentage! > angleResults[prevIndex]!.accuracyPercentage!) ? angleResult : angleResults[prevIndex]!;
 
           purifiedAngles[index] = AngleResult(angleResult.name, betterResult.accuracyPercentage,
               betterResult.isError, betterResult.status);
@@ -94,7 +98,7 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
       }
     }
 
-    final poseAccuracy = CalculatorRepository.calculatePoseAccuracyPercentage(angleResults);
+    final poseAccuracy = CalculatorRepository.calculateAccuracyPercentage(angleResults) ?? 0;
     final frameTime = DateTime.now().difference(frameStartTime).inMilliseconds;
     final double score = poseAccuracy/20.0 * frameTime/1000.0  *ExerciseConsts.yogaScoreMultiplier;
     return score;
@@ -102,7 +106,7 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
   }
 
   @override
-  AngleResult calculateSingleAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd}) {
+  AngleResult calculateFitnessPoseAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd}) {
     return CalculatorRepository.calculatePoseAngleResult(userAngle, startAngle);
   }
 

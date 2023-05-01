@@ -14,7 +14,7 @@ class StatusCalculatorRepository {
   ActivityStatus updateStatus(Map<int, AngleResult> angleResults, Activity pose, ActivityStatus currentStatus) {
 
     if(pose.calculator.getType() == ActivityType.yoga) {
-      final accuracy = CalculatorRepository.calculatePoseAccuracyPercentage(angleResults);
+      final accuracy = CalculatorRepository.calculateAccuracyPercentage(angleResults) ?? 0;
       return accuracy < ExerciseConsts.accuracyThreshold ? ActivityStatus.poseFailed : ActivityStatus.poseSuccess;
     }
 

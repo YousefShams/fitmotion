@@ -39,9 +39,13 @@ class ExerciseScore extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Expanded(flex: 7, child: FittedBox(alignment: AlignmentDirectional.centerEnd, child: Text("Score", style: style))),
+            const Expanded(flex: 7, child: FittedBox(
+                alignment: AlignmentDirectional.centerEnd,
+                child: Text("Score", style: style)
+            )),
             const SizedBox(width: 10),
-            Expanded(flex: 5, child: FittedBox(alignment: AlignmentDirectional.center, child: Text(getScoreText(), style: styleScore))),
+            Expanded(flex: 5, child: FittedBox(alignment: AlignmentDirectional.center,
+                child: Text(getScoreText(), style: styleScore))),
           ],
         ),
       ),
