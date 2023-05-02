@@ -18,24 +18,25 @@ class ButtonsScrollingRow extends StatelessWidget {
             padding: const EdgeInsets.only(left: 18,top: 8,right: 3),
             child: LeaderboardsButtons(text: 'All', onPressed: () {
               leaderboardsCubit.updateViewUsers(1);
-            },color: leaderboardsCubit.getButtonColor(leaderboardsCubit.viewUsers == leaderboardsCubit.allUsers),
-                textColor: leaderboardsCubit.getTextColor(leaderboardsCubit.viewUsers == leaderboardsCubit.allUsers)),
+            },color: leaderboardsCubit.currentButtonNumber==1? Color(0xFF00FF92) : Color(0xFFDBEDE7),
+                textColor: leaderboardsCubit.currentButtonNumber == 1 ? Color(0xFFFFFFFF) : Color(0xFF485D68)),
           ),
           Padding(
             padding: const EdgeInsets.only(left: 18,top: 8,right: 3),
             child: LeaderboardsButtons(text: 'Top 1000', onPressed: () {
               leaderboardsCubit.updateViewUsers(2);
-            },color: leaderboardsCubit.getButtonColor(leaderboardsCubit.viewUsers == leaderboardsCubit.top1000Users),
-              textColor: leaderboardsCubit.getTextColor(leaderboardsCubit.viewUsers == leaderboardsCubit.top1000Users),),
+            },color: leaderboardsCubit.currentButtonNumber==2? Color(0xFF00FF92) : Color(0xFFDBEDE7),
+              textColor: leaderboardsCubit.currentButtonNumber == 2 ? Color(0xFFFFFFFF) : Color(0xFF485D68),),
           ),
           Padding(
             padding: const EdgeInsets.only(left: 18,top: 8,right: 3),
             child: LeaderboardsButtons(text: 'Top 100', onPressed: () {
               leaderboardsCubit.updateViewUsers(3);
-            },color: leaderboardsCubit.getButtonColor(leaderboardsCubit.viewUsers == leaderboardsCubit.top100Users),
-                textColor:leaderboardsCubit.getTextColor(leaderboardsCubit.viewUsers == leaderboardsCubit.top100Users)),
+            },color: leaderboardsCubit.currentButtonNumber==3? Color(0xFF00FF92) : Color(0xFFDBEDE7),
+              textColor: leaderboardsCubit.currentButtonNumber == 3 ? Color(0xFFFFFFFF) : Color(0xFF485D68),
           ),
-        ],
+          ),
+    ],
       ),
     );
 

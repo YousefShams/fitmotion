@@ -15,6 +15,7 @@ class LeaderboardsCubit extends Cubit<LeaderboardsState> {
   final UserRepository userRepo;
   List<UserModel> top1000Users = [];
   List<UserModel> top100Users = [];
+  late int currentButtonNumber =1;
 
   LeaderboardsCubit( this.userRepo) : super(LeaderboardsInitialState());
 
@@ -83,26 +84,11 @@ class LeaderboardsCubit extends Cubit<LeaderboardsState> {
       }
     }
 
+    currentButtonNumber = buttonNumber; // Assign new button number to currentButtonNumber
     emit(LeaderboardsSuccessState());
-
   }
 
 
-  Color getButtonColor(bool isPressed) {
-    if (isPressed) {
-      return Color(0xFF00FF92);
-    } else {
-      return Color(0xFFDBEDE7);
-    }
-  }
-
-  Color getTextColor(bool isPressed) {
-    if (isPressed) {
-      return Color(0xFFFFFFFF);
-    } else {
-      return Color(0xFF485D68);
-    }
-  }
 
   String getUserImagePath(String? imgPath, String gender) {
     const imagesPath = "assets/images/";
