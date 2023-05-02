@@ -21,7 +21,7 @@ class AppStyles {
   static const correctColor = Colors.blueAccent;
   static const wrongColor = Colors.pink;
 
-  static const double landmarkLineWidth = 7;
+  static const double landmarkLineWidth = 9;
   static const double landmarkCircleSize = 10;
 
 

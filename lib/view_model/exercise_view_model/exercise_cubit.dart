@@ -89,7 +89,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
       List<CameraDescription> cameras = await availableCameras();
 
       //initializing a camera controller with camera 1 (front camera)
-      camController = CameraController(cameras[1], ResolutionPreset.medium, enableAudio: false);
+      camController = CameraController(cameras[1], ExerciseConsts.cameraQuality, enableAudio: false);
 
       camController?.initialize().then((value) {
         isCamInit = true;
@@ -109,8 +109,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
         //then, starting exercise timer
         startExerciseTimer(context);
 
-        final now  = DateTime.now();
-        lastSpeak = now;
+        lastSpeak = DateTime.now();
 
 
         //getting live frames from camera
@@ -158,7 +157,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
             currentScore += poseCalculator.calculateCurrentScore(angleResults, startTime, status);
 
 
-            handleAnimation();
+            handleScorePointsAnimation();
 
             //list of positioned widgets at the position of the landmarks
             landmarksCircleWidgets = landmarkUiRepo.generateLandmarkCircleWidgets(landmarks, screenHeight, screenWidth, angles, angleResults);
@@ -250,12 +249,11 @@ class ExerciseCubit extends Cubit<ExerciseState> {
       Navigator.pushReplacementNamed(context, AppRoutes.poseFinishRoute);
     }
 
-
   }
 
-  void handleAnimation() {
+  void handleScorePointsAnimation() {
     if(!animationVisible) {
-      if(currentScore> prevCurrentScore) {
+      if(currentScore > prevCurrentScore) {
         animationVisible = true;
         Future.delayed(const Duration(seconds: 2), (){ animationVisible = false; });
       }

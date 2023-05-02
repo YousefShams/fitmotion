@@ -5,6 +5,7 @@ import '../../shared/enums/activity_categories_enum.dart';
 import '../../shared/enums/activity_direction_enum.dart';
 import '../../shared/services/utils.dart';
 
+
 List<Map<String,dynamic>> FitnessExercisesData = [
 
   {
@@ -24,6 +25,7 @@ List<Map<String,dynamic>> FitnessExercisesData = [
         lWaist: 180.0, rWaist: 180.0, lKnee: 180.0, rKnee: 180.0,
     )
   },
+
   {
     "name"      : "Right High Stepping",
     "imageUrl" : AssetsData.highSteppingImage,
@@ -194,8 +196,6 @@ List<Map<String,dynamic>> FitnessExercisesData = [
         lWaist: 150.0, rWaist: 150.0, lKnee: 180.0, rKnee: 180.0),
   },
 
-
-
   {
     "name"      : "Squats",
     "imageUrl" : AssetsData.squatsImage,
@@ -212,7 +212,6 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "endAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
       lWaist: 300.0, rWaist: 300.0, lKnee: 70.0, rKnee: 70.0,)
   },
-
 
   {
     "name"      : "Reverse Crunches",
@@ -298,6 +297,5 @@ List<Map<String,dynamic>> FitnessExercisesData = [
   //   "endAngles" : Utils.getPoseAngles(lShoulder: 80.0, rShoulder: 280.0, lElbow: 180.0, rElbow: 180.0,
   //       lWaist: 180.0, rWaist: 180.0, lKnee: 180.0, rKnee: 180.0),
   // },
-
 
 ];

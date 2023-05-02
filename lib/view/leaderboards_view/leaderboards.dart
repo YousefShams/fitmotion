@@ -9,9 +9,7 @@ import '../../view_model/leaderboards_view_model/leaderboards_states.dart';
 import 'components/buttons_scrolling_row.dart';
 import 'components/leaderboards_current_user_info.dart';
 import 'components/leaderboards_title.dart';
-import 'components/other_users.dart';
-
-
+import 'components/all_users_score.dart';
 
 class LeaderboardsScreen extends StatelessWidget {
   const LeaderboardsScreen({Key? key}) : super(key: key);
@@ -19,26 +17,30 @@ class LeaderboardsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<LeaderboardsCubit>(
-      create: (BuildContext context) => LeaderboardsCubit(UserRepository(LocalApi(), RemoteApi()),)..getAllUsers(),
+      create: (BuildContext context) => LeaderboardsCubit(UserRepository(LocalApi(), RemoteApi()))..getAllUsers(),
       child: BlocConsumer<LeaderboardsCubit, LeaderboardsState>(
         listener: (BuildContext context, LeaderboardsState state) {
           // Add listener logic here
         },
         builder: (BuildContext context, LeaderboardsState state) {
-          var cubit = LeaderboardsCubit.get(context);
-          if(state is LeaderboardsLoadingState) {
+          var cubit = BlocProvider.of<LeaderboardsCubit>(context);
+          if (state is LeaderboardsLoadingState) {
             return const LoadingScreen();
           } else {
             return Scaffold(
               body: Column(
                 children: [
                   const LeaderboardsTitle(),
-                  LeaderboardsCurrentUserInfo(userName: cubit.currentUser!.name,
-                    userImgPath: cubit.userImgPath, totalScore: cubit.currentUser!.totalScore,),
-                  const SizedBox(height: 20,),
-                  const ButtonsScrollingRow(),
-                  OtherUsers(users: cubit.viewUsers),
-
+                  LeaderboardsCurrentUserInfo(
+                    userName: cubit.currentUser!.name,
+                    userImgPath: cubit.userImgPath,
+                    totalScore: cubit.currentUser!.totalScore,
+                  ),
+                  const SizedBox(height: 30,),
+                  ButtonsScrollingRow(
+                    leaderboardsCubit: cubit,
+                  ),
+                  AllUsersScore(users: cubit.viewUsers),
                 ],
               ),
             );

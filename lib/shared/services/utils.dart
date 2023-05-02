@@ -8,6 +8,7 @@ import '../../data/exercises/poses_data.dart';
 import '../../model/angle_model.dart';
 import '../../model/fitness_activity_model.dart';
 import '../../model/yoga_activity_model.dart';
+import '../constants/assets_data.dart';
 
 class Utils {
 
@@ -66,6 +67,16 @@ class Utils {
     }
 
     return recommendedPoses;
+  }
+
+  static String getUserImagePath(String? imgPath, String gender, {bool large=true}) {
+
+    if(imgPath==null) {
+      return AssetsData.profileImageUrls[gender.toLowerCase()][large ? "large" : "small"];
+    }
+
+    else return imgPath;
+
   }
 
   static String formatCompleteDate(date) {

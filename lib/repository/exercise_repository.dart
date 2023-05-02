@@ -35,7 +35,7 @@ class CalculatorRepository {
   static AngleResult calculatePoseAngleResult(Angle userAngle, Angle? poseAngle) {
 
     if(poseAngle == null)
-      return AngleResult(userAngle.name, null, false, ActivityStatus.poseFailed);
+      return AngleResult(userAngle.name, 100, false, ActivityStatus.none);
 
     if(userAngle.predAccuracy < 25)
       return AngleResult(userAngle.name, null, true, ActivityStatus.poseFailed);
@@ -106,8 +106,7 @@ class CalculatorRepository {
     return result;
   }
 
-  static Angle calculateInvertedAngle(Angle poseAngle)
-  {
+  static Angle calculateInvertedAngle(Angle poseAngle) {
     Angle result = Angle(poseAngle.index,(poseAngle.value - 360).abs());
     return result;
   }
@@ -152,7 +151,6 @@ class CalculatorRepository {
     }
     return isMirror;
   }
-
 
   dynamic calculateExerciseEstimatedTime(List<Activity> previousPoses) {
     int totalSeconds = 0;

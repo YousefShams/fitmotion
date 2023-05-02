@@ -95,7 +95,7 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
 
     final diff = CalculatorRepository.calculateAngleDifferences(startAngle!.value,fitnessEnd.value);
     const factor = 0.008;
-    final thresh = (180-diff)*factor;
+    final thresh = (180-diff) * factor;
     final errorThreshold = thresh * (1+ (thresh / (diff/23)));
     final inRange = userInRange(startAngle.value, fitnessEnd.value, userAngle.value, errorThreshold);
     final inStart = userInStart(startAngle.value, fitnessEnd.value, userAngle.value, errorThreshold);

@@ -79,7 +79,7 @@ class SignupCubit extends Cubit<SignupState> {
     emit(ImageUploadLoadingState());
 
     try {
-      XFile? image = await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 50);
+      XFile? image = await ImagePicker().pickImage(source: ImageSource.gallery, maxHeight: 900);
       final ref = FirebaseStorage.instance.ref().child(image!.name);
       debugPrint(image.path);
       final upload = ref.putFile(File(image.path));

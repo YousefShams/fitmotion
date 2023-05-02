@@ -27,7 +27,10 @@ class ContinueJourneyCubit extends Cubit<ContinueJourneyState> {
     final recommendedPosesJson = await userRepo.getAllDataFromLocal(DBKeys.recommendedPosesBoxKey);
     final recommendedPoses = RecommendedPoses.fromDatabase(recommendedPosesJson);
     final recommendedDate = DateTime(recommendedPoses.year,recommendedPoses.month,recommendedPoses.day);
-    final now = DateTime(nowDate.year,nowDate.month,nowDate.day,recommendedDate.hour+1);
+    final now = DateTime.now();
+
+    print("now: $now");
+    print("recommendedDate: $recommendedDate");
 
     if(now.isAfter(recommendedDate) || ignoreDate) {
       poses = Utils.getPosesFromNames(recommendedPoses.poseNames);
@@ -50,12 +53,12 @@ class ContinueJourneyCubit extends Cubit<ContinueJourneyState> {
   }
 
   Future onStartPressed(context) async {
-    await getRecommendedPoses();
+    await getRecommendedPoses(ignoreDate: true);
 
     ExerciseVariables.setIsInRecommendedExercises(true);
     ExerciseVariables.setExercises(poses);
     
-    Navigator.pushNamed(context, AppRoutes.restRoute, arguments: true);
+    Navigator.pushReplacementNamed(context, AppRoutes.restRoute, arguments: true);
   }
 
 }

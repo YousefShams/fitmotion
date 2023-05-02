@@ -1,3 +1,5 @@
+import 'package:camera/camera.dart';
+
 class ExerciseConsts {
 
   //LINES TO DRAW
@@ -33,6 +35,8 @@ class ExerciseConsts {
 
   static const accuracyThreshold = 78; //accuracy of angles should be more than 87%
   static const purifyAngleThreshold = 20;
+
+  static const cameraQuality = ResolutionPreset.high;
 
 
   static final partsToDraw = [

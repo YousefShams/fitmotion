@@ -16,46 +16,47 @@ class LeaderboardsCurrentUserInfo extends StatelessWidget {
 
 
     return  Container(
-        padding: const EdgeInsets.only(left: 18,top: 18,),
-        child: Row(
-          children: [
-            Container(
+      padding: const EdgeInsets.only(left: 18,top: 18,),
+      child: Row(
+        children: [
+          Container(
               width: 100, height: 100,
               decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                image: DecorationImage(
-                    image: (userImgPath.contains("http")) ? 
-                        CachedNetworkImageProvider(userImgPath)
-                        : Image.asset(userImgPath).image,
-                  fit: BoxFit.cover
-                )
+                  shape: BoxShape.circle,
+                  image: DecorationImage(
+                      image: (userImgPath.contains("http")) ?
+                      CachedNetworkImageProvider(userImgPath)
+                          : Image.asset(userImgPath).image,
+                      fit: BoxFit.cover
+                  )
               )
-            ),
-           const SizedBox(width: 20.0),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                 Text(
-                 totalScore.toString(),
-                  style: const TextStyle(
-                    fontSize: 17.0,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.blueGrey,
-                  ),
+          ),
+          const SizedBox(width: 20.0),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                totalScore.toString(),
+                style: TextStyle(
+                  fontSize: 17.0,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.blueGrey[400],
                 ),
-                 const Divider(height: 4,),
-                 Text(
-                  userName,
-                  style: const TextStyle(
-                    fontSize: 21.0,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
+              ),
+              const Divider(height: 4,),
+              Text(
+                userName,
+                style: const TextStyle(
+                  fontSize: 21.0,
+                  fontWeight: FontWeight.w700,
 
-              ],
-            ),
-          ],
-        ),
-      );
+                ),
+              ),
+
+            ],
+          ),
+        ],
+      ),
+    );
   }
 }
