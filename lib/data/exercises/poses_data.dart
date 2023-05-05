@@ -71,9 +71,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "time" : ExerciseConsts.yogaExerciseTime,
     "directionType" : DirectionType.none,
     "angles" : Utils.getPoseAngles(lShoulder: 180.0, rShoulder: 180.0, lElbow: 185.0, rElbow: 185.0,
-        lWaist: 258.0, rWaist: 258.0, lKnee: 205.0, rKnee: 205.0,
-
-    ),
+        lWaist: 258.0, rWaist: 258.0, lKnee: 205.0, rKnee: 205.0),
   },
 
 
@@ -123,7 +121,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "calories" : ExerciseConsts.averageYogaCaloriesPerMin,
     "categories": <ActivityCategory>[ActivityCategory.morning, ActivityCategory.lowerBody],
     "time" : ExerciseConsts.yogaExerciseTime,
-    "directionType" : DirectionType.none,
+    "directionType" : DirectionType.vertical,
     "angles" : Utils.getPoseAngles(lShoulder: 329.0, rShoulder: 29.0, lElbow: 165.0, rElbow: 190.0,
         lWaist: 175.0, rWaist: 175.0, lKnee: 175.0, rKnee: 175.0,),
   },
@@ -197,6 +195,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
         lWaist: 175.0, rWaist: 250.0, lKnee: 175.0, rKnee: 40.0,),
   },
 
+
   {
     "name" : "Warrior I",
     "imageUrl" : AssetsData.warrior1Image,
@@ -212,6 +211,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
       rWaist: 130.0, lWaist: 265.0, rKnee: 180.0, lKnee: 100.0,
     ),
   },
+
 
   {
     "name" : "Warrior II",
@@ -243,6 +243,23 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "directionType" : DirectionType.none,
     "angles" : Utils.getPoseAngles(lShoulder: 175.0, rShoulder: 175.0, lElbow: 180.0, rElbow: 180.0,
         lWaist: 280.0, rWaist: 170.0, lKnee: 175.0, rKnee: 180.0,
+    ),
+  },
+
+
+  {
+    "name" : "Star",
+    "imageUrl" : AssetsData.starImage,
+    "description": "Begin standing in Mountain. Step your feet apart wider than your hips, toes turned out slightly. Press into all four points of your feet and engage your legs.",
+    "benefits": "Strengthens and lengthens the body. Aligns the spine. Strengthens legs, ankles, abdomen and back.",
+    "difficulty": 1,
+    "side": false,
+    "calories" : ExerciseConsts.averageYogaCaloriesPerMin,
+    "categories": <ActivityCategory>[ActivityCategory.morning,ActivityCategory.fullBody],
+    "time" : ExerciseConsts.yogaExerciseTime,
+    "directionType" : DirectionType.none,
+    "angles" : Utils.getPoseAngles(lShoulder: 260.0, rShoulder: 100.0, lElbow: 175.0, rElbow: 180.0,
+      lWaist: 125.0, rWaist: 230.0, lKnee: 180.0, rKnee: 180.0,
     ),
   },
 ];

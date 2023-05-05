@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
+import 'package:onboarding/shared/constants/assets_data.dart';
 
 import '../../../shared/styles/AppStyles.dart';
 
@@ -41,6 +43,8 @@ class CoverImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container (
+      alignment: Alignment.topLeft,
+      padding: const EdgeInsets.fromLTRB(10,10,10,0),
       decoration: const BoxDecoration(
           gradient: LinearGradient(colors: [AppStyles.primaryColor,AppStyles.primaryColorDarker,]),
           borderRadius: BorderRadius.only(
@@ -50,6 +54,7 @@ class CoverImage extends StatelessWidget {
       ),
       width: double.infinity,
       height: coverHeight1,
+      child: Row(children: [Lottie.asset(AssetsData.starsImage),Expanded(child: Lottie.asset(AssetsData.starsImage))],),
     );
   }
 }

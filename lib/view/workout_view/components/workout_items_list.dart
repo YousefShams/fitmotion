@@ -30,7 +30,6 @@ class WorkoutItems extends StatelessWidget {
       return Padding(
         padding: EdgeInsets.only(top: screenWidth/8),
         child: GridView.builder(
-          //shrinkWrap: true,
           physics: const BouncingScrollPhysics(),
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.fromLTRB(20,10,20,0),

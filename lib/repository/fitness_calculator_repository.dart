@@ -29,7 +29,7 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
         final isFitness = isFitnessAngle(startAngle, endAngles[index]);
 
         if(isFitness) {
-          anglesResults[index] = calculateFitnessPoseAngleResult(userAngles[index]!, startAngle!, fitnessEnd:endAngles[index]!);
+          anglesResults[index] = calculateExerciseAngleResult(userAngles[index]!, startAngle!, fitnessEnd:endAngles[index]!);
         }
 
         else {
@@ -87,7 +87,7 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
 
 
   @override
-  AngleResult calculateFitnessPoseAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd}) {
+  AngleResult calculateExerciseAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd}) {
 
     if(userAngle.predAccuracy < 25)
       return AngleResult(userAngle.name, null, true, ActivityStatus.outOfRange);

@@ -99,6 +99,7 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
     }
 
     final poseAccuracy = CalculatorRepository.calculateAccuracyPercentage(angleResults) ?? 0;
+
     final frameTime = DateTime.now().difference(frameStartTime).inMilliseconds;
     final double score = poseAccuracy/20.0 * frameTime/1000.0  *ExerciseConsts.yogaScoreMultiplier;
     return score;
@@ -106,7 +107,7 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
   }
 
   @override
-  AngleResult calculateFitnessPoseAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd}) {
+  AngleResult calculateExerciseAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd}) {
     return CalculatorRepository.calculatePoseAngleResult(userAngle, startAngle);
   }
 

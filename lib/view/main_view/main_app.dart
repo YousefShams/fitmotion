@@ -31,15 +31,17 @@ class MainScreen extends StatelessWidget {
             }
 
             else {
-              return Scaffold(
-                appBar: FitkitAppBar(),
-                extendBody: true,
-                body: cubit.body,
-                bottomNavigationBar: BottomNavBar(
-                  cubit.navBarIndex,
-                  cubit.ToggleNavBar,
-                  cubit.navBarKey,
-                  context
+              return SafeArea(
+                child: Scaffold(
+                  appBar: FitkitAppBar(),
+                  extendBody: true,
+                  body: cubit.body,
+                  bottomNavigationBar: BottomNavBar(
+                    cubit.navBarIndex,
+                    cubit.ToggleNavBar,
+                    cubit.navBarKey,
+                    context
+                  ),
                 ),
               );
             }

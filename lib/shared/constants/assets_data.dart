@@ -9,6 +9,14 @@ class AssetsData {
 
   static const brandingImage = "${imagesPath}branding.png";
 
+  static const dumbellsImage = "${imagesPath}dumbells.png";
+
+  static const starsImage = "${imagesPath}stars.json";
+
+  static const silverMedalImage = "${imagesPath}silver_medal.json";
+
+
+
 
   //Onboard
   static const onBoardImages = ["${imagesPath}onboard1.json", "${imagesPath}onboard5.json","${imagesPath}onboard4.json"];
@@ -31,7 +39,7 @@ class AssetsData {
 
 
   //Pose Finish
-  static const cupAnimation = "${imagesPath}cup.json";
+  static const cupAnimation = "${imagesPath}cup3.json";
 
 
 
@@ -62,6 +70,8 @@ class AssetsData {
 
   static const warrior3Image = "${imagesPath}warrior3_2.png";
 
+  static const starImage = "${imagesPath}star.png";
+
   static const pushupImage = "${imagesPath}pushup.json";
 
   static const squatsImage = "${imagesPath}squats.json";
@@ -91,6 +101,13 @@ class AssetsData {
   static const jumpingJacksImage = "${imagesPath}jumping_jacks.json";
 
   static const tricepsDipsImage = "${imagesPath}triceps_dips.json";
+
+  static const legRaiseImage = "${imagesPath}leg_raise.json";
+
+  static const vCrunchImage = "${imagesPath}v_crunch.json";
+
+  static const plankDowndogImage = "${imagesPath}plank_downdog.json";
+
 
 
 

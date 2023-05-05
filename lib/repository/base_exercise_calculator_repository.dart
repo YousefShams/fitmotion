@@ -10,7 +10,7 @@ abstract class BaseExerciseExerciseRepository {
 
   Map<int, AngleResult> calculateAllAnglesResult(userAngles, Map<int,Angle?> startAngles, {endAngles});
 
-  AngleResult calculateFitnessPoseAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd});
+  AngleResult calculateExerciseAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd});
 
   Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults, Map<int,bool> mirror);
 

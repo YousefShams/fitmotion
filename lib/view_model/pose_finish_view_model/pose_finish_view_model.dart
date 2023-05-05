@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:onboarding/model/user_model.dart';
+import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/shared/constants/database_keys.dart';
 import 'package:onboarding/shared/services/exercise_variables.dart';
 import '../../repository/exercise_repository.dart';
@@ -94,16 +95,17 @@ class PoseFinishViewModel {
   }
 
   String getCelebrationTitle() {
-    if (shouldCelebrate()) {
-      return "Congratulations!";
-    }
-    return "Good try";
+    return shouldCelebrate() ? "Congratulations!" : "Good try";
+  }
+
+  String getExerciseFinishAsset() {
+    return shouldCelebrate() ? AssetsData.cupAnimation : AssetsData.silverMedalImage;
   }
 
   void speakTitle() async {
     final text = getCelebrationTitle();
     await TtsRepository.stop();
-    Future.delayed(const Duration(milliseconds: 2500), (){ TtsRepository.speak(text); });
+    Future.delayed(const Duration(milliseconds: 1250), (){ TtsRepository.speak(text); });
   }
 
 

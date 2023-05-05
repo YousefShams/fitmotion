@@ -6,7 +6,8 @@ import '../../../shared/styles/AppStyles.dart';
 
 class PoseFinishTop extends StatelessWidget {
   final String celebrateTitle;
-  const PoseFinishTop({Key? key, required this.celebrateTitle}) : super(key: key);
+  final String animPath;
+  const PoseFinishTop({Key? key, required this.celebrateTitle, required this.animPath}) : super(key: key);
 
 
   @override
@@ -26,7 +27,7 @@ class PoseFinishTop extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Lottie.asset(AssetsData.cupAnimation, height: h/1.7),
+          Lottie.asset(animPath, height: h/1.7),
           Text(celebrateTitle, style: const TextStyle(fontSize: 23,fontWeight: FontWeight.w700,color: Colors.white)),
 
         ],

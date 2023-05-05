@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/shared/components/animated_opacity_widget.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
 import 'package:onboarding/shared/components/loading_screen.dart';
+import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/view/workout_view/components/workout_pages_container.dart';
 import 'package:onboarding/view/workout_view/components/workout_tap_bar.dart';
 import '../../view_model/workout_view_model/workout_cubit.dart';
@@ -29,14 +30,19 @@ class WorkoutScreen extends StatelessWidget {
                 initialIndex: selectedPage,
                 length: 2,
                 child: AnimatedOpacityTransition(
-                    Scaffold(
-                      body: Column(
+                    Container(
+                      decoration: BoxDecoration(
+                        image: DecorationImage(
+                          image: Image.asset(AssetsData.dumbellsImage).image,
+                          repeat: ImageRepeat.repeat,
+                        )
+                      ),
+                      child: Column(
                         children: [
                           const WorkoutTapBar(),
                           WorkoutPagesContainer(yogaData: cubit.yogaDataView, fitnessData: cubit.fitnessDataView,),
                         ],
                       ),
-                      resizeToAvoidBottomInset: false,
                     )),
               ),
             );

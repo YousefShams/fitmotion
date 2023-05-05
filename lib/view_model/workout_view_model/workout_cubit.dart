@@ -39,7 +39,7 @@ class WorkoutCubit extends Cubit<WorkoutState> {
 
   Map searchEvent(String searchText, List<Activity> activityData) {
 
-    List<Activity> searchedPoses = activityData.where((pose) => pose.name.toLowerCase().contains(searchText)).toList();
+    List<Activity> searchedPoses = activityData.where((pose) => pose.name.toLowerCase().contains(searchText.toLowerCase())).toList();
     Map result = {"isFound" : true, "activities" : <Activity>[]};
 
     if (searchText.isNotEmpty && searchedPoses.isNotEmpty) {

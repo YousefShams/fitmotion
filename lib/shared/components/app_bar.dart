@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'branding_image.dart';
 
+
 // ignore: non_constant_identifier_names
 AppBar FitkitAppBar () => AppBar(
   title: const BrandingImage(),

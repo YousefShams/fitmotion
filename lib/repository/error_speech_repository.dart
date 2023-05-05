@@ -14,7 +14,7 @@ class ErrorSpeechRepository {
     final frameTimeMillis = DateTime.now().difference(frameStart).inMilliseconds;
 
     angleResults.forEach((index, angleResult) {
-      if(angleResult.isError && angleResult.accuracyPercentage!=null) {
+      if(angleResult.isError && angleResult.accuracyPercentage != null) {
         errors[index] = errors[index]! + frameTimeMillis;
       } else {
         if(isSpeech) errors[index] = 0;
@@ -25,9 +25,11 @@ class ErrorSpeechRepository {
   }
 
 
-  Future<DateTime> displayReportErrors(Map<int, int> reportErrors, DateTime lastSpeak) async {
+  Future<DateTime> displayReportErrors(Map<int, int> reportErrors, DateTime lastSpeak, bool isEmptyResults) async {
     List<String> errorAngles = [];
     const anglesNames = ExerciseConsts.angelNames;
+
+    if(isEmptyResults) return lastSpeak;
 
     if(DateTime.now().difference(lastSpeak).inSeconds > ExerciseConsts.speakEverySeconds) {
 

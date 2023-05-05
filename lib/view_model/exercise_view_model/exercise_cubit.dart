@@ -145,10 +145,10 @@ class ExerciseCubit extends Cubit<ExerciseState> {
             if(accuracy!=null) accuracies.add(accuracy);
 
 
-            final newStatus = statusRepo.updateStatus(angleResults, exercise, status);
+            speechErrors = errorDisplayRepo.calculateReportErrors(angleResults, speechErrors, startTime, isSpeech: true);
 
 
-            status = newStatus;
+            status = statusRepo.updateStatus(angleResults, exercise, status, speechErrors);
 
 
             prevCurrentScore = currentScore;
@@ -166,16 +166,14 @@ class ExerciseCubit extends Cubit<ExerciseState> {
             landmarksLineWidgets = landmarkUiRepo.generateLandmarkLineWidgets(landmarks, screenHeight, screenWidth,angleResults);
 
 
-            speechErrors = errorDisplayRepo.calculateReportErrors(angleResults, speechErrors, startTime, isSpeech: true);
-
-
             reportErrors = errorDisplayRepo.calculateReportErrors(angleResults, reportErrors, startTime, isSpeech: false);
 
 
-            lastSpeak = await errorDisplayRepo.displayReportErrors(speechErrors, lastSpeak);
+            lastSpeak = await errorDisplayRepo.displayReportErrors(speechErrors, lastSpeak, angleResults.isEmpty);
 
 
             lastSpeak = await successSpeechRepo.speakCheers(lastSpeak, prevCurrentScore, currentScore);
+
 
             isDetecting = false;
             emit(ExerciseCameraSuccessState());

@@ -28,7 +28,10 @@ class RestCubit extends Cubit<RestState> {
   //EVENTS
   void speakPoseDetails() {
     final lengthType = pose.calculator.getType() == ActivityType.yoga ? "seconds" : "times";
-    final text = "The Upcoming exercise is: ${pose.name},\n ${pose.length} $lengthType";
+    final restText = !isFirstPose ? "Take a rest, " : "";
+    final exercisePos = isFirstPose ? "first" : "next";
+    final exerciseText = "The $exercisePos exercise is: ${pose.name},\n ${pose.length} $lengthType";
+    final text = restText + exerciseText;
     TtsRepository.speak(text);
   }
 

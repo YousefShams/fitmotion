@@ -81,7 +81,6 @@ class CalculatorRepository {
   static double calculatePoseAccuracy(double error, int angleIndex) {
     double maxError = 180;
     double errorPercentage = error*ExerciseConsts.angleThresholds[angleIndex]/maxError;
-
     double accuracyPercentage = (100.0 - errorPercentage);
     return accuracyPercentage;
   }

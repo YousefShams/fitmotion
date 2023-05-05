@@ -11,7 +11,8 @@ import '../shared/enums/activity_type_enum.dart';
 
 class StatusCalculatorRepository {
 
-  ActivityStatus updateStatus(Map<int, AngleResult> angleResults, Activity pose, ActivityStatus currentStatus) {
+  ActivityStatus updateStatus(Map<int, AngleResult> angleResults, Activity pose,
+      ActivityStatus currentStatus, Map<int,int> speechErrors) {
 
     if(pose.calculator.getType() == ActivityType.yoga) {
       final accuracy = CalculatorRepository.calculateAccuracyPercentage(angleResults) ?? 0;
@@ -24,9 +25,11 @@ class StatusCalculatorRepository {
       bool inStart = false;
       bool inEnd = false;
 
-      angleResults.forEach((key, value) {
-        if(value.status == ActivityStatus.outOfRange) outOfRange = true;
-        if(value.status == ActivityStatus.poseFailed) outOfRange = true;
+      angleResults.forEach((index, value) {
+        if(value.status == ActivityStatus.outOfRange || value.status == ActivityStatus.poseFailed) {
+          if(speechErrors[index]! > 1000) outOfRange = true;
+          else inStart = true;
+        }
         if(value.status == ActivityStatus.inRange) inRange = true;
         if(value.status == ActivityStatus.start) inStart = true;
         if(value.status == ActivityStatus.end) inEnd = true;

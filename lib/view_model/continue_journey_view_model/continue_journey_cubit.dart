@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/model/recommended_poses.dart';
@@ -23,14 +23,13 @@ class ContinueJourneyCubit extends Cubit<ContinueJourneyState> {
 
   //EVENTS
   Future getRecommendedPoses({bool ignoreDate = false}) async {
-    final nowDate = DateTime.now();
     final recommendedPosesJson = await userRepo.getAllDataFromLocal(DBKeys.recommendedPosesBoxKey);
     final recommendedPoses = RecommendedPoses.fromDatabase(recommendedPosesJson);
     final recommendedDate = DateTime(recommendedPoses.year,recommendedPoses.month,recommendedPoses.day);
     final now = DateTime.now();
 
-    print("now: $now");
-    print("recommendedDate: $recommendedDate");
+    debugPrint("now: $now");
+    debugPrint("recommendedDate: $recommendedDate");
 
     if(now.isAfter(recommendedDate) || ignoreDate) {
       poses = Utils.getPosesFromNames(recommendedPoses.poseNames);

@@ -1,5 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:onboarding/repository/notification_repository.dart';
 import 'package:onboarding/repository/tts_repository.dart';
@@ -23,6 +24,7 @@ void main() async {
   await NotificationRepository.initialize();
   await NotificationRepository.scheduleNotification();
   await TtsRepository.initialize();
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
 
   Bloc.observer = MyBlocObserver();
 

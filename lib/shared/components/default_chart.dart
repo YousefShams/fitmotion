@@ -67,7 +67,8 @@ class DefaultChart extends StatelessWidget {
                 ),
                 primaryYAxis: NumericAxis(
                     axisLine: AxisLine(color: Colors.blueGrey[50]!, width: 3),
-                    maximum: maxValue, maximumLabels: maxValue?.ceil().toInt()
+                    maximum: maxValue, maximumLabels: maxValue?.ceil().toInt(),
+                    decimalPlaces: 0
                 ),
                 tooltipBehavior: TooltipBehavior(enable: true,
                     format: "Horizontal axis: $xAxisTitle\n"

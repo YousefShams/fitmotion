@@ -1,5 +1,6 @@
 // ignore_for_file: file_names
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 
 class AppStyles {
@@ -14,7 +15,7 @@ class AppStyles {
   static const navBarActiveColor = Colors.transparent; //Color.fromARGB(170, 22, 233, 143);
   static const signupCircleColor = Color.fromARGB(255, 22, 255, 143);
   static const restScreenColor = Color(0xFF00FC91);
-  static final greyBorderColor = Colors.blueGrey[100];
+  static final greyBorderColor = Colors.blueGrey[50];
 
   //Exercise Colors
   static const perfectPoseColor = primaryColor;
@@ -43,6 +44,12 @@ class AppStyles {
         prefixIconColor: Colors.greenAccent,
       ),
       appBarTheme: const AppBarTheme(
+        systemOverlayStyle: SystemUiOverlayStyle(
+          systemNavigationBarColor: Colors.red,
+          statusBarColor: Colors.white,
+          statusBarIconBrightness: Brightness.dark, //<-- For Android SEE HERE (dark icons)
+          statusBarBrightness: Brightness.dark, //<-- For iOS SEE HERE (dark icons)
+        ),
         centerTitle: true,
         shadowColor: appBarShadowColor,
         backgroundColor: Colors.white,

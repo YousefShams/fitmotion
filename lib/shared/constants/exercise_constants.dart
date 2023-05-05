@@ -36,7 +36,7 @@ class ExerciseConsts {
   static const accuracyThreshold = 78; //accuracy of angles should be more than 87%
   static const purifyAngleThreshold = 20;
 
-  static const cameraQuality = ResolutionPreset.high;
+  static const cameraQuality = ResolutionPreset.medium;
 
 
   static final partsToDraw = [
@@ -97,7 +97,7 @@ class ExerciseConsts {
 
   static const maxNumOfExercises = 25;
 
-  static const yogaExerciseTime = 50;
+  static const yogaExerciseTime = 30;
 
   static const double averageYogaCaloriesPerMin = 7;
 

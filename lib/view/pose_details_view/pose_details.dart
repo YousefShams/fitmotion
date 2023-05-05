@@ -6,20 +6,19 @@ import 'package:onboarding/shared/components/default_button.dart';
 import 'package:onboarding/shared/components/page_title.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import '../../../shared/components/wave_shape.dart';
+import '../../model/activity_model.dart';
 import '../../shared/routes/app_routes.dart';
 
 class PoseDetailsScreen extends StatelessWidget {
-
-
   const PoseDetailsScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
 
-    final Map difficultyDisplay = {1 : "easy", 2:"med", 3: "hard"};
+    final Map difficultyDisplay = {1 : "easy", 2:"medium", 3: "hard"};
 
     final Map data = ModalRoute.of(context)!.settings.arguments as Map;
-    final pose = data["pose"];
+    final pose = data["pose"] as Activity;
     final visible = data["visible"];
 
     return Scaffold(
@@ -39,18 +38,22 @@ class PoseDetailsScreen extends StatelessWidget {
                     child:PageTitle(pose.name),
                   ),
                 ),
-                 const SizedBox(height: 25,),
+                 const SizedBox(height: 25),
                 Stack(
                   children: [
                     Center(
                       child: Lottie.asset(
-                        'assets/images/pose_bubble.json', animate: true,height: 270,
+                        'assets/images/pose_bubble.json', animate: true ,height: 250,
+                        frameRate: FrameRate(45)
                       ),
                     ),
                     Center(child:
                         (!pose.imageUrl.contains("json")) ?
-                        Image.asset(pose.imageUrl , height: 200,) :
-                        Lottie.asset(pose.imageUrl , height: 200,)
+                        Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            child: Image.asset(pose.imageUrl , height: 250)
+                        ) :
+                        Lottie.asset(pose.imageUrl , height: 250, frameRate: FrameRate(60))
                     ),
                   ],
                 ),
@@ -58,39 +61,45 @@ class PoseDetailsScreen extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(15.0),
+            padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 30),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-               const Text('Difficulty ',style: TextStyle(fontSize: 19,fontFamily: 'Poppins-Bold',fontWeight: FontWeight.w800),),
+               const Text('Difficulty ',style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800),),
                const SizedBox(height: 10,),
                Row(
                    children:  [
-                     Padding (
-                       padding:  const EdgeInsets.only(left: 12,top: 10, bottom:10,right: 8),
-                       child: Icon(FontAwesomeIcons.dumbbell,color: pose.getDifficultyColor(),size: 18,),
-                     ),
                      Padding(
-                       padding:const EdgeInsets.only(left: 10,top: 10, bottom:10,right: 8),
-                       child: Icon(FontAwesomeIcons.dumbbell,color:  pose.getDifficultyColor(),size: 18,),
+                       padding: const EdgeInsets.only(left: 10,top: 10, bottom:10,right: 8),
+                       child:Icon(FontAwesomeIcons.dumbbell, size: 18,
+                           color: (pose.difficulty>=1) ? pose.getDifficultyColor() : Colors.blueGrey[200]
+                       ),
                      ),
                      Padding(
                        padding: const EdgeInsets.only(left: 10,top: 10, bottom:10,right: 8),
-                       child:Icon(FontAwesomeIcons.dumbbell,color:  pose.getDifficultyColor(),size: 18,),
+                       child:Icon(FontAwesomeIcons.dumbbell, size: 18,
+                           color: (pose.difficulty>=2) ? pose.getDifficultyColor() : Colors.blueGrey[200]
+                       ),
+                     ),
+                     Padding(
+                       padding: const EdgeInsets.only(left: 10,top: 10, bottom:10,right: 8),
+                       child:Icon(FontAwesomeIcons.dumbbell, size: 18,
+                         color: (pose.difficulty>=3) ? pose.getDifficultyColor() : Colors.blueGrey[200]
+                       ),
                      ),
                    const SizedBox(width: 100,),
                      Text("${difficultyDisplay[pose.difficulty]}", style: const TextStyle(fontSize: 14, color: Colors.blueGrey),),
                    ],
                  ),
                 const SizedBox(height: 10,),
-                const Text('Description',style: TextStyle(fontSize: 19,fontFamily: 'Poppins-Bold',fontWeight: FontWeight.w800),),
+                const Text('Description',style: TextStyle(fontSize: 19,fontWeight: FontWeight.w800),),
                 const SizedBox(height: 10,),
                 Padding(
                   padding: const EdgeInsets.all(10.0),
                   child: Text(pose.description),
                 ),
                 const SizedBox(height: 10,),
-                const Text('Benefits',style: TextStyle(fontSize: 19,fontFamily: 'Poppins-Bold',fontWeight: FontWeight.w800),),
+                const Text('Benefits',style: TextStyle(fontSize: 19,fontWeight: FontWeight.w800),),
                 const SizedBox(height: 10,),
                 Padding(
                   padding: const EdgeInsets.all(10.0),
