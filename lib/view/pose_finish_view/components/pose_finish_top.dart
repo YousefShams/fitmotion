@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import 'package:onboarding/shared/constants/assets_data.dart';
 
 import '../../../shared/styles/AppStyles.dart';
 

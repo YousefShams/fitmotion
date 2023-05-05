@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import '../services/audio_service.dart';
 import 'default_button.dart';
 import '../styles/AppStyles.dart';
 
@@ -13,7 +13,8 @@ class ExerciseListButton extends StatelessWidget {
       height: MediaQuery.of(context).size.height*0.1,
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
       decoration: BoxDecoration(border: Border(top: BorderSide(color: AppStyles.greyBorderColor!, width: 2))),
-      child: DefaultButton(text: "Start", expanded: true, size: 20, onPressed: (){
+      child: DefaultButton(text: "Start", expanded: true, size: 20, onPressed: () {
+        AudioService().playBellOnPress();
         onPressed(context);
       }),
     );

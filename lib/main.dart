@@ -7,6 +7,7 @@ import 'package:onboarding/repository/tts_repository.dart';
 import 'package:onboarding/shared/components/page_transition.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/shared/observer/bloc_observer.dart';
+import 'package:onboarding/shared/services/audio_service.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'data/local/local_api.dart';
@@ -24,6 +25,8 @@ void main() async {
   await NotificationRepository.initialize();
   await NotificationRepository.scheduleNotification();
   await TtsRepository.initialize();
+  await AudioService.initialize();
+
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
 
   Bloc.observer = MyBlocObserver();

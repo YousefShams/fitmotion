@@ -18,7 +18,9 @@ class MainScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_) => MainCubit(RecommendationRepository(), UserRepository(LocalApi(), RemoteApi()))..GetUserLocalData()),
+        BlocProvider(create: (_) =>
+        MainCubit(RecommendationRepository(), UserRepository(LocalApi(), RemoteApi()))..playWelcomeSound()
+          ..GetUserLocalData()),
       ],
 
       child: BlocConsumer<MainCubit, MainState>(
@@ -31,17 +33,15 @@ class MainScreen extends StatelessWidget {
             }
 
             else {
-              return SafeArea(
-                child: Scaffold(
-                  appBar: FitkitAppBar(),
-                  extendBody: true,
-                  body: cubit.body,
-                  bottomNavigationBar: BottomNavBar(
-                    cubit.navBarIndex,
-                    cubit.ToggleNavBar,
-                    cubit.navBarKey,
-                    context
-                  ),
+              return Scaffold(
+                appBar: FitkitAppBar(),
+                extendBody: true,
+                body: cubit.body,
+                bottomNavigationBar: BottomNavBar(
+                  cubit.navBarIndex,
+                  cubit.ToggleNavBar,
+                  cubit.navBarKey,
+                  context
                 ),
               );
             }

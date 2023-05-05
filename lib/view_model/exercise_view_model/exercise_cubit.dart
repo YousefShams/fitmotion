@@ -8,9 +8,11 @@ import 'package:onboarding/repository/exercise_repository.dart';
 import 'package:onboarding/repository/status_calculator_repository.dart';
 import 'package:onboarding/repository/success_speech_repository.dart';
 import 'package:onboarding/repository/tts_repository.dart';
+import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
+import 'package:onboarding/shared/services/audio_service.dart';
 import 'package:onboarding/shared/services/utils.dart';
 import '../../model/activity_model.dart';
 import '../../repository/detector_repository.dart';
@@ -72,6 +74,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   bool isCamInit = false;
   late DateTime lastSpeak;
   bool animationVisible = false;
+
 
   //EVENTS
   void processCameraFrames(exercisePose, context, screenHeight, screenWidth) async {
@@ -201,6 +204,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
       if(initTimerCounter==0) {
         isInitTimerDone = true;
         timer.cancel();
+        AudioService().play(AssetsData.whistleAudio, volume: 0.3);
         TtsRepository.speak("Start");
       }
       initTimerCounter--;

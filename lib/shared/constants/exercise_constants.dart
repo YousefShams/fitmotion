@@ -105,7 +105,7 @@ class ExerciseConsts {
 
   static const fitnessExerciseMoves = 5;
 
-  static const secondsPerFitnessMove = 10;
+  static const secondsPerFitnessMove = 7;
 
   static const errorDurationForSpeech = 5;
 

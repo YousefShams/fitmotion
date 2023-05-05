@@ -1,7 +1,10 @@
+// ignore_for_file: curly_braces_in_flow_control_structures
+
 import 'dart:math';
 import 'package:onboarding/model/user_model.dart';
 import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/shared/constants/database_keys.dart';
+import 'package:onboarding/shared/services/audio_service.dart';
 import 'package:onboarding/shared/services/exercise_variables.dart';
 import '../../repository/exercise_repository.dart';
 import '../../repository/user_repository.dart';
@@ -23,7 +26,7 @@ class PoseFinishViewModel {
   late UserModel newUserData;
 
   Future sendStats() async {
-    speakTitle();
+    speakCelebration();
     _calculateStats();
     await _combineStats();
     await _sendStatsToLocal();
@@ -51,10 +54,11 @@ class PoseFinishViewModel {
     final currentSecondsSpent = user.secondsSpent + secondsSpent;
     final posesNames = List<String>.from(poses.map((pose) => pose.name).toList());
     final List<String> currentPreviousPosesNames = [...user.previousPosesNames, ...posesNames];
-    final currentAccuracy =
-    (isInRecommended) ? ((user.accuracy * user.previousPosesNames.length) + (accuracy*poses.length)) /
-      (user.previousPosesNames.length + poses.length)
-    : user.accuracy;
+
+    final currentAccuracy = (isInRecommended) ?
+    ((user.accuracy * user.previousPosesNames.length) + (accuracy*poses.length)) /
+      (user.previousPosesNames.length + poses.length) : user.accuracy;
+
     final currentTotalScore = user.totalScore + totalScore;
 
     newUserData = user.copyWith(
@@ -88,10 +92,8 @@ class PoseFinishViewModel {
   }
 
   bool shouldCelebrate() {
-    if (accuracy >= 70) {
-      return true;
-    }
-    return false;
+    if (accuracy >= 70) return true;
+    else return false;
   }
 
   String getCelebrationTitle() {
@@ -102,10 +104,20 @@ class PoseFinishViewModel {
     return shouldCelebrate() ? AssetsData.cupAnimation : AssetsData.silverMedalImage;
   }
 
-  void speakTitle() async {
+  void speakCelebration() async {
     final text = getCelebrationTitle();
     await TtsRepository.stop();
-    Future.delayed(const Duration(milliseconds: 1250), (){ TtsRepository.speak(text); });
+
+    Future.delayed(const Duration(milliseconds: 1000), (){
+      final shouldTts = Random().nextInt(2) == 0 ? true : false;
+      final audio = AudioService();
+
+      if(shouldTts) TtsRepository.speak(text);
+      else {
+        if(shouldCelebrate()) audio.play(AssetsData.cheeringAudio, volume: 0.3);
+        audio.play(AssetsData.niceExerciseAudio);
+      }
+    });
   }
 
 
