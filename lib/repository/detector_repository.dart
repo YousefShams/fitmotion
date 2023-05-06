@@ -1,3 +1,5 @@
+// ignore_for_file: curly_braces_in_flow_control_structures
+
 import 'dart:math';
 import 'package:camera/camera.dart';
 import 'package:flutter/services.dart';
@@ -82,6 +84,31 @@ class DetectorRepository {
     }
 
     return angles;
+  }
+
+
+  bool bodyOrientationMatch(bool side, List<Landmark> landmarks) {
+
+    if(landmarks.isEmpty) return true;
+
+    double hipsDistance = _manhattanDistance(landmarks[23], landmarks[24]);
+    double bodyDistance = _manhattanDistance(landmarks[23], landmarks[11]);
+    double ratio = bodyDistance/hipsDistance;
+    double threshold = 4;
+    final bool isUserSide;
+
+    if (ratio > threshold) isUserSide = true;
+
+    else isUserSide = false;
+
+    return side == isUserSide;
+  }
+
+  double _manhattanDistance(Landmark point1, Landmark point2) {
+    double distanceX = (point2.x - point1.x).abs();
+    double distanceY = (point2.y - point1.y).abs();
+    double distance = (distanceX + distanceY) / 2;
+    return distance;
   }
 
 }

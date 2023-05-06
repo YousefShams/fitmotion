@@ -80,8 +80,7 @@ class PoseFinishViewModel {
   }
 
   Future _reset() async {
-    //ExerciseVariables.reset();
-    //print(ExerciseVariables.isInRecommendedExercises);
+
     if(ExerciseVariables.isInRecommendedExercises) {
       await userRepo.saveDataInLocal(dbName: DBKeys.recommendedPosesBoxKey, value: {DBKeys.posesNamesKey: <String>[]});
     }
@@ -97,7 +96,7 @@ class PoseFinishViewModel {
   }
 
   String getCelebrationTitle() {
-    return shouldCelebrate() ? "Congratulations!" : "Good try";
+    return shouldCelebrate() ? "Congratulations!" : "Don't give up!";
   }
 
   String getExerciseFinishAsset() {
@@ -105,18 +104,17 @@ class PoseFinishViewModel {
   }
 
   void speakCelebration() async {
-    final text = getCelebrationTitle();
+
     await TtsRepository.stop();
+    final audio = AudioService();
+    if(shouldCelebrate()) audio.play(AssetsData.cheeringAudio, volume: 0.3);
 
     Future.delayed(const Duration(milliseconds: 1000), (){
-      final shouldTts = Random().nextInt(2) == 0 ? true : false;
-      final audio = AudioService();
 
-      if(shouldTts) TtsRepository.speak(text);
-      else {
-        if(shouldCelebrate()) audio.play(AssetsData.cheeringAudio, volume: 0.3);
-        audio.play(AssetsData.niceExerciseAudio);
-      }
+      final shouldTts = Random().nextInt(2) == 0 ? true : false;
+      if(shouldTts) TtsRepository.speak(getCelebrationTitle());
+      else audio.play(AssetsData.niceExerciseAudio);
+
     });
   }
 

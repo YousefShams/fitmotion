@@ -13,6 +13,8 @@ class RemoteApi implements BaseApi {
 
   static final firestoreInstance = FirebaseFirestore.instance;
 
+  final _timeoutDuration = const Duration(seconds: 10);
+
   final timeoutException = FirebaseException(plugin: "Connection Timeout", message: AppStrings.connectionError);
 
 
@@ -20,7 +22,7 @@ class RemoteApi implements BaseApi {
   Future<Map<String,dynamic>?> getData({databaseName, id}) async {
     try {
       final doc = await firestoreInstance.collection(databaseName).doc(id).get()
-          .timeout(const Duration(seconds: 10), onTimeout: (){throw timeoutException;});
+          .timeout(_timeoutDuration, onTimeout: (){throw timeoutException;});
       return doc.data();
     }
     on FirebaseException {
@@ -33,7 +35,7 @@ class RemoteApi implements BaseApi {
     try {
       await firestoreInstance.collection(databaseName).doc(id).update({key : value})
           // ignore: void_checks
-          .timeout(const Duration(seconds: 10), onTimeout: (){throw timeoutException;});
+          .timeout(_timeoutDuration, onTimeout: (){throw timeoutException;});
     }
 
     on FirebaseException {
@@ -62,12 +64,34 @@ class RemoteApi implements BaseApi {
     }
   }
 
+
+  Future<List<DocumentSnapshot>> getAllDataOrderedLimited(dbName,
+      String orderedBy, int limit, {bool descending = true, DocumentSnapshot? lastDocSnapshot}) async {
+    try {
+      Query query = firestoreInstance.collection(dbName).orderBy(orderedBy, descending: true).limit(limit);
+
+      if(lastDocSnapshot != null) {
+        query = query.startAfterDocument(lastDocSnapshot);
+      }
+
+      final collection = await query.get().timeout(_timeoutDuration, onTimeout: (){throw timeoutException;});
+
+      return collection.docs;
+    }
+
+    on FirebaseException {
+      rethrow;
+    }
+  }
+
+
+
   @override
   Future saveData({required id, required value, required databaseName}) async {
     try {
       await firestoreInstance.collection(databaseName).doc(id).set(value)
           // ignore: void_checks
-          .timeout(const Duration(seconds: 10), onTimeout: (){throw timeoutException;});
+          .timeout(_timeoutDuration, onTimeout: (){throw timeoutException;});
     }
 
     on FirebaseException {

@@ -20,8 +20,8 @@ class HomeScreen extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                HomeTitle("${cubit.userData?.name}", context),
-                HomeContinue(height: screenHeight, prevPosesLen: cubit.userData!.previousPosesNames.length,),
+                HomeTitle("${cubit.user?.name}", context),
+                HomeContinue(height: screenHeight, prevPosesLen: cubit.user!.previousPosesNames.length,),
                 HomeYoga(screenHeight, () { Navigator.push(context, PageTransition(const WorkoutScreen(0)));} ),
                 HomeFitness(screenHeight, () {  Navigator.push(context, PageTransition(const WorkoutScreen(1))); } )
               ],

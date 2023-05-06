@@ -8,6 +8,7 @@ import '../../view_model/leaderboards_view_model/leaderboards_cubit.dart';
 import '../../view_model/leaderboards_view_model/leaderboards_states.dart';
 import 'components/buttons_scrolling_row.dart';
 import 'components/leaderboards_current_user_info.dart';
+import 'components/leaderboards_list_loading.dart';
 import 'components/leaderboards_title.dart';
 import 'components/all_users_score.dart';
 
@@ -17,7 +18,8 @@ class LeaderboardsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<LeaderboardsCubit>(
-      create: (BuildContext context) => LeaderboardsCubit(UserRepository(LocalApi(), RemoteApi()))..getAllUsers(),
+      create: (BuildContext context) => LeaderboardsCubit(UserRepository(LocalApi(), RemoteApi()))
+        ..initListener()..getCurrentUserData()..getNextTop10Users(),
       child: BlocConsumer<LeaderboardsCubit, LeaderboardsState>(
         listener: (BuildContext context, LeaderboardsState state) {
           // Add listener logic here
@@ -31,16 +33,10 @@ class LeaderboardsScreen extends StatelessWidget {
               body: Column(
                 children: [
                   const LeaderboardsTitle(),
-                  LeaderboardsCurrentUserInfo(
-                    userName: cubit.currentUser!.name,
-                    userImgPath: cubit.userImgPath,
-                    totalScore: cubit.currentUser!.totalScore,
-                  ),
-                  const SizedBox(height: 30,),
-                  ButtonsScrollingRow(
-                    leaderboardsCubit: cubit,
-                  ),
-                  AllUsersScore(users: cubit.viewUsers),
+                  LeaderboardsCurrentUserInfo(userName: cubit.currentUser!.name, userImgPath: cubit.userImgPath, totalScore: cubit.currentUser!.totalScore,),
+                  LeaderboardsButtons(leaderboardsCubit: cubit,),
+                  LeaderboardsAllUsersScore(users: cubit.viewUsers, controller: cubit.scrollController),
+                  LeaderboardListLoadingIndicator(state: state)
                 ],
               ),
             );

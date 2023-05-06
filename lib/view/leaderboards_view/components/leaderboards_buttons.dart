@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class LeaderboardsButtons extends StatelessWidget {
+class LeaderboardsButton extends StatelessWidget {
   final String text;
   final Color? textColor;
   final VoidCallback onPressed;
@@ -10,7 +10,7 @@ class LeaderboardsButtons extends StatelessWidget {
   final IconData? icon;
   final Color? color;
 
-  const LeaderboardsButtons({
+  const LeaderboardsButton({
     Key? key,
     required this.text,
     required this.onPressed,

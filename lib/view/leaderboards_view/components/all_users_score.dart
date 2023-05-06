@@ -3,10 +3,11 @@ import 'package:flutter/material.dart';
 import '../../../model/user_model.dart';
 import '../../../shared/services/utils.dart';
 
-class AllUsersScore extends StatelessWidget {
+class LeaderboardsAllUsersScore extends StatelessWidget {
   final List<UserModel> users;
+  final ScrollController controller;
 
-  const AllUsersScore({Key? key, required this.users}) : super(key: key);
+  const LeaderboardsAllUsersScore({Key? key, required this.users, required this.controller}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -14,6 +15,7 @@ class AllUsersScore extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.only(top: 5.0),
         child: ListView.builder(
+          controller: controller,
           physics: const BouncingScrollPhysics(),
           itemCount: users.length,
           itemBuilder: (BuildContext context, int index) {

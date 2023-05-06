@@ -16,7 +16,7 @@ class LeaderboardsCurrentUserInfo extends StatelessWidget {
 
 
     return  Container(
-      padding: const EdgeInsets.only(left: 18,top: 18,),
+      padding: const EdgeInsets.only(left: 18,top: 18, bottom: 30),
       child: Row(
         children: [
           Container(

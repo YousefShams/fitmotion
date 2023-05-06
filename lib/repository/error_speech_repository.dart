@@ -56,4 +56,13 @@ class ErrorSpeechRepository {
     return lastSpeak;
   }
 
+  Future<DateTime> speakOrientationError(bool side, lastSpeak) async {
+    final text = side ? "the side of your body" : "your body";
+
+    if(DateTime.now().difference(lastSpeak).inSeconds > ExerciseConsts.speakEverySeconds) {
+      await TtsRepository.speak("Please rotate yourself, so that $text is facing the camera");
+      return DateTime.now();
+    }
+    return lastSpeak;
+  }
 }

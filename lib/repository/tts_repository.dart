@@ -27,6 +27,7 @@ class TtsRepository{
     }
   }
 
+
   static Future initialize() async {
     final localApi = LocalApi();
     final ttsSettings = await localApi.getAllData(DBKeys.settingsBoxKey);

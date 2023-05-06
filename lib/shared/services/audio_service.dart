@@ -26,6 +26,7 @@ class AudioService {
   }
 
   Future playBellOnPress() async {
+    await bellPlayer.stop();
     await bellPlayer.play(AssetSource(AssetsData.bellAudio));
   }
 

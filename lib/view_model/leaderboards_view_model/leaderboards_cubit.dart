@@ -1,6 +1,8 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:onboarding/shared/constants/app_strings.dart';
 import '../../model/user_model.dart';
 import '../../repository/user_repository.dart';
 import '../../shared/services/utils.dart';
@@ -19,17 +21,37 @@ class LeaderboardsCubit extends Cubit<LeaderboardsState> {
   List<UserModel> top100Users = [];
   late int currentButtonNumber =1;
 
-  LeaderboardsCubit(this.userRepo) : super(LeaderboardsInitialState());
+  DocumentSnapshot? lastSnapshot;
+  ScrollController scrollController = ScrollController();
 
-  Future<void> getAllUsers() async {
-    emit(LeaderboardsLoadingState());
+
+  LeaderboardsCubit(this.userRepo) : super(LeaderboardsLoadingState());
+
+  Future getCurrentUserData() async {
     try {
       currentUser = await userRepo.getCurrentUserFromLocal();
       userImgPath = Utils.getUserImagePath(currentUser?.imgUrl, currentUser!.gender);
-      final users = await userRepo.getAllUsersFromRemote();
+    }
+    catch(e) {
+      Utils.showToastMessage("Error while fetching data");
+    }
+  }
+
+  Future<void> getNextTop10Users() async {
+    if(allUsers.isEmpty) emit(LeaderboardsLoadingState());
+    else emit(LeaderboardsListLoadingState());
+
+    try {
+
+      final usersDocs = await userRepo.getTopLeaderboardUsersFromRemote(10, lastSnapshot);
+      lastSnapshot = usersDocs.isNotEmpty ? usersDocs.last : lastSnapshot;
+      final tenUsers = List<UserModel>.from(usersDocs.map((e) => UserModel.fromDatabase(e.data())));
+
+      allUsers.addAll(tenUsers);
+
 
       // Sorting users according to their totalScore and saving to sortedUsers
-      List<UserModel> sortedUsers = List.from(users);
+      List<UserModel> sortedUsers = List.from(allUsers);
       sortedUsers.sort((a, b) => b.totalScore.compareTo(a.totalScore));
 
       leaderboardsUsers = sortedUsers.toList();
@@ -40,7 +62,7 @@ class LeaderboardsCubit extends Cubit<LeaderboardsState> {
     }
 
     catch (error) {
-      debugPrint(error.toString());
+      Utils.showToastMessage(AppStrings.connectionError);
       emit(LeaderboardsErrorState());
     }
   }
@@ -53,7 +75,6 @@ class LeaderboardsCubit extends Cubit<LeaderboardsState> {
 
     else if (buttonNumber == 2) {
       if (leaderboardsUsers.length > 1000) viewUsers = leaderboardsUsers.sublist(0, 1000);
-
 
       else viewUsers = leaderboardsUsers;
     }
@@ -68,8 +89,15 @@ class LeaderboardsCubit extends Cubit<LeaderboardsState> {
     emit(LeaderboardsSuccessState());
   }
 
+  void initListener() {
+    scrollController.addListener(onScrollEnd);
+  }
 
-
+  Future onScrollEnd() async {
+    if (scrollController.offset >= scrollController.position.maxScrollExtent && !scrollController.position.outOfRange) {
+      await getNextTop10Users();
+    }
+  }
 
 
 }

@@ -8,7 +8,6 @@ import 'package:onboarding/shared/styles/AppStyles.dart';
 import '../../../shared/components/wave_shape.dart';
 import '../../model/activity_model.dart';
 import '../../shared/routes/app_routes.dart';
-import '../../shared/services/audio_service.dart';
 
 class PoseDetailsScreen extends StatelessWidget {
   const PoseDetailsScreen({Key? key}) : super(key: key);
@@ -121,7 +120,6 @@ class PoseDetailsScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
               decoration: BoxDecoration(border: Border(top: BorderSide(color: AppStyles.greyBorderColor!, width: 2))),
               child: DefaultButton(text: "Start",expanded: true,size: 20, onPressed: (){
-                AudioService().playBellOnPress();
                 Navigator.pushReplacementNamed(context, AppRoutes.exerciseRoute, arguments: pose);
               }),
             )

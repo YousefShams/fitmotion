@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:onboarding/data/local/local_api.dart';
 import 'package:onboarding/data/network/remote_api.dart';
@@ -54,14 +55,12 @@ class UserRepository {
     }
   }
 
-  Future<List<UserModel>> getAllUsersFromRemote() async {
+  Future<List<DocumentSnapshot>> getTopLeaderboardUsersFromRemote(int numOfUsers, DocumentSnapshot? lastSnapshot) async {
     try {
-      final usersData = await remoteApi.getAllData(DBKeys.userBoxKey);
+      final usersDocs = await remoteApi.getAllDataOrderedLimited(DBKeys.userBoxKey,
+          DBKeys.totalScoreUserKey, 10, lastDocSnapshot: lastSnapshot);
 
-      final users = List<UserModel>.from(usersData.map((userMap) =>
-          UserModel.fromDatabase(userMap)).toList());
-
-      return users;
+      return usersDocs;
     }
     on FirebaseException {
       rethrow;

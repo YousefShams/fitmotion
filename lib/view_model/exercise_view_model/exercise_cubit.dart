@@ -56,7 +56,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   late ActivityStatus status;
   final inRecommended = ExerciseVariables.isInRecommendedExercises;
 
-  Map<int,int> speechErrors = ExerciseConsts.angelNames.map((key, value)=> MapEntry(key, 0));
+  Map<int,int> coachErrors = ExerciseConsts.angelNames.map((key, value)=> MapEntry(key, 0));
   Map<int,int> reportErrors = ExerciseConsts.angelNames.map((key, value)=> MapEntry(key, 0));
 
   int initTimerSecs = ExerciseConsts.countdownTime;
@@ -117,6 +117,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
         //getting live frames from camera
         camController?.startImageStream((currentFrame) async {
+
           if(isInitTimerDone && !isDetecting) {
 
             isDetecting = true;
@@ -131,52 +132,61 @@ class ExerciseCubit extends Cubit<ExerciseState> {
             final landmarks = await detectorRepo.extractLandmarks(model,frameDimensions,modelImg);
 
 
-            //calculating the angles from the landmarks by using an equation
-            final angles = detectorRepo.calculateAnglesFromLandmarks(landmarks);
+            final userOrientationMatch = detectorRepo.bodyOrientationMatch(exercise.side, landmarks);
+            
+            if(userOrientationMatch)  {
+
+              //calculating the angles from the landmarks by using an equation
+              final angles = detectorRepo.calculateAnglesFromLandmarks(landmarks);
 
 
-            final directionType = calculatorRepo.calculateDirectionType(landmarks, exercise.directionType);
+              final directionType = calculatorRepo.calculateDirectionType(landmarks, exercise.directionType);
 
-            //comparing the calculated angles with the real pose angles
-            final angleResultsUnpurified = poseCalculator.getResults(angles, directionType);
-
-
-            final angleResults = poseCalculator.purifyResults(angleResultsUnpurified, isPoseMirrored);
+              //comparing the calculated angles with the real pose angles
+              final angleResultsUnpurified = poseCalculator.getResults(angles, directionType);
 
 
-            final accuracy = CalculatorRepository.calculateAccuracyPercentage(angleResults);
-            if(accuracy!=null) accuracies.add(accuracy);
+              final angleResults = poseCalculator.purifyResults(angleResultsUnpurified, isPoseMirrored);
 
 
-            speechErrors = errorDisplayRepo.calculateReportErrors(angleResults, speechErrors, startTime, isSpeech: true);
+              final accuracy = CalculatorRepository.calculateAccuracyPercentage(angleResults);
+              if(accuracy!=null) accuracies.add(accuracy);
 
 
-            status = statusRepo.updateStatus(angleResults, exercise, status, speechErrors);
+              coachErrors = errorDisplayRepo.calculateReportErrors(angleResults, coachErrors,
+                  startTime, isSpeech: true);
 
 
-            prevCurrentScore = currentScore;
+              status = statusRepo.updateStatus(angleResults, exercise, status, coachErrors);
 
 
-            currentScore += poseCalculator.calculateCurrentScore(angleResults, startTime, status);
+              prevCurrentScore = currentScore;
 
 
-            handleScorePointsAnimation();
-
-            //list of positioned widgets at the position of the landmarks
-            landmarksCircleWidgets = landmarkUiRepo.generateLandmarkCircleWidgets(landmarks, screenHeight, screenWidth, angles, angleResults);
-
-            //list of widgets that is drawn between each two points
-            landmarksLineWidgets = landmarkUiRepo.generateLandmarkLineWidgets(landmarks, screenHeight, screenWidth,angleResults);
+              currentScore += poseCalculator.calculateCurrentScore(angleResults, startTime, status);
 
 
-            reportErrors = errorDisplayRepo.calculateReportErrors(angleResults, reportErrors, startTime, isSpeech: false);
+              handleScorePointsAnimation();
+
+              //list of positioned widgets at the position of the landmarks
+              landmarksCircleWidgets = landmarkUiRepo.generateLandmarkCircleWidgets(landmarks, screenHeight, screenWidth, angles, angleResults);
+
+              //list of widgets that is drawn between each two points
+              landmarksLineWidgets = landmarkUiRepo.generateLandmarkLineWidgets(landmarks, screenHeight, screenWidth,angleResults);
 
 
-            lastSpeak = await errorDisplayRepo.displayReportErrors(speechErrors, lastSpeak, angleResults.isEmpty);
+              reportErrors = errorDisplayRepo.calculateReportErrors(angleResults, reportErrors, startTime, isSpeech: false);
 
 
-            lastSpeak = await successSpeechRepo.speakCheers(lastSpeak, prevCurrentScore, currentScore);
+              lastSpeak = await errorDisplayRepo.displayReportErrors(coachErrors, lastSpeak, angleResults.isEmpty);
 
+
+              lastSpeak = await successSpeechRepo.speakCheers(lastSpeak, prevCurrentScore, currentScore);
+            }
+
+            else {
+              lastSpeak = await errorDisplayRepo.speakOrientationError(exercise.side, lastSpeak);
+            }
 
             isDetecting = false;
             emit(ExerciseCameraSuccessState());
@@ -191,21 +201,23 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
     }
 
-    on CameraException catch (error) {
-      debugPrint(error.code);
+    on CameraException {
+      handleCameraError(context);
       emit(ExerciseCameraErrorState());
     }
   }
 
 
   void startInitialTimer() {
-    TtsRepository.speak("Get Ready");
+
+    TtsRepository.speak(AppStrings.getReady);
+
     initTimer = Timer.periodic(const Duration(seconds: 1), (timer){
       if(initTimerCounter==0) {
         isInitTimerDone = true;
         timer.cancel();
         AudioService().play(AssetsData.whistleAudio, volume: 0.3);
-        TtsRepository.speak("Start");
+        TtsRepository.speak(AppStrings.start);
       }
       initTimerCounter--;
       emit(ExerciseCounterState());

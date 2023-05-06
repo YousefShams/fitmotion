@@ -3,7 +3,6 @@ import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/repository/user_repository.dart';
-import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/shared/services/audio_service.dart';
 import 'package:onboarding/view/home_view/home.dart';
 import 'package:onboarding/view_model/main_view_model/main_states.dart';
@@ -22,7 +21,7 @@ class MainCubit extends Cubit<MainState> {
 
 
   // STATE VARIABLES
-  UserModel? userData;
+  UserModel? user;
   int navBarIndex = 2;
   List<UserModel> allCoaches = [];
   dynamic body = const HomeScreen();
@@ -49,10 +48,9 @@ class MainCubit extends Cubit<MainState> {
   void GetUserLocalData() async {
     emit(DatabaseLoadingState());
 
-    userData = await userRepo.getCurrentUserFromLocal();
+    user = await userRepo.getCurrentUserFromLocal();
 
-    final recommendedPoses = await recommendationRepo.calculateProgression(userData!, userRepo);
-    final recommendedPosesNames =  recommendedPoses.map((pose) => pose.name).toList();
+    final recommendedPosesNames = await recommendationRepo.getRecommendedExercises(user!.level, userRepo);
     await userRepo.saveRecommendedPosesInLocal(recommendedPosesNames);
 
     emit(DatabaseSuccessState());
