@@ -14,7 +14,7 @@ class ProgramExercisesScreen extends StatelessWidget {
       exercisesCategory: exercisesCategory,
       builder: (cubit) => ExerciseListScreen(
           poses: cubit.poses, onStartPressed: cubit.onStartPressed, seconds: cubit.getSeconds(),
-          isRecommendedList: false,
+          isRecommendedList: false, title: "${categoriesStrings[exercisesCategory]} Plan",
       ),
     );
   }

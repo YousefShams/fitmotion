@@ -6,6 +6,7 @@ import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/shared/services/utils.dart';
 import 'package:onboarding/view_model/program_exercises_view_model/program_exercises_states.dart';
+import '../../repository/ai_repository.dart';
 import '../../repository/exercise_repository.dart';
 import '../../shared/services/exercise_variables.dart';
 
@@ -13,7 +14,8 @@ import '../../shared/services/exercise_variables.dart';
 class ProgramExercisesCubit extends Cubit<ProgramExercisesState> {
   final UserRepository userRepo;
   final CalculatorRepository exerciseRepo;
-  ProgramExercisesCubit(this.userRepo, this.exerciseRepo) : super(ProgramExercisesInitialState());
+  final AiRepository aiRepository;
+  ProgramExercisesCubit(this.userRepo, this.exerciseRepo, this.aiRepository) : super(ProgramExercisesInitialState());
 
   static ProgramExercisesCubit get(context) => BlocProvider.of(context);
 
@@ -23,7 +25,7 @@ class ProgramExercisesCubit extends Cubit<ProgramExercisesState> {
 
 
   //EVENTS
-  void getPoses(ActivityCategory exercisesCategory) {
+  void getPoses(ActivityCategory exercisesCategory) async {
     category = exercisesCategory;
 
     final yogaAndFitnessLists = Utils.loadExercises(null);
@@ -31,10 +33,18 @@ class ProgramExercisesCubit extends Cubit<ProgramExercisesState> {
     List<Activity> exercises = [];
 
 
-    for (var exercise in allExercises) {
-      if(exercise.categories.contains(exercisesCategory)) {
-        exercises.add(exercise);
+    if(category != ActivityCategory.recommended) {
+      for (var exercise in allExercises) {
+        if(exercise.categories.contains(exercisesCategory)) {
+          exercises.add(exercise);
+        }
       }
+    }
+
+    else {
+      final user = await userRepo.getCurrentUserFromLocal();
+      final recommendedExercises = aiRepository.getRecommendedExercises(user!.previousPosesNames);
+      exercises = recommendedExercises.toList();
     }
 
     poses = exercises;

@@ -57,6 +57,9 @@ class AppStrings {
   static const exploreFullBodyTitle = "Full-Body";
   static const exploreFullBodySubtitle = "exercises for improving\nyour full-body";
 
+  static const exploreRecommendedTitle = "For you";
+  static const exploreRecommendedSubtitle = "workouts prepared for\nyou based on history";
+
 
   //Coach Strings
   static const getReady = "Get Ready";

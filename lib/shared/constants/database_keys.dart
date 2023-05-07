@@ -43,10 +43,12 @@ class DBKeys {
 
 
 
-
   static const remoteUsersKey = "users";
   static const remoteTraineeKey = "trainee";
   static const remoteCoachesKey = "coaches";
 
+
+  static const remoteClustersDBKey = "clusters";
+  static const remoteClustersDocKey = "clusters";
 
 }

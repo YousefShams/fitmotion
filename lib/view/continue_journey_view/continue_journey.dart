@@ -12,7 +12,7 @@ class ContinueJourneyScreen extends StatelessWidget {
       builder : (cubit) {
         return ExerciseListScreen(
           poses: cubit.poses, onStartPressed: cubit.onStartPressed, seconds: cubit.getSeconds(),
-          isRecommendedList: true,
+          isRecommendedList: true, title: "Daily Exercises",
         );
       }
     );

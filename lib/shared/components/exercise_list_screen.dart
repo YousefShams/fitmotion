@@ -15,8 +15,9 @@ class ExerciseListScreen extends StatelessWidget {
   final Function onStartPressed;
   final int seconds;
   final bool isRecommendedList;
+  final String title;
 
-  const ExerciseListScreen({Key? key, required this.poses, required this.onStartPressed, required this.seconds, required this.isRecommendedList}) : super(key: key);
+  const ExerciseListScreen({Key? key, required this.poses, required this.onStartPressed, required this.seconds, required this.isRecommendedList, required this.title}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +27,7 @@ class ExerciseListScreen extends StatelessWidget {
       bottomNavigationBar: (!noPoses) ? ExerciseListButton(onPressed: onStartPressed) : null,
       body: Column(
         children: [
-          ExerciseListTitle(isRecommendedList: isRecommendedList),
+          ExerciseListTitle(title: title),
           (!noPoses) ? ExerciseListBar(exercisesSeconds: seconds, exercisesLength: poses.length,) : const SizedBox.shrink(),
           (!noPoses) ? ExerciseListItemsView(poses: poses) : const SizedBox.shrink(),
           (noPoses)  ? ExerciseListNoPoses(isRecommendedList: isRecommendedList) : const SizedBox.shrink(),

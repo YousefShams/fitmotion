@@ -12,7 +12,7 @@ class ExploreScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = [const Color(0xFFF5BEA0),const Color(0xFF9F7DFD),const Color(0xFFA7F5A0),const Color(0xFFF5A0F1),Colors.lightBlue];
+    final colors = [const Color(0xFFF5BEA0),const Color(0xFF9F7DFD),const Color(0xFFA7F5A0),const Color(0xFFF5A0F1),Colors.lightBlue,Colors.redAccent];
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -20,16 +20,18 @@ class ExploreScreen extends StatelessWidget {
           const ExploreTitle(),
           const ExploreSubtitle(subtitle: "Daily Programs"),
           ExploreButton(color: colors[0], title: AppStrings.exploreMorningTitle, subtitle: AppStrings.exploreMorningSubtitle,
-              category: ActivityCategory.morning, imgPath: AssetsData.morningExercises),
+              category: ActivityCategory.morning, imgPath: AssetsData.morningExercises, key: const Key("1")),
           ExploreButton(color: colors[1], title: AppStrings.exploreBedtimeTitle, subtitle: AppStrings.exploreBedtimeSubtitle,
-              category: ActivityCategory.night, imgPath: AssetsData.bedtimeExercises),
+              category: ActivityCategory.night, imgPath: AssetsData.bedtimeExercises, key: const Key("2")),
           const ExploreSubtitle(subtitle: "Plans"),
           ExploreButton(color: colors[2], title: AppStrings.exploreUpperBodyTitle, subtitle: AppStrings.exploreUpperBodySubtitle,
-              category: ActivityCategory.upperBody, imgPath: AssetsData.upperExercises),
+              category: ActivityCategory.upperBody, imgPath: AssetsData.upperExercises, key: const Key("3")),
           ExploreButton(color: colors[3], title: AppStrings.exploreLowerBodyTitle, subtitle: AppStrings.exploreLowerBodySubtitle,
-              category: ActivityCategory.lowerBody, imgPath: AssetsData.lowerExercises),
+              category: ActivityCategory.lowerBody, imgPath: AssetsData.lowerExercises, key: const Key("4")),
           ExploreButton(color: colors[4], title: AppStrings.exploreFullBodyTitle, subtitle: AppStrings.exploreFullBodySubtitle,
-              category: ActivityCategory.fullBody, imgPath: AssetsData.fullBodyExercises),
+              category: ActivityCategory.fullBody, imgPath: AssetsData.fullBodyExercises, key: const Key("5")),
+          ExploreButton(color: colors[5], title: AppStrings.exploreRecommendedTitle, subtitle: AppStrings.exploreRecommendedSubtitle,
+              category: ActivityCategory.recommended, imgPath: AssetsData.squatsImage, key: const Key("6")),
           const SizedBox(height: 100)
         ],
       ),

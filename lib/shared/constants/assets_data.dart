@@ -130,6 +130,9 @@ class AssetsData {
 
   static const fullBodyExercises = absCrunchesImage;
 
+  static const recommendedExercises = squatsImage;
+
+
 
   //User
   static const femaleSmall = "${imagesPath}female-small.jpg";

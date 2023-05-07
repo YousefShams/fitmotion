@@ -15,6 +15,7 @@ import 'firebase_options.dart';
 
 
 void main() async {
+
   // This ensures that every line before runApp() is executed completely before running runApp
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -26,8 +27,6 @@ void main() async {
   await NotificationRepository.scheduleNotification();
   await TtsRepository.initialize();
   await AudioService.initialize();
-
-  SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
 
   Bloc.observer = MyBlocObserver();
 
