@@ -99,5 +99,10 @@ class LeaderboardsCubit extends Cubit<LeaderboardsState> {
     }
   }
 
+  @override
+  Future<void> close() async {
+    scrollController.dispose();
+    return super.close();
+  }
 
 }

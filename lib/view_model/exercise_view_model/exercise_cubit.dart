@@ -186,6 +186,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
             else {
               lastSpeak = await errorDisplayRepo.speakOrientationError(exercise.side, lastSpeak);
+              landmarksCircleWidgets = [];    landmarksLineWidgets = [];
             }
 
             isDetecting = false;

@@ -33,7 +33,7 @@ class ExerciseConsts {
   static const yogaScoreMultiplier = 10;
   static const fitnessScoreAddFactor = 100;
 
-  static const accuracyThreshold = 78; //accuracy of angles should be more than 87%
+  static const accuracyThreshold = 84; //accuracy of angles should be more than 87%
   static const purifyAngleThreshold = 20;
 
   static const cameraQuality = ResolutionPreset.medium;

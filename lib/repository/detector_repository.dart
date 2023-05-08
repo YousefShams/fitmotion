@@ -65,6 +65,7 @@ class DetectorRepository {
               landmark.likelihood*100
             )
         );
+
       });
       break;
     }
@@ -90,14 +91,19 @@ class DetectorRepository {
   bool bodyOrientationMatch(bool side, List<Landmark> landmarks) {
 
     if(landmarks.isEmpty) return true;
+    final halfBody1 = Landmark((landmarks[11].x+landmarks[23].x)/2, (landmarks[11].y+landmarks[23].y)/2, 0.0, "", 0, 0);
+    final halfBody2 = Landmark((landmarks[12].x+landmarks[24].x)/2, (landmarks[12].y+landmarks[24].y)/2, 0.0, "", 0, 0);
 
-    double hipsDistance = _manhattanDistance(landmarks[23], landmarks[24]);
-    double bodyDistance = _manhattanDistance(landmarks[23], landmarks[11]);
-    double ratio = bodyDistance/hipsDistance;
-    double threshold = 4;
+    double bodyHeight = _manhattanDistance(landmarks[11], landmarks[23]);
+    double bodyWidth = _manhattanDistance(halfBody1, halfBody2);
+
+    //print("body width: ${bodyWidth}");
+    double ratio = bodyHeight/bodyWidth;
+    //print(ratio);
+    double threshold = 2;
     final bool isUserSide;
 
-    if (ratio > threshold) isUserSide = true;
+    if (ratio >= threshold) isUserSide = true;
 
     else isUserSide = false;
 
