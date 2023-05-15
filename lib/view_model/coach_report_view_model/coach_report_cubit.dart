@@ -40,7 +40,7 @@ class CoachReportCubit extends Cubit<CoachReportState> {
       }
     });
 
-    mostErrorAngle = (highestErrorTime!=0)? ExerciseConsts.angelNames[currentWorstAngle]! :"None";
+    mostErrorAngle = (highestErrorTime!=0) ? ExerciseConsts.angelNames[currentWorstAngle]! :"None";
     mostAccurateAngle = (ExerciseVariables.getAccuracy()==0) ? "None" :
     (highestErrorTime==leastErrorTime && leastErrorTime==0)
         ? "All" : ExerciseConsts.angelNames[currentBestAngle]!;

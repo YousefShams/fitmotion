@@ -22,19 +22,23 @@ class SettingsCubit extends Cubit<SettingsState> {
   late TimeOfDay chosenReminderTime;
   late int restTime;
   late int countdownTime;
+  late int cameraQuality = 1;
   bool notificationUpdated = false;
+  final labels = {1 : "Low", 2: "High", 3: "Max"};
 
   //EVENTS
   Future getLocalSettings() async {
     emit(SettingsLoadingState());
     final settingsMap = await localApi.getAllData(DBKeys.settingsBoxKey);
-
     allowNotifications = settingsMap[DBKeys.allowNotificationsKey] ?? true;
     restTime = settingsMap[DBKeys.restSecondsKey] ?? ExerciseConsts.restTime;
     countdownTime = settingsMap[DBKeys.countdownSecondsKey] ?? ExerciseConsts.countdownTime;
     final reminderTime = settingsMap[DBKeys.reminderTimeKey];
     chosenReminderTime = (reminderTime == null) ? const TimeOfDay(hour: 12, minute: 0)
         : TimeOfDay(hour: reminderTime["hour"], minute: reminderTime["minute"]);
+
+    cameraQuality = settingsMap[DBKeys.cameraQualityKey] ?? ExerciseConsts.cameraQuality;
+
 
     emit(SettingsSuccessState());
   }
@@ -78,15 +82,20 @@ class SettingsCubit extends Cubit<SettingsState> {
     }
   }
 
+  void updateCameraQuality(double value) {
+    cameraQuality = value.toInt();
+    emit(SettingsSuccessState());
+  }
+
   Future onSave(BuildContext passedContext) async {
     await handleNotificationsOnSave();
 
     final settingMap = {
-      DBKeys.reminderTimeKey: {"hour": chosenReminderTime.hour,
-        "minute": chosenReminderTime.minute},
+      DBKeys.reminderTimeKey: {"hour": chosenReminderTime.hour, "minute": chosenReminderTime.minute},
       DBKeys.allowNotificationsKey: allowNotifications,
       DBKeys.restSecondsKey: restTime,
-      DBKeys.countdownSecondsKey: countdownTime
+      DBKeys.countdownSecondsKey: countdownTime,
+      DBKeys.cameraQualityKey : cameraQuality
     };
 
     await localApi.saveData(value: settingMap,

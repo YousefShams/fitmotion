@@ -74,7 +74,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   bool isCamInit = false;
   late DateTime lastSpeak;
   bool animationVisible = false;
-
+  late ResolutionPreset cameraQuality;
 
   //EVENTS
   void processCameraFrames(exercisePose, context, screenHeight, screenWidth) async {
@@ -84,6 +84,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     final isPoseMirrored = exercise.calculator.isMirrored();
     final poseCalculator = exercise.calculator;
     await Wakelock.enable();
+    await getDataFromLocal();
 
 
     try {
@@ -92,7 +93,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
       List<CameraDescription> cameras = await availableCameras();
 
       //initializing a camera controller with camera 1 (front camera)
-      camController = CameraController(cameras[1], ExerciseConsts.cameraQuality, enableAudio: false);
+      camController = CameraController(cameras[1], cameraQuality, enableAudio: false);
 
       camController?.initialize().then((value) {
         isCamInit = true;
@@ -153,8 +154,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
               if(accuracy!=null) accuracies.add(accuracy);
 
 
-              coachErrors = errorDisplayRepo.calculateReportErrors(angleResults, coachErrors,
-                  startTime, isSpeech: true);
+              coachErrors = errorDisplayRepo.calculateReportErrors(angleResults, coachErrors, startTime, isSpeech: true);
 
 
               status = statusRepo.updateStatus(angleResults, exercise, status, coachErrors);
@@ -251,6 +251,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     isExerciseTimerDone = true;
     exerciseTimer?.cancel();
     Wakelock.disable();
+    TtsRepository.stop();
 
     ExerciseVariables.update(secondsElapsed, reportErrors, accuracies, exercise);
 
@@ -266,6 +267,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
   }
 
+
   void handleScorePointsAnimation() {
     if(!animationVisible) {
       if(currentScore > prevCurrentScore) {
@@ -275,18 +277,22 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     }
   }
 
+
   void handleCameraError(context){
     isCamInit = false;
     Future.delayed(const Duration(seconds: 1), (){Utils.showToastMessage(AppStrings.cameraAccessError);});
     Navigator.pushReplacementNamed(context, AppRoutes.mainRoute);
   }
 
-  Future getLocalCountdownTime() async {
+
+  Future getDataFromLocal() async {
     final localApi = LocalApi();
-    const dbName = DBKeys.settingsBoxKey;
     const countdownKey = DBKeys.countdownSecondsKey;
-    final result = await localApi.getData(databaseName: dbName, id: countdownKey);
-    initTimerCounter = result == null ? initTimerCounter : (result as int);
+    const camQualityKey = DBKeys.cameraQualityKey;
+    final settingsData = await localApi.getAllData(DBKeys.settingsBoxKey);
+    initTimerCounter = settingsData[countdownKey] == null ? initTimerCounter : (settingsData[countdownKey] as int);
+    final camQualities = {1: ResolutionPreset.low, 2 : ResolutionPreset.high, 3: ResolutionPreset.veryHigh};
+    cameraQuality = (settingsData[camQualityKey] == null ? ExerciseConsts.cameraQuality : (camQualities[settingsData[camQualityKey]]))!;
   }
 
 

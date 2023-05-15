@@ -71,6 +71,12 @@ class SettingsPage extends StatelessWidget {
                     text: "Feedback",
                     onTap: (){cubit.launchExternal("mailto:${GeneralConstants.developerMail}");},
                   ),
+                  SettingsItem(
+                    iconData: Icons.camera,
+                    text: "Camera Quality",
+                    onTap: (){},
+                    child: SizedBox(width: 120, child: Slider(value: cubit.cameraQuality.toDouble(), divisions: 2, label: cubit.labels[cubit.cameraQuality], min: 1, max: 3, onChanged: cubit.updateCameraQuality)),
+                  ),
                   const SizedBox(height: 70)
                 ],
               ),

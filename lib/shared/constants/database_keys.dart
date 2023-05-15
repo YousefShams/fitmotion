@@ -40,6 +40,8 @@ class DBKeys {
   static const ttsSpeedKey = "ttsSpeed";
   static const prevCompletedRecommendedExercisesKey = "prevCompletedRecommended";
   static const exerciseTrackerKey = "exerciseTracker";
+  static const cameraQualityKey = "cameraQuality";
+
 
 
 

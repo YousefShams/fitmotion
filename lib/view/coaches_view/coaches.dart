@@ -18,7 +18,7 @@ class CoachesScreen extends StatelessWidget {
             children: [
               CoachesTop(
                   title: const PageTitle(AppStrings.findCoachesTitle),
-                  searchBar: SearchBar(cubit.searchChangeEvent)
+                  searchBar: DefaultSearchBar(cubit.searchChangeEvent)
               ),
               CoachesItems(coaches: cubit.viewCoaches),
             ],

@@ -31,7 +31,6 @@ class AppStyles {
   static lightTheme(context) => ThemeData(
       //useMaterial3: true,
       primaryColor: primaryColor,
-      errorColor: Colors.red,
       inputDecorationTheme: InputDecorationTheme(
         enabledBorder: OutlineInputBorder(
           // width: 0.0 produces a thin "hairline" border
@@ -66,7 +65,9 @@ class AppStyles {
         ),
         unselectedLabelColor: Colors.black.withOpacity(0.65),
       ),
-      colorScheme: ColorScheme.fromSwatch(
+      shadowColor: primaryColor,
+      scaffoldBackgroundColor: Colors.white,
+      fontFamily: "Poppins", colorScheme: ColorScheme.fromSwatch(
         primarySwatch: const MaterialColor(0xFF00DF97, {
           50:Color.fromRGBO(36, 255, 162, .1),
           100:Color.fromRGBO(36, 255, 162, .2),
@@ -81,19 +82,14 @@ class AppStyles {
         }),
         accentColor: primaryColor,
         errorColor: Colors.red
-      ),
-      backgroundColor: Colors.white,
-      shadowColor: primaryColor,
-      scaffoldBackgroundColor: Colors.white,
-      fontFamily: "Poppins"
+      ).copyWith(error: Colors.red).copyWith(background: Colors.white)
     );
 
   static darkTheme(context) => ThemeData(
-      backgroundColor: Colors.black,
       scaffoldBackgroundColor: Colors.black,
       fontFamily: "Poppins",
       textTheme: Theme.of(context).textTheme
-          .apply(displayColor: Colors.white, bodyColor: Colors.white));
+          .apply(displayColor: Colors.white, bodyColor: Colors.white), colorScheme: Theme.of(context).colorScheme.copyWith(background: Colors.black));
 
   //Onboard
   static onboardTitleStyle(context) {

@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../styles/AppStyles.dart';
 
-class SearchBar extends StatelessWidget {
+class DefaultSearchBar extends StatelessWidget {
 
   final Function searchEvent;
 
-  const SearchBar(this.searchEvent, {Key? key}) : super(key: key);
+  const DefaultSearchBar(this.searchEvent, {Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

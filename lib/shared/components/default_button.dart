@@ -16,7 +16,7 @@ class DefaultButton extends StatelessWidget {
 
   const DefaultButton({required this.text, required this.onPressed, this.size = 15,
     this.elevation =0, this.color = AppStyles.primaryColorDarker, this.expanded= false,
-    this.icon, this.bellSound = true, super.key});
+    this.icon, this.bellSound = false, super.key});
 
   @override
   Widget build(BuildContext context) {

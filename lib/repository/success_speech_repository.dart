@@ -15,11 +15,12 @@ class SuccessSpeechRepository {
 
   Future<DateTime> speakCheers(DateTime lastSpeak, double prevCounter, double currCounter) async {
 
+    if(currCounter >= prevCounter+ExerciseConsts.fitnessScoreAddFactor) audio.play(AssetsData.positiveAudio);
+
     if(canSpeak(lastSpeak)) {
       if(currCounter > prevCounter) {
         final cheeringString = cheeringStrings[ Random().nextInt(cheeringStrings.length) ];
         final wooPath = wooAudioPaths[ Random().nextInt(wooAudioPaths.length) ];
-
         final shouldTts = Random().nextInt(2) == 0 ? true : false;
 
         if(shouldTts) await TtsRepository.speak(cheeringString);

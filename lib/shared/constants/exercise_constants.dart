@@ -36,7 +36,7 @@ class ExerciseConsts {
   static const accuracyThreshold = 84; //accuracy of angles should be more than 87%
   static const purifyAngleThreshold = 20;
 
-  static const cameraQuality = ResolutionPreset.medium;
+  static const cameraQuality = ResolutionPreset.low;
 
 
   static final partsToDraw = [

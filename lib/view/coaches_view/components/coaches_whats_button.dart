@@ -17,7 +17,7 @@ class CoachWhatsButton extends StatelessWidget {
       backgroundColor: AppStyles.primaryColor,
       onPressed: (){LaunchUrl("https://wa.me/${phone.substring(1)}");},
       mini: true,
-      child: const Icon(Icons.whatsapp, color: Colors.white,),
+      child: const Icon(Icons.chat, color: Colors.white,),
     );
   }
 }
