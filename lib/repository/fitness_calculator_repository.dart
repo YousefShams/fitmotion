@@ -225,7 +225,7 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
 
   static bool userInStart(double startAngle, double endAngle, double userAngle, double threshold) {
 
-    const startThreshold = 0.46;
+    const startThreshold = 0.48;
     final inRange = userInRange(startAngle,endAngle,userAngle, threshold);
     final difference = CalculatorRepository.calculateAngleDifferences(startAngle,endAngle);
     //final diffAfter = difference * (1+threshold);
@@ -244,7 +244,7 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
   }
 
   static bool userInEnd(double startAngle, double endAngle, double userAngle, double threshold) {
-    const endThreshold = 0.38;
+    const endThreshold = 0.36;
     final inRange = userInRange(startAngle,endAngle,userAngle, threshold);
     final difference = CalculatorRepository.calculateAngleDifferences(startAngle,endAngle);
     //final diffAfter = difference * (1+threshold);
