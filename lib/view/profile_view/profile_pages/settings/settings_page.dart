@@ -47,6 +47,13 @@ class SettingsPage extends StatelessWidget {
                         onMinus: (){cubit.updateCountdownTime(isAdd: false);},
                       )
                   ),
+                  const SettingSubtitle(subtitle: "Camera"),
+                  SettingsItem(
+                    iconData: Icons.camera,
+                    text: "Camera Quality",
+                    onTap: (){},
+                    child: SizedBox(width: 120, child: Slider(value: cubit.cameraQuality.toDouble(), divisions: 2, label: cubit.labels[cubit.cameraQuality], min: 1, max: 3, onChanged: cubit.updateCameraQuality)),
+                  ),
                   const SettingSubtitle(subtitle: "Coach Voice"),
                   SettingsItem(
                     iconData: Icons.record_voice_over_rounded,
@@ -70,12 +77,6 @@ class SettingsPage extends StatelessWidget {
                     iconData: Icons.email,
                     text: "Feedback",
                     onTap: (){cubit.launchExternal("mailto:${GeneralConstants.developerMail}");},
-                  ),
-                  SettingsItem(
-                    iconData: Icons.camera,
-                    text: "Camera Quality",
-                    onTap: (){},
-                    child: SizedBox(width: 120, child: Slider(value: cubit.cameraQuality.toDouble(), divisions: 2, label: cubit.labels[cubit.cameraQuality], min: 1, max: 3, onChanged: cubit.updateCameraQuality)),
                   ),
                   const SizedBox(height: 70)
                 ],
