@@ -1,4 +1,6 @@
 
+import 'package:camera/camera.dart';
+
 class ExerciseConsts {
 
   //LINES TO DRAW
@@ -32,10 +34,13 @@ class ExerciseConsts {
   static const yogaScoreMultiplier = 10;
   static const fitnessScoreAddFactor = 100;
 
-  static const accuracyThreshold = 84; //accuracy of angles should be more than 87%
+  static const yogaAccuracyThreshold = 84; //accuracy of angles should be more than 84%
+  static const fitnessAccuracyThreshold = 75;
   static const purifyAngleThreshold = 20;
 
   static const cameraQuality = 1;
+  static const camQualities = {1: ResolutionPreset.low, 2 : ResolutionPreset.high, 3: ResolutionPreset.veryHigh};
+
 
 
   static final partsToDraw = [
@@ -65,16 +70,28 @@ class ExerciseConsts {
 
   static const directionLine = [12,24];
 
-  static const Map angleThresholds = {
-    11: accuracyThreshold,
-    13: accuracyThreshold,
-    12: accuracyThreshold,
-    14: accuracyThreshold,
-    23: accuracyThreshold,
-    25: accuracyThreshold,
-    24: accuracyThreshold,
-    26: accuracyThreshold,
+  static const Map yogaAngleThresholds = {
+    11: yogaAccuracyThreshold,
+    13: yogaAccuracyThreshold,
+    12: yogaAccuracyThreshold,
+    14: yogaAccuracyThreshold,
+    23: yogaAccuracyThreshold,
+    25: yogaAccuracyThreshold,
+    24: yogaAccuracyThreshold,
+    26: yogaAccuracyThreshold,
   };
+
+  static const Map fitnessAngleThresholds = {
+    11: fitnessAccuracyThreshold,
+    13: fitnessAccuracyThreshold,
+    12: fitnessAccuracyThreshold,
+    14: fitnessAccuracyThreshold,
+    23: fitnessAccuracyThreshold,
+    25: fitnessAccuracyThreshold,
+    24: fitnessAccuracyThreshold,
+    26: fitnessAccuracyThreshold,
+  };
+
 
 
   static const angelNames = {

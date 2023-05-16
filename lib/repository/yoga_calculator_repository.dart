@@ -108,7 +108,7 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
 
   @override
   AngleResult calculateExerciseAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd}) {
-    return CalculatorRepository.calculatePoseAngleResult(userAngle, startAngle);
+    return CalculatorRepository.calculatePoseAngleResult(userAngle, startAngle, ExerciseConsts.yogaAngleThresholds);
   }
 
   @override
@@ -118,7 +118,7 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
 
     if (userAngles.length == angles.length) {
       angles.forEach((index, poseAngle) {
-        anglesResults[index] = CalculatorRepository.calculatePoseAngleResult(userAngles[index], poseAngle);
+        anglesResults[index] = CalculatorRepository.calculatePoseAngleResult(userAngles[index], poseAngle, ExerciseConsts.yogaAngleThresholds);
       });
     }
 

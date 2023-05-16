@@ -56,11 +56,12 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "side" : true,
     "length" : ExerciseConsts.fitnessExerciseMoves,
     "directionType" : DirectionType.horizontal,
-    "startAngles" : Utils.getPoseAngles(lShoulder: 67, rShoulder: 67, lElbow: 200, rElbow: 200,
+    "startAngles" : Utils.getPoseAngles(lShoulder: 80, rShoulder: 80, lElbow: 180, rElbow: 180,
         lWaist: 232.0, rWaist: 175.0, lKnee: 105.0, rKnee: 180.0),
-    "endAngles" : Utils.getPoseAngles(lShoulder: 70, rShoulder: 70, lElbow: 200, rElbow: 200,
+    "endAngles" : Utils.getPoseAngles(lShoulder: 80, rShoulder: 80, lElbow: 180, rElbow: 180,
         lWaist: 175.0, rWaist: 240.0, lKnee: 180.0, rKnee: 105.0),
   },
+
 
   {
     "name" : "Side Hip Abduction",
@@ -70,7 +71,7 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "difficulty": 2,
     "calories" : ExerciseConsts.averageFitnessCaloriesPerMin,
     "categories": <ActivityCategory>[ActivityCategory.morning,ActivityCategory.fullBody,ActivityCategory.lowerBody],
-    "side" : true,
+    "side" : false,
     "length" : ExerciseConsts.fitnessExerciseMoves,
     "directionType" : DirectionType.horizontal,
     "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,

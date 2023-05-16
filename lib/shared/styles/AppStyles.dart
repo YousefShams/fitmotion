@@ -44,7 +44,6 @@ class AppStyles {
       ),
       appBarTheme: const AppBarTheme(
         systemOverlayStyle: SystemUiOverlayStyle(
-          systemNavigationBarColor: Colors.red,
           statusBarColor: Colors.white,
           statusBarIconBrightness: Brightness.dark, //<-- For Android SEE HERE (dark icons)
           statusBarBrightness: Brightness.dark, //<-- For iOS SEE HERE (dark icons)

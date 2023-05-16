@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:onboarding/shared/services/utils.dart';
 
 
 class LeaderboardsCurrentUserInfo extends StatelessWidget {
@@ -16,7 +17,7 @@ class LeaderboardsCurrentUserInfo extends StatelessWidget {
 
 
     return  Container(
-      padding: const EdgeInsets.only(left: 18,top: 18, bottom: 30),
+      padding: const EdgeInsets.only(left: 18,top: 18, bottom: 30, right: 25),
       child: Row(
         children: [
           Container(
@@ -32,28 +33,32 @@ class LeaderboardsCurrentUserInfo extends StatelessWidget {
               )
           ),
           const SizedBox(width: 20.0),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                totalScore.toString(),
-                style: TextStyle(
-                  fontSize: 17.0,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.blueGrey[400],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  totalScore.toString(),
+                  style: TextStyle(
+                    fontSize: 17.0,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.blueGrey[400],
+                  ),
                 ),
-              ),
-              const Divider(height: 4,),
-              Text(
-                userName,
-                style: const TextStyle(
-                  fontSize: 21.0,
-                  fontWeight: FontWeight.w700,
+                const Divider(height: 4, color: Colors.transparent,),
+                Text(
+                  Utils.capitalizeText(userName),
+                  overflow: TextOverflow.clip,
+                  maxLines: 1,
+                  style: const TextStyle(
+                    fontSize: 21.0,
+                    fontWeight: FontWeight.w700,
 
+                  ),
                 ),
-              ),
 
-            ],
+              ],
+            ),
           ),
         ],
       ),

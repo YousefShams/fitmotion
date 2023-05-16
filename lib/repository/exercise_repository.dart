@@ -32,7 +32,7 @@ class CalculatorRepository {
     return Angle(points[1], angle, predAccuracy: accuracy);
   }
 
-  static AngleResult calculatePoseAngleResult(Angle userAngle, Angle? poseAngle) {
+  static AngleResult calculatePoseAngleResult(Angle userAngle, Angle? poseAngle, Map thresholds) {
 
     if(poseAngle == null)
       return AngleResult(userAngle.name, 100, false, ActivityStatus.none);
@@ -42,7 +42,7 @@ class CalculatorRepository {
 
     double difference = calculateAngleDifferences(poseAngle.value, userAngle.value);
 
-    final accuracy = calculatePoseAccuracy(difference, poseAngle.index);
+    final accuracy = calculatePoseAccuracy(difference, poseAngle.index, thresholds);
 
     bool isError = calculateError(accuracy, poseAngle.index);
     final status = isError ? ActivityStatus.poseFailed : ActivityStatus.poseSuccess;
@@ -78,15 +78,15 @@ class CalculatorRepository {
     return error;
   }
 
-  static double calculatePoseAccuracy(double error, int angleIndex) {
+  static double calculatePoseAccuracy(double error, int angleIndex, Map thresholds) {
     double maxError = 180;
-    double errorPercentage = error*ExerciseConsts.angleThresholds[angleIndex]/maxError;
+    double errorPercentage = error*ExerciseConsts.yogaAngleThresholds[angleIndex]/maxError;
     double accuracyPercentage = (100.0 - errorPercentage);
     return accuracyPercentage;
   }
 
   static bool calculateError(double accuracy, int angleIndex) {
-    return accuracy < ExerciseConsts.angleThresholds[angleIndex];
+    return accuracy < ExerciseConsts.yogaAngleThresholds[angleIndex];
   }
 
   static Map<int, Angle?> calculateInvertedAngles(Map<int, Angle?> poseAngles) {

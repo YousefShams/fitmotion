@@ -291,8 +291,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     const camQualityKey = DBKeys.cameraQualityKey;
     final settingsData = await localApi.getAllData(DBKeys.settingsBoxKey);
     initTimerCounter = settingsData[countdownKey] == null ? initTimerCounter : (settingsData[countdownKey] as int);
-    final camQualities = {1: ResolutionPreset.low, 2 : ResolutionPreset.high, 3: ResolutionPreset.veryHigh};
-    cameraQuality = camQualities[(settingsData[camQualityKey] == null ? ExerciseConsts.cameraQuality : settingsData[camQualityKey]!)]!;
+    cameraQuality = ExerciseConsts.camQualities[(settingsData[camQualityKey] == null ?
+    ExerciseConsts.cameraQuality : settingsData[camQualityKey]!)]!;
   }
 
 
