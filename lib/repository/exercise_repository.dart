@@ -29,6 +29,7 @@ class CalculatorRepository {
     double accuracy = min(landmarks[ points[0] ].accuracy,
         min(landmarks[ points[1] ].accuracy,landmarks[ points[2] ].accuracy));
 
+    print("${Angle(points[1], angle, predAccuracy: accuracy).name}: $angle");
     return Angle(points[1], angle, predAccuracy: accuracy);
   }
 
@@ -40,11 +41,12 @@ class CalculatorRepository {
     if(userAngle.predAccuracy < 25)
       return AngleResult(userAngle.name, null, true, ActivityStatus.poseFailed);
 
-    double difference = calculateAngleDifferences(poseAngle.value, userAngle.value);
+    final difference = calculateAngleDifferences(poseAngle.value, userAngle.value);
 
     final accuracy = calculatePoseAccuracy(difference, poseAngle.index, thresholds);
 
-    bool isError = calculateError(accuracy, poseAngle.index);
+    final isError = calculateError(accuracy, poseAngle.index);
+
     final status = isError ? ActivityStatus.poseFailed : ActivityStatus.poseSuccess;
 
     return AngleResult(poseAngle.name, accuracy, isError, status);
@@ -144,7 +146,10 @@ class CalculatorRepository {
           final diff = (angle==null || poseAngles[index-1]==null) ? 0 :
           calculateAngleDifferences(poseAngles[index]!.value, poseAngles[index-1]!.value);
 
-          if(diff < 15) isMirror[index] = true;
+          if(diff < 15) {
+            isMirror[index] = true;
+            isMirror[index-1] = true;
+          }
         }
       });
     }

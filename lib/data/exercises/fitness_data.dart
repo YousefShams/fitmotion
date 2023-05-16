@@ -56,10 +56,10 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "side" : true,
     "length" : ExerciseConsts.fitnessExerciseMoves,
     "directionType" : DirectionType.horizontal,
-    "startAngles" : Utils.getPoseAngles(lShoulder: 80, rShoulder: 80, lElbow: 180, rElbow: 180,
-        lWaist: 232.0, rWaist: 175.0, lKnee: 105.0, rKnee: 180.0),
-    "endAngles" : Utils.getPoseAngles(lShoulder: 80, rShoulder: 80, lElbow: 180, rElbow: 180,
-        lWaist: 175.0, rWaist: 240.0, lKnee: 180.0, rKnee: 105.0),
+    "startAngles" : Utils.getPoseAngles(lShoulder: 280, rShoulder: 280, lElbow: 180, rElbow: 180,
+        lWaist: 95.0, rWaist: 180.0, lKnee: 270.0, rKnee: 185.0),
+    "endAngles" : Utils.getPoseAngles(lShoulder: 280, rShoulder: 280, lElbow: 180, rElbow: 180,
+        lWaist: 190.0, rWaist: 85.0, lKnee: 190.0, rKnee: 275.0),
   },
 
 

@@ -55,14 +55,14 @@ class AppStyles {
       ),
       tabBarTheme: TabBarTheme(
         indicator: const BoxDecoration(
-          color: primaryColor,
+          color: restScreenColor,
           borderRadius: BorderRadius.only(
               bottomLeft: Radius.circular(10),
               bottomRight: Radius.circular(10)
           ),
-          boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 5)]
+          boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 20)]
         ),
-        unselectedLabelColor: Colors.black.withOpacity(0.65),
+        unselectedLabelColor: Colors.black.withOpacity(0.6),
       ),
       shadowColor: primaryColor,
       scaffoldBackgroundColor: Colors.white,

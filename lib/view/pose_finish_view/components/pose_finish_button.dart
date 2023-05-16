@@ -10,7 +10,7 @@ class PoseFinishButton extends StatelessWidget {
     return Expanded(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(10,0,10,20),
-        child: DefaultButton(text: "Done", onPressed: onPressed, size: 20,),
+        child: DefaultButton(text: "Done", onPressed: onPressed, size: 20, bellSound: true),
       ),
     );
   }
