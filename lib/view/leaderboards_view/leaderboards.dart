@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../data/local/local_api.dart';
 import '../../data/network/remote_api.dart';
 import '../../repository/user_repository.dart';
+import '../../shared/components/animated_opacity_widget.dart';
 import '../../shared/components/loading_screen.dart';
 import '../../view_model/leaderboards_view_model/leaderboards_cubit.dart';
 import '../../view_model/leaderboards_view_model/leaderboards_states.dart';
@@ -30,14 +31,16 @@ class LeaderboardsScreen extends StatelessWidget {
             return const LoadingScreen();
           } else {
             return Scaffold(
-              body: Column(
-                children: [
-                  const LeaderboardsTitle(),
-                  LeaderboardsCurrentUserInfo(userName: cubit.currentUser!.name, userImgPath: cubit.userImgPath, totalScore: cubit.currentUser!.totalScore,),
-                  LeaderboardsButtons(leaderboardsCubit: cubit,),
-                  LeaderboardsAllUsersScore(users: cubit.viewUsers, controller: cubit.scrollController),
-                  LeaderboardListLoadingIndicator(state: state)
-                ],
+              body: AnimatedOpacityTransition(
+                    Column(
+                      children: [
+                        const LeaderboardsTitle(),
+                        LeaderboardsCurrentUserInfo(userName: cubit.currentUser!.name, userImgPath: cubit.userImgPath, totalScore: cubit.currentUser!.totalScore,),
+                        LeaderboardsButtons(leaderboardsCubit: cubit,),
+                        LeaderboardsAllUsersScore(users: cubit.viewUsers, controller: cubit.scrollController),
+                        LeaderboardListLoadingIndicator(state: state)
+                      ],
+                )
               ),
             );
           }

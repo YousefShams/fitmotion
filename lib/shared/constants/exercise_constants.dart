@@ -34,7 +34,7 @@ class ExerciseConsts {
   static const yogaScoreMultiplier = 10;
   static const fitnessScoreAddFactor = 100;
 
-  static const yogaAccuracyThreshold = 84; //accuracy of angles should be more than 84%
+  static const yogaAccuracyThreshold = 80; //accuracy of angles should be more than 84%
   static const fitnessAccuracyThreshold = 75;
   static const purifyAngleThreshold = 20;
 
@@ -125,6 +125,6 @@ class ExerciseConsts {
 
   static const errorDurationForSpeech = 5;
 
-  static const speakEverySeconds = 10;
+  static const speakEverySeconds = 7;
 
 }

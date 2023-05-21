@@ -13,19 +13,22 @@ class ExerciseCameraWithLandmarks extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        ExerciseCameraView(cubit.camController, height, width),
-        ...cubit.landmarksLineWidgets,
-        ...cubit.landmarksCircleWidgets,
-        Align(
-          alignment: Alignment.topCenter,
-          child: Visibility(
-            visible: cubit.animationVisible,
-            child: Lottie.asset(AssetsData.scoreIncreaseImage, width: 100)
-          ),
-        )
-      ],
+    return SizedBox(
+      width: width, height: height,
+      child: Stack(
+        children: [
+          ExerciseCameraView(cubit.camController, height, width),
+          ...cubit.landmarksLineWidgets,
+          ...cubit.landmarksCircleWidgets,
+          Align(
+            alignment: Alignment.topCenter,
+            child: Visibility(
+              visible: cubit.animationVisible,
+              child: Lottie.asset(AssetsData.scoreIncreaseImage, width: 100)
+            ),
+          )
+        ],
+      ),
     );
   }
 }

@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/repository/notification_repository.dart';
 import 'package:onboarding/shared/constants/database_keys.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
+import 'package:onboarding/shared/services/audio_service.dart';
 import 'package:onboarding/view_model/settings_view_model/settings_states.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../data/local/local_api.dart';
@@ -24,7 +25,10 @@ class SettingsCubit extends Cubit<SettingsState> {
   late int countdownTime;
   late int cameraQuality = 1;
   bool notificationUpdated = false;
-  final labels = {1 : "Low", 2: "High", 3: "Max"};
+  late double yogaVolume;
+  late double fitnessVolume;
+  static String qtStr = "Quality Detection";   static String spStr = "Speed Detection";
+  final labels = {1 : "Low $qtStr\nMax $spStr", 2: "High $qtStr\nMedium $spStr", 3: "Max $qtStr\nLowest $spStr"};
 
   //EVENTS
   Future getLocalSettings() async {
@@ -38,6 +42,8 @@ class SettingsCubit extends Cubit<SettingsState> {
         : TimeOfDay(hour: reminderTime["hour"], minute: reminderTime["minute"]);
 
     cameraQuality = settingsMap[DBKeys.cameraQualityKey] ?? ExerciseConsts.cameraQuality;
+    yogaVolume = settingsMap[DBKeys.yogaVolumeKey] ?? AudioService.defaultVolume;
+    fitnessVolume = settingsMap[DBKeys.fitnessVolumeKey] ?? AudioService.defaultVolume/5;
 
 
     emit(SettingsSuccessState());
@@ -51,7 +57,7 @@ class SettingsCubit extends Cubit<SettingsState> {
   Future updateReminderTime(context) async {
     final pickedTime = await showTimePicker(
       context: context,
-      initialTime: const TimeOfDay(hour: 9, minute: 0),
+      initialTime: chosenReminderTime,
     );
     chosenReminderTime = pickedTime ?? chosenReminderTime;
     if(pickedTime != null)  notificationUpdated = true;
@@ -87,6 +93,17 @@ class SettingsCubit extends Cubit<SettingsState> {
     emit(SettingsSuccessState());
   }
 
+  void updateYogaVolume(double value) {
+    yogaVolume = value;
+    emit(SettingsSuccessState());
+  }
+
+  void updateFitnessVolume(double value) {
+    print(value);
+    fitnessVolume = value;
+    emit(SettingsSuccessState());
+  }
+
   Future onSave(BuildContext passedContext) async {
     await handleNotificationsOnSave();
 
@@ -95,7 +112,9 @@ class SettingsCubit extends Cubit<SettingsState> {
       DBKeys.allowNotificationsKey: allowNotifications,
       DBKeys.restSecondsKey: restTime,
       DBKeys.countdownSecondsKey: countdownTime,
-      DBKeys.cameraQualityKey : cameraQuality
+      DBKeys.cameraQualityKey : cameraQuality,
+      DBKeys.yogaVolumeKey: yogaVolume,
+      DBKeys.fitnessVolumeKey: fitnessVolume
     };
 
     await localApi.saveData(value: settingMap,

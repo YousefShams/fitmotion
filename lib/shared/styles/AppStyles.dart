@@ -64,6 +64,10 @@ class AppStyles {
         ),
         unselectedLabelColor: Colors.black.withOpacity(0.6),
       ),
+      sliderTheme: SliderThemeData(
+        valueIndicatorColor: Colors.blueGrey[800],
+        valueIndicatorTextStyle: const TextStyle(fontSize: 12)
+      ),
       shadowColor: primaryColor,
       scaffoldBackgroundColor: Colors.white,
       fontFamily: "Poppins", colorScheme: ColorScheme.fromSwatch(

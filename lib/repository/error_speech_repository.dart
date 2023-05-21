@@ -1,11 +1,12 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 import 'package:onboarding/repository/tts_repository.dart';
+import 'package:onboarding/shared/enums/activity_type_enum.dart';
 import '../model/angle_result_model.dart';
 import '../shared/constants/exercise_constants.dart';
 
 
-class ErrorSpeechRepository {
 
+class ErrorSpeechRepository {
 
   Map<int,int> calculateReportErrors(Map<int, AngleResult> angleResults,
       Map<int, int> prevErrors, DateTime frameStart, {required bool isSpeech}) {
@@ -16,7 +17,8 @@ class ErrorSpeechRepository {
     angleResults.forEach((index, angleResult) {
       if(angleResult.isError && angleResult.accuracyPercentage != null) {
         errors[index] = errors[index]! + frameTimeMillis;
-      } else {
+      }
+      else {
         if(isSpeech) errors[index] = 0;
       }
     });
@@ -25,36 +27,36 @@ class ErrorSpeechRepository {
   }
 
 
-  Future<DateTime> displayReportErrors(Map<int, int> reportErrors, DateTime lastSpeak, bool isEmptyResults) async {
-    List<String> errorAngles = [];
-    const anglesNames = ExerciseConsts.angelNames;
+  Future<bool> speakExerciseErrors(Map<int, int> anglesErrorTimes, DateTime lastSpeak,
+      Map<int, AngleResult> angleResults, ActivityType exerciseType) async {
 
-    if(isEmptyResults) return lastSpeak;
+    if(angleResults.isEmpty) return false;
 
     if(DateTime.now().difference(lastSpeak).inSeconds > ExerciseConsts.speakEverySeconds) {
 
-      reportErrors.forEach((index, millis) {
-        if(millis/1000 > ExerciseConsts.errorDurationForSpeech)
-          errorAngles.add(anglesNames[index]!);
-      });
 
-      if(errorAngles.length == 1) {
-        final errorString = "Please adjust your ${errorAngles[0]}";
-        await TtsRepository.speak(errorString);
-        return DateTime.now();
+      final index = getHighestErrorIndex(anglesErrorTimes);
+      final errorDurationForSpeech = exerciseType == ActivityType.yoga ? ExerciseConsts.errorDurationForSpeech:0;
+
+      if(angleResults[index] != null && angleResults[index]?.correctionString !=null &&
+          anglesErrorTimes[index]!/1000 >= errorDurationForSpeech) {
+
+        await TtsRepository.speak(angleResults[index]!.correctionString!);
+        return true;
       }
 
-      else if(errorAngles.length > 1) {
-        final errorString = "Please adjust the following body parts: ${errorAngles.join(", ")}";
-        await TtsRepository.speak(errorString);
-        return DateTime.now();
-      }
+      // else if(anglesErrorStrings.length > 1) {
+      //   final errorString = "Please adjust the following body parts: ${anglesErrorStrings.join(", ")}";
+      //   await TtsRepository.speak(errorString);
+      //   return DateTime.now();
+      // }
 
-      return lastSpeak;
+      return false;
     }
 
-    return lastSpeak;
+    return false;
   }
+
 
   Future<DateTime> speakOrientationError(bool side, lastSpeak) async {
     final text = side ? "the side of your body" : "your body";
@@ -65,5 +67,25 @@ class ErrorSpeechRepository {
     }
 
     return lastSpeak;
+  }
+
+  // String getErrorString(Map<int,SpeechErrorResult> errorAngles, Map<int, int> anglesErrorTimes) {
+  //
+  //   final correctionString = errorAngles[index]!.shouldWiden ? "widen" : "tighten";
+  //   final correctionDirString = errorAngles[index]!.otherDirection ? "at the opposite direction" : "";
+  //   return "Please $correctionString your ${errorAngles[index]!.partName} angle $correctionDirString";
+  // }
+
+  int getHighestErrorIndex(Map<int,int> reportErrors) {
+    int index = 0;
+    int highestValue = 0;
+
+    for (var e in reportErrors.entries) {
+      if(e.value > highestValue) {
+        highestValue = e.value;
+        index = e.key;
+      }
+    }
+    return index;
   }
 }

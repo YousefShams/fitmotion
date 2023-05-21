@@ -1,5 +1,8 @@
+// ignore_for_file: curly_braces_in_flow_control_structures
 import 'package:audioplayers/audioplayers.dart';
 import 'package:onboarding/shared/constants/assets_data.dart';
+import 'package:onboarding/shared/enums/activity_type_enum.dart';
+import 'dart:math';
 
 class AudioService {
 
@@ -9,19 +12,20 @@ class AudioService {
   
   factory AudioService() => _instance;
 
-  static const _defaultVolume = 0.65;
+  static const defaultVolume = 0.65;
 
   static bool welcome = false;
   
   static final bellPlayer = AudioPlayer();
+  static final workoutPlayer = AudioPlayer();
 
   static Future initialize () async {
     await bellPlayer.audioCache.load(AssetsData.bellAudio);
   }
   
-  Future play(String audioPath, {double volume= _defaultVolume}) async {
+  Future play(String audioPath, {double volume= defaultVolume}) async {
     final player = AudioPlayer();
-    if(volume != _defaultVolume) await player.setVolume(volume);
+    if(volume != defaultVolume) await player.setVolume(volume);
     await player.play(AssetSource(audioPath));
   }
 
@@ -31,8 +35,31 @@ class AudioService {
   }
 
   Future playWelcomeSound() async {
-    if(!welcome) await play(AssetsData.welcomeAudio,volume: 0.4);
+    if(!welcome) await play(AssetsData.welcomeAudio,volume: 0.5);
     welcome = true;
   }
-  
+
+  Future playWorkoutMusic(ActivityType exerciseType, double yogaVolume, double fitnessVolume) async {
+    final yogaAudios = [AssetsData.yogaAudio,AssetsData.yoga2Audio,AssetsData.yoga3Audio];
+    final fitnessAudios = [AssetsData.fitnessAudio,AssetsData.fitness2Audio,AssetsData.fitness3Audio,AssetsData.fitness4Audio];
+    List<String> audios = [];
+    final double volume;
+
+    if(exerciseType == ActivityType.yoga) {
+      audios.addAll(yogaAudios);
+      volume = yogaVolume;
+    } else {
+      audios.addAll(fitnessAudios);
+      volume = fitnessVolume;
+    }
+
+    final randomIndex = Random().nextInt(audios.length);
+    await workoutPlayer.setReleaseMode(ReleaseMode.loop);
+    await workoutPlayer.setVolume(volume);
+    await workoutPlayer.play(AssetSource(audios[randomIndex]));
+  }
+
+  Future stopWorkoutMusic() async {
+    await workoutPlayer.stop();
+  }
 }

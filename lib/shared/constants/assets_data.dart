@@ -154,7 +154,7 @@ class AssetsData {
   };
 
   //AUDIO
-  static const welcomeAudio = "audio/welcome.mp3";
+  static const welcomeAudio = "audio/welcome4.mp3";
   static const wooAudio =     "audio/wowowo.mp3";
   static const niceExerciseAudio = "audio/very_nice_exercise.mp3";
   static const heyWooAudio = "audio/hey_wowowo.mp3";
@@ -162,6 +162,17 @@ class AssetsData {
   static const cheeringAudio = "audio/cheering.mp3";
   static const whistleAudio = "audio/whistle.mp3";
   static const positiveAudio = "audio/positive_beep.mp3";
+  static const yogaAudio = "audio/yoga.mp3";
+  static const yoga2Audio = "audio/yoga2.mp3";
+  static const yoga3Audio = "audio/yoga3.mp3";
+  static const fitnessAudio = "audio/workout.mp3";
+  static const fitness2Audio = "audio/workout2.mp3";
+  static const fitness3Audio = "audio/workout3.mp3";
+  static const fitness4Audio = "audio/workout4.mp3";
+
+
+
+
 
 
 

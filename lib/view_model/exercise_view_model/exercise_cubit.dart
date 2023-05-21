@@ -54,7 +54,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   double prevCurrentScore = 0;
   double currentScore = 0;
   late ActivityStatus status;
-  final inRecommended = ExerciseVariables.isInRecommendedExercises;
+  final inExerciseList = ExerciseVariables.isInExerciseList();
 
   Map<int,int> coachErrors = ExerciseConsts.angelNames.map((key, value)=> MapEntry(key, 0));
   Map<int,int> reportErrors = ExerciseConsts.angelNames.map((key, value)=> MapEntry(key, 0));
@@ -75,6 +75,14 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   late DateTime lastSpeak;
   bool animationVisible = false;
   late ResolutionPreset cameraQuality;
+  bool guideVisible = false;
+  final int guideScreenFactor = 4;
+  final int guideSeconds = 5;
+
+  final audioService = AudioService();
+  double yogaVolume = AudioService.defaultVolume;
+  double fitnessVolume = AudioService.defaultVolume;
+
 
   //EVENTS
   void processCameraFrames(exercisePose, context, screenHeight, screenWidth) async {
@@ -169,17 +177,20 @@ class ExerciseCubit extends Cubit<ExerciseState> {
               handleScorePointsAnimation();
 
               //list of positioned widgets at the position of the landmarks
-              landmarksCircleWidgets = landmarkUiRepo.generateLandmarkCircleWidgets(landmarks, screenHeight, screenWidth, angles, angleResults);
+              landmarksCircleWidgets = landmarkUiRepo.generateLandmarkCircleWidgets(landmarks,
+                  screenHeight, screenWidth, angles, angleResults, guideVisible);
 
               //list of widgets that is drawn between each two points
-              landmarksLineWidgets = landmarkUiRepo.generateLandmarkLineWidgets(landmarks, screenHeight, screenWidth,angleResults);
+              landmarksLineWidgets = landmarkUiRepo.generateLandmarkLineWidgets(landmarks,
+                  screenHeight, screenWidth,angleResults, guideVisible, guideScreenFactor);
 
 
               reportErrors = errorDisplayRepo.calculateReportErrors(angleResults, reportErrors, startTime, isSpeech: false);
 
 
-              lastSpeak = await errorDisplayRepo.displayReportErrors(coachErrors, lastSpeak, angleResults.isEmpty);
-
+              final hasSpoke = await errorDisplayRepo.speakExerciseErrors(coachErrors, lastSpeak, angleResults, exercise.calculator.getType());
+              handleLastSpeakError(hasSpoke);
+              handleGuideAnimation(hasSpoke);
 
               lastSpeak = await successSpeechRepo.speakCheers(lastSpeak, prevCurrentScore, currentScore);
             }
@@ -217,8 +228,9 @@ class ExerciseCubit extends Cubit<ExerciseState> {
       if(initTimerCounter==0) {
         isInitTimerDone = true;
         timer.cancel();
-        AudioService().play(AssetsData.whistleAudio, volume: 0.3);
+        audioService.play(AssetsData.whistleAudio, volume: 0.3);
         TtsRepository.speak(AppStrings.start);
+        audioService.playWorkoutMusic(exercise.calculator.getType(), yogaVolume, fitnessVolume);
       }
       initTimerCounter--;
       emit(ExerciseCounterState());
@@ -238,7 +250,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
         else {
           secondsElapsed++;
           exerciseCounter = calculatorRepo.updateTimesPerformed(currentScore,
-              exerciseCounter, exercise.calculator.getType(), inRecommended);
+              exerciseCounter, exercise.calculator.getType(), inExerciseList);
           emit(ExerciseExerciseCounterState());
         }
       }
@@ -278,6 +290,21 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   }
 
 
+  void handleGuideAnimation(bool hasSpoke) {
+    if(!guideVisible) {
+      if(hasSpoke) {
+        guideVisible = true;
+        Future.delayed(Duration(seconds: guideSeconds), (){ guideVisible = false; });
+      }
+    }
+  }
+
+
+  void handleLastSpeakError(bool hasSpoke) {
+    lastSpeak = hasSpoke ? DateTime.now() : lastSpeak;
+  }
+
+
   void handleCameraError(context){
     isCamInit = false;
     Future.delayed(const Duration(seconds: 1), (){Utils.showToastMessage(AppStrings.cameraAccessError);});
@@ -293,6 +320,9 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     initTimerCounter = settingsData[countdownKey] == null ? initTimerCounter : (settingsData[countdownKey] as int);
     cameraQuality = ExerciseConsts.camQualities[(settingsData[camQualityKey] == null ?
     ExerciseConsts.cameraQuality : settingsData[camQualityKey]!)]!;
+
+    yogaVolume = settingsData[DBKeys.yogaVolumeKey] ?? yogaVolume;
+    fitnessVolume = settingsData[DBKeys.fitnessVolumeKey] ?? fitnessVolume;
   }
 
 
@@ -311,6 +341,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     }
 
     await model.close();
+    await audioService.stopWorkoutMusic();
     initTimer?.cancel();
     exerciseTimer?.cancel();
     return super.close();

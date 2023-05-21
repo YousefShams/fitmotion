@@ -54,7 +54,7 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
 
     final errorResults = results.map((key, value) {
       final acc = (value.accuracyPercentage==null) ? null : 0.0;
-      return MapEntry(key, AngleResult(value.name, acc, true, ActivityStatus.poseFailed));
+      return MapEntry(key, AngleResult(value.name, acc, true, ActivityStatus.poseFailed, "Please adjust your body direction"));
     });
 
     if(poseDirection != DirectionType.none && poseDirection != userDirection) return errorResults;
@@ -90,7 +90,7 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
   AngleResult calculateExerciseAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd}) {
 
     if(userAngle.predAccuracy < 25)
-      return AngleResult(userAngle.name, null, true, ActivityStatus.outOfRange);
+      return AngleResult(userAngle.name, null, true, ActivityStatus.outOfRange, null);
 
 
     final diff = CalculatorRepository.calculateAngleDifferences(startAngle!.value,fitnessEnd.value);
@@ -108,11 +108,13 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
     else if(inStart) { status= ActivityStatus.start; }
     else { status= ActivityStatus.inRange; }
 
-    if(status != ActivityStatus.outOfRange) {
-      return AngleResult(userAngle.name, 100, false, status);
-    }
+    if(status != ActivityStatus.outOfRange) return AngleResult(userAngle.name,100,false,status,null);
+
     else {
-      return AngleResult(userAngle.name, 0, true, status);
+      final isExceedEnd = exceedsEnd(startAngle.value, fitnessEnd.value, userAngle.value, errorThreshold);
+      final isWidening = isFitnessAngleWidening(startAngle.value, fitnessEnd.value);
+      final correctionString = generateCorrectionString(isWidening, isExceedEnd, userAngle.name);
+      return AngleResult(userAngle.name, 0, true, status, correctionString);
     }
   }
 
@@ -135,27 +137,33 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
           final AngleResult betterResult;
 
           if(angleResult.status == ActivityStatus.end || angleResults[prevIndex]!.status == ActivityStatus.end) {
-            betterResult = AngleResult("", 100, false, ActivityStatus.end);
+            betterResult = const AngleResult("", 100, false, ActivityStatus.end, null);
           }
 
           else if(angleResult.status == ActivityStatus.inRange || angleResults[prevIndex]!.status == ActivityStatus.inRange) {
-            betterResult = AngleResult("", 100, false, ActivityStatus.inRange);
+            betterResult = const AngleResult("", 100, false, ActivityStatus.inRange, null);
           }
 
           else if(angleResult.status == ActivityStatus.start || angleResults[prevIndex]!.status == ActivityStatus.start) {
-            betterResult = AngleResult("", 100, false, ActivityStatus.start);
+            betterResult = const AngleResult("", 100, false, ActivityStatus.start, null);
           }
 
           else if(angleResult.status == ActivityStatus.poseSuccess || angleResults[prevIndex]!.status == ActivityStatus.poseSuccess) {
-            betterResult = AngleResult("", 100, false, ActivityStatus.poseSuccess);
+            betterResult = const AngleResult("", 100, false, ActivityStatus.poseSuccess, null);
           }
 
           else {
             betterResult = (angleResult.accuracyPercentage! > angleResults[prevIndex]!.accuracyPercentage!) ? angleResult : angleResults[prevIndex]!;
           }
 
-          purifiedAngles[index] = AngleResult(angleResult.name, betterResult.accuracyPercentage, betterResult.isError, betterResult.status);
-          purifiedAngles[prevIndex] = AngleResult(angleResults[prevIndex]!.name, betterResult.accuracyPercentage, betterResult.isError, betterResult.status);
+          final correctionString = betterResult.correctionString?.replaceFirst("${betterResult.name.split(" ")[0]} ", "");
+
+
+          purifiedAngles[index] = AngleResult(angleResult.name, betterResult.accuracyPercentage,
+              betterResult.isError, betterResult.status, correctionString);
+
+          purifiedAngles[prevIndex] = AngleResult(angleResults[prevIndex]!.name, betterResult.accuracyPercentage,
+              betterResult.isError, betterResult.status, correctionString);
         }
         else {
           purifiedAngles[index] = angleResult;
@@ -249,15 +257,35 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
     final difference = CalculatorRepository.calculateAngleDifferences(startAngle,endAngle);
     //final diffAfter = difference * (1+threshold);
 
-    final diffFactor = difference * threshold * 0.5;
+    final startEndDifference = difference * threshold * 0.5;
     final userStartDiff = CalculatorRepository.calculateAngleDifferences(userAngle,startAngle);
     final userEndDiff = CalculatorRepository.calculateAngleDifferences(userAngle,endAngle);
 
     final double userEndDiffAfter;
-    if(userStartDiff > difference) userEndDiffAfter = diffFactor - userEndDiff;
-    else userEndDiffAfter = diffFactor + userEndDiff;
-    final maxEndDiff = diffFactor + (difference*endThreshold);
-    return (userEndDiffAfter <= maxEndDiff) && inRange;
+    if(userStartDiff > difference) userEndDiffAfter = startEndDifference - userEndDiff;
+    else userEndDiffAfter = startEndDifference + userEndDiff;
+    final maxEndDiff = startEndDifference + (difference*endThreshold);
+
+    return userEndDiffAfter <= maxEndDiff && inRange;
   }
 
+  static bool exceedsEnd(double startAngle, double endAngle, double userAngle, double threshold) {
+    final inRange = userInRange(startAngle,endAngle,userAngle, threshold);
+    final userStartDiff = CalculatorRepository.calculateAngleDifferences(userAngle,startAngle);
+    final userEndDiff = CalculatorRepository.calculateAngleDifferences(userAngle,endAngle);
+    return userEndDiff < userStartDiff && !inRange;
+  }
+
+  static bool isFitnessAngleWidening(double startAngle, double endAngle) {
+    final startDiffFrom180 = CalculatorRepository.calculateAngleDifferences(startAngle, 180);
+    final endDiffFrom180 = CalculatorRepository.calculateAngleDifferences(endAngle, 180);
+    return endDiffFrom180 < startDiffFrom180;
+  }
+
+  static String generateCorrectionString(bool isWidening, bool isExceedEnd, String angleName) {
+    String angleOpeningType = isWidening ? "widened" : "tightened";
+    String exceedType = isExceedEnd ? "ending" : "starting";
+
+    return "$angleName angle is $angleOpeningType much more than the $exceedType angle";
+  }
 }

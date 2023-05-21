@@ -28,9 +28,9 @@ List<Map<String,dynamic>> FitnessExercisesData = [
 
 
   {
-    "name"      : "High Stepping",
+    "name"      : "Right High Stepping",
     "imageUrl" : AssetsData.highSteppingImage,
-    "description": "A cardio exercise where you raise your lef foot and right foot from the ground",
+    "description": "A cardio exercise where you raise right foot from the ground",
     "benefits": "Improves cardiovascular endurance, strengthens lower body muscles, and can also improve balance and coordination.",
     "difficulty": 1,
     "calories" : ExerciseConsts.averageFitnessCaloriesPerMin,
@@ -39,16 +39,32 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "length" : ExerciseConsts.fitnessExerciseMoves,
     "directionType" : DirectionType.none,
     "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
-        lWaist: 270.0, rWaist: 180, lKnee: 90.0, rKnee: 180),
+        lWaist: 180.0, rWaist: 180, lKnee: 180.0, rKnee: 180),
     "endAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
         lWaist: 180, rWaist: 270.0, lKnee: 180, rKnee: 90.0),
   },
 
+  {
+    "name"      : "Left High Stepping",
+    "imageUrl" : AssetsData.highSteppingImage,
+    "description": "A cardio exercise where you raise left foot from the ground",
+    "benefits": "Improves cardiovascular endurance, strengthens lower body muscles, and can also improve balance and coordination.",
+    "difficulty": 1,
+    "calories" : ExerciseConsts.averageFitnessCaloriesPerMin,
+    "categories": <ActivityCategory>[ActivityCategory.morning, ActivityCategory.fullBody, ActivityCategory.lowerBody,ActivityCategory.upperBody],
+    "side" : true,
+    "length" : ExerciseConsts.fitnessExerciseMoves,
+    "directionType" : DirectionType.none,
+    "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
+        lWaist: 180.0, rWaist: 180, lKnee: 180.0, rKnee: 180),
+    "endAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
+        lWaist: 270, rWaist: 180.0, lKnee: 90, rKnee: 180.0),
+  },
 
   {
-    "name"      : "Leg Kickback",
+    "name"      : "Right Leg Kickback",
     "imageUrl" : AssetsData.legKickbackImage,
-    "description": "The leg glute kickback exercise involves lifting one leg behind you while keeping your hips square, squeezing your glutes at the top of the movement.",
+    "description": "The leg glute kickback exercise involves lifting the right leg behind you while keeping your hips square, squeezing your glutes at the top of the movement.",
     "benefits": "Targets the glutes and hamstrings, which can improve hip stability, reduce lower back pain, and increase running speed.",
     "difficulty": 1,
     "calories" : ExerciseConsts.averageFitnessCaloriesPerMin,
@@ -57,11 +73,27 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "length" : ExerciseConsts.fitnessExerciseMoves,
     "directionType" : DirectionType.horizontal,
     "startAngles" : Utils.getPoseAngles(lShoulder: 280, rShoulder: 280, lElbow: 180, rElbow: 180,
-        lWaist: 95.0, rWaist: 180.0, lKnee: 270.0, rKnee: 185.0),
+        lWaist: 90.0, rWaist: 90.0, lKnee: 270.0, rKnee: 270.0),
+    "endAngles" : Utils.getPoseAngles(lShoulder: 280, rShoulder: 280, lElbow: 180, rElbow: 180,
+        lWaist: 85.0, rWaist: 190.0, lKnee: 275.0, rKnee: 190.0),
+  },
+
+  {
+    "name"      : "Left Leg Kickback",
+    "imageUrl" : AssetsData.legKickbackImage,
+    "description": "The leg glute kickback exercise involves lifting the left leg behind you while keeping your hips square, squeezing your glutes at the top of the movement.",
+    "benefits": "Targets the glutes and hamstrings, which can improve hip stability, reduce lower back pain, and increase running speed.",
+    "difficulty": 1,
+    "calories" : ExerciseConsts.averageFitnessCaloriesPerMin,
+    "categories": <ActivityCategory>[ActivityCategory.morning, ActivityCategory.fullBody,ActivityCategory.lowerBody],
+    "side" : true,
+    "length" : ExerciseConsts.fitnessExerciseMoves,
+    "directionType" : DirectionType.horizontal,
+    "startAngles" : Utils.getPoseAngles(lShoulder: 280, rShoulder: 280, lElbow: 180, rElbow: 180,
+        lWaist: 90.0, rWaist: 90.0, lKnee: 270.0, rKnee: 270.0),
     "endAngles" : Utils.getPoseAngles(lShoulder: 280, rShoulder: 280, lElbow: 180, rElbow: 180,
         lWaist: 190.0, rWaist: 85.0, lKnee: 190.0, rKnee: 275.0),
   },
-
 
   {
     "name" : "Side Hip Abduction",

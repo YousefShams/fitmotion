@@ -41,6 +41,9 @@ class ExerciseVariables {
     currentExercises[isInRecommendedExercises] = poses;
   }
 
+  static bool isInExerciseList() {
+     return getCurrentExercises().length > 1;
+  }
 
   static Activity getCurrentExercise() {
     return currentExercises[isInRecommendedExercises]![currentExerciseIndex];

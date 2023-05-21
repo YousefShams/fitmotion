@@ -7,6 +7,8 @@ import 'package:onboarding/view/exercise_view/components/exercise_timer.dart';
 import 'package:onboarding/view/exercise_view/components/exercise_top.dart';
 import 'package:onboarding/view_model/exercise_view_model/exercise_cubit.dart';
 import '../../model/activity_model.dart';
+import 'components/exercise_animation_guide.dart';
+import 'components/exercise_camera_guide.dart';
 import 'components/exercise_skip.dart';
 
 
@@ -26,6 +28,7 @@ class _ExerciseScreenState extends State<ExerciseScreen> with WidgetsBindingObse
     final Activity pose = ModalRoute.of(context)!.settings.arguments as Activity;
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
+
     return ExerciseBloc(
       pose: pose,
       builder: (cubit) {
@@ -38,7 +41,9 @@ class _ExerciseScreenState extends State<ExerciseScreen> with WidgetsBindingObse
             // ExerciseDetails(poseName: pose.name, poseTime: pose.length, poseType: pose.getType(),
             //     inRecommended: cubit.inRecommended, onSkip: (){cubit.onExerciseFinish(context);},),
             ExerciseTimer(max: cubit.initTimerSecs.toDouble(), value: cubit.initTimerCounter.toDouble(),
-              visible: !cubit.isInitTimerDone, countdownTime: cubit.initTimerSecs,),
+              visible: !cubit.isInitTimerDone, countdownTime: cubit.initTimerSecs),
+            ExerciseAnimationGuide(visible: cubit.guideVisible, imgPath: pose.imageUrl),
+            ExerciseCameraGuide(visible: cubit.guideVisible, width: width, height: height, cubit: cubit)
           ],
         );
       },

@@ -39,12 +39,15 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
     });
 
     if(poseDirection != directionType) {
-      final errorResults = angleResults.map((key, value) => MapEntry(key, AngleResult(value.name, 0, true, ActivityStatus.poseFailed)));
+      final errorResults = angleResults.map(
+              (key, value) => MapEntry(key, AngleResult(value.name, 0, true,
+                  ActivityStatus.poseFailed, "Please adjust the direction of your body"))
+      );
       return errorResults;
     }
 
     else {
-      if(totalAccuracy > totalAccuracyInverted) return angleResults;
+      if(totalAccuracy >= totalAccuracyInverted) return angleResults;
       else return invertedAngleResults;
     }
   }
@@ -69,11 +72,13 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
           && angleResult.accuracyPercentage!=null && angleResults[prevIndex]?.accuracyPercentage!=null)  {
           final betterResult = (angleResult.accuracyPercentage! > angleResults[prevIndex]!.accuracyPercentage!) ? angleResult : angleResults[prevIndex]!;
 
+          final correctionString = betterResult.correctionString?.replaceFirst("${betterResult.name.split(" ")[0]} ", "");
+
           purifiedAngles[index] = AngleResult(angleResult.name, betterResult.accuracyPercentage,
-              betterResult.isError, betterResult.status);
+              betterResult.isError, betterResult.status, correctionString);
 
           purifiedAngles[prevIndex] = AngleResult(angleResults[prevIndex]!.name, betterResult.accuracyPercentage,
-              betterResult.isError, betterResult.status);
+              betterResult.isError, betterResult.status, correctionString);
         }
 
         else {
@@ -93,9 +98,7 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
 
     final resultsKeys = angleResults.keys.toList();
     for(final key in resultsKeys) {
-      if(angleResults[key]!.isError) {
-        return 0;
-      }
+      if(angleResults[key]!.isError) return 0;
     }
 
     final poseAccuracy = CalculatorRepository.calculateAccuracyPercentage(angleResults) ?? 0;

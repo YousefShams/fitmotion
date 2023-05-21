@@ -87,7 +87,6 @@ class DetectorRepository {
     return angles;
   }
 
-
   bool bodyOrientationMatch(bool side, List<Landmark> landmarks) {
 
     if(landmarks.isEmpty) return true;
@@ -99,8 +98,8 @@ class DetectorRepository {
 
     //print("body width: ${bodyWidth}");
     double ratio = bodyHeight/bodyWidth;
-    //print(ratio);
-    double threshold = 2;
+    print(ratio);
+    double threshold = 2.3;
     final bool isUserSide;
 
     if (ratio >= threshold) isUserSide = true;

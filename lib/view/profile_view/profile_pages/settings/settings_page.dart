@@ -47,18 +47,51 @@ class SettingsPage extends StatelessWidget {
                         onMinus: (){cubit.updateCountdownTime(isAdd: false);},
                       )
                   ),
-                  const SettingSubtitle(subtitle: "Camera"),
                   SettingsItem(
                     iconData: Icons.camera,
-                    text: "Camera Quality",
+                    text: "Detection Quality",
                     onTap: (){},
-                    child: SizedBox(width: 120, child: Slider(value: cubit.cameraQuality.toDouble(), divisions: 2, label: cubit.labels[cubit.cameraQuality], min: 1, max: 3, onChanged: cubit.updateCameraQuality)),
+                    child: SizedBox(width: 120, child:
+                    Slider(
+                        value: cubit.cameraQuality.toDouble(),
+                        divisions: 2, label: cubit.labels[cubit.cameraQuality],
+                        min: 1, max: 3, onChanged: cubit.updateCameraQuality)
+                    ),
                   ),
-                  const SettingSubtitle(subtitle: "Coach Voice"),
+                  const SettingSubtitle(subtitle: "Coach Sound"),
                   SettingsItem(
                     iconData: Icons.record_voice_over_rounded,
-                    text: "Change the coach voice",
+                    text: "Coach voice settings",
                     onTap: (){ Navigator.pushNamed(context, AppRoutes.settingTtsRoute); },
+                  ),
+                  const SettingSubtitle(subtitle: "Music"),
+                  SettingsItem(
+                    iconData: Icons.music_note_rounded,
+                    text: "Yoga volume",
+                    onTap: (){},
+                    child: SizedBox(
+                      width: 150,
+                      child: Slider(
+                        value: cubit.yogaVolume,
+                        label: "${cubit.yogaVolume*100.0}",
+                        min: 0.0, max: 1.0, onChanged: cubit.updateYogaVolume,
+                        //activeColor: AppStyles.primaryColor.withOpacity(cubit.yogaVolume),
+                      ),
+                    ),
+                  ),
+                  SettingsItem(
+                    iconData: Icons.music_note_outlined,
+                    text: "Fitness volume",
+                    onTap: (){},
+                    child: SizedBox(
+                      width: 150,
+                      child: Slider(
+                          value: cubit.fitnessVolume,
+                          label: "${cubit.fitnessVolume*100.0}%",
+                          min: 0.0, max: 1.0, onChanged: cubit.updateFitnessVolume,
+                        //activeColor: AppStyles.primaryColor.withOpacity(cubit.fitnessVolume),
+                      ),
+                    ),
                   ),
                   const SettingSubtitle(subtitle: "Notifications"),
                   SettingsItem(

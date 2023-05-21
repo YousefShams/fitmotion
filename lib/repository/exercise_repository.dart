@@ -9,6 +9,8 @@ import '../model/angle_model.dart';
 import '../shared/enums/activity_direction_enum.dart';
 import '../shared/enums/activity_status_enum.dart';
 import '../shared/enums/activity_type_enum.dart';
+import '../shared/enums/correction_direction_enum.dart';
+import '../shared/enums/correction_type_enum.dart';
 
 //Repositories are only made for clean code purposes
 //Here we have the functions that we use in the exercise screen
@@ -29,17 +31,16 @@ class CalculatorRepository {
     double accuracy = min(landmarks[ points[0] ].accuracy,
         min(landmarks[ points[1] ].accuracy,landmarks[ points[2] ].accuracy));
 
-    print("${Angle(points[1], angle, predAccuracy: accuracy).name}: $angle");
     return Angle(points[1], angle, predAccuracy: accuracy);
   }
 
   static AngleResult calculatePoseAngleResult(Angle userAngle, Angle? poseAngle, Map thresholds) {
 
     if(poseAngle == null)
-      return AngleResult(userAngle.name, 100, false, ActivityStatus.none);
+      return AngleResult(userAngle.name, 100, false, ActivityStatus.none, null);
 
     if(userAngle.predAccuracy < 25)
-      return AngleResult(userAngle.name, null, true, ActivityStatus.poseFailed);
+      return AngleResult(userAngle.name, null, true, ActivityStatus.poseFailed, null);
 
     final difference = calculateAngleDifferences(poseAngle.value, userAngle.value);
 
@@ -47,9 +48,15 @@ class CalculatorRepository {
 
     final isError = calculateError(accuracy, poseAngle.index);
 
+    final correctionType = calculateCorrectionType(isError, userAngle.value, poseAngle.value);
+
+    final correctionDir = calculateCorrectionDirection(isError, userAngle.value, poseAngle.value);
+
     final status = isError ? ActivityStatus.poseFailed : ActivityStatus.poseSuccess;
 
-    return AngleResult(poseAngle.name, accuracy, isError, status);
+    final correctionString = calculateCorrectionString(isError ,correctionType, correctionDir, poseAngle);
+
+    return AngleResult(poseAngle.name, accuracy, isError, status, correctionString);
   }
 
   static double? calculateAccuracyPercentage(Map<int, AngleResult> angleResults) {
@@ -125,6 +132,55 @@ class CalculatorRepository {
     double q1 = pow((second.y - first.y), 2).toDouble();
     double q2 = pow((second.x - first.x), 2).toDouble();
     return sqrt(q1+q2);
+  }
+
+  static CorrectionType calculateCorrectionType(bool isError, double userAngle, double poseAngle) {
+    if(!isError) return CorrectionType.none;
+
+    else {
+      final poseAngleDiffFrom180 = calculateAngleDifferences(poseAngle, 180);
+      final userAngleDiffFrom180 = calculateAngleDifferences(userAngle, 180);
+
+      return poseAngleDiffFrom180 < userAngleDiffFrom180 ? CorrectionType.widen: CorrectionType.tighten;
+    }
+
+  }
+
+  static CorrectionDirection calculateCorrectionDirection(bool isError, double userAngle, double poseAngle) {
+    if(!isError) return CorrectionDirection.none;
+
+    else {
+      if(userAngle > 180 && poseAngle < 180 || userAngle < 180 && poseAngle > 180) {
+        return CorrectionDirection.otherDirection;
+      }
+      else {
+        return CorrectionDirection.sameDirection;
+      }
+    }
+
+  }
+
+  static String? calculateCorrectionString(bool isError, CorrectionType correctionType,
+      CorrectionDirection correctionDir, Angle poseAngle) {
+
+    if(!isError) return null;
+
+    final angle180Diff = calculateAngleDifferences(poseAngle.value, 180);
+    final correctionTypeStr = correctionType==CorrectionType.widen ? "widen" : "tighten";
+    final correctionDirStr = correctionDir==CorrectionDirection.sameDirection ? "" : "at the opposite direction";
+    final String wideningRangeStr;
+
+    if(angle180Diff >= 0 && angle180Diff< 10) wideningRangeStr = "is fully wide or straight";
+    else if (angle180Diff >= 10 && angle180Diff< 30) wideningRangeStr = "is close to be fully wide";
+    else if (angle180Diff >= 30 && angle180Diff< 60) wideningRangeStr = "is partially wide";
+    else if (angle180Diff >= 60 && angle180Diff< 85) wideningRangeStr = "is close to 90 degrees";
+    else if (angle180Diff >= 85 && angle180Diff< 95) wideningRangeStr = "is exactly 90 degrees";
+    else if (angle180Diff >= 95 && angle180Diff< 120) wideningRangeStr = "is close to 90 degrees";
+    else if (angle180Diff >= 120 && angle180Diff< 150) wideningRangeStr = "is partially tight";
+    else if (angle180Diff >= 150 && angle180Diff< 170) wideningRangeStr = "is close to be fully tight";
+    else wideningRangeStr = "is fully tight or closed";
+
+    return "Please $correctionTypeStr your ${poseAngle.name} angle $correctionDirStr so it $wideningRangeStr";
   }
 
   static Map<int,bool> checkIfSideMirrored(Map<int, Angle?> poseAngles, bool side) {
