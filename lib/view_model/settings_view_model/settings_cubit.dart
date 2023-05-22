@@ -99,7 +99,6 @@ class SettingsCubit extends Cubit<SettingsState> {
   }
 
   void updateFitnessVolume(double value) {
-    print(value);
     fitnessVolume = value;
     emit(SettingsSuccessState());
   }

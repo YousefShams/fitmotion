@@ -56,16 +56,15 @@ class DetectorRepository {
 
     for (Pose pose in poses) {
       pose.landmarks.forEach((_, landmark) {
-
         landmarks.add(
             Landmark(
-              landmark.x / frameDimensions["height"],
-              landmark.y / frameDimensions["width"],
+              frameDimensions["width"] -landmark.x ,
+              landmark.y,
               landmark.z, landmark.type.name, landmark.type.index,
               landmark.likelihood*100
             )
         );
-
+        //print(landmarks.last.type + ", x:" + landmarks.last.x.toString()+ ", y:" + landmarks.last.y.toString());
       });
       break;
     }
@@ -87,27 +86,62 @@ class DetectorRepository {
     return angles;
   }
 
-  bool bodyOrientationMatch(bool side, List<Landmark> landmarks) {
+
+  bool bodyOrientationMatch(bool isPoseSide, List<Landmark> landmarks) {
 
     if(landmarks.isEmpty) return true;
-    final halfBody1 = Landmark((landmarks[11].x+landmarks[23].x)/2, (landmarks[11].y+landmarks[23].y)/2, 0.0, "", 0, 0);
-    final halfBody2 = Landmark((landmarks[12].x+landmarks[24].x)/2, (landmarks[12].y+landmarks[24].y)/2, 0.0, "", 0, 0);
 
-    double bodyHeight = _manhattanDistance(landmarks[11], landmarks[23]);
-    double bodyWidth = _manhattanDistance(halfBody1, halfBody2);
+    double bodyHeight1 = _manhattanDistance(landmarks[11], landmarks[23]);
+    double bodyHeight2 = _manhattanDistance(landmarks[12], landmarks[24]);
+    double bodyHeight = min(bodyHeight1, bodyHeight2);
+    double bodyWidth = _manhattanDistance(landmarks[23],landmarks[24]);
 
-    //print("body width: ${bodyWidth}");
+
+
     double ratio = bodyHeight/bodyWidth;
-    print(ratio);
-    double threshold = 2.3;
-    final bool isUserSide;
 
-    if (ratio >= threshold) isUserSide = true;
+    const sideThreshold = 3.3;
 
-    else isUserSide = false;
+    final isUserSide = ratio > sideThreshold;
 
-    return side == isUserSide;
+    return  isPoseSide == isUserSide;
   }
+
+
+
+  // bool bodyOrientationMatch(bool isPoseSide, List<Landmark> landmarks) {
+  //
+  //   if(landmarks.isEmpty) return true;
+  //
+  //   final halfBody1 = Landmark((landmarks[11].x+landmarks[23].x)/2, (landmarks[11].y+landmarks[23].y)/2, 0.0, "", 0, 0);
+  //   final halfBody2 = Landmark((landmarks[12].x+landmarks[24].x)/2, (landmarks[12].y+landmarks[24].y)/2, 0.0, "", 0, 0);
+  //
+  //   double bodyHeight1 = _manhattanDistance(landmarks[11], landmarks[23]);
+  //   double bodyHeight2 = _manhattanDistance(landmarks[12], landmarks[24]);
+  //   double bodyHeight = min(bodyHeight1, bodyHeight2);
+  //   double bodyWidth = _manhattanDistance(halfBody1, halfBody2);
+  //
+  //
+  //
+  //   double ratio = bodyHeight/bodyWidth;
+  //   print("${ratio}");
+  //   print("${ratio}");
+  //   print("${ratio}");
+  //   print("${ratio}");
+  //   print("${ratio}");
+  //
+  //   const sideThreshold = 20;
+  //
+  //   final isUserSide = ratio > sideThreshold;
+  //
+  //   return  isPoseSide == isUserSide;
+  // }
+
+  bool areAllLandmarksInFrame(List<Landmark> landmarks) {
+    final landmarksInFrame = landmarks.where((landmark) => landmark.accuracy > 80).toList().length;
+    return landmarksInFrame == 33;
+  }
+
 
   double _manhattanDistance(Landmark point1, Landmark point2) {
     double distanceX = (point2.x - point1.x).abs();
@@ -115,5 +149,4 @@ class DetectorRepository {
     double distance = (distanceX + distanceY) / 2;
     return distance;
   }
-
 }

@@ -39,7 +39,7 @@ class WorkoutItems extends StatelessWidget {
             mainAxisSpacing: 40,
             mainAxisExtent: screenWidth/1.45
           ),
-          itemBuilder: (_, i) => WorkoutItem(posesData[i], isYoga: isYoga, index: i,),
+          itemBuilder: (_, i) => WorkoutItem(posesData[i], isYoga: isYoga, index: i, key: Key(posesData[i].name),),
           itemCount: posesData.length,
         ),
       );

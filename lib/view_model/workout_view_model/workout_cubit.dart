@@ -1,6 +1,9 @@
+// ignore_for_file: curly_braces_in_flow_control_structures
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:onboarding/shared/enums/activity_type_enum.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/shared/services/utils.dart';
 import 'package:onboarding/view_model/workout_view_model/workout_states.dart';
@@ -21,6 +24,10 @@ class WorkoutCubit extends Cubit<WorkoutState> {
   late List<Activity> yogaDataView;
   late List<Activity> fitnessDataView;
 
+  final yogaSearchController = TextEditingController();
+  final fitnessSearchController = TextEditingController();
+
+
   final Map difficultyDisplay = {1 : "easy", 2:"medium", 3: "hard"};
 
   bool isFitnessPoseFound = true;
@@ -37,8 +44,8 @@ class WorkoutCubit extends Cubit<WorkoutState> {
   }
 
 
-  Map searchEvent(String searchText, List<Activity> activityData) {
-
+  Map searchEvent(List<Activity> activityData, ActivityType type) {
+    final searchText = type == ActivityType.yoga ? yogaSearchController.text : fitnessSearchController.text;
     List<Activity> searchedPoses = activityData.where((pose) => pose.name.toLowerCase().contains(searchText.toLowerCase())).toList();
     Map result = {"isFound" : true, "activities" : <Activity>[]};
 
@@ -57,7 +64,7 @@ class WorkoutCubit extends Cubit<WorkoutState> {
   }
 
   void yogaSearchEvent(String searchText) {
-    Map result = searchEvent(searchText, yogaData);
+    Map result = searchEvent(yogaData, ActivityType.yoga);
     yogaDataView = result["activities"] as List<Activity>;
     isYogaPoseFound = result["isFound"] as bool;
 
@@ -65,7 +72,7 @@ class WorkoutCubit extends Cubit<WorkoutState> {
   }
 
   void fitnessSearchEvent(String searchText) {
-    Map result = searchEvent(searchText, fitnessData);
+    Map result = searchEvent(fitnessData, ActivityType.fitness);
     fitnessDataView = result["activities"] as List<Activity>;
     isFitnessPoseFound = result["isFound"] as bool;
 
@@ -76,6 +83,12 @@ class WorkoutCubit extends Cubit<WorkoutState> {
     ExerciseVariables.setIsInRecommendedExercises(false);
     ExerciseVariables.setExercises([pose]);
     Navigator.pushNamed(context, AppRoutes.poseDetailsRoute, arguments: {"pose":pose, "visible" : true});
+  }
+
+  void resetView(int index) {
+    if(index == 0) yogaDataView = yogaData.toList();
+    else fitnessDataView = fitnessData.toList();
+    emit(WorkoutSuccessState());
   }
 
 

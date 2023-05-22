@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/constants/assets_data.dart';
 import 'exercise_indicator.dart';
 import 'exercise_pose_image.dart';
 import 'exercise_score.dart';
@@ -14,21 +15,31 @@ class ExerciseTop extends StatelessWidget {
   Widget build(BuildContext context) {
     return Align(
       alignment: Alignment.topLeft,
-      child: Column(
-        children: [
-          ExerciseIndicator(factor: currentLength/poseLength),
-          const SizedBox(height: 10),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              ExercisePoseImage(imgPath: imgUrl),
-              const Spacer(flex: 4,),
-              Expanded(flex: 5, child: ExerciseScore(score: currentScore)),
-              const SizedBox(width: 20)
-            ],
-          ),
-        ],
+      child: Container(
+        decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(20),
+            image: DecorationImage(
+              image: Image.asset(AssetsData.dumbellsImage).image,
+              repeat: ImageRepeat.repeat,
+            )
+        ),
+        child: Column(
+          children: [
+            ExerciseIndicator(factor: currentLength/poseLength),
+            const SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                ExercisePoseImage(imgPath: imgUrl),
+                const Spacer(flex: 4,),
+                Expanded(flex: 5, child: ExerciseScore(score: currentScore)),
+                const SizedBox(width: 20)
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -25,7 +25,10 @@ class WorkoutTitleAndSearch extends StatelessWidget {
                 (isYoga) ? AppStrings.yogaTitle : AppStrings.fitnessTitle,
                 topPadding: 10,
               ),
-              DefaultSearchBar((isYoga) ? WorkoutCubit.get(context).yogaSearchEvent : WorkoutCubit.get(context).fitnessSearchEvent),
+              DefaultSearchBar(
+                  (isYoga) ? WorkoutCubit.get(context).yogaSearchEvent : WorkoutCubit.get(context).fitnessSearchEvent,
+                  controller: (isYoga) ? WorkoutCubit.get(context).yogaSearchController :  WorkoutCubit.get(context).fitnessSearchController,
+              ),
               const SizedBox(height: 8,)
             ],
           ),

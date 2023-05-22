@@ -150,6 +150,11 @@ class CalculatorRepository {
     if(!isError) return CorrectionDirection.none;
 
     else {
+
+      if(min(calculateAngleDifferences(userAngle, 180), calculateAngleDifferences(userAngle, 0)) <= 20) {
+        return CorrectionDirection.sameDirection;
+      }
+
       if(userAngle > 180 && poseAngle < 180 || userAngle < 180 && poseAngle > 180) {
         return CorrectionDirection.otherDirection;
       }

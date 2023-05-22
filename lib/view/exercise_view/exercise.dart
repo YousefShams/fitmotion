@@ -35,8 +35,8 @@ class _ExerciseScreenState extends State<ExerciseScreen> with WidgetsBindingObse
         cubit = cubit;
         return Stack(
           children: [
-            ExerciseCameraWithLandmarks(width: width, height: height, cubit: cubit),
             ExerciseTop(currentScore: cubit.currentScore, currentLength: cubit.exerciseCounter, imgUrl: pose.imageUrl, poseLength: cubit.exercise.length.toDouble()),
+            ExerciseCameraWithLandmarks(width: cubit.frameDimensions["width"]!, height: cubit.frameDimensions["height"]!, cubit: cubit),
             ExerciseSkip(onSkip: () { cubit.onExerciseFinish(context); }),
             // ExerciseDetails(poseName: pose.name, poseTime: pose.length, poseType: pose.getType(),
             //     inRecommended: cubit.inRecommended, onSkip: (){cubit.onExerciseFinish(context);},),

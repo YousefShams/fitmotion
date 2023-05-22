@@ -12,8 +12,8 @@ class ExerciseLineLandmark extends StatelessWidget {
     return SizedBox(
       child: CustomPaint(
           painter: Line(
-            landmark1: Offset( (1.0-x1) * width, y1 * height ),
-            landmark2: Offset( (1.0-x2) * width, y2 * height ),
+            landmark1: Offset( x1 * width, y1 * height ),
+            landmark2: Offset( x2 * width, y2 * height ),
             color: color
           )
       ),

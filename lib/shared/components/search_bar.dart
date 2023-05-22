@@ -5,8 +5,8 @@ import '../styles/AppStyles.dart';
 class DefaultSearchBar extends StatelessWidget {
 
   final Function searchEvent;
-
-  const DefaultSearchBar(this.searchEvent, {Key? key}) : super(key: key);
+  final TextEditingController? controller;
+  const DefaultSearchBar(this.searchEvent, {this.controller, Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -21,6 +21,7 @@ class DefaultSearchBar extends StatelessWidget {
           )]
       ),
       child: TextFormField(
+        controller: controller,
         keyboardType: TextInputType.text,
         onChanged: (text) {searchEvent(text);},
         decoration: InputDecoration(

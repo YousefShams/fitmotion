@@ -41,13 +41,13 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
   //VARIABLES
   CameraController? camController;
+  late Map<String, double?> frameDimensions;
   late final PoseDetector model = PoseDetector(options: PoseDetectorOptions(model: PoseDetectionModel.accurate));
 
 
   bool isDetecting = false;
   late Activity exercise;
 
-  List<Widget> landmarksCircleWidgets = [];
   List<Widget> landmarksLineWidgets = [];
 
   List<double> accuracies = [];
@@ -84,13 +84,15 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   double fitnessVolume = AudioService.defaultVolume;
 
 
+
+
   //EVENTS
   void processCameraFrames(exercisePose, context, screenHeight, screenWidth) async {
 
     exercise = exercisePose;
     status = exercise.calculator.getInitialStatus();
     final isPoseMirrored = exercise.calculator.isMirrored();
-    final poseCalculator = exercise.calculator;
+    final exerciseCalculator = exercise.calculator;
     await Wakelock.enable();
     await getDataFromLocal();
 
@@ -107,9 +109,9 @@ class ExerciseCubit extends Cubit<ExerciseState> {
         isCamInit = true;
 
         //data that will help in the preprocessing of the image for model
-        Map<String, double?> frameDimensions = {"width" : camController?.value.previewSize!.width, "height" : camController?.value.previewSize!.height};
+        frameDimensions = {"width" : camController?.value.previewSize!.height, "height" : camController?.value.previewSize!.width};
         final sensorOrientation = camController?.description.sensorOrientation;
-
+        screenHeight = screenWidth * (frameDimensions["height"]!/ frameDimensions["width"]!);
         //camController?.setExposureOffset(-0.125);
 
         emit(ExerciseCameraInitializedState());
@@ -120,6 +122,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
         //then, starting exercise timer
         startExerciseTimer(context);
+
 
         lastSpeak = DateTime.now();
 
@@ -141,9 +144,15 @@ class ExerciseCubit extends Cubit<ExerciseState> {
             final landmarks = await detectorRepo.extractLandmarks(model,frameDimensions,modelImg);
 
 
+            final inFrame = true;//detectorRepo.areAllLandmarksInFrame(landmarks);
+
+
+
             final userOrientationMatch = detectorRepo.bodyOrientationMatch(exercise.side, landmarks);
-            
-            if(userOrientationMatch)  {
+
+
+
+            if(userOrientationMatch && inFrame)  {
 
               //calculating the angles from the landmarks by using an equation
               final angles = detectorRepo.calculateAnglesFromLandmarks(landmarks);
@@ -151,11 +160,12 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
               final directionType = calculatorRepo.calculateDirectionType(landmarks, exercise.directionType);
 
+
               //comparing the calculated angles with the real pose angles
-              final angleResultsUnpurified = poseCalculator.getResults(angles, directionType);
+              final angleResultsUnpurified = exerciseCalculator.getResults(angles, directionType);
 
 
-              final angleResults = poseCalculator.purifyResults(angleResultsUnpurified, isPoseMirrored);
+              final angleResults = exerciseCalculator.purifyResults(angleResultsUnpurified, isPoseMirrored);
 
 
               final accuracy = CalculatorRepository.calculateAccuracyPercentage(angleResults);
@@ -171,18 +181,15 @@ class ExerciseCubit extends Cubit<ExerciseState> {
               prevCurrentScore = currentScore;
 
 
-              currentScore += poseCalculator.calculateCurrentScore(angleResults, startTime, status);
+              currentScore += exerciseCalculator.calculateCurrentScore(angleResults, startTime, status);
 
 
               handleScorePointsAnimation();
 
-              //list of positioned widgets at the position of the landmarks
-              landmarksCircleWidgets = landmarkUiRepo.generateLandmarkCircleWidgets(landmarks,
-                  screenHeight, screenWidth, angles, angleResults, guideVisible);
 
               //list of widgets that is drawn between each two points
               landmarksLineWidgets = landmarkUiRepo.generateLandmarkLineWidgets(landmarks,
-                  screenHeight, screenWidth,angleResults, guideVisible, guideScreenFactor);
+                   screenHeight, screenWidth, angleResults, guideVisible, guideScreenFactor, frameDimensions);
 
 
               reportErrors = errorDisplayRepo.calculateReportErrors(angleResults, reportErrors, startTime, isSpeech: false);
@@ -193,11 +200,13 @@ class ExerciseCubit extends Cubit<ExerciseState> {
               handleGuideAnimation(hasSpoke);
 
               lastSpeak = await successSpeechRepo.speakCheers(lastSpeak, prevCurrentScore, currentScore);
+
+
             }
 
             else {
-              lastSpeak = await errorDisplayRepo.speakOrientationError(exercise.side, lastSpeak);
-              landmarksCircleWidgets = [];    landmarksLineWidgets = [];
+              lastSpeak = await errorDisplayRepo.speakVisibilityError(exercise.side, lastSpeak, inFrame);
+              landmarksLineWidgets = [];
             }
 
             isDetecting = false;

@@ -122,7 +122,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "categories": <ActivityCategory>[ActivityCategory.morning, ActivityCategory.lowerBody],
     "time" : ExerciseConsts.yogaExerciseTime,
     "directionType" : DirectionType.vertical,
-    "angles" : Utils.getPoseAngles(lShoulder: 312.0, rShoulder: 52.0, lElbow: 165.0, rElbow: 190.0,
+    "angles" : Utils.getPoseAngles(lShoulder: 340.0, rShoulder: 20.0, lElbow: 165.0, rElbow: 190.0,
         lWaist: 175.0, rWaist: 175.0, lKnee: 175.0, rKnee: 175.0,),
   },
 

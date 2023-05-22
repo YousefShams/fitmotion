@@ -125,6 +125,6 @@ class ExerciseConsts {
 
   static const errorDurationForSpeech = 5;
 
-  static const speakEverySeconds = 7;
+  static const speakEverySeconds = 10;
 
 }
