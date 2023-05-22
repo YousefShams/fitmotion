@@ -144,7 +144,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
             final landmarks = await detectorRepo.extractLandmarks(model,frameDimensions,modelImg);
 
 
-            final inFrame = true;//detectorRepo.areAllLandmarksInFrame(landmarks);
+            final inFrame = detectorRepo.areAllLandmarksInFrame(landmarks);
 
 
 
