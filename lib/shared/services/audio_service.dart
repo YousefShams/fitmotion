@@ -40,7 +40,7 @@ class AudioService {
   }
 
   Future playWorkoutMusic(ActivityType exerciseType, double yogaVolume, double fitnessVolume) async {
-    final yogaAudios = [AssetsData.yogaAudio,AssetsData.yoga2Audio,AssetsData.yoga3Audio];
+    final yogaAudios = [AssetsData.yogaAudio,AssetsData.yoga2Audio];
     final fitnessAudios = [AssetsData.fitnessAudio,AssetsData.fitness2Audio,AssetsData.fitness3Audio,AssetsData.fitness4Audio];
     List<String> audios = [];
     final double volume;

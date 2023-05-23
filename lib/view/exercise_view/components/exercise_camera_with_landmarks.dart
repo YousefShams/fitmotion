@@ -6,22 +6,23 @@ import 'package:onboarding/view_model/exercise_view_model/exercise_cubit.dart';
 import 'exercise_camera.dart';
 
 class ExerciseCameraWithLandmarks extends StatelessWidget {
-  final double width;
-  final double height;
+  final double aspectRatio;
   final ExerciseCubit cubit;
-  const ExerciseCameraWithLandmarks({Key? key, required this.width, required this.height, required this.cubit}) : super(key: key);
+  final double sizingFactor;
+  const ExerciseCameraWithLandmarks({Key? key, required this.aspectRatio, required this.cubit, this.sizingFactor=1}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final w = MediaQuery.of(context).size.width / sizingFactor;
     return Align(
       alignment: Alignment.bottomCenter,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(20),
         child: AspectRatio(
-          aspectRatio: cubit.frameDimensions["width"]!/ cubit.frameDimensions["height"]!,
+          aspectRatio: aspectRatio,
           child: Stack(
             children: [
-              ExerciseCameraView(cubit.camController, cubit.frameDimensions["height"]!, cubit.frameDimensions["width"]!),
+              ExerciseCameraView(cubit.camController, 1/aspectRatio*w, w),
               ...cubit.landmarksLineWidgets,
               Align(
                 alignment: Alignment.topCenter,

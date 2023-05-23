@@ -26,24 +26,22 @@ class _ExerciseScreenState extends State<ExerciseScreen> with WidgetsBindingObse
   @override
   Widget build(BuildContext context) {
     final Activity pose = ModalRoute.of(context)!.settings.arguments as Activity;
-    final height = MediaQuery.of(context).size.height;
-    final width = MediaQuery.of(context).size.width;
-
     return ExerciseBloc(
       pose: pose,
       builder: (cubit) {
+        final aspectRatio = cubit.frameDimensions["width"]!/ cubit.frameDimensions["height"]!;
         cubit = cubit;
         return Stack(
           children: [
             ExerciseTop(currentScore: cubit.currentScore, currentLength: cubit.exerciseCounter, imgUrl: pose.imageUrl, poseLength: cubit.exercise.length.toDouble()),
-            ExerciseCameraWithLandmarks(width: cubit.frameDimensions["width"]!, height: cubit.frameDimensions["height"]!, cubit: cubit),
+            ExerciseCameraWithLandmarks(aspectRatio: aspectRatio, cubit: cubit),
             ExerciseSkip(onSkip: () { cubit.onExerciseFinish(context); }),
             // ExerciseDetails(poseName: pose.name, poseTime: pose.length, poseType: pose.getType(),
             //     inRecommended: cubit.inRecommended, onSkip: (){cubit.onExerciseFinish(context);},),
             ExerciseTimer(max: cubit.initTimerSecs.toDouble(), value: cubit.initTimerCounter.toDouble(),
               visible: !cubit.isInitTimerDone, countdownTime: cubit.initTimerSecs),
             ExerciseAnimationGuide(visible: cubit.guideVisible, imgPath: pose.imageUrl),
-            ExerciseCameraGuide(visible: cubit.guideVisible, width: width, height: height, cubit: cubit)
+            ExerciseCameraGuide(visible: cubit.guideVisible,  aspectRatio: aspectRatio, cubit: cubit)
           ],
         );
       },

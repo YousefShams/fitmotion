@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
-import '../model/angle_model.dart';
 import '../model/angle_result_model.dart';
 import '../model/landmark_model.dart';
 import '../shared/styles/AppStyles.dart';
-import '../view/exercise_view/components/exercise_circle_landmark.dart';
 import '../view/exercise_view/components/exercise_line_landmark.dart';
 
 

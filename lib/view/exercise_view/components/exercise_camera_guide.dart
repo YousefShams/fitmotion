@@ -1,18 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/view_model/exercise_view_model/exercise_cubit.dart';
-
-import '../../../shared/styles/AppStyles.dart';
 import 'exercise_camera_with_landmarks.dart';
 
 class ExerciseCameraGuide extends StatelessWidget {
   final bool visible;
-  final double width;
-  final double height;
+  final double aspectRatio;
   final ExerciseCubit cubit;
-  const ExerciseCameraGuide({Key? key, required this.width, required this.height, required this.cubit, required this.visible}) : super(key: key);
+  const ExerciseCameraGuide({Key? key, required this.aspectRatio, required this.cubit, required this.visible}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final w = MediaQuery.of(context).size.width;
     return Align(
       alignment: Alignment.bottomRight,
       child: AnimatedCrossFade(
@@ -22,15 +20,15 @@ class ExerciseCameraGuide extends StatelessWidget {
         firstCurve: Curves.easeInOut,
         secondCurve: Curves.easeInOut,
         sizeCurve: Curves.easeInOut,
-        firstChild: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Container(
-              alignment: Alignment.bottomRight,
-              width: width/cubit.guideScreenFactor, height: height/cubit.guideScreenFactor,
-              decoration: BoxDecoration(
-                  border: Border.all(color: AppStyles.primaryColorDarker, width: 3)
-              ),
-              child: ExerciseCameraWithLandmarks(width: width/cubit.guideScreenFactor, height: height/cubit.guideScreenFactor, cubit: cubit))
+        firstChild: Container(
+          margin: const EdgeInsets.all(20),
+          alignment: Alignment.bottomRight,
+          width: w/cubit.guideScreenFactor,
+          height: 1/aspectRatio*(w/cubit.guideScreenFactor),
+          child: AspectRatio(
+            aspectRatio: aspectRatio,
+            child: ExerciseCameraWithLandmarks(aspectRatio: aspectRatio, cubit: cubit, sizingFactor: cubit.guideScreenFactor.toDouble()),
+          ),
         ),
         secondChild: const SizedBox.shrink(),
       ),
