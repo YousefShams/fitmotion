@@ -20,7 +20,7 @@ class DetectorRepository {
 
     final bytes = allBytes.done().buffer.asUint8List();
 
-    final Size imageSize = Size(cameraImage.width.toDouble(), cameraImage.height.toDouble());
+    final Size imageSize = Size(cameraImage.width.toDouble(), cameraImage.heightFactor.toDouble());
 
     final InputImageRotation? imageRotation = InputImageRotationValue
         .fromRawValue(sensorOrientation);

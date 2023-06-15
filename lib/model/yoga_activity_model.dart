@@ -12,12 +12,14 @@ class YogaActivity extends Activity {
     required int time, required String description, required String benefits,
     required DirectionType directionType, required String imageUrl,
     required double calories, required bool side,
-    required List<ActivityCategory> categories, bool? mirror})
+    required List<ActivityCategory> categories, bool? mirror, String? tutorialId})
 
       : super(name : name, difficulty: difficulty, benefits: benefits,
       length: time, description: description, imageUrl: imageUrl,  directionType: directionType,
       calories : calories, time: time, side : side, categories : categories , type: "yoga",
-      mirror: mirror, calculator: YogaExerciseRepository(angles, directionType, side));
+      mirror: mirror, calculator: YogaExerciseRepository(angles, directionType, side),
+      tutorialId:tutorialId
+    );
 
   @override
   Map toDatabase () {
@@ -32,6 +34,7 @@ class YogaActivity extends Activity {
       "directionType" : directionType,
       "calories" : calories,
       "categories": categories,
+      "tutorialId": tutorialId,
       "mirror": mirror,
       "angles": angles.map((index, angle) => MapEntry(index, (angle==null) ? null : angle.toDatabase())),
       //"hAngles": hAngles
@@ -44,7 +47,7 @@ class YogaActivity extends Activity {
       name: json["name"], difficulty:json["difficulty"], description: json["description"],
       benefits: json["benefits"], imageUrl: json["imageUrl"], calories : json["calories"],
       time: json["time"], side: json["side"], directionType: json["directionType"],
-      categories: json["categories"], mirror: json["mirror"]
+      categories: json["categories"], mirror: json["mirror"], tutorialId : json["tutorialId"]
     );
   }
 

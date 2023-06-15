@@ -5,6 +5,7 @@ import 'package:onboarding/shared/components/app_bar.dart';
 import 'package:onboarding/shared/components/default_button.dart';
 import 'package:onboarding/shared/components/page_title.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
+import 'package:onboarding/view/pose_details_view/components/tutorial_page.dart';
 import '../../../shared/components/wave_shape.dart';
 import '../../model/activity_model.dart';
 import '../../shared/routes/app_routes.dart';
@@ -54,6 +55,21 @@ class PoseDetailsScreen extends StatelessWidget {
                             child: Image.asset(pose.imageUrl , height: 250)
                         ) :
                         Lottie.asset(pose.imageUrl , height: 250, frameRate: FrameRate(60))
+                    ),
+                    Visibility(
+                      visible: pose.tutorialId != null,
+                      child: Container(
+                        alignment: Alignment.topLeft,
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        child: IconButton(
+                            onPressed: (){
+                              Navigator.push(context, MaterialPageRoute(builder:
+                                  (context) => TutorialPage(exerciseName: pose.name,
+                                    tutorialId: pose.tutorialId!, description: pose.description,)
+                              ));
+                            },
+                            icon: const Icon(Icons.ondemand_video_rounded, color: AppStyles.primaryColorDarker,)),
+                      ),
                     ),
                   ],
                 ),

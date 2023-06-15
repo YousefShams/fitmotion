@@ -22,13 +22,14 @@ abstract class Activity {
   final BaseExerciseExerciseRepository calculator;
   final DirectionType directionType;
   final List<ActivityCategory> categories;
+  final String? tutorialId;
   final bool? mirror;
 
 
   Activity({required this.calculator, required this.name, required this.difficulty, required this.description,
     required this.benefits, required this.imageUrl, required this.calories, required this.directionType,
     required this.time, required this.length, required this.type,
-    required this.side, required this.categories, this.mirror});
+    required this.side, required this.categories, this.mirror, this.tutorialId});
 
 
   Map toDatabase ();

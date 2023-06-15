@@ -10,13 +10,17 @@ class WavyTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return WavyConatiner(
-      child: Container(
-        width: double.infinity,
-        color: AppStyles.navBarColor,
-        height: 125,
-        padding: const EdgeInsets.only(left: 20, top: 15),
-        child: PageTitle(title),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 15),
+      child: WavyConatiner(
+        child: Container(
+          width: double.infinity,
+          color: AppStyles.navBarColor,
+          padding: const EdgeInsets.only(left: 20, top: 15),
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 25),
+              child: PageTitle(title)),
+        ),
       ),
     );
   }
