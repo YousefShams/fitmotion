@@ -147,7 +147,6 @@ class ExerciseCubit extends Cubit<ExerciseState> {
             final inFrame = detectorRepo.areAllLandmarksInFrame(landmarks);
 
 
-
             final userOrientationMatch = detectorRepo.bodyOrientationMatch(exercise.side, landmarks);
 
 
@@ -165,7 +164,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
               final angleResultsUnpurified = exerciseCalculator.getResults(angles, directionType);
 
 
-              final angleResults = exerciseCalculator.purifyResults(angleResultsUnpurified, isPoseMirrored);
+              final angleResults = exerciseCalculator.purifyResults(angleResultsUnpurified, isPoseMirrored, exercise.mirror);
 
 
               final accuracy = CalculatorRepository.calculateAccuracyPercentage(angleResults);
@@ -229,9 +228,9 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   }
 
 
-  void startInitialTimer() {
+  Future startInitialTimer() async {
 
-    TtsRepository.speak(AppStrings.getReady);
+    await TtsRepository.speak(AppStrings.getReady);
 
     initTimer = Timer.periodic(const Duration(seconds: 1), (timer){
       if(initTimerCounter==0) {

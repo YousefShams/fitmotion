@@ -121,7 +121,9 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
 
   @override
   Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults,
-      Map<int,bool> mirror) {
+      Map<int,bool> mirror, bool? shouldMirror) {
+
+    if (shouldMirror == false) return angleResults;
 
     Map<int, AngleResult> purifiedAngles = {};
 
@@ -165,6 +167,7 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
           purifiedAngles[prevIndex] = AngleResult(angleResults[prevIndex]!.name, betterResult.accuracyPercentage,
               betterResult.isError, betterResult.status, correctionString);
         }
+
         else {
           purifiedAngles[index] = angleResult;
           purifiedAngles[prevIndex] = angleResults[prevIndex]!;

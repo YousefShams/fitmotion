@@ -207,6 +207,7 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "calories" : ExerciseConsts.averageFitnessCaloriesPerMin,
     "categories": <ActivityCategory>[ActivityCategory.morning, ActivityCategory.fullBody,ActivityCategory.lowerBody],
     "side" : true,
+    "mirror": false,
     "length" : ExerciseConsts.fitnessExerciseMoves,
     "directionType" : DirectionType.none,
     "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,

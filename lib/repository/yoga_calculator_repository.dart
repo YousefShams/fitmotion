@@ -54,7 +54,10 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
 
 
   @override
-  Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults, Map<int,bool> mirror) {
+  Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults,
+      Map<int,bool> mirror, bool? shouldMirror) {
+
+    if (shouldMirror == false) return angleResults;
 
     Map<int, AngleResult> purifiedAngles = {};
 

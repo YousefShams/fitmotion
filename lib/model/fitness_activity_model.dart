@@ -16,13 +16,13 @@ class FitnessActivity extends Activity {
     required String name, required int difficulty, required String description,
     required DirectionType directionType, required String benefits,
     required String imageUrl, required double calories, required bool side,
-    required List<ActivityCategory> categories})
+    required List<ActivityCategory> categories, bool? mirror})
 
       : super(name : name, difficulty: difficulty, benefits: benefits, side: side,
       description: description, imageUrl: imageUrl, type: "fitness", length: length,
       calories: calories, time: ExerciseConsts.secondsPerFitnessMove*length,
-      directionType: directionType, categories : categories,
-      calculator: FitnessExerciseRepository(startAngles, endAngles, directionType, side)
+      directionType: directionType, categories : categories, mirror: mirror,
+      calculator: FitnessExerciseRepository(startAngles, endAngles, directionType, side),
     );
 
 
@@ -38,6 +38,7 @@ class FitnessActivity extends Activity {
       "calories" : calories,
       "categories": categories,
       "side": side,
+      "mirror": mirror,
       "directionType" : directionType,
       "startAngles": startAngles.map((index, angle) => MapEntry(index, (angle==null) ? null : angle.toDatabase())),
       "endAngles": endAngles.map((index, angle) => MapEntry(index, (angle==null) ? null : angle.toDatabase())),
@@ -55,7 +56,7 @@ class FitnessActivity extends Activity {
       length : json["length"], side: json["side"], directionType: json["directionType"],
       name: json["name"], difficulty:json["difficulty"], description: json["description"],
       benefits: json["benefits"], imageUrl: json["imageUrl"], calories: json["calories"],
-      categories: json["categories"]
+      categories: json["categories"], mirror: json["mirror"]
     );
   }
   
