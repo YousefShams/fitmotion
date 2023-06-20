@@ -42,7 +42,7 @@ class ExerciseVariables {
   }
 
   static bool isInExerciseList() {
-     return getCurrentExercises().length > 1;
+     return getCurrentExercises().length > 1 || isInRecommendedExercises;
   }
 
   static Activity getCurrentExercise() {
