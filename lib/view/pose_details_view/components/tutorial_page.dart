@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
-import 'package:onboarding/shared/components/page_title.dart';
 import 'package:onboarding/shared/components/wavy_title.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
@@ -20,6 +19,7 @@ class _TutorialPageState extends State<TutorialPage> {
 
   @override
   void initState() {
+    super.initState();
     controller = YoutubePlayerController(initialVideoId: widget.tutorialId);
   }
 

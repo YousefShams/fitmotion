@@ -12,7 +12,8 @@ import 'exercise_repository.dart';
 
 class DetectorRepository {
 
-  InputImage prepareImageForModel(cameraImage, sensorOrientation) {
+  InputImage prepareImageForModel(CameraImage cameraImage, sensorOrientation) {
+
     WriteBuffer? allBytes = WriteBuffer();
     for (final Plane plane in cameraImage.planes) {
       allBytes.putUint8List(plane.bytes);
@@ -20,7 +21,7 @@ class DetectorRepository {
 
     final bytes = allBytes.done().buffer.asUint8List();
 
-    final Size imageSize = Size(cameraImage.width.toDouble(), cameraImage.heightFactor.toDouble());
+    final Size imageSize = Size(cameraImage.width.toDouble(), cameraImage.height.toDouble());
 
     final InputImageRotation? imageRotation = InputImageRotationValue
         .fromRawValue(sensorOrientation);
@@ -71,6 +72,7 @@ class DetectorRepository {
     return landmarks.toList();
   }
 
+
   Map<int, Angle> calculateAnglesFromLandmarks(List<Landmark> landmarks) {
 
     Map<int, Angle> angles = {};
@@ -107,35 +109,6 @@ class DetectorRepository {
     return  isPoseSide == isUserSide;
   }
 
-
-
-  // bool bodyOrientationMatch(bool isPoseSide, List<Landmark> landmarks) {
-  //
-  //   if(landmarks.isEmpty) return true;
-  //
-  //   final halfBody1 = Landmark((landmarks[11].x+landmarks[23].x)/2, (landmarks[11].y+landmarks[23].y)/2, 0.0, "", 0, 0);
-  //   final halfBody2 = Landmark((landmarks[12].x+landmarks[24].x)/2, (landmarks[12].y+landmarks[24].y)/2, 0.0, "", 0, 0);
-  //
-  //   double bodyHeight1 = _manhattanDistance(landmarks[11], landmarks[23]);
-  //   double bodyHeight2 = _manhattanDistance(landmarks[12], landmarks[24]);
-  //   double bodyHeight = min(bodyHeight1, bodyHeight2);
-  //   double bodyWidth = _manhattanDistance(halfBody1, halfBody2);
-  //
-  //
-  //
-  //   double ratio = bodyHeight/bodyWidth;
-  //   print("${ratio}");
-  //   print("${ratio}");
-  //   print("${ratio}");
-  //   print("${ratio}");
-  //   print("${ratio}");
-  //
-  //   const sideThreshold = 20;
-  //
-  //   final isUserSide = ratio > sideThreshold;
-  //
-  //   return  isPoseSide == isUserSide;
-  // }
 
   bool areAllLandmarksInFrame(List<Landmark> landmarks) {
     final landmarksInFrame = landmarks.where((landmark) => landmark.accuracy > 80).toList().length;

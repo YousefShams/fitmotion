@@ -18,11 +18,20 @@ class AppStrings {
 
   static const homeContinueJourney = "Continue\nJourney";
   static const homeStartJourney = "Start\nJourney";
+  static const homeStartJourneyShowcase = '''Here our coach provides you a list of 
+  of your daily exercises based on your previous progress,
+   it the best place to progress more and more everyday''';
+
 
 
   static const homeYoga = "Yoga\nCenter";
+  static const homeYogaShowcase = '''Here is your yoga center,
+   where you can choose a specific yoga pose and practice it as you like''';
+
 
   static const homeFitness = "Fitness\nCenter";
+  static const homeFitnessShowcase = '''Here is your fitness center,
+   where you can choose a specific fitness exercise and practice it as you like''';
 
   static const findCoachesTitle = "Find your coach";
 

@@ -3,7 +3,7 @@ import 'package:onboarding/shared/components/animated_opacity_widget.dart';
 import 'package:onboarding/shared/components/page_transition.dart';
 import 'package:onboarding/view/workout_view/workout.dart';
 import 'package:onboarding/view_model/main_view_model/main_cubit.dart';
-import 'components/home_compnents.dart';
+import 'components/home_components.dart';
 
 
 class HomeScreen extends StatelessWidget {
@@ -22,8 +22,8 @@ class HomeScreen extends StatelessWidget {
               children: [
                 HomeTitle("${cubit.user?.name}", context),
                 HomeContinue(height: screenHeight, prevPosesLen: cubit.user!.previousPosesNames.length,),
-                HomeYoga(screenHeight, () { Navigator.push(context, PageTransition(const WorkoutScreen(0)));} ),
-                HomeFitness(screenHeight, () {  Navigator.push(context, PageTransition(const WorkoutScreen(1))); } )
+                HomeYoga(screenHeight, () { Navigator.push(context, PageTransition(const WorkoutScreen(0)));}),
+                HomeFitness(screenHeight, () {  Navigator.push(context, PageTransition(const WorkoutScreen(1))); })
               ],
             ),
         ),
@@ -31,5 +31,4 @@ class HomeScreen extends StatelessWidget {
     );
 
   }
-
 }

@@ -34,6 +34,7 @@ class CalculatorRepository {
     return Angle(points[1], angle, predAccuracy: accuracy);
   }
 
+
   static AngleResult calculatePoseAngleResult(Angle userAngle, Angle? poseAngle, Map thresholds) {
 
     if(poseAngle == null)

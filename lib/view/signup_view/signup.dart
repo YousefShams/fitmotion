@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/shared/components/loading_screen.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
+import 'package:onboarding/view/signup_view/components/signup_password.dart';
 import 'package:onboarding/view/signup_view/components/signup_wokplace_loaction_button.dart';
 import '../../shared/services/utils.dart';
 import '../../view_model/signup_view_model/signup_cubit.dart';
@@ -59,7 +60,7 @@ class SignupScreen extends StatelessWidget {
                                 children: [
                                   SignupTextField("full name", cubit),
                                   SignupTextField("email", cubit),
-                                  SignupTextField("password", cubit),
+                                  SignupPassword(cubit: cubit),
                                   SignupCountryPicker(context, cubit.country, cubit.updateCountry),
                                   SignupTextField("city", cubit),
                                   SignupPhoneField(cubit),

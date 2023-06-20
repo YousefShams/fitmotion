@@ -25,6 +25,7 @@ class DBKeys {
   static const authBoxKey = "auth";
   static const isOnBoardUserKey = "isOnBoard";
   static const isSignedInUserKey = "isSignedIn";
+  static const isShowcaseDone = "isShowcaseDone";
 
 
   static const recommendedPosesBoxKey = "recommendedPoses";
@@ -52,7 +53,5 @@ class DBKeys {
   static const remoteCoachesKey = "coaches";
 
 
-  static const remoteClustersDBKey = "clusters";
-  static const remoteClustersDocKey = "clusters";
 
 }

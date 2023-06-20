@@ -25,10 +25,10 @@ class ExerciseCameraWithLandmarks extends StatelessWidget {
               ExerciseCameraView(cubit.camController, 1/aspectRatio*w, w),
               ...cubit.landmarksLineWidgets,
               Align(
-                alignment: Alignment.topCenter,
+                alignment: Alignment.topRight,
                 child: Visibility(
                   visible: cubit.animationVisible,
-                  child: Lottie.asset(AssetsData.scoreIncreaseImage, width: 100)
+                  child: Lottie.asset(AssetsData.scoreIncreaseImage, width: 200)
                 ),
               )
             ],

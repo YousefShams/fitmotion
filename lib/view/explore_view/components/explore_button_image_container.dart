@@ -36,7 +36,7 @@ class _ExploreButtonImageState extends State<ExploreButtonImage> {
           secondChild: SizedBox(width: width, height: width),
           firstChild: Lottie.asset(widget.imgPath, width: width , fit: BoxFit.cover, onLoaded: (_) { setState(() {
             loaded = true;
-          }); }),
+          }); }, key: Key(widget.imgPath)),
         ) : Image.asset(widget.imgPath, width: widget.width),
       ),
     );
