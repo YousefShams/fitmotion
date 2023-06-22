@@ -1,6 +1,7 @@
 // ignore_for_file: non_constant_identifier_names
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:onboarding/shared/components/show_case_widget.dart';
 import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
@@ -98,19 +99,25 @@ class HomeBigButton extends StatelessWidget {
 class HomeContinue extends StatelessWidget {
   final double height;
   final int prevPosesLen;
-  const HomeContinue({Key? key, required this.height, required this.prevPosesLen}) : super(key: key);
+  final GlobalKey globalKey;
+  const HomeContinue({Key? key, required this.height, required this.prevPosesLen, required this.globalKey}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return HomeBigButton(
-        color: const Color.fromARGB(255, 205, 99, 169),
-        x: -0.8,
-        text: (prevPosesLen == 0) ? AppStrings.homeStartJourney : AppStrings.homeContinueJourney,
-        image: AssetsData.homeContinueImage,
-        textStart: false,
-        height: height,
-        shadow: Colors.pink[600],
-        onPressed: (){Navigator.pushNamed(context, AppRoutes.continueJourneyRoute);}
+    return ShowCaseView(
+      globalKey: globalKey,
+      title: "Start Your Journey",
+      description: AppStrings.homeStartJourneyShowcase,
+      child: HomeBigButton(
+          color: const Color.fromARGB(255, 205, 99, 169),
+          x: -0.8,
+          text: (prevPosesLen == 0) ? AppStrings.homeStartJourney : AppStrings.homeContinueJourney,
+          image: AssetsData.homeContinueImage,
+          textStart: false,
+          height: height,
+          shadow: Colors.pink[600],
+          onPressed: (){Navigator.pushNamed(context, AppRoutes.continueJourneyRoute);}
+      ),
     );
   }
 }
@@ -118,19 +125,26 @@ class HomeContinue extends StatelessWidget {
 class HomeYoga extends StatelessWidget {
   final double height;
   final VoidCallback changeEvent;
-  const HomeYoga(this.height, this.changeEvent,  {Key? key}) : super(key: key);
+  final GlobalKey globalKey;
+
+  const HomeYoga(this.height, this.changeEvent,  {Key? key, required this.globalKey}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return HomeBigButton(
-      color: const Color.fromARGB(255, 99, 205, 129),
-      x: 1.0,
-      text: AppStrings.homeYoga,
-      image: AssetsData.homeYogaImage,
-      textStart: true,
-      height: height,
-      shadow: Colors.green[600],
-      onPressed: changeEvent
+    return ShowCaseView(
+        globalKey: globalKey,
+        title: "Practice Yoga Poses",
+        description: AppStrings.homeYogaShowcase,
+        child: HomeBigButton(
+            color: const Color.fromARGB(255, 99, 205, 129),
+            x: 1.0,
+            text: AppStrings.homeYoga,
+            image: AssetsData.homeYogaImage,
+            textStart: true,
+            height: height,
+            shadow: Colors.green[600],
+            onPressed: changeEvent
+        )
     );
   }
 }
@@ -138,19 +152,26 @@ class HomeYoga extends StatelessWidget {
 class HomeFitness extends StatelessWidget {
   final double height;
   final VoidCallback changeEvent;
-  const HomeFitness(this.height, this.changeEvent, {Key? key}) : super(key: key);
+  final GlobalKey globalKey;
+
+  const HomeFitness(this.height, this.changeEvent, {Key? key, required this.globalKey}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return HomeBigButton(
-      color: const Color.fromARGB(255, 97, 157, 200),
-      x: -0.8,
-      text: AppStrings.homeFitness,
-      image: AssetsData.homeFitnessImage,
-      textStart: false,
-      height: height,
-      shadow: Colors.blue[800],
-      onPressed: changeEvent
+    return ShowCaseView(
+        globalKey: globalKey,
+        title: "Practice Fitness Exercises",
+        description: AppStrings.homeFitnessShowcase,
+        child: HomeBigButton(
+            color: const Color.fromARGB(255, 97, 157, 200),
+            x: -0.8,
+            text: AppStrings.homeFitness,
+            image: AssetsData.homeFitnessImage,
+            textStart: false,
+            height: height,
+            shadow: Colors.blue[800],
+            onPressed: changeEvent
+        )
     );
   }
 }

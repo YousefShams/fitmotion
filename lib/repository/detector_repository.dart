@@ -51,6 +51,7 @@ class DetectorRepository {
     return InputImage.fromBytes(bytes: bytes, inputImageData: inputImageData);
   }
 
+
   Future<List<Landmark>> extractLandmarks(PoseDetector detector, frameDimensions, preprocessedImage) async {
     List<Landmark> landmarks = [];
     final poses = await detector.processImage(preprocessedImage);
@@ -81,7 +82,9 @@ class DetectorRepository {
 
     for (List<int> points in ExerciseConsts.points4AngleCalcs) {
       if (max(points.first, points.last) < landmarks.length) {
+
         angles[points[1]] = CalculatorRepository.calculateAngle(points, landmarks);
+
       }
     }
 

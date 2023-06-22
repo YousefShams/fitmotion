@@ -8,7 +8,7 @@ class ShowCaseView extends StatelessWidget {
       required this.title,
       required this.description,
       required this.child,
-      this.shapeBorder = const CircleBorder()})
+      this.shapeBorder = const StadiumBorder()})
       : super(key: key);
 
   final GlobalKey globalKey;
@@ -21,6 +21,7 @@ class ShowCaseView extends StatelessWidget {
     return Showcase(
         key: globalKey,
         title: title,
+        contentPadding: const EdgeInsets.all(20),
         description: description,
         shapeBorder: shapeBorder,
         child: child

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
+import 'package:showcaseview/showcaseview.dart';
 import '../../data/local/local_api.dart';
 import '../../data/network/remote_api.dart';
 import '../../repository/recommendation_repository.dart';
@@ -33,16 +34,20 @@ class MainScreen extends StatelessWidget {
             }
 
             else {
-              return Scaffold(
-                appBar: FitkitAppBar(),
-                extendBody: true,
-                body: cubit.body,
-                bottomNavigationBar: BottomNavBar(
-                  cubit.navBarIndex,
-                  cubit.ToggleNavBar,
-                  cubit.navBarKey,
-                  context
-                ),
+              return ShowCaseWidget(
+                builder: Builder(builder: (context) =>
+                    Scaffold(
+                      appBar: FitkitAppBar(),
+                      extendBody: true,
+                      body: cubit.body,
+                      bottomNavigationBar: BottomNavBar(
+                          cubit.navBarIndex,
+                          cubit.ToggleNavBar,
+                          cubit.navBarKey,
+                          context
+                      ),
+                    )
+                )
               );
             }
         }

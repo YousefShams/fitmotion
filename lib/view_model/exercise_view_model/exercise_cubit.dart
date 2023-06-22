@@ -233,6 +233,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     await TtsRepository.speak(AppStrings.getReady);
 
     initTimer = Timer.periodic(const Duration(seconds: 1), (timer){
+
       if(initTimerCounter==0) {
         isInitTimerDone = true;
         timer.cancel();

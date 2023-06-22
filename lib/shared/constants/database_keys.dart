@@ -26,6 +26,7 @@ class DBKeys {
   static const isOnBoardUserKey = "isOnBoard";
   static const isSignedInUserKey = "isSignedIn";
   static const isShowcaseDone = "isShowcaseDone";
+  static const isFirstShowcase = "isFirstShowcase";
 
 
   static const recommendedPosesBoxKey = "recommendedPoses";

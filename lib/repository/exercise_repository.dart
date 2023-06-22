@@ -25,7 +25,8 @@ class CalculatorRepository {
     double x3 = landmarks[ points[2] ].x;  double y3 = landmarks[ points[2] ].y;
 
 
-    double angle = ( atan2(y3 - y2, x3 - x2) - atan2(y1 - y2, x1 - x2)) * 180 / pi;
+    double angle = ( atan2(y3 - y2, x3 - x2) - atan2(y1 - y2, x1 - x2) ) * 180 / pi;
+
     if(angle < 0) angle += 360;
 
     double accuracy = min(landmarks[ points[0] ].accuracy,
