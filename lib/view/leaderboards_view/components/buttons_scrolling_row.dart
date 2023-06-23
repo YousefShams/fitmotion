@@ -15,7 +15,7 @@ class LeaderboardsButtons extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.only(left: 8,top: 8,right: 3),
+            padding: const EdgeInsets.only(left: 20,top: 8,right: 3),
             child: LeaderboardsButton(text: 'All', onPressed: () {
               leaderboardsCubit.updateViewUsers(1);
             },color: leaderboardsCubit.currentButtonNumber==1? const Color(0xFF00FF92) : const Color(0xFFDBEDE7),

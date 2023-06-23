@@ -12,7 +12,7 @@ class ExerciseListNoPoses extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ContinueJourneyCubit cubit = BlocProvider.of(context);
+    dynamic cubit = (isRecommendedList) ? ContinueJourneyCubit.get(context) : null;
     return Expanded(
       child: Center(
         child: Column(
@@ -34,7 +34,7 @@ class ExerciseListNoPoses extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 15),
-            DefaultButton(text: "Show now", onPressed: cubit.showExercises, color: AppStyles.primaryColorDarker.withOpacity(0.65),),
+            (isRecommendedList) ? DefaultButton(text: "Show now", onPressed: cubit.showExercises, color: AppStyles.primaryColorDarker.withOpacity(0.65),) : const SizedBox.shrink(),
             const Spacer(flex: 3),
           ],
         ),

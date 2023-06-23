@@ -14,10 +14,6 @@ class ExploreButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final w = MediaQuery.of(context).size.width;
-    final textWidth = w*0.45;
-    final imageWidth = w*0.35;
-
     return GestureDetector(
       onTap: (){
         Navigator.pushNamed(context, AppRoutes.programExercisesRoute, arguments: category);
@@ -41,15 +37,14 @@ class ExploreButton extends StatelessWidget {
             child: Row(
               children: [
                 SizedBox(
-                  width: textWidth,
-                  child: FittedBox(child: ExploreButtonText(title: title, subtitle: subtitle)),
+                  child: ExploreButtonText(title: title, subtitle: subtitle),
                 ),
               ],
             ),
           ),
           Align(
             alignment: const Alignment(0.95,0),
-            child: ExploreButtonImage(color: color, imgPath: imgPath, width: imageWidth),
+            child: ExploreButtonImage(color: color, imgPath: imgPath, width: 140),
           )
         ],
       ),

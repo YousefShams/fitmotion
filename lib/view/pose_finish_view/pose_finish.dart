@@ -53,7 +53,7 @@ class _PoseFinishScreenState extends State<PoseFinishScreen> {
               Row(
                 children: [
                   PoseFinishReportButton(onPressed: (){Navigator.pushNamed(context, AppRoutes.coachReportRoute);}),
-                  PoseFinishButton(onPressed: (){Navigator.pushReplacementNamed(context, AppRoutes.mainRoute);})
+                  PoseFinishButton(onPressed: (){Navigator.pushNamedAndRemoveUntil(context, AppRoutes.mainRoute, (route) => false,);})
                 ],
               )
             ],

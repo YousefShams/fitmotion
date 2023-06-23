@@ -1,6 +1,7 @@
-import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:onboarding/shared/components/show_case_widget.dart';
+import '../../view_model/main_view_model/main_cubit.dart';
 import '../styles/AppStyles.dart';
 
 class BottomNavBar extends StatelessWidget {
@@ -14,45 +15,63 @@ class BottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const double navItemRadius = 25;
-    return CurvedNavigationBar(
+    const double navItemRadius = 12;
+    MainCubit cubit = MainCubit.get(context);
+    return BottomNavigationBar(
       key: navKey,
-      color: AppStyles.navBarColor,
-      buttonBackgroundColor: AppStyles.navBarActiveColor,
-      backgroundColor: Colors.transparent,
-      index: index,
-      height: 55,
+      showSelectedLabels: false,
+      currentIndex: index,
+      type: BottomNavigationBarType.fixed,
+      showUnselectedLabels: false,
+      backgroundColor: Colors.white,
+      elevation: 10,
       onTap: (index){ function(index, mainContext); },
       items:  [
-        CircleAvatar(
-            radius: (index==0) ? navItemRadius : navItemRadius/2,
-            foregroundColor: (index==0) ? AppStyles.primaryColor : Colors.black,
-            backgroundColor:  (index==0) ? Colors.black : Colors.transparent,
-            child: const FaIcon(FontAwesomeIcons.rankingStar)
+        BottomNavigationBarItem(
+          label: "Leaderboards",
+          icon: ShowCaseView(
+            globalKey: cubit.navBarKeys[0],
+            title: "Leaderboards",
+            description: "List of globally ranked users based on their points",
+            child: FaIcon(FontAwesomeIcons.rankingStar, size: navItemRadius*2,
+              color: (index==0) ? AppStyles.primaryColor : Colors.black,
+            ),
+          ),
         ),
-        CircleAvatar(
-            radius: (index==1) ? navItemRadius : navItemRadius/2,
-            foregroundColor: (index==1) ? AppStyles.primaryColor : Colors.black,
-            backgroundColor:  (index==1) ? Colors.black : Colors.transparent,
-            child: const FaIcon(FontAwesomeIcons.userNinja)
+        BottomNavigationBarItem(
+          label: "Coaches",
+          icon: ShowCaseView(
+              globalKey: cubit.navBarKeys[1],
+              title: "Coaches",
+              description: "Find and contact coaches near you",
+              child: FaIcon(FontAwesomeIcons.userNinja, size: navItemRadius*2,
+                color: (index==1) ? AppStyles.primaryColor : Colors.black,)),
         ),
-        CircleAvatar(
-            radius: (index==2) ? navItemRadius : navItemRadius/2,
-            foregroundColor: (index==2) ? AppStyles.primaryColor : Colors.black,
-            backgroundColor:  (index==2) ? Colors.black : Colors.transparent,
-            child: const FaIcon(FontAwesomeIcons.house)
+        BottomNavigationBarItem(
+          label: "Home",
+          icon: ShowCaseView(
+              globalKey: cubit.navBarKeys[2],
+              title: "Home",
+              description: "The place that lets you navigate to our training centers and it also lets you to perform your daily exercises",
+              child: FaIcon(FontAwesomeIcons.house, size: navItemRadius*2, color: (index==2) ? AppStyles.primaryColor : Colors.black,)),
         ),
-        CircleAvatar(
-            radius: (index==3) ? navItemRadius : navItemRadius/2,
-            foregroundColor: (index==3) ? AppStyles.primaryColor : Colors.black,
-            backgroundColor:  (index==3) ? Colors.black : Colors.transparent,
-            child: const FaIcon(FontAwesomeIcons.dumbbell)
+        BottomNavigationBarItem(
+          label: "Explore",
+          icon: ShowCaseView(
+              globalKey: cubit.navBarKeys[3],
+              title: "Explore our plans",
+              description: "This is the right place that offers a different plans that maybe suitable for you",
+              child: FaIcon(FontAwesomeIcons.dumbbell, size: navItemRadius*2,
+                color: (index==3) ? AppStyles.primaryColor : Colors.black,
+              )),
         ),
-        CircleAvatar(
-            radius: (index==4) ? navItemRadius : navItemRadius/2,
-            foregroundColor: (index==4) ? AppStyles.primaryColor : Colors.black,
-            backgroundColor:  (index==4) ? Colors.black : Colors.transparent,
-            child: const FaIcon(FontAwesomeIcons.solidUser)
+        BottomNavigationBarItem(
+          label: "Profile",
+          icon: ShowCaseView(
+              globalKey: cubit.navBarKeys[4],
+              title: "Profile",
+              description: "Here you can check your overall stats, edit your profile and configure settings and your preferences based on your need",
+              child: FaIcon(FontAwesomeIcons.solidUser, size: navItemRadius*2, color: (index==4) ? AppStyles.primaryColor : Colors.black,)),
         ),
       ],
     );

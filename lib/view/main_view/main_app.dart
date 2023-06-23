@@ -20,8 +20,10 @@ class MainScreen extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (_) =>
-        MainCubit(RecommendationRepository(), UserRepository(LocalApi(), RemoteApi()))..playWelcomeSound()
-          ..GetUserLocalData()),
+        MainCubit(RecommendationRepository(), UserRepository(LocalApi(), RemoteApi()), LocalApi())
+          ..playWelcomeSound()
+          ..GetUserLocalData()
+        ),
       ],
 
       child: BlocConsumer<MainCubit, MainState>(
@@ -41,10 +43,10 @@ class MainScreen extends StatelessWidget {
                       extendBody: true,
                       body: cubit.body,
                       bottomNavigationBar: BottomNavBar(
-                          cubit.navBarIndex,
-                          cubit.ToggleNavBar,
-                          cubit.navBarKey,
-                          context
+                        cubit.navBarIndex,
+                        cubit.ToggleNavBar,
+                        cubit.navBarKey,
+                        context,
                       ),
                     )
                 )

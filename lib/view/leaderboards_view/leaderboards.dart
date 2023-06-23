@@ -33,6 +33,7 @@ class LeaderboardsScreen extends StatelessWidget {
             return Scaffold(
               body: AnimatedOpacityTransition(
                     Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const LeaderboardsTitle(),
                         LeaderboardsCurrentUserInfo(userName: cubit.currentUser!.name, userImgPath: cubit.userImgPath, totalScore: cubit.currentUser!.totalScore,),

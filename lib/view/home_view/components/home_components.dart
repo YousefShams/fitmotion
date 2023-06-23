@@ -18,7 +18,7 @@ class HomeTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 15),
+      padding: const EdgeInsets.only(left: 20,bottom: 5),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.baseline,
         textBaseline: TextBaseline.alphabetic,
@@ -51,10 +51,11 @@ class HomeBigButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    double imageHeight = height * (22/100);
+    double imageHeight = height * (23.5/100);
+    double screenWidth = MediaQuery.of(context).size.width;
     return MaterialButton(
         onPressed: onPressed,
-        padding: EdgeInsets.zero,
+        padding: const EdgeInsets.fromLTRB(20,0,20,5),
         splashColor: Colors.transparent,
         highlightColor: Colors.transparent,
         hoverColor: Colors.transparent,
@@ -67,7 +68,7 @@ class HomeBigButton extends StatelessWidget {
               Container(
                 height: imageHeight-32,
                 width: double.infinity,
-                padding: const EdgeInsets.fromLTRB(30, 7, 30, 7),
+                padding: const EdgeInsets.fromLTRB(30, 0, 30, 0),
                 decoration: BoxDecoration(
                   color: color,
                   borderRadius: BorderRadius.circular(20),
@@ -81,7 +82,7 @@ class HomeBigButton extends StatelessWidget {
                       style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w500,
-                        fontSize: height * (3.2/100),
+                        fontSize: screenWidth * (6/100),
                       ),
                     ),
                   ],
