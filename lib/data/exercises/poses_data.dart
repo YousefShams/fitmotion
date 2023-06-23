@@ -16,12 +16,12 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "difficulty": 2,
     "side": true,
     "calories" : ExerciseConsts.averageYogaCaloriesPerMin,
-    "categories": <ActivityCategory>[ActivityCategory.fullBody,],
+    "categories": <ActivityCategory>[ActivityCategory.fullBody],
     "time" : ExerciseConsts.yogaExerciseTime,
-    "directionType" : DirectionType.none,
+    "directionType" : DirectionType.vertical,
     "tutorialId": "0-N8ty8OMts",
-    "angles" : Utils.getPoseAngles(lShoulder: 30.0, rShoulder: 30.0, lElbow: 185.0, rElbow: 185.0,
-      lWaist: 245.0, rWaist: 245.0, lKnee: 175.0, rKnee: 175.0,
+    "angles" : Utils.getPoseAngles(lShoulder: 305.0, rShoulder: 305.0, lElbow: 162.0, rElbow: 162.0,
+      lWaist: 50.0, rWaist: 50.0, lKnee: 190.0, rKnee: 190.0,
 
     ),
   }, //Boat

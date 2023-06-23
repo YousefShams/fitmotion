@@ -61,30 +61,31 @@ class PoseDetailsScreen extends StatelessWidget {
                       visible: pose.tutorialId != null,
                       child: Container(
                         alignment: Alignment.topLeft,
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                        child: IconButton(
+                        padding: const EdgeInsets.symmetric(horizontal: 13),
+                        child: FloatingActionButton(
+                          mini: true,
+                            elevation: 0,
                             onPressed: (){
                               Navigator.push(context, MaterialPageRoute(builder:
                                   (context) => TutorialPage(exerciseName: pose.name,
                                     tutorialId: pose.tutorialId!, description: pose.description,)
                               ));
                             },
-                            icon: const Icon(Icons.ondemand_video_rounded, color: AppStyles.primaryColorDarker,)),
+                            child: const Icon(Icons.ondemand_video_rounded, color: Colors.white,)),
                       ),
                     ),
                     Positioned.fill(
                       child: Align(
                         alignment: Alignment.topRight,
                         child: Padding(
-                          padding: const EdgeInsets.only(right: 10.0),
-                          child: TextButton(
+                          padding: const EdgeInsets.only(right: 13.0),
+                          child: FloatingActionButton(
+                            mini: true,
+                              elevation: 0,
                               onPressed: (){
                                 showModalBottomSheet(context: context, builder: (context)=>const InstructionsGuide(), shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))));
                               },
-                              child: const Text(
-                                "Instructions",
-                                style: TextStyle(color: AppStyles.primaryColorDarker, fontSize: 11),
-                              )
+                              child: const Icon(Icons.rule_rounded, color: Colors.white,)
                           ),
                         ),
                       ),

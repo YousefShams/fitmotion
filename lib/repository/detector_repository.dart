@@ -66,7 +66,6 @@ class DetectorRepository {
               landmark.likelihood*100
             )
         );
-        //print(landmarks.last.type + ", x:" + landmarks.last.x.toString()+ ", y:" + landmarks.last.y.toString());
       });
       break;
     }
@@ -84,7 +83,7 @@ class DetectorRepository {
       if (max(points.first, points.last) < landmarks.length) {
 
         angles[points[1]] = CalculatorRepository.calculateAngle(points, landmarks);
-
+        print(angles[points[1]]!.name + ": ${angles[points[1]]!.value}");
       }
     }
 
@@ -105,7 +104,7 @@ class DetectorRepository {
 
     double ratio = bodyHeight/bodyWidth;
 
-    const sideThreshold = 3.3;
+    const sideThreshold = 3.5;
 
     final isUserSide = ratio > sideThreshold;
 

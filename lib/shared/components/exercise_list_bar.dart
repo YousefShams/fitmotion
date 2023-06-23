@@ -28,14 +28,13 @@ class ExerciseListBar extends StatelessWidget {
           const Spacer(),
           Padding(
             padding: const EdgeInsets.only(right: 20.0),
-            child: TextButton(
+            child: FloatingActionButton(
+                mini: true,
+                elevation: 0,
                 onPressed: (){
                   showModalBottomSheet(context: context, builder: (context)=>const InstructionsGuide(), shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))));
                 },
-                child: const Text(
-                  "Instructions",
-                  style: TextStyle(color: AppStyles.primaryColorDarker, fontSize: 11),
-                )
+                child: const Icon(Icons.rule_rounded, color: Colors.white,)
             ),
           )
         ],
