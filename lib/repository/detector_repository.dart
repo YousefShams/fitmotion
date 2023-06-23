@@ -83,7 +83,6 @@ class DetectorRepository {
       if (max(points.first, points.last) < landmarks.length) {
 
         angles[points[1]] = CalculatorRepository.calculateAngle(points, landmarks);
-        print(angles[points[1]]!.name + ": ${angles[points[1]]!.value}");
       }
     }
 
@@ -104,7 +103,7 @@ class DetectorRepository {
 
     double ratio = bodyHeight/bodyWidth;
 
-    const sideThreshold = 3.5;
+    const sideThreshold = 3.2;
 
     final isUserSide = ratio > sideThreshold;
 
@@ -113,7 +112,7 @@ class DetectorRepository {
 
 
   bool areAllLandmarksInFrame(List<Landmark> landmarks) {
-    final landmarksInFrame = landmarks.where((landmark) => landmark.accuracy > 80).toList().length;
+    final landmarksInFrame = landmarks.where((landmark) => landmark.accuracy > 60).toList().length;
     return landmarksInFrame == 33;
   }
 

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:onboarding/shared/components/page_title.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 
 
