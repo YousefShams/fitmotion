@@ -3,6 +3,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:lottie/lottie.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
 import 'package:onboarding/shared/components/default_button.dart';
+import 'package:onboarding/shared/components/instructions_guide.dart';
 import 'package:onboarding/shared/components/page_title.dart';
 import 'package:onboarding/shared/styles/AppStyles.dart';
 import 'package:onboarding/view/pose_details_view/components/tutorial_page.dart';
@@ -69,6 +70,23 @@ class PoseDetailsScreen extends StatelessWidget {
                               ));
                             },
                             icon: const Icon(Icons.ondemand_video_rounded, color: AppStyles.primaryColorDarker,)),
+                      ),
+                    ),
+                    Positioned.fill(
+                      child: Align(
+                        alignment: Alignment.topRight,
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 10.0),
+                          child: TextButton(
+                              onPressed: (){
+                                showModalBottomSheet(context: context, builder: (context)=>const InstructionsGuide(), shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))));
+                              },
+                              child: const Text(
+                                "Instructions",
+                                style: TextStyle(color: AppStyles.primaryColorDarker, fontSize: 11),
+                              )
+                          ),
+                        ),
                       ),
                     ),
                   ],

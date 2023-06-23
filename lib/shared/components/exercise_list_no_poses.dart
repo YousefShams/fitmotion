@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lottie/lottie.dart';
 import 'package:onboarding/shared/components/default_button.dart';
 import 'package:onboarding/shared/constants/assets_data.dart';

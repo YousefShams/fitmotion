@@ -109,11 +109,12 @@ class PoseFinishViewModel {
     final audio = AudioService();
     if(shouldCelebrate()) audio.play(AssetsData.cheeringAudio, volume: 0.3);
 
-    Future.delayed(const Duration(milliseconds: 1000), (){
+    Future.delayed( const Duration(milliseconds: 1000), (){
 
-      final shouldTts = Random().nextInt(2) == 0 ? true : false;
-      if(shouldTts) TtsRepository.speak(getCelebrationTitle());
-      else audio.play(AssetsData.niceExerciseAudio);
+      TtsRepository.speak(getCelebrationTitle());
+      //final shouldTts = Random().nextInt(2) == 0 ? true : false;
+      //if(shouldTts) TtsRepository.speak(getCelebrationTitle());
+      //else audio.play(AssetsData.niceExerciseAudio);
 
     });
   }

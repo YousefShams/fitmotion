@@ -11,7 +11,7 @@ class SuccessSpeechRepository {
   static const cheeringStrings = ["Good work", "Keep up", "You are doing a great job", "Impressive", "You rock",  "Awesome"];
 
   final audio = AudioService();
-  final wooAudioPaths = [AssetsData.heyWooAudio, AssetsData.wooAudio];
+  //final wooAudioPaths = [AssetsData.heyWooAudio, AssetsData.wooAudio];
 
   Future<DateTime> speakCheers(DateTime lastSpeak, double prevCounter, double currCounter) async {
 
@@ -20,11 +20,12 @@ class SuccessSpeechRepository {
     if(canSpeak(lastSpeak)) {
       if(currCounter > prevCounter) {
         final cheeringString = cheeringStrings[ Random().nextInt(cheeringStrings.length) ];
-        final wooPath = wooAudioPaths[ Random().nextInt(wooAudioPaths.length) ];
-        final shouldTts = Random().nextInt(2) == 0 ? true : false;
+        //final wooPath = wooAudioPaths[ Random().nextInt(wooAudioPaths.length) ];
+        //final shouldTts = Random().nextInt(2) == 0 ? true : false;
 
-        if(shouldTts) await TtsRepository.speak(cheeringString);
-        else audio.play(wooPath);
+        await TtsRepository.speak(cheeringString);
+        //if(shouldTts) await TtsRepository.speak(cheeringString);
+        //else audio.play(wooPath);
 
         return DateTime.now();
       }

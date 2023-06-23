@@ -25,35 +25,35 @@ class _TutorialPageState extends State<TutorialPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: FitkitAppBarWithBack(context),
-      body: YoutubePlayerBuilder(
-          player: YoutubePlayer(controller: controller, onEnded: (_){ controller.seekTo(const Duration(seconds: 0)); },),
-          builder: (context , player) =>
-          SingleChildScrollView(
-            child: SafeArea(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  WavyTitle(title: "${widget.exerciseName} Tutorial"),
-                  const SizedBox(height: 70),
-                  ClipRRect(borderRadius: BorderRadius.circular(10), clipBehavior: Clip.antiAliasWithSaveLayer, child: player),
-                  const SizedBox(height: 70,),
-                  const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 10.0),
-                    child: Text('Description',style: TextStyle(fontSize: 19,fontWeight: FontWeight.w800),),
+    return YoutubePlayerBuilder(
+        player: YoutubePlayer(controller: controller, onEnded: (_){ controller.seekTo(const Duration(seconds: 0)); },),
+        builder: (context , player) =>
+            Scaffold(
+              appBar: FitkitAppBarWithBack(context),
+              body: SingleChildScrollView(
+                child: SafeArea(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      WavyTitle(title: "${widget.exerciseName} Tutorial"),
+                      const SizedBox(height: 40),
+                      ClipRRect(borderRadius: BorderRadius.circular(10), clipBehavior: Clip.antiAliasWithSaveLayer, child: player),
+                      const SizedBox(height: 70,),
+                      const Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 10.0),
+                        child: Text('Description',style: TextStyle(fontSize: 19,fontWeight: FontWeight.w800),),
+                      ),
+                      const SizedBox(height: 10,),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal:20.0),
+                        child: Text(widget.description),
+                      ),
+                      const SizedBox(height: 10,),
+                    ],
                   ),
-                  const SizedBox(height: 10,),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal:20.0),
-                    child: Text(widget.description),
-                  ),
-                  const SizedBox(height: 10,),
-                ],
+                ),
               ),
-            ),
-          )
-      ),
+            )
     );
   }
 

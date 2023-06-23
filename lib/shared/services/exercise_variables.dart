@@ -9,10 +9,7 @@ class ExerciseVariables {
 
   static final exerciseRepo = CalculatorRepository();
 
-  static Map<bool, List<Activity>> currentExercises = {
-    true: [],
-    false: [],
-  };
+  static Map<bool, List<Activity>> currentExercises = { true: [], false: [] };
 
   static int initialExercisePoseIndex = 0;
 

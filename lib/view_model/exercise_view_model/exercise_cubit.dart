@@ -17,6 +17,7 @@ import 'package:onboarding/shared/services/utils.dart';
 import '../../model/activity_model.dart';
 import '../../repository/detector_repository.dart';
 import '../../repository/landmarks_widgets_repository.dart';
+import '../../shared/components/instructions_guide.dart';
 import '../../shared/constants/database_keys.dart';
 import '../../shared/enums/activity_status_enum.dart';
 import '../../shared/services/exercise_variables.dart';
@@ -83,6 +84,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   double yogaVolume = AudioService.defaultVolume;
   double fitnessVolume = AudioService.defaultVolume;
 
+  bool isExerciseTrackerEmpty = true;
+
 
 
 
@@ -98,14 +101,13 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
 
     try {
-
       //returns a list of different current mobile cameras
       List<CameraDescription> cameras = await availableCameras();
 
       //initializing a camera controller with camera 1 (front camera)
       camController = CameraController(cameras[1], cameraQuality, enableAudio: false);
 
-      camController?.initialize().then((value) {
+      camController?.initialize().then((value) async {
         isCamInit = true;
 
         //data that will help in the preprocessing of the image for model
@@ -115,6 +117,13 @@ class ExerciseCubit extends Cubit<ExerciseState> {
         //camController?.setExposureOffset(-0.125);
 
         emit(ExerciseCameraInitializedState());
+
+
+        // Showing the instructions to the user if it's the first time
+        if(isExerciseTrackerEmpty) {
+          await showModalBottomSheet(context: context, builder: (context)=>const InstructionsGuide(), shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))));
+        }
+
 
 
         //starting waiting timer before exercise
@@ -326,6 +335,13 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     const countdownKey = DBKeys.countdownSecondsKey;
     const camQualityKey = DBKeys.cameraQualityKey;
     final settingsData = await localApi.getAllData(DBKeys.settingsBoxKey);
+
+    if(settingsData[DBKeys.exerciseTrackerKey] == null) {
+      isExerciseTrackerEmpty = true;
+    }
+    else {
+      isExerciseTrackerEmpty = settingsData[DBKeys.exerciseTrackerKey].isEmpty;
+    }
     initTimerCounter = settingsData[countdownKey] == null ? initTimerCounter : (settingsData[countdownKey] as int);
     cameraQuality = ExerciseConsts.camQualities[(settingsData[camQualityKey] == null ?
     ExerciseConsts.cameraQuality : settingsData[camQualityKey]!)]!;

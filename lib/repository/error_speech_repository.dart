@@ -79,12 +79,6 @@ class ErrorSpeechRepository {
     return lastSpeak;
   }
 
-  // String getErrorString(Map<int,SpeechErrorResult> errorAngles, Map<int, int> anglesErrorTimes) {
-  //
-  //   final correctionString = errorAngles[index]!.shouldWiden ? "widen" : "tighten";
-  //   final correctionDirString = errorAngles[index]!.otherDirection ? "at the opposite direction" : "";
-  //   return "Please $correctionString your ${errorAngles[index]!.partName} angle $correctionDirString";
-  // }
 
   int getHighestErrorIndex(Map<int,int> reportErrors) {
     int index = 0;

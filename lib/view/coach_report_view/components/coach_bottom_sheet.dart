@@ -22,7 +22,7 @@ Future showChartBottomSheet(context, List<Map<String,dynamic>> data) async {
                        children: [
                          const Spacer(),
                          IconButton(onPressed: (){Navigator.pop(context);},
-                             icon: const Icon(Icons.arrow_drop_down_rounded ,size: 40,)
+                             iconSize: 50,icon: const Icon(Icons.arrow_drop_down_rounded,)
                          )
                        ],
                      ),
