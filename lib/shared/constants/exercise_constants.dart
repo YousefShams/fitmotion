@@ -34,7 +34,7 @@ class ExerciseConsts {
   static const yogaScoreMultiplier = 10;
   static const fitnessScoreAddFactor = 100;
 
-  static const yogaAccuracyThreshold = 83; //accuracy of angles should be more than 84%
+  static const yogaAccuracyThreshold = 80; //accuracy of angles should be more than 80%
   static const fitnessAccuracyThreshold = 75;
   static const purifyAngleThreshold = 20;
 
