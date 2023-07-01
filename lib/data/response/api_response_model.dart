@@ -13,7 +13,7 @@ class ApiResponse<T> {
  ApiResponse.error({this.data, this.message}) : status = ResponseStatus.error;
 
  @override
- String toString(){
+ String toString() {
   return "Status : $status \n Message : $message \n Data: $data" ;
  }
 }
