@@ -9,7 +9,11 @@ class LeaderboardListLoadingIndicator extends StatelessWidget {
   Widget build(BuildContext context) {
     return Visibility(
       visible: state is LeaderboardsListLoadingState,
-      child: const CircularProgressIndicator(),
+      child: Container(
+        alignment: Alignment.center,
+        padding: const EdgeInsets.only(bottom: 70),
+        child: const CircularProgressIndicator(strokeWidth: 6,),
+      ),
     );
   }
 }

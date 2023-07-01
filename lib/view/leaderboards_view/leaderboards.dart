@@ -37,9 +37,15 @@ class LeaderboardsScreen extends StatelessWidget {
                       children: [
                         const LeaderboardsTitle(),
                         LeaderboardsCurrentUserInfo(userName: cubit.currentUser!.name, userImgPath: cubit.userImgPath, totalScore: cubit.currentUser!.totalScore,),
-                        LeaderboardsButtons(leaderboardsCubit: cubit,),
-                        LeaderboardsAllUsersScore(users: cubit.viewUsers, controller: cubit.scrollController),
-                        LeaderboardListLoadingIndicator(state: state)
+                        LeaderboardsButtons(leaderboardsCubit: cubit),
+                        Expanded(
+                          child: Stack(
+                            children: [
+                              LeaderboardListLoadingIndicator(state: state),
+                              LeaderboardsAllUsersScore(users: cubit.viewUsers, controller: cubit.scrollController, state: state),
+                            ],
+                          ),
+                        )
                       ],
                 )
               ),

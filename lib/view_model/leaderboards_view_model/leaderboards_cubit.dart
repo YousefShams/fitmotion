@@ -96,6 +96,9 @@ class LeaderboardsCubit extends Cubit<LeaderboardsState> {
   Future onScrollEnd() async {
     if (scrollController.offset >= scrollController.position.maxScrollExtent && !scrollController.position.outOfRange) {
       await getNextTop10Users();
+      Future.delayed(const Duration(seconds: 1), (){
+        scrollController.animateTo(scrollController.position.maxScrollExtent-0.01 , duration: const Duration(seconds: 1), curve: Curves.easeInOut);
+      });
     }
   }
 
