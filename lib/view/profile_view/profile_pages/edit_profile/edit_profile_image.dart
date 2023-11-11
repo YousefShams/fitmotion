@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:onboarding/view/profile_view/profile_page_components/upper_profile_page.dart';
 import '../../../../shared/components/icon_button.dart';
-import '../../../../shared/styles/AppStyles.dart';
+import '../../../../shared/styles/app_styles.dart';
 
 
 double width = 10;

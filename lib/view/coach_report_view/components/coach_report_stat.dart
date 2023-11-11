@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/styles/AppStyles.dart';
+import 'package:onboarding/shared/styles/app_styles.dart';
 
 class CoachReportStat extends StatelessWidget {
   final String value;

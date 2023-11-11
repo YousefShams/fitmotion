@@ -1,0 +1,1 @@
+enum UserGoal {fatLoss, buildingMuscles, stayFit}

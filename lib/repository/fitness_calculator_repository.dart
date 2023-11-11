@@ -9,7 +9,7 @@ import 'base_exercise_calculator_repository.dart';
 import 'exercise_repository.dart';
 
 
-class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
+class FitnessExerciseRepository implements BaseExerciseCalculatorRepository {
   
   final Map<int, Angle?> poseStartAngles;
   final Map<int, Angle?> poseEndAngles;
@@ -90,10 +90,12 @@ class FitnessExerciseRepository implements BaseExerciseExerciseRepository {
   AngleResult calculateExerciseAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd}) {
 
     if(userAngle.predAccuracy < 25)
-      return AngleResult(userAngle.name, null, true, ActivityStatus.outOfRange, null);
+      return AngleResult(userAngle.name,null,true,ActivityStatus.outOfRange,null);
 
 
-    final diff = CalculatorRepository.calculateAngleDifferences(startAngle!.value,fitnessEnd.value);
+    final diff = CalculatorRepository.calculateAngleDifferences(
+        startAngle!.value,fitnessEnd.value);
+
     const factor = 0.008;
     final thresh = (180-diff) * factor;
     final errorThreshold = thresh * (1+ (thresh / (diff/23)));

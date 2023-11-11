@@ -1,6 +1,7 @@
 import 'package:onboarding/model/yoga_activity_model.dart';
 
 import '../data/exercises/poses_data.dart';
+import '../shared/enums/user_goals_enum.dart';
 
 
 class UserModel {
@@ -9,11 +10,7 @@ class UserModel {
   late String email;
   late String id;
   late String password;
-  late String phone;
-  late String city;
-  late String country;
   late String gender;
-  late String type;
   String? imgUrl;
   late dynamic age;
   late dynamic weight;
@@ -23,30 +20,24 @@ class UserModel {
   List<String> previousPosesNames=[];
   var totalScore =0;
   var accuracy = 0;
-  double lat = 0;
-  double lng = 0;
+  late UserGoal goal;
 
   UserModel({
     required this.name,
     required this.email,
     required this.id,
     required this.password,
-    required this.phone,
-    required this.city,
-    required this.country,
     required this.gender,
-    required this.type,
     required this.age,
     required this.weight,
     required this.imgUrl,
+    required this.goal,
     this.progressionNum = 0,
     this.level = 1,
     this.secondsSpent = 0,
     this.previousPosesNames=const[],
     this.totalScore = 0,
     this.accuracy = 0,
-    this.lat = 0,
-    this.lng = 0,
   });
 
   Map<String, dynamic> toDatabase() {
@@ -56,21 +47,16 @@ class UserModel {
       'email': email,
       'id': id,
       'password': password,
-      'phone': phone,
-      'city': city,
-      'country' : country,
       'gender': gender,
       'imgUrl': imgUrl,
-      'type': type,
       'age': age,
       'weight': weight,
-      "lat": lat,
-      "lng": lng,
       "totalScore" : totalScore,
       "accuracy" : accuracy,
       "level" : level,
       "secondsSpent" : secondsSpent,
-      "previousPoses" : previousPosesNames
+      "previousPoses" : previousPosesNames,
+      "goal" : goal.name
     };
 
   }
@@ -80,31 +66,27 @@ class UserModel {
     email= json["email"];
     id = json["id"];
     password= json["password"];
-    phone= json["phone"];
-    city= json["city"];
     imgUrl = json["imgUrl"];
-    country= json["country"];
     gender= json["gender"];
-    type= json["type"];
     age= json["age"];
     weight= json["weight"];
-    lat= json["lat"];
-    lng= json["lng"];
     totalScore = json["totalScore"];
     accuracy = json["accuracy"];
     level = json["level"];
     secondsSpent = json["secondsSpent"];
     previousPosesNames = List<String>.from(json["previousPoses"]);
+    goal = UserGoal.values.firstWhere((e) => e.name == json["goal"]);
   }
 
   UserModel copyWith({required newProgressionNum, required List<String> newPreviousPoses,
     required newLevel, required newSecondsSpent, required newTotalScore, required newAccuracy
   }) {
     return UserModel(
-      name: name, email: email, id: id, password: password, phone: phone, age: age,
-      city: city, country: country, gender: gender, type: type, lat: lat, lng: lng,
-      weight: weight, imgUrl:  imgUrl, previousPosesNames: newPreviousPoses, progressionNum: newProgressionNum,
-      level: newLevel, secondsSpent: newSecondsSpent, totalScore: newTotalScore, accuracy: newAccuracy,
+      name: name, email: email, id: id, password: password, age: age,
+      gender: gender, weight: weight, imgUrl:  imgUrl,
+      previousPosesNames: newPreviousPoses, progressionNum: newProgressionNum,
+      level: newLevel, secondsSpent: newSecondsSpent, totalScore: newTotalScore,
+      accuracy: newAccuracy, goal: goal
     );
   }
 

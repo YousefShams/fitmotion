@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/components/exercise_list_screen.dart';
+import 'package:onboarding/shared/constants/app_strings.dart';
 import 'components/continue_journey_bloc.dart';
 
 
@@ -11,8 +12,11 @@ class ContinueJourneyScreen extends StatelessWidget {
     return ContinueJourneyBloc(
       builder : (cubit) {
         return ExerciseListScreen(
-          poses: cubit.poses, onStartPressed: cubit.onStartPressed, seconds: cubit.getSeconds(),
-          isRecommendedList: true, title: "Daily Exercises",
+          exercises: cubit.poses,
+          onStartPressed: cubit.onStartPressed,
+          seconds: cubit.getSeconds(),
+          isRecommendedList: true,
+          title: AppStrings.dailyExercises,
         );
       }
     );

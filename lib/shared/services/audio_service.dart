@@ -19,7 +19,7 @@ class AudioService {
   static final bellPlayer = AudioPlayer();
   static final workoutPlayer = AudioPlayer();
 
-  static Future initialize () async {
+  static Future initialize() async {
     await bellPlayer.audioCache.load(AssetsData.bellAudio);
   }
   
@@ -41,7 +41,10 @@ class AudioService {
 
   Future playWorkoutMusic(ActivityType exerciseType, double yogaVolume, double fitnessVolume) async {
     final yogaAudios = [AssetsData.yogaAudio,AssetsData.yoga2Audio];
-    final fitnessAudios = [AssetsData.fitnessAudio,AssetsData.fitness2Audio,AssetsData.fitness3Audio,AssetsData.fitness4Audio];
+
+    final fitnessAudios = [AssetsData.fitnessAudio,AssetsData.fitness2Audio,
+      AssetsData.fitness3Audio,AssetsData.fitness4Audio];
+
     List<String> audios = [];
     final double volume;
 
@@ -53,7 +56,7 @@ class AudioService {
       volume = fitnessVolume;
     }
 
-    final randomIndex = Random().nextInt(audios.length);
+    final randomIndex = Random(DateTime.now().millisecondsSinceEpoch).nextInt(audios.length);
     await workoutPlayer.setReleaseMode(ReleaseMode.loop);
     await workoutPlayer.setVolume(volume);
     await workoutPlayer.play(AssetSource(audios[randomIndex]));

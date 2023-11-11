@@ -38,7 +38,6 @@ class ProfilePage extends StatelessWidget {
                           UpperProfilePage(imgPath: cubit.imgUrl),
                           UserName(name: cubit.user.name),
                           const ProfilePageBody(),
-                          const SizedBox(height: 70)
                         ],
                       )
                   ),

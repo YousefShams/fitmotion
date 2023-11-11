@@ -22,11 +22,12 @@ class SignupUploadImageRow extends StatelessWidget {
             borderRadius: BorderRadius.circular(3),
             child: (cubit.imgUrl == null) ? Image.asset(
               AssetsData.profileImageUrls[cubit.gender]["small"],
+              alignment: Alignment.topCenter,
               width: 40,
               height:40,
               fit: BoxFit.cover,
             )
-                : Image.network(cubit.imgUrl.toString() , height: 40,),
+            : Image.network(cubit.imgUrl.toString() , height: 40,),
           ),
         ),
         const SizedBox(width: 40)

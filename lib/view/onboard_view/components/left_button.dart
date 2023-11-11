@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../shared/styles/AppStyles.dart';
+import '../../../shared/styles/app_styles.dart';
 import '../../../view_model/onboard_view_model/onboard_cubit.dart';
 
 

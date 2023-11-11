@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import '../../../shared/styles/AppStyles.dart';
+import '../../../shared/styles/app_styles.dart';
 
 class SignupLogo extends StatefulWidget {
-  final dynamic size;
-  const SignupLogo(this.size, {Key? key}) : super(key: key);
+  const SignupLogo({Key? key}) : super(key: key);
 
   @override
   State<SignupLogo> createState() => _SignupLogoState();
@@ -37,7 +36,7 @@ class _SignupLogoState extends State<SignupLogo> with SingleTickerProviderStateM
           Transform.scale(
             scale: animVal*(-25/100) + (70/100),
             child:  Container(
-                height: 250.0,
+                height: 170.0,
                 decoration:  BoxDecoration(
                     gradient: LinearGradient(colors: [AppStyles.signupCircleColor, Colors.lightGreenAccent.withBlue((animVal*255).toInt())]),
                     //color: AppStyles.signupCircleColor,//AppStyles.primaryColor,
@@ -47,7 +46,7 @@ class _SignupLogoState extends State<SignupLogo> with SingleTickerProviderStateM
           ),
           Transform.translate(
             offset: Offset(0, animVal*-50),
-            child: Image.asset('assets/images/signup.png', width: 250),
+            child: Image.asset('assets/images/signup.png', width: 170),
           ),
         ]
     );

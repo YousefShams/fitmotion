@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:onboarding/view_model/leaderboards_view_model/leaderboards_states.dart';
 import '../../../model/user_model.dart';
 import '../../../shared/services/utils.dart';
-import 'leaderboards_list_loading.dart';
 
 class LeaderboardsAllUsersScore extends StatelessWidget {
   final List<UserModel> users;

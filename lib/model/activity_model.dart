@@ -1,10 +1,11 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/styles/AppStyles.dart';
+import 'package:onboarding/shared/styles/app_styles.dart';
 import '../repository/base_exercise_calculator_repository.dart';
 import '../shared/enums/activity_categories_enum.dart';
 import '../shared/enums/activity_direction_enum.dart';
+import '../shared/enums/user_goals_enum.dart';
 
 
 abstract class Activity {
@@ -19,16 +20,17 @@ abstract class Activity {
   final bool side;
   final int length;
   final String type;
-  final BaseExerciseExerciseRepository calculator;
+  final BaseExerciseCalculatorRepository calculator;
   final DirectionType directionType;
   final List<ActivityCategory> categories;
+  final List<UserGoal> achievedGoals;
   final String? tutorialId;
   final bool? mirror;
 
 
   Activity({required this.calculator, required this.name, required this.difficulty, required this.description,
     required this.benefits, required this.imageUrl, required this.calories, required this.directionType,
-    required this.time, required this.length, required this.type,
+    required this.time, required this.achievedGoals, required this.length, required this.type,
     required this.side, required this.categories, this.mirror, this.tutorialId});
 
 

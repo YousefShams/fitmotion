@@ -6,7 +6,7 @@ import 'package:onboarding/view/coach_report_view/components/coach_report_analyt
 import 'package:onboarding/view/coach_report_view/components/coach_report_stats.dart';
 import 'package:onboarding/view/coach_report_view/components/coach_report_subtitle.dart';
 import 'package:onboarding/view/coach_report_view/components/coach_report_title.dart';
-import '../../shared/styles/AppStyles.dart';
+import '../../shared/styles/app_styles.dart';
 import 'components/coach_report_bloc.dart';
 
 

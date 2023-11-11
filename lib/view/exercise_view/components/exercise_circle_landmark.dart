@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/model/landmark_model.dart';
-import '../../../shared/styles/AppStyles.dart';
+import '../../../shared/styles/app_styles.dart';
 
 
 class ExerciseCircleLandmark extends StatelessWidget {

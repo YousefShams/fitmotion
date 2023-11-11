@@ -16,7 +16,6 @@ import 'package:onboarding/view/program_exercises_view/program_exercises.dart';
 import 'package:onboarding/view/rest_view/rest.dart';
 import '../../data/local/local_api.dart';
 import '../../data/network/remote_api.dart';
-import '../../view/coaches_view/coaches.dart';
 import '../../view/home_view/home.dart';
 import '../../view/leaderboards_view/leaderboards.dart';
 import '../../view/login_view/login.dart';
@@ -70,7 +69,6 @@ class AppRoutes {
     workoutFitnessRoute :  const WorkoutScreen(1),
     exerciseRoute : const ExerciseScreen(),
     profileRoute :  const ProfilePage(),
-    coachesRoute :  const CoachesScreen(),
     leaderboardsRoute : const LeaderboardsScreen(),
     poseDetailsRoute: const PoseDetailsScreen(),
     editProfileRoute: const EditProfilePage(),
@@ -101,7 +99,7 @@ class AppRoutes {
   }
 
 
-  static Future<String> initialRoute() async {
+  static Future<Route<dynamic>> initialRoute() async {
     final userRepo = UserRepository(LocalApi(), RemoteApi());
 
     final Map authData = await userRepo.getAllDataFromLocal(DBKeys.authBoxKey);
@@ -109,27 +107,24 @@ class AppRoutes {
     final isSignedIn = authData[DBKeys.isSignedInUserKey];
 
     if (isOnBoard==null) {
-      return onBoardRoute;
+      return PageTransition(screens[onBoardRoute]);
     }
 
     else if (isSignedIn == true) {
-      return mainRoute;
+      return PageTransition(screens[mainRoute]);
     }
 
     else {
-      return loginRoute;
+      return PageTransition(screens[loginRoute]);
     }
 
   }
 
-  static Map <String,Widget> navBarScreens() {
-     return {
-       "leaderboards" :  const LeaderboardsScreen(),
-       "coaches" :  const CoachesScreen(),
-       "home" :  const HomeScreen(),
-       "programExercises" : const ExploreScreen(),
-       "profile" :  const ProfilePage(),
-     };
+  static final navBarScreens = [
+       const HomeScreen(),
+       const ExploreScreen(),
+       const ProfilePage(),
+       const LeaderboardsScreen(),
+     ];
 
-  }
 }

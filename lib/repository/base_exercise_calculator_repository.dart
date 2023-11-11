@@ -4,7 +4,7 @@ import '../shared/enums/activity_status_enum.dart';
 import '../shared/enums/activity_type_enum.dart';
 
 
-abstract class BaseExerciseExerciseRepository {
+abstract class BaseExerciseCalculatorRepository {
 
   Map<int, AngleResult> getResults(Map<int, Angle> userAngles, directionType);
 

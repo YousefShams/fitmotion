@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../shared/components/default_button.dart';
-import '../../../../../shared/styles/AppStyles.dart';
+import '../../../../../shared/styles/app_styles.dart';
 
 class SettingsSaveButton extends StatelessWidget {
   final Function onSave;

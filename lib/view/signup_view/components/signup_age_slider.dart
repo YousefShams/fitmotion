@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../shared/styles/AppStyles.dart';
+import '../../../shared/styles/app_styles.dart';
 
 class SignupAgeSlider extends StatelessWidget {
   final double value;

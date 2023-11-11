@@ -14,39 +14,28 @@ class ExploreButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: (){
-        Navigator.pushNamed(context, AppRoutes.programExercisesRoute, arguments: category);
-      },
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(20),
-            margin: const EdgeInsets.all(20),
-            width: double.infinity,
-            decoration: BoxDecoration(
-                color: color.withOpacity(0.17),
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(70),
-                  topRight:Radius.circular(300),
-                  bottomLeft: Radius.circular(70),
-                  bottomRight:Radius.circular(300),
-                )
-            ),
-            child: Row(
-              children: [
-                SizedBox(
-                  child: ExploreButtonText(title: title, subtitle: subtitle),
-                ),
-              ],
-            ),
+    const buttonHeight = 150.0;
+    const bgHeight = (buttonHeight-20);
+    final bgColor = color.withOpacity(0.17);
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20,0,20,20),
+      child: GestureDetector(
+        onTap: (){
+          Navigator.pushNamed(context, AppRoutes.programExercisesRoute, arguments: category);
+        },
+        child: SizedBox(
+          height: buttonHeight,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              ExploreButtonText(title: title, subtitle: subtitle,
+                color: bgColor, height : bgHeight),
+              ExploreButtonImage(color: color, imgPath: imgPath,
+                  bgColor: bgColor, height: buttonHeight, bgHeight : bgHeight)
+            ],
           ),
-          Align(
-            alignment: const Alignment(0.95,0),
-            child: ExploreButtonImage(color: color, imgPath: imgPath, width: 140),
-          )
-        ],
+        ),
       ),
     );
   }

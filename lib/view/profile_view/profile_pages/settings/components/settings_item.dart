@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/styles/AppStyles.dart';
+import 'package:onboarding/shared/styles/app_styles.dart';
 
 class SettingsItem extends StatelessWidget {
   final IconData iconData;

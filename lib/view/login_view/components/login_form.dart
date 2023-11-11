@@ -17,7 +17,6 @@ class LoginForm extends StatelessWidget {
         child: Column(
           children: [
             LoginEmailField(cubit),
-            const SizedBox(height: 15.0,),
             LoginPasswordField(cubit),
           ],
         ),

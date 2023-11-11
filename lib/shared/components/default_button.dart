@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../services/audio_service.dart';
-import '../styles/AppStyles.dart';
+import '../styles/app_styles.dart';
 
 class DefaultButton extends StatelessWidget {
 

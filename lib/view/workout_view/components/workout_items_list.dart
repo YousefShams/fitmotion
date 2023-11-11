@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/styles/AppStyles.dart';
+import 'package:onboarding/shared/styles/app_styles.dart';
 import 'package:onboarding/view/workout_view/components/workout_item.dart';
 import 'package:onboarding/view/workout_view/components/workout_pose_not_found.dart';
 import '../../../model/activity_model.dart';

@@ -2,10 +2,9 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:onboarding/repository/encryption_repository.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
-import 'package:onboarding/shared/constants/database_keys.dart';
+import 'package:onboarding/shared/enums/user_goals_enum.dart';
 import 'package:onboarding/shared/services/utils.dart';
 import '../../model/user_model.dart';
 import '../../repository/authentication_repository.dart';
@@ -24,29 +23,26 @@ class SignupCubit extends Cubit<SignupState> {
 
   // STATE VARIABLES
   var formKey = GlobalKey<FormState>();
-
+  final pageController = PageController();
+  int currentPage = 0;
+  int maxPageIndex = 1;
 
   // Text-fields controllers
   TextEditingController nameController = TextEditingController();
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
-  TextEditingController phoneController = TextEditingController();
-  TextEditingController cityController = TextEditingController();
 
 
   //Initial values to the radios and sliders
   String gender = "female";
-  String type = "trainee";
+  UserGoal goal = UserGoal.buildingMuscles;
   double age = 25;
   double weight = 75;
-  String country = "Egypt";
   bool autoValidate = false;
   bool isSignedUp = false;
-  String phoneNumber = "";
   String? imgUrl;
-  LatLng location = const LatLng(0, 0);
-  bool isOnMap = false;
   bool imageLoading = false;
+  bool isFormValid = false;
 
   // EVENTS
   // Event that runs whenever we change the value of gender radio button
@@ -55,10 +51,10 @@ class SignupCubit extends Cubit<SignupState> {
     emit(GenderToggleState());
   }
 
-  // Event that runs whenever we change the value of type radio button
-  void typeToggleEvent (value) {
-    type = value;
-    emit(TypeToggleState());
+
+  void goalToggleEvent (UserGoal value) {
+    goal = value;
+    emit(SignUpSuccessState());
   }
 
   // Event that runs whenever we change the value of age slider
@@ -97,31 +93,12 @@ class SignupCubit extends Cubit<SignupState> {
     }
   }
 
-  void updateCountry(name) {
-      country = name;
-      emit(CountryChangeState());
-  }
 
-  void phoneChangeEvent(number) {
-    phoneNumber = number;
-    emit(PhoneChangeState());
-  }
-
-  void locationChangeEvent(newLocation) {
-    location = newLocation;
-    emit(LocationChangeState());
-  }
-
-  void changeViewEvent() {
-    isOnMap = !isOnMap;
-    emit(ViewChangeState());
-  }
 
   // Event that runs whenever we press Signup button
   Future submitFormEvent(context) async{
 
-    if((formKey.currentState!.validate() && type==DBKeys.remoteTraineeKey)
-        || (formKey.currentState!.validate() && type!=DBKeys.remoteTraineeKey && location.latitude!=0)) {
+    if(isFormValid) {
 
       emit(SignUpLoadingState());
 
@@ -132,22 +109,19 @@ class SignupCubit extends Cubit<SignupState> {
         email: emailController.text,
         id: emailController.text,
         password: EncryptionRepository.encryptPassword(passwordController.text),
-        phone: phoneNumber,
-        city: cityController.text,
         gender: gender,
-        type: type,
         age: age,
         weight: weight,
-        country: country,
+        goal : goal,
         imgUrl: imgUrl,
-        lat: location.latitude,
-        lng: location.longitude
       );
 
       authRepo.signUpUser(user, passwordController.text).then((value) {
         Navigator.pushNamedAndRemoveUntil(context, AppRoutes.mainRoute, (_) => false);
         emit(SignUpSuccessState());
       }).onError((error, _) {
+        currentPage = 0;
+        isFormValid = false;
         emit(SignUpErrorState(error.toString()));
       });
 
@@ -159,14 +133,28 @@ class SignupCubit extends Cubit<SignupState> {
     }
   }
 
+  Future onPageChange(bool next, BuildContext context) async {
+
+    if(currentPage == maxPageIndex && next) {
+      await submitFormEvent(context);
+    }
+
+    else {
+      if(currentPage == 0) isFormValid = formKey.currentState!.validate();
+      if(isFormValid) {
+        currentPage = currentPage + ((next) ? 1 : -1);
+        pageController.animateToPage(currentPage,
+            duration: const Duration(seconds: 1), curve: Curves.easeInOut);
+        emit(SignUpSuccessState());
+      }
+    }
+  }
 
   @override
   Future<void> close() {
     nameController.dispose();
     emailController.dispose();
     passwordController.dispose();
-    phoneController.dispose();
-    cityController.dispose();
     return super.close();
   }
 }

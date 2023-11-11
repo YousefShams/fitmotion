@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:syncfusion_flutter_gauges/gauges.dart';
 
-import '../styles/AppStyles.dart';
+import '../styles/app_styles.dart';
 
 class ProgressIndicatorWidget extends StatelessWidget {
 

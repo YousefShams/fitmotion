@@ -24,8 +24,7 @@ class MainCubit extends Cubit<MainState> {
 
   // STATE VARIABLES
   UserModel? user;
-  int navBarIndex = 2;
-  List<UserModel> allCoaches = [];
+  int navBarIndex = 0;
   dynamic body = const HomeScreen();
   final navBarKey = GlobalKey();
 
@@ -33,14 +32,15 @@ class MainCubit extends Cubit<MainState> {
   final yogaKey = GlobalKey();
   final fitnessKey = GlobalKey();
 
-  final navBarKeys = [GlobalKey(debugLabel: "1"),GlobalKey(debugLabel: "2"),GlobalKey(debugLabel: "3"),GlobalKey(debugLabel: "4"),GlobalKey(debugLabel: "5")];
+  final navBarKeys = [GlobalKey(debugLabel: "1"),GlobalKey(debugLabel: "2"),
+    GlobalKey(debugLabel: "3"),GlobalKey(debugLabel: "4")];
 
 
 
   // EVENTS
   void ToggleNavBar(index, context) {
     navBarIndex = index;
-    body = AppRoutes.navBarScreens().values.toList()[navBarIndex];
+    body = AppRoutes.navBarScreens[navBarIndex];
     emit(PageChangeState());
   }
 
@@ -70,15 +70,12 @@ class MainCubit extends Cubit<MainState> {
 
     user = await userRepo.getCurrentUserFromLocal();
 
-    final recommendedPosesNames = await recommendationRepo.getRecommendedExercises(user!.level, userRepo);
+    final recommendedPosesNames = await recommendationRepo
+        .getRecommendedExercises(user!.level, user!.goal, userRepo);
     await userRepo.saveRecommendedPosesInLocal(recommendedPosesNames);
 
     emit(DatabaseSuccessState());
   }
 
-
-  void SetCoaches(List<UserModel> coaches) {
-    allCoaches = coaches.toList();
-  }
 
 }

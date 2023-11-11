@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/styles/AppStyles.dart';
+import 'package:onboarding/shared/styles/app_styles.dart';
 import 'package:onboarding/view/rest_view/components/rest_button.dart';
 
 class RestButtons extends StatelessWidget {

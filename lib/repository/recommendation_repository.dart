@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:onboarding/data/exercises/fitness_data.dart';
 import 'package:onboarding/model/fitness_activity_model.dart';
 import 'package:onboarding/repository/user_repository.dart';
+import 'package:onboarding/shared/enums/user_goals_enum.dart';
 import 'package:onboarding/shared/services/utils.dart';
 import '../model/activity_model.dart';
 import '../model/yoga_activity_model.dart';
@@ -11,9 +12,10 @@ import '../shared/constants/exercise_constants.dart';
 
 class RecommendationRepository {
 
-  Future<List<String>> getRecommendedExercises(int userLevel, UserRepository userRepo) async {
+  Future<List<String>> getRecommendedExercises(int userLevel, UserGoal goal,
+      UserRepository userRepo) async {
 
-    final List<Activity> exercises = _getExercises();
+    final List<Activity> exercises = _getExercises(goal);
 
     final prevRecommendedExercises = await _getPreviousRecommendedExercises(userRepo);
 
@@ -60,17 +62,21 @@ class RecommendationRepository {
   }
 
 
-  List<Activity> _getExercises() {
+  List<Activity> _getExercises(UserGoal goal) {
     final yoga = YogaExercisesData.map((pose) => YogaActivity.fromDatabase(pose)).toList();
+    final yogaForGoal= yoga.where((e)=> e.achievedGoals.contains(goal)).toList();
     final fitness = FitnessExercisesData.map((exercise) => FitnessActivity.fromDatabase(exercise)).toList();
-    return [...yoga, ...fitness];
+    final fitnessForGoal= fitness.where((e)=> e.achievedGoals.contains(goal)).toList();
+    return [...yogaForGoal, ...fitnessForGoal];
   }
 
 
   int _getNumberOfCurrentLevelExercises(List<Activity> exercises , int level) {
     int numOfCurrentLevelExercises = 0;
 
-    for (var exercise in exercises) { if(exercise.difficulty==level) numOfCurrentLevelExercises+=1;}
+    for (var exercise in exercises) {
+      if(exercise.difficulty==level) numOfCurrentLevelExercises+=1;
+    }
 
     return numOfCurrentLevelExercises;
   }

@@ -1,5 +1,7 @@
 // ignore_for_file: file_names
 
+import '../enums/activity_categories_enum.dart';
+
 class AppStrings {
 
   static const onBoardTitles = [
@@ -47,28 +49,46 @@ class AppStrings {
 
   static const sideCamera = "Please make the side of your body face the camera while doing the exercise";
 
-  static const exploreMorningTitle = "Morning Exercises";
-  static const exploreMorningSubtitle = "Wake up and\nfeel good";
+  static const exploreMorningTitle = "Morning Plan";
+  static const exploreMorningSubtitle = "Wake up and feel good";
 
-  static const exploreBedtimeTitle = "Bedtime Exercises";
-  static const exploreBedtimeSubtitle = "bedtime exercises\nfor a good sleep";
+  static const exploreBedtimeTitle = "Bedtime Plan";
+  static const exploreBedtimeSubtitle = "bedtime exercises for a good sleep";
 
   static const exploreUpperBodyTitle = "Upper-Body";
-  static const exploreUpperBodySubtitle = "exercises for improving\nyour upper-body";
+  static const exploreUpperBodySubtitle = "improve your upper body";
 
   static const exploreLowerBodyTitle = "Lower-Body";
-  static const exploreLowerBodySubtitle = "exercises for improving\nyour lower-body";
+  static const exploreLowerBodySubtitle = "improve your lower body";
 
   static const exploreFullBodyTitle = "Full-Body";
-  static const exploreFullBodySubtitle = "exercises for improving\nyour full-body";
+  static const exploreFullBodySubtitle = "improve your full body";
 
   static const exploreRecommendedTitle = "For you";
-  static const exploreRecommendedSubtitle = "workouts prepared for\nyou based on history";
-
+  static const exploreRecommendedSubtitle = "workouts for you based on history";
+  static const dailyExercises = "Daily Exercises";
+  static const dailyPrograms = "Daily Programs";
+  static const fullName = "full name";
+  static const email = "email";
+  static const city = "city";
+  static const plans = "Plans";
 
   //Coach Strings
   static const getReady = "Get Ready";
   static const start = "Start";
 
+  static const cheeringStrings = ["Good work", "Keep up",
+    "You are doing a great job", "Impressive", "You rock",  "Awesome"];
+
+  static final categoriesStrings = {
+    ActivityCategory.night: "Bedtime",
+    ActivityCategory.morning: "Morning",
+    ActivityCategory.fullBody: "Full-Body",
+    ActivityCategory.upperBody: "Upper-Body",
+    ActivityCategory.lowerBody: "Lower-Body",
+    ActivityCategory.recommended: "Recommended"
+  };
+
+  static String getProgramTitle(String programName) => "$programName Plan";
 
 }

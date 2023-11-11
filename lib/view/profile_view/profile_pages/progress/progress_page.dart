@@ -10,7 +10,7 @@ import '../../../../shared/components/loading_screen.dart';
 import '../../../../shared/components/page_title.dart';
 import '../../../../shared/components/progress_data.dart';
 import '../../../../shared/components/wave_shape.dart';
-import '../../../../shared/styles/AppStyles.dart';
+import '../../../../shared/styles/app_styles.dart';
 import '../../../../view_model/profile_view_model/profile_cubit.dart';
 import '../../../../view_model/profile_view_model/profile_states.dart';
 import 'accuracy.dart';

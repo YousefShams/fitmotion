@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
 import '../../../repository/authentication_repository.dart';
 import '../../../shared/components/default_button.dart';
-import '../../../shared/styles/AppStyles.dart';
+import '../../../shared/styles/app_styles.dart';
 
 class ProfilePageBody extends StatelessWidget {
   const ProfilePageBody({Key? key}) : super(key: key);
@@ -11,7 +11,7 @@ class ProfilePageBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return  Column(
       children: [
-        const  SizedBox(height: 35,),
+        const  SizedBox(height: 20,),
         Divider(color: Colors.blueGrey[100]!.withOpacity(0.7),),
         ProfileMenuWidget(title: 'Progress', icon: Icons.arrow_upward_sharp,
           onPress: () {
@@ -22,7 +22,7 @@ class ProfilePageBody extends StatelessWidget {
         Divider(color: Colors.blueGrey[100]!.withOpacity(0.7),),
         ProfileMenuWidget(title: 'Settings', icon: Icons.settings, onPress: () { Navigator.pushNamed(context, AppRoutes.settingsRoute); },),
         Divider(color: Colors.blueGrey[100]!.withOpacity(0.7),),
-        const SizedBox(height: 40),
+        const SizedBox(height: 20),
         DefaultButton(
           icon: Icons.logout, bellSound: false,
           text: "Logout", size: 18, onPressed: (){

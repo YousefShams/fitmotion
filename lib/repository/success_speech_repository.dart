@@ -2,13 +2,12 @@
 
 import 'dart:math';
 import 'package:onboarding/repository/tts_repository.dart';
+import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/shared/services/audio_service.dart';
 import '../shared/constants/exercise_constants.dart';
 
 class SuccessSpeechRepository {
-
-  static const cheeringStrings = ["Good work", "Keep up", "You are doing a great job", "Impressive", "You rock",  "Awesome"];
 
   final audio = AudioService();
   //final wooAudioPaths = [AssetsData.heyWooAudio, AssetsData.wooAudio];
@@ -19,7 +18,8 @@ class SuccessSpeechRepository {
 
     if(canSpeak(lastSpeak)) {
       if(currCounter > prevCounter) {
-        final cheeringString = cheeringStrings[ Random().nextInt(cheeringStrings.length) ];
+        final cheeringString = AppStrings.cheeringStrings[
+          Random().nextInt(AppStrings.cheeringStrings.length) ];
         //final wooPath = wooAudioPaths[ Random().nextInt(wooAudioPaths.length) ];
         //final shouldTts = Random().nextInt(2) == 0 ? true : false;
 
@@ -35,6 +35,7 @@ class SuccessSpeechRepository {
 
 
   bool canSpeak(lastSpeak) {
-    return DateTime.now().difference(lastSpeak).inSeconds > ExerciseConsts.speakEverySeconds;
+    return DateTime.now().difference(lastSpeak).inSeconds >
+        ExerciseConsts.speakEverySeconds;
   }
 }

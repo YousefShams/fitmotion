@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../styles/AppStyles.dart';
+import '../styles/app_styles.dart';
 
 class PageTitle extends StatelessWidget {
 
@@ -13,10 +13,7 @@ class PageTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.only(top: topPadding, bottom: 10),
-      child: Text(
-        text,
-        style: AppStyles.titleStyle()
-      ),
+      child: Text(text, style: AppStyles.titleStyle()),
     );
   }
 }

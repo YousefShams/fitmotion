@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
-import '../styles/AppStyles.dart';
+import '../styles/app_styles.dart';
 
 class DefaultChart extends StatelessWidget {
   final String title;

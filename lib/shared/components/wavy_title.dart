@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:onboarding/shared/components/page_title.dart';
 import 'package:onboarding/shared/components/wave_shape.dart';
 
-import '../styles/AppStyles.dart';
+import '../styles/app_styles.dart';
 
 class WavyTitle extends StatelessWidget {
   final String title;

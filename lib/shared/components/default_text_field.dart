@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../styles/AppStyles.dart';
+import '../styles/app_styles.dart';
 
 class DefaultTextField extends StatelessWidget {
 

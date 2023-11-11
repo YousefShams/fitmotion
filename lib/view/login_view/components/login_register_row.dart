@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
 
-import '../../../shared/styles/AppStyles.dart';
+import '../../../shared/styles/app_styles.dart';
 
 class LoginRegisterRow extends StatelessWidget {
   const LoginRegisterRow({Key? key}) : super(key: key);

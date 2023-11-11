@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:onboarding/shared/components/show_case_widget.dart';
 import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
-import 'package:onboarding/shared/styles/AppStyles.dart';
+import 'package:onboarding/shared/styles/app_styles.dart';
 import '../../../shared/components/page_title.dart';
 import '../../../shared/routes/app_routes.dart';
 import '../../../shared/services/utils.dart';

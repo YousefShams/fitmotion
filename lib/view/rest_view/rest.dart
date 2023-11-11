@@ -4,7 +4,7 @@ import 'package:onboarding/view/rest_view/components/rest_buttons.dart';
 import 'package:onboarding/view/rest_view/components/rest_next_exercise_details.dart';
 import 'package:onboarding/view/rest_view/components/rest_timer.dart';
 import 'package:onboarding/view/rest_view/components/rest_title.dart';
-import '../../shared/styles/AppStyles.dart';
+import '../../shared/styles/app_styles.dart';
 
 
 class RestScreen extends StatelessWidget {

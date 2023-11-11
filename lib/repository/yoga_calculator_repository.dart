@@ -9,7 +9,7 @@ import '../shared/enums/activity_status_enum.dart';
 import '../shared/enums/activity_type_enum.dart';
 
 
-class YogaExerciseRepository implements BaseExerciseExerciseRepository {
+class YogaExerciseRepository implements BaseExerciseCalculatorRepository {
 
   final Map<int, Angle?> poseAngles;
   final DirectionType poseDirection;
@@ -66,19 +66,21 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
       if (index % 2 == 0) {
         final prevIndex = index - 1;
 
-        //final maxError = (angleResult.accuracyPercentage!=null && angleResults[prevIndex]?.accuracyPercentage!=null) ?
-        //(angleResult.accuracyPercentage! - angleResults[prevIndex]!.accuracyPercentage!).abs() : 180;
-
         final isError = angleResult.isError || angleResults[prevIndex]!.isError;
 
-        if( mirror[index]! && isError /*&& (maxError <= ExerciseConsts.purifyAngleThreshold)*/
-          && angleResult.accuracyPercentage!=null && angleResults[prevIndex]?.accuracyPercentage!=null)  {
-          final betterResult = (angleResult.accuracyPercentage! > angleResults[prevIndex]!.accuracyPercentage!) ? angleResult : angleResults[prevIndex]!;
+        if( mirror[index]! && isError && angleResult.accuracyPercentage!=null
+            && angleResults[prevIndex]?.accuracyPercentage!=null)  {
 
-          final correctionString = betterResult.correctionString?.replaceFirst("${betterResult.name.split(" ")[0]} ", "");
+          final betterResult = (angleResult.accuracyPercentage! >
+              angleResults[prevIndex]!.accuracyPercentage!)
+              ? angleResult : angleResults[prevIndex]!;
 
-          purifiedAngles[index] = AngleResult(angleResult.name, betterResult.accuracyPercentage,
-              betterResult.isError, betterResult.status, correctionString);
+          final correctionString = betterResult.correctionString?.replaceFirst(
+              "${betterResult.name.split(" ")[0]} ", "");
+
+          purifiedAngles[index] = AngleResult(angleResult.name,
+              betterResult.accuracyPercentage, betterResult.isError,
+              betterResult.status, correctionString);
 
           purifiedAngles[prevIndex] = AngleResult(angleResults[prevIndex]!.name, betterResult.accuracyPercentage,
               betterResult.isError, betterResult.status, correctionString);
@@ -107,14 +109,16 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
     final poseAccuracy = CalculatorRepository.calculateAccuracyPercentage(angleResults) ?? 0;
 
     final frameTime = DateTime.now().difference(frameStartTime).inMilliseconds;
-    final double score = poseAccuracy/20.0 * frameTime/1000.0  *ExerciseConsts.yogaScoreMultiplier;
+    final double score = poseAccuracy/20.0 * frameTime/1000.0 *
+        ExerciseConsts.yogaScoreMultiplier;
     return score;
 
   }
 
   @override
   AngleResult calculateExerciseAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd}) {
-    return CalculatorRepository.calculatePoseAngleResult(userAngle, startAngle, ExerciseConsts.yogaAngleThresholds);
+    return CalculatorRepository.calculatePoseAngleResult(userAngle, startAngle,
+        ExerciseConsts.yogaAngleThresholds);
   }
 
   @override
@@ -124,7 +128,8 @@ class YogaExerciseRepository implements BaseExerciseExerciseRepository {
 
     if (userAngles.length == angles.length) {
       angles.forEach((index, poseAngle) {
-        anglesResults[index] = CalculatorRepository.calculatePoseAngleResult(userAngles[index], poseAngle, ExerciseConsts.yogaAngleThresholds);
+        anglesResults[index] = CalculatorRepository.calculatePoseAngleResult(
+            userAngles[index], poseAngle, ExerciseConsts.yogaAngleThresholds);
       });
     }
 

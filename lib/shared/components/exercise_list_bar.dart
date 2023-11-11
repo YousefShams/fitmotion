@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/services/utils.dart';
-import 'package:onboarding/shared/styles/AppStyles.dart';
+import 'package:onboarding/shared/styles/app_styles.dart';
 
 import 'instructions_guide.dart';
 

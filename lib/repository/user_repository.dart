@@ -80,9 +80,6 @@ class UserRepository {
 
     try {
       await remoteApi.saveData(databaseName: DBKeys.userBoxKey, id: userJson[DBKeys.idUserKey], value: userJson);
-      if(userJson[DBKeys.typeUserKey] != DBKeys.remoteTraineeKey) {
-        await remoteApi.saveData(databaseName: DBKeys.remoteCoachesKey, id: userJson[DBKeys.idUserKey], value: userJson);
-      }
     }
 
     on FirebaseException {
@@ -203,12 +200,6 @@ class UserRepository {
       final currentUserId = FirebaseAuth.instance.currentUser?.email;
       await remoteApi.updateData(databaseName: DBKeys.userBoxKey,
           id: currentUserId, key: key, value: value);
-      final user = await getCurrentUserFromLocal();
-
-      if(user!.type != DBKeys.remoteTraineeKey) {
-        await remoteApi.updateData(databaseName: DBKeys.remoteCoachesKey,
-            id: currentUserId, key: key, value: value);
-      }
     }
 
     on FirebaseException {

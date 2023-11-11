@@ -7,6 +7,6 @@ class SignupButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DefaultButton(text: "Signup", size: 23, elevation: 9, onPressed:pressedEvent );
+    return Center(child: DefaultButton(text: "Signup", size: 23, elevation: 9, onPressed:pressedEvent ));
   }
 }

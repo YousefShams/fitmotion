@@ -24,7 +24,7 @@ class LoginScreen extends StatelessWidget {
           if(state is! AuthLoadingState) {
             return Scaffold(
               body: Padding(
-                padding: const EdgeInsets.fromLTRB(20,20,20,0),
+                padding: const EdgeInsets.fromLTRB(20,10,20,0),
                 child: Center(
                   child: SingleChildScrollView(
                     child: Column(

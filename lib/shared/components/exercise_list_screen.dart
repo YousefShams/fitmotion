@@ -11,25 +11,29 @@ import 'exercise_list_title.dart';
 
 class ExerciseListScreen extends StatelessWidget {
 
-  final List<Activity> poses;
+  final List<Activity> exercises;
   final Function onStartPressed;
   final int seconds;
   final bool isRecommendedList;
   final String title;
 
-  const ExerciseListScreen({Key? key, required this.poses, required this.onStartPressed, required this.seconds, required this.isRecommendedList, required this.title}) : super(key: key);
+  const ExerciseListScreen({Key? key, required this.exercises,
+    required this.onStartPressed, required this.seconds,
+    required this.isRecommendedList, required this.title}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    final noPoses = poses.isEmpty;
+    final noPoses = exercises.isEmpty;
     return Scaffold(
       appBar: FitkitAppBarWithBack(context),
       bottomNavigationBar: (!noPoses) ? ExerciseListButton(onPressed: onStartPressed) : null,
       body: Column(
         children: [
           ExerciseListTitle(title: title),
-          (!noPoses) ? ExerciseListBar(exercisesSeconds: seconds, exercisesLength: poses.length,) : const SizedBox.shrink(),
-          (!noPoses) ? ExerciseListItemsView(poses: poses) : const SizedBox.shrink(),
+          (!noPoses)
+              ? ExerciseListBar(exercisesSeconds: seconds, exercisesLength: exercises.length)
+              : const SizedBox.shrink(),
+          (!noPoses) ? ExerciseListItemsView(poses: exercises) : const SizedBox.shrink(),
           (noPoses)  ? ExerciseListNoPoses(isRecommendedList: isRecommendedList) : const SizedBox.shrink(),
         ],
       ),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../shared/styles/AppStyles.dart';
+import '../../../shared/styles/app_styles.dart';
 
 class ExerciseIndicator extends StatelessWidget {
   final double factor;

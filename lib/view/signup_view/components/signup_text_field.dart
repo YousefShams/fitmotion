@@ -57,16 +57,6 @@ class SignupTextField extends StatelessWidget {
       }
       break;
 
-      case "city": {
-        kt = TextInputType.text;
-        placeholder = "City";
-        icon = Icons.location_on_rounded;
-        pattern = RegExp(r"[a-zA-Z]+(\s[a-zA-Z]+)*");
-        obscure = false;
-        controller = cubit.cityController;
-      }
-      break;
-
       default: {
         kt = TextInputType.text;
         placeholder = "";

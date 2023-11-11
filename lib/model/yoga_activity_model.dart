@@ -2,6 +2,7 @@ import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/repository/yoga_calculator_repository.dart';
 import '../shared/enums/activity_categories_enum.dart';
 import '../shared/enums/activity_direction_enum.dart';
+import '../shared/enums/user_goals_enum.dart';
 import 'angle_model.dart';
 
 class YogaActivity extends Activity {
@@ -11,13 +12,14 @@ class YogaActivity extends Activity {
   YogaActivity(this.angles, {required String name, required int difficulty,
     required int time, required String description, required String benefits,
     required DirectionType directionType, required String imageUrl,
-    required double calories, required bool side,
+    required double calories, required bool side, required List<UserGoal> achievedGoals,
     required List<ActivityCategory> categories, bool? mirror, String? tutorialId})
 
       : super(name : name, difficulty: difficulty, benefits: benefits,
       length: time, description: description, imageUrl: imageUrl,  directionType: directionType,
-      calories : calories, time: time, side : side, categories : categories , type: "yoga",
-      mirror: mirror, calculator: YogaExerciseRepository(angles, directionType, side),
+      calories : calories, time: time, side : side, categories : categories ,
+      achievedGoals : achievedGoals, type: "yoga", mirror: mirror,
+      calculator: YogaExerciseRepository(angles, directionType, side),
       tutorialId:tutorialId
     );
 
@@ -33,11 +35,11 @@ class YogaActivity extends Activity {
       "side": side,
       "directionType" : directionType,
       "calories" : calories,
-      "categories": categories,
+      "categories": categories.map((e) => e.name).toList(),
       "tutorialId": tutorialId,
       "mirror": mirror,
       "angles": angles.map((index, angle) => MapEntry(index, (angle==null) ? null : angle.toDatabase())),
-      //"hAngles": hAngles
+      "achievedGoals" : achievedGoals.map((e) => e.name).toList()
     };
   }
 
@@ -47,7 +49,9 @@ class YogaActivity extends Activity {
       name: json["name"], difficulty:json["difficulty"], description: json["description"],
       benefits: json["benefits"], imageUrl: json["imageUrl"], calories : json["calories"],
       time: json["time"], side: json["side"], directionType: json["directionType"],
-      categories: json["categories"], mirror: json["mirror"], tutorialId : json["tutorialId"]
+      categories: json["categories"], mirror: json["mirror"],
+      tutorialId : json["tutorialId"],
+      achievedGoals: json["achievedGoals"]
     );
   }
 
