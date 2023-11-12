@@ -1,0 +1,1 @@
+enum ExerciseMode { practice, journey, dailyPlan, monthlyPlan }

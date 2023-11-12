@@ -1,15 +1,15 @@
 import 'package:collection/collection.dart';
+import 'package:onboarding/model/monthly_plan.dart';
 import '../../model/activity_model.dart';
-import '../../repository/exercise_repository.dart';
 import '../constants/exercise_constants.dart';
+import '../enums/exercise_mode.dart';
 
 class ExerciseVariables {
 
-  static bool isInRecommendedExercises = true;
+  static ExerciseMode exerciseMode = ExerciseMode.practice;
 
-  static final exerciseRepo = CalculatorRepository();
-
-  static Map<bool, List<Activity>> currentExercises = { true: [], false: [] };
+  static Map<ExerciseMode, List<Activity>> currentExercises =
+  ExerciseMode.values.asMap().map((i,mode) => MapEntry(mode, <Activity>[]));
 
   static int initialExercisePoseIndex = 0;
 
@@ -19,36 +19,42 @@ class ExerciseVariables {
 
   static double calories = 0;
 
+  static late MonthlyPlan plan;
+
   static Map<int,int> reportErrors = {};
 
   static List<double> allAccuracies = [];
 
   static List<Activity> getCurrentExercises() {
-    return currentExercises[isInRecommendedExercises]!;
+    return currentExercises[exerciseMode]!;
   }
 
-  static void setIsInRecommendedExercises(bool value) {
-    isInRecommendedExercises = value;
+  static void setExerciseMode(ExerciseMode value) {
+    exerciseMode = value;
     currentExerciseIndex = initialExercisePoseIndex;
     //allAccuracies.clear();
     reset();
   }
 
   static void setExercises(List<Activity> poses) {
-    currentExercises[isInRecommendedExercises] = poses;
+    currentExercises[exerciseMode] = poses;
+  }
+
+  static void setPlan(MonthlyPlan monthlyPlan) {
+    plan = monthlyPlan;
   }
 
   static bool isInExerciseList() {
-     return getCurrentExercises().length > 1 || isInRecommendedExercises;
+     return getCurrentExercises().length > 1 || exerciseMode == ExerciseMode.journey;
   }
 
   static Activity getCurrentExercise() {
-    return currentExercises[isInRecommendedExercises]![currentExerciseIndex];
+    return currentExercises[exerciseMode]![currentExerciseIndex];
   }
 
   static Activity getNextExercise() {
     currentExerciseIndex = currentExerciseIndex + 1;
-    return currentExercises[isInRecommendedExercises]![currentExerciseIndex];
+    return currentExercises[exerciseMode]![currentExerciseIndex];
   }
 
 
@@ -58,7 +64,7 @@ class ExerciseVariables {
 
 
   static bool isLastExercise() {
-    return currentExerciseIndex==currentExercises[isInRecommendedExercises]!.length-1;
+    return currentExerciseIndex==currentExercises[exerciseMode]!.length-1;
   }
 
   static void update(int seconds, Map<int,int> errors, List<double> accuracies, Activity exercise) {
@@ -112,7 +118,7 @@ class ExerciseVariables {
 
 
   static void reset() {
-    currentExercises[isInRecommendedExercises]!.clear();
+    currentExercises[exerciseMode]!.clear();
 
     currentExerciseIndex = 0;
 

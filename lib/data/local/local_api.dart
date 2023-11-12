@@ -17,13 +17,11 @@ class LocalApi implements BaseApi {
     databases[DBKeys.authBoxKey] = await Hive.openBox(DBKeys.authBoxKey);
     databases[DBKeys.settingsBoxKey] = await Hive.openBox(DBKeys.settingsBoxKey);
     databases[DBKeys.recommendedPosesBoxKey] = await Hive.openBox(DBKeys.recommendedPosesBoxKey);
+    databases[DBKeys.plansDaysBoxKey] = await Hive.openBox(DBKeys.plansDaysBoxKey);
 
-    debugPrint(databases[DBKeys.userBoxKey]!.keys.toList().toString());
-    debugPrint(databases[DBKeys.userBoxKey]!.values.toList().toString());
     debugPrint(databases[DBKeys.recommendedPosesBoxKey]!.keys.toList().toString());
     debugPrint(databases[DBKeys.recommendedPosesBoxKey]!.values.toList().toString());
-    debugPrint(databases[DBKeys.settingsBoxKey]!.keys.toList().toString());
-    debugPrint(databases[DBKeys.settingsBoxKey]!.values.toList().toString());
+
   }
   
   factory LocalApi() => instance;

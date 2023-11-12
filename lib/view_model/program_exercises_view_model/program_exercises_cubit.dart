@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/shared/enums/activity_categories_enum.dart';
 import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/repository/user_repository.dart';
+import 'package:onboarding/shared/enums/exercise_mode.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/shared/services/utils.dart';
 import 'package:onboarding/view_model/program_exercises_view_model/program_exercises_states.dart';
@@ -59,9 +60,8 @@ class ProgramExercisesCubit extends Cubit<ProgramExercisesState> {
 
   Future onStartPressed(context) async {
     getPoses(category);
-    ExerciseVariables.setIsInRecommendedExercises(false);
+    ExerciseVariables.setExerciseMode(ExerciseMode.dailyPlan);
     ExerciseVariables.setExercises(poses);
-    
     Navigator.pushNamed(context, AppRoutes.restRoute, arguments: true);
   }
 

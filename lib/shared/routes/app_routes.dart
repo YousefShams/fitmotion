@@ -6,6 +6,8 @@ import 'package:onboarding/view/coach_report_view/coach_report.dart';
 import 'package:onboarding/view/continue_journey_view/continue_journey.dart';
 import 'package:onboarding/view/exercise_view/exercise.dart';
 import 'package:onboarding/view/explore_view/explore.dart';
+import 'package:onboarding/view/monthly_plan_exercises_view/monthly_plan_exercises.dart';
+import 'package:onboarding/view/plans_view/plans_view.dart';
 import 'package:onboarding/view/pose_details_view/pose_details.dart';
 import 'package:onboarding/view/pose_finish_view/pose_finish.dart';
 import 'package:onboarding/view/profile_view/profile_pages/edit_profile/edit_profile_page.dart';
@@ -39,7 +41,9 @@ class AppRoutes {
   static String workoutFitnessRoute = "/workout-fitness";
   static String exerciseRoute = "/exercise";
   static String profileRoute = "/profile";
-  static String coachesRoute = "/coaches";
+  static String plansRoute = "/plans";
+  static String monthlyPlanExercisesListRoute = "/monthlyPlanExercisesList";
+
   static String leaderboardsRoute = "/leaderboards";
   static String poseDetailsRoute = "/pose-details";
   static String editProfileRoute = '/EditProfilePage';
@@ -79,7 +83,9 @@ class AppRoutes {
     poseFinishRoute: const PoseFinishScreen(),
     coachReportRoute: const CoachReportScreen(),
     programExercisesRoute: const ProgramExercisesScreen(),
-    settingTtsRoute: const SettingTtsScreen()
+    settingTtsRoute: const SettingTtsScreen(),
+    plansRoute : const PlansScreen(),
+    monthlyPlanExercisesListRoute : const MonthlyPlanExercisesScreen()
   };
 
   //routes
@@ -121,10 +127,11 @@ class AppRoutes {
   }
 
   static final navBarScreens = [
-       const HomeScreen(),
-       const ExploreScreen(),
-       const ProfilePage(),
-       const LeaderboardsScreen(),
-     ];
+    const LeaderboardsScreen(),
+    const PlansScreen(),
+    const HomeScreen(),
+    const ExploreScreen(),
+    const ProfilePage(),
+  ];
 
 }

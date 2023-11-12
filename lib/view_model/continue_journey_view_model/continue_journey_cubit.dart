@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/model/recommended_poses.dart';
 import 'package:onboarding/repository/user_repository.dart';
+import 'package:onboarding/shared/enums/exercise_mode.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/shared/constants/database_keys.dart';
 import 'package:onboarding/shared/services/utils.dart';
@@ -54,7 +55,7 @@ class ContinueJourneyCubit extends Cubit<ContinueJourneyState> {
   Future onStartPressed(context) async {
     await getRecommendedPoses(ignoreDate: true);
 
-    ExerciseVariables.setIsInRecommendedExercises(true);
+    ExerciseVariables.setExerciseMode(ExerciseMode.journey);
     ExerciseVariables.setExercises(poses);
     
     Navigator.pushReplacementNamed(context, AppRoutes.restRoute, arguments: true);

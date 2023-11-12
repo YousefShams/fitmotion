@@ -110,8 +110,8 @@ class SignupCubit extends Cubit<SignupState> {
         id: emailController.text,
         password: EncryptionRepository.encryptPassword(passwordController.text),
         gender: gender,
-        age: age,
-        weight: weight,
+        age: age.toInt(),
+        weight: weight.toInt(),
         goal : goal,
         imgUrl: imgUrl,
       );

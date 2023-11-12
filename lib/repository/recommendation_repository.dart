@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:onboarding/data/exercises/fitness_data.dart';
 import 'package:onboarding/model/fitness_activity_model.dart';
+import 'package:onboarding/model/user_model.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/enums/user_goals_enum.dart';
 import 'package:onboarding/shared/services/utils.dart';
@@ -12,29 +13,35 @@ import '../shared/constants/exercise_constants.dart';
 
 class RecommendationRepository {
 
-  Future<List<String>> getRecommendedExercises(int userLevel, UserGoal goal,
-      UserRepository userRepo) async {
+  Future<List<String>> getRecommendedExercises(UserModel user, UserRepository userRepo) async {
 
-    final List<Activity> exercises = _getExercises(goal);
+    final allExercises = _getExercises();
+
+    final goalsExercises = _filterExercisesBasedOnGoal(allExercises,user.goal);
+
+    final exercises = _filterExercisesBasedOnAge(goalsExercises, user.age);
 
     final prevRecommendedExercises = await _getPreviousRecommendedExercises(userRepo);
 
-    int numOfPerformedLevelExercises = _getNumberOfPerformedLevelExercises(userLevel,prevRecommendedExercises);
+    int numOfPerformedLevelExercises = _getNumberOfPerformedLevelExercises(
+        user.level,prevRecommendedExercises);
 
-    int numOfCurrentLevelExercises = _getNumberOfCurrentLevelExercises(exercises, userLevel);
+    int numOfCurrentLevelExercises = _getNumberOfCurrentLevelExercises(
+        exercises, user.level);
 
     List<Activity> currLevelPosesNotPerformed = _getNotPerformedCurrentLevelExercises(
-        exercises , userLevel, prevRecommendedExercises.map((e) => e.name).toList(),
+        exercises , user.level, prevRecommendedExercises.map((e) => e.name).toList(),
         numOfCurrentLevelExercises, numOfPerformedLevelExercises);
 
-    int progressionNum = _getProgressionNumber(prevRecommendedExercises);
+    double progressionNum= _getProgressionNumber(prevRecommendedExercises,user.age);
 
     num progressionNumTemp = progressionNum;
 
-    List<Activity> recommendedPoses = _getRandomNotPerformedCurrentLevelExercise(currLevelPosesNotPerformed);
+    List<Activity> recommendedPoses = _getRandomNotPerformedCurrentLevelExercise(
+        currLevelPosesNotPerformed);
 
     recommendedPoses = _getRandomRecommendedExerciseBelowUserLevel
-      (progressionNumTemp, recommendedPoses, exercises, userLevel);
+      (progressionNumTemp, recommendedPoses, exercises, user.level);
 
     final recommendedExercisesNames = recommendedPoses.map((pose) => pose.name).toList();
 
@@ -62,13 +69,27 @@ class RecommendationRepository {
   }
 
 
-  List<Activity> _getExercises(UserGoal goal) {
+  List<Activity> _getExercises() {
     final yoga = YogaExercisesData.map((pose) => YogaActivity.fromDatabase(pose)).toList();
-    final yogaForGoal= yoga.where((e)=> e.achievedGoals.contains(goal)).toList();
     final fitness = FitnessExercisesData.map((exercise) => FitnessActivity.fromDatabase(exercise)).toList();
-    final fitnessForGoal= fitness.where((e)=> e.achievedGoals.contains(goal)).toList();
-    return [...yogaForGoal, ...fitnessForGoal];
+    return [...yoga, ...fitness];
   }
+
+  List<Activity> _filterExercisesBasedOnGoal(List<Activity> allExercises, UserGoal goal) {
+    final exercises= allExercises.where((e)=> e.achievedGoals.contains(goal)).toList();
+    return exercises;
+  }
+
+  List<Activity> _filterExercisesBasedOnAge(List<Activity> exercises, int age) {
+    if (age > 15 && age <= 50) {
+      return exercises.toList();
+    } else if ((age > 50 && age <= 70) || (age > 11 && age <= 15)) {
+      return exercises.where((e)=> e.difficulty==0 || e.difficulty==1).toList();
+    } else {
+      return exercises.where((e) => e.difficulty == 0).toList();
+    }
+  }
+
 
 
   int _getNumberOfCurrentLevelExercises(List<Activity> exercises , int level) {
@@ -109,24 +130,32 @@ class RecommendationRepository {
     return currLevelPosesNotPerformed.toList();
   }
 
+  double _getProgressionAddFactor(int age) {
+    if (age > 15 && age <= 50) {
+      return 1;
+    } else if ((age > 50 && age <= 70) || (age > 11 && age <= 15)) {
+      return 0.5;
+    } else {
+      return 0.25;
+    }
+  }
 
-  int _getProgressionNumber(List<Activity> prevRecommendedExercises) {
-    int progressionNum = ExerciseConsts.progressionNumberAddFactor;
+  double _getProgressionNumber(List<Activity> prevRecommendedExercises, int age) {
+    double progressionNum = _getProgressionAddFactor(age);
 
     for (var exercise in prevRecommendedExercises) {
       progressionNum += exercise.difficulty;
     }
 
-    return progressionNum;
+    return (prevRecommendedExercises.isNotEmpty) ? progressionNum : 1;
   }
 
 
   List<Activity> _getRandomNotPerformedCurrentLevelExercise(List currLevelPosesNotPerformed) {
-    var random = Random();
     List<Activity> recommendedPoses = [];
 
     if(currLevelPosesNotPerformed.isNotEmpty) {
-      int randomIndex = random.nextInt(currLevelPosesNotPerformed.length);
+      int randomIndex = Random().nextInt(currLevelPosesNotPerformed.length);
       final randomNotPerformedPose = currLevelPosesNotPerformed[randomIndex];
       recommendedPoses.add(randomNotPerformedPose);
     }
@@ -134,19 +163,18 @@ class RecommendationRepository {
   }
 
 
-  List<Activity> _getRandomRecommendedExerciseBelowUserLevel(num progressionNumTemp,
-      List<Activity> recommendedPoses, List<Activity> exercises, int level) {
+  List<Activity> _getRandomRecommendedExerciseBelowUserLevel(
+      num progressionNum, List<Activity> recommendedPoses,
+      List<Activity> exercises, int level) {
 
-    var random = Random();
+    if(recommendedPoses.isNotEmpty) progressionNum -= recommendedPoses[0].difficulty;
 
-    if(recommendedPoses.isNotEmpty) progressionNumTemp -= recommendedPoses[0].difficulty;
+    while(progressionNum>0 && recommendedPoses.length <= ExerciseConsts.maxNumOfExercises) {
 
-    while(progressionNumTemp>0 && recommendedPoses.length <= ExerciseConsts.maxNumOfExercises) {
-
-      final pose = exercises[ random.nextInt(exercises.length) ];
+      final pose = exercises[ Random().nextInt(exercises.length) ];
       if (pose.difficulty <= level) {
         recommendedPoses.add(pose);
-        progressionNumTemp-= pose.difficulty;
+        progressionNum-= pose.difficulty;
       }
     }
     return recommendedPoses.toList();

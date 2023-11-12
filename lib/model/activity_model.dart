@@ -15,10 +15,10 @@ abstract class Activity {
   final String description;
   final String benefits;
   final String imageUrl;
-  final double calories;
-  final int time;
+  double calories;
+  int time;
   final bool side;
-  final int length;
+  int length;
   final String type;
   final BaseExerciseCalculatorRepository calculator;
   final DirectionType directionType;
@@ -36,10 +36,13 @@ abstract class Activity {
 
   Map toDatabase ();
 
+  void setLength(int newLength);
+
 
   Color getDifficultyColor() {
     if(difficulty == 3) return Colors.red;
     else if(difficulty ==2) return Colors.deepOrangeAccent;
     else return AppStyles.primaryColor;
   }
+
 }

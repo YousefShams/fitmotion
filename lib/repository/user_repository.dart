@@ -2,6 +2,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:onboarding/data/local/local_api.dart';
 import 'package:onboarding/data/network/remote_api.dart';
+import 'package:onboarding/data/plans/plans_data.dart';
+import 'package:onboarding/model/monthly_plan.dart';
 import 'package:onboarding/model/recommended_poses.dart';
 import 'package:onboarding/model/user_model.dart';
 import 'package:onboarding/shared/services/utils.dart';
@@ -206,5 +208,25 @@ class UserRepository {
       rethrow;
     }
 
+  }
+
+  Future<List<MonthlyPlan>> getMonthlyPlans() async {
+    List<MonthlyPlan> monthlyPlans = [];
+    final plansIds = plans.keys.toList();
+
+    for(var planId in plansIds) {
+      final daysDone = (await localApi.getData(
+          databaseName: DBKeys.plansDaysBoxKey, id: planId)) ?? 0;
+      monthlyPlans.add(MonthlyPlan.fromJson(plans[planId]!, daysDone));
+    }
+
+    return monthlyPlans;
+  }
+
+  Future savePlanDaysCompleted(MonthlyPlan plan) async {
+    await localApi.saveData(
+      value: { plan.id: plan.daysCompleted+1 },
+      databaseName: DBKeys.plansDaysBoxKey
+    );
   }
 }

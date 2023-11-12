@@ -1,5 +1,6 @@
 import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/repository/yoga_calculator_repository.dart';
+import 'package:onboarding/shared/constants/exercise_constants.dart';
 import '../shared/enums/activity_categories_enum.dart';
 import '../shared/enums/activity_direction_enum.dart';
 import '../shared/enums/user_goals_enum.dart';
@@ -53,6 +54,13 @@ class YogaActivity extends Activity {
       tutorialId : json["tutorialId"],
       achievedGoals: json["achievedGoals"]
     );
+  }
+
+  @override
+  void setLength(int newLength) {
+    length = newLength;
+    time = newLength;
+    calories = (newLength/60) * ExerciseConsts.averageYogaCaloriesPerMin;
   }
 
 }

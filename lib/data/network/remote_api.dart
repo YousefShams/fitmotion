@@ -13,7 +13,7 @@ class RemoteApi implements BaseApi {
 
   static final firestoreInstance = FirebaseFirestore.instance;
 
-  final _timeoutDuration = const Duration(seconds: 10);
+  final _timeoutDuration = const Duration(seconds: 25);
 
   final timeoutException = FirebaseException(plugin: "Connection Timeout", message: AppStrings.connectionError);
 

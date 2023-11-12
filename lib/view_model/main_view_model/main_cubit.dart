@@ -24,7 +24,8 @@ class MainCubit extends Cubit<MainState> {
 
   // STATE VARIABLES
   UserModel? user;
-  int navBarIndex = 0;
+  int navBarIndex = 2;
+
   dynamic body = const HomeScreen();
   final navBarKey = GlobalKey();
 
@@ -33,7 +34,7 @@ class MainCubit extends Cubit<MainState> {
   final fitnessKey = GlobalKey();
 
   final navBarKeys = [GlobalKey(debugLabel: "1"),GlobalKey(debugLabel: "2"),
-    GlobalKey(debugLabel: "3"),GlobalKey(debugLabel: "4")];
+    GlobalKey(debugLabel: "3"),GlobalKey(debugLabel: "4"),GlobalKey(debugLabel: "5")];
 
 
 
@@ -71,7 +72,7 @@ class MainCubit extends Cubit<MainState> {
     user = await userRepo.getCurrentUserFromLocal();
 
     final recommendedPosesNames = await recommendationRepo
-        .getRecommendedExercises(user!.level, user!.goal, userRepo);
+        .getRecommendedExercises(user!, userRepo);
     await userRepo.saveRecommendedPosesInLocal(recommendedPosesNames);
 
     emit(DatabaseSuccessState());

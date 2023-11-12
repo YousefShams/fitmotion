@@ -1,9 +1,9 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
-
 import 'dart:math';
 import 'package:onboarding/model/user_model.dart';
 import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/shared/constants/database_keys.dart';
+import 'package:onboarding/shared/enums/exercise_mode.dart';
 import 'package:onboarding/shared/services/audio_service.dart';
 import 'package:onboarding/shared/services/exercise_variables.dart';
 import '../../repository/exercise_repository.dart';
@@ -22,7 +22,8 @@ class PoseFinishViewModel {
   int progressionNum = 0;
   int secondsSpent = 0;
   int totalScore = 0;
-  bool isInRecommended = ExerciseVariables.isInRecommendedExercises;
+  bool notInPractice = ExerciseVariables.exerciseMode != ExerciseMode.practice;
+  bool inRecommended = ExerciseVariables.exerciseMode == ExerciseMode.journey;
   late UserModel newUserData;
 
   Future sendStats() async {
@@ -49,13 +50,13 @@ class PoseFinishViewModel {
   Future _combineStats() async {
     final user = (await userRepo.getCurrentUserFromLocal())!;
 
-    final currentProgressionNum = (isInRecommended) ? user.progressionNum + progressionNum : user.progressionNum;
-    final currentLevel = (isInRecommended) ? max(maxPoseLevel, user.level) : user.level;
+    final currentProgressionNum = (inRecommended) ? user.progressionNum + progressionNum : user.progressionNum;
+    final currentLevel = (inRecommended) ? max(maxPoseLevel, user.level) : user.level;
     final currentSecondsSpent = user.secondsSpent + secondsSpent;
     final posesNames = List<String>.from(poses.map((pose) => pose.name).toList());
     final List<String> currentPreviousPosesNames = [...user.previousPosesNames, ...posesNames];
 
-    final currentAccuracy = (isInRecommended) ?
+    final currentAccuracy = (notInPractice) ?
     ((user.accuracy * user.previousPosesNames.length) + (accuracy*poses.length)) /
       (user.previousPosesNames.length + poses.length) : user.accuracy;
 
@@ -71,7 +72,10 @@ class PoseFinishViewModel {
   Future _sendStatsToLocal() async {
     await userRepo.saveCurrentUserInLocal(newUserData.toDatabase());
     await userRepo.saveExerciseTrackerInLocal(exercisesLen: poses.length);
-    if(isInRecommended) await userRepo.saveCompletedRecommendedPosesInLocal();
+    if(inRecommended) await userRepo.saveCompletedRecommendedPosesInLocal();
+    if(ExerciseVariables.exerciseMode==ExerciseMode.monthlyPlan) {
+      await userRepo.savePlanDaysCompleted(ExerciseVariables.plan);
+    }
   }
 
 
@@ -80,9 +84,9 @@ class PoseFinishViewModel {
   }
 
   Future _reset() async {
-
-    if(ExerciseVariables.isInRecommendedExercises) {
-      await userRepo.saveDataInLocal(dbName: DBKeys.recommendedPosesBoxKey, value: {DBKeys.posesNamesKey: <String>[]});
+    if(inRecommended) {
+      await userRepo.saveDataInLocal(dbName: DBKeys.recommendedPosesBoxKey,
+          value: {DBKeys.posesNamesKey: <String>[]});
     }
   }
 

@@ -12,8 +12,8 @@ class UserModel {
   late String password;
   late String gender;
   String? imgUrl;
-  late dynamic age;
-  late dynamic weight;
+  late int age;
+  late int weight;
   var progressionNum = 0;
   var level = 1;
   var secondsSpent = 0;
@@ -68,8 +68,8 @@ class UserModel {
     password= json["password"];
     imgUrl = json["imgUrl"];
     gender= json["gender"];
-    age= json["age"];
-    weight= json["weight"];
+    age= (json["age"] as num).toInt();
+    weight= (json["weight"] as num).toInt();
     totalScore = json["totalScore"];
     accuracy = json["accuracy"];
     level = json["level"];

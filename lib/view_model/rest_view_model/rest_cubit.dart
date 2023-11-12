@@ -27,7 +27,7 @@ class RestCubit extends Cubit<RestState> {
 
   //EVENTS
   void speakPoseDetails() {
-    final lengthType = pose.calculator.getType() == ActivityType.yoga ? "seconds" : "times";
+    final lengthType = pose.calculator.getType() == ActivityType.yoga ? "seconds" : "repetitions";
     final restText = !isFirstPose ? "Take a rest, " : "";
     final exercisePos = isFirstPose ? "first" : "next";
     final exerciseText = "The $exercisePos exercise is: ${pose.name},\n ${pose.length} $lengthType";

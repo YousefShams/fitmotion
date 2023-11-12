@@ -55,7 +55,7 @@ class ExerciseListItem extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 (pose.calculator.getType() == ActivityType.fitness) ?
-                Text("${pose.length} times", style: const TextStyle(fontSize: 12,fontWeight: FontWeight.w500, color: Colors.blueGrey), )
+                Text("${pose.length} repetitions", style: const TextStyle(fontSize: 12,fontWeight: FontWeight.w500, color: Colors.blueGrey), )
                 : Text(Utils.formatSeconds(pose.length), style: const TextStyle(fontSize: 12,fontWeight: FontWeight.w500, color: Colors.blueGrey), )
                 
               ],

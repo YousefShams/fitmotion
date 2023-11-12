@@ -109,8 +109,6 @@ class ExerciseConsts {
 
   static const countdownTime = 5;
 
-  static const progressionNumberAddFactor = 1;
-
   static const maxNumOfExercises = 25;
 
   static const yogaExerciseTime = 30;

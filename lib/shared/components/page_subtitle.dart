@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-class ExploreSubtitle extends StatelessWidget {
+class PageSubtitle extends StatelessWidget {
   final String subtitle;
-  const ExploreSubtitle({Key? key, required this.subtitle}) : super(key: key);
+  const PageSubtitle({Key? key, required this.subtitle}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

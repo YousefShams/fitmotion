@@ -8,10 +8,9 @@ import '../../../shared/services/utils.dart';
 class RestExerciseDetails extends StatelessWidget {
   final String exerciseName;
   final String imgPath;
-  final int exerciseTime;
   final Activity pose;
   final Function onPressed;
-  const RestExerciseDetails({Key? key, required this.exerciseName, required this.imgPath, required this.exerciseTime, required this.pose, required this.onPressed}) : super(key: key);
+  const RestExerciseDetails({Key? key, required this.exerciseName, required this.imgPath, required this.pose, required this.onPressed}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +41,7 @@ class RestExerciseDetails extends StatelessWidget {
                     const Spacer(),
                     (pose.calculator.getType() == ActivityType.yoga) ?
                     Text(Utils.formatSeconds(pose.length), style: style) :
-                    Text("${pose.length} times", style: style),
+                    Text("${pose.length} Repetitions", style: style),
                   ],),
                 ]),
 

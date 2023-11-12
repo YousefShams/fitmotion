@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/shared/enums/activity_type_enum.dart';
+import 'package:onboarding/shared/enums/exercise_mode.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/shared/services/utils.dart';
 import 'package:onboarding/view_model/workout_view_model/workout_states.dart';
@@ -80,7 +81,7 @@ class WorkoutCubit extends Cubit<WorkoutState> {
   }
 
   void onPosePressed(context, pose) {
-    ExerciseVariables.setIsInRecommendedExercises(false);
+    ExerciseVariables.setExerciseMode(ExerciseMode.practice);
     ExerciseVariables.setExercises([pose]);
     Navigator.pushNamed(context, AppRoutes.poseDetailsRoute, arguments: {"pose":pose, "visible" : true});
   }

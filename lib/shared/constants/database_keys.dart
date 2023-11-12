@@ -32,6 +32,8 @@ class DBKeys {
   static const recommendedPosesBoxKey = "recommendedPoses";
   static const posesNamesKey = "poseNames";
 
+  static const plansDaysBoxKey = "plansDays";
+
 
   static const settingsBoxKey = "settings";
   static const reminderTimeKey = "reminderTime";

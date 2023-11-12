@@ -62,7 +62,7 @@ class Utils {
 
     for (var poseName in poseNames) {
       for (Activity pose in allPoses) {
-        if(poseName == pose.name) recommendedPoses.add(pose);
+        if(poseName.toLowerCase() == pose.name.toLowerCase()) recommendedPoses.add(pose);
       }
     }
 

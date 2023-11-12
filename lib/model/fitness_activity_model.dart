@@ -13,7 +13,8 @@ class FitnessActivity extends Activity {
   final Map<int, Angle?> endAngles;
 
 
-  FitnessActivity({required this.startAngles, required this.endAngles, required int length,
+  FitnessActivity({required this.startAngles, required this.endAngles,
+    required int length,
     required String name, required int difficulty, required String description,
     required DirectionType directionType, required String benefits,
     required String imageUrl, required double calories, required bool side,
@@ -64,6 +65,13 @@ class FitnessActivity extends Activity {
       tutorialId : json["tutorialId"],
       achievedGoals: json["achievedGoals"]
     );
+  }
+
+  @override
+  void setLength(int newLength) {
+    length = newLength;
+    time = newLength * ExerciseConsts.secondsPerFitnessMove;
+    calories = (time/60) * ExerciseConsts.averageFitnessCaloriesPerMin;
   }
   
 

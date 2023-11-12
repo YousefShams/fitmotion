@@ -71,8 +71,8 @@ class AppStrings {
   static const fullName = "full name";
   static const email = "email";
   static const city = "city";
-  static const plans = "Plans";
-
+  static const dailyPlans = "Daily Plans";
+  static const monthlyPlans = "4x7 Plans";
   //Coach Strings
   static const getReady = "Get Ready";
   static const start = "Start";
@@ -90,5 +90,8 @@ class AppStrings {
   };
 
   static String getProgramTitle(String programName) => "$programName Plan";
+  static String getMonthlyPlanTitle(String planName, int planDay) =>
+      "$planName Day ${planDay+1}";
+
 
 }
