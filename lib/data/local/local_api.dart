@@ -44,9 +44,9 @@ class LocalApi implements BaseApi {
 
 
   @override
-  Future getData({required databaseName, required id}) async {
+  Future getData({required databaseName, required id, defaultValue}) async {
     final Box database = databases[databaseName]!;
-    return database.get(id);
+    return database.get(id, defaultValue: defaultValue);
   }
 
   @override

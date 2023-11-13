@@ -125,7 +125,6 @@ class ExerciseCubit extends Cubit<ExerciseState> {
         }
 
 
-
         //starting waiting timer before exercise
         startInitialTimer();
 
@@ -176,8 +175,9 @@ class ExerciseCubit extends Cubit<ExerciseState> {
               final angleResults = exerciseCalculator.purifyResults(angleResultsUnpurified, isPoseMirrored, exercise.mirror);
 
 
-              final accuracy = CalculatorRepository.calculateAccuracyPercentage(angleResults);
-              if(accuracy!=null) accuracies.add(accuracy);
+              accuracies = CalculatorRepository.calculateAccuracyList(
+                  angleResults, currentScore, exercise.calculator.getType(),
+                  exercise.length, accuracies.toList());
 
 
               coachErrors = errorDisplayRepo.calculateReportErrors(angleResults, coachErrors, startTime, isSpeech: true);
@@ -283,7 +283,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     Wakelock.disable();
     TtsRepository.stop();
 
-    ExerciseVariables.update(secondsElapsed, reportErrors, accuracies, exercise);
+    ExerciseVariables.update(secondsElapsed, reportErrors,
+        accuracies, exercise.calories);
 
 
     if(!ExerciseVariables.isLastExercise()) {

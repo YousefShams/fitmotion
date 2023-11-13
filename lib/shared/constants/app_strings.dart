@@ -18,10 +18,10 @@ class AppStrings {
 
   static const homeGreeting = ["Hello", "Hi", "Hola"];
 
+
   static const homeContinueJourney = "Continue\nJourney";
   static const homeStartJourney = "Start\nJourney";
-  static const homeStartJourneyShowcase = '''Here our coach provides you a list of your daily exercises based on your previous progress, it the best place to progress more and more everyday''';
-
+  static const homeStartJourneyShowcase = '''Here our coach provides you a list of daily exercises based on your goals and your previous progress, it the best place to progress more and more everyday''';
 
 
   static const homeYoga = "Yoga\nCenter";
@@ -31,11 +31,30 @@ class AppStrings {
   static const homeFitness = "Fitness\nCenter";
   static const homeFitnessShowcase = '''Here is your fitness center, where you can choose a specific fitness exercise and practice it as you like''';
 
+  static const leaderboardsTitle = "Leaderboards";
+  static const leaderboardsDescription = "List of globally ranked users based on their prgress and points";
+
+  static const plansTitle = "Challenges";
+  static const plansDescription = "Elevate your fitness in 4 weeks! Our curated plans blend yoga and dynamic exercises for a sculpted body, flexibility, and overall well-being. Daily motivation for a vibrant you!";
+
+  static const homeTitle = "Home";
+  static const homeDescription = "The place that lets you navigate to our training centers and it also lets you to perform your daily exercises";
+
+  static const exploreTitle = "Explore our plans";
+  static const exploreDescription = "This is the right place that offers a different plans that maybe suitable for you";
+
+  static const profileTitle = "Profile";
+  static const profileDescription =  "Here you can check your overall stats, edit your profile and configure settings and your preferences based on your need";
+
   static const findCoachesTitle = "Find your coach";
 
   static const yogaTitle = "Practice Yoga";
 
   static const fitnessTitle = "Practice Fitness";
+
+  static const yogaTabBar = "Yoga";
+
+  static const fitnessTabBar = "Fitness";
 
   static const validationError = "Please enter the data correctly.";
 
@@ -76,7 +95,7 @@ class AppStrings {
   static const city = "city";
   static const dailyPlans = "Daily Plans";
   static const monthlyPlans = "4 Week Plans";
-  //Coach Strings
+
   static const getReady = "Get Ready";
   static const start = "Start";
 

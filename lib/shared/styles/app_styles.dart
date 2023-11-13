@@ -43,7 +43,7 @@ class AppStyles {
   static lightTheme(context) => ThemeData(
       useMaterial3: true,
       primaryColor: primaryColor,
-      splashColor: primaryColor,
+      splashColor: navBarColor.withOpacity(0.5),
       inputDecorationTheme: InputDecorationTheme(
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(20),
@@ -74,13 +74,17 @@ class AppStyles {
       ),
       tabBarTheme: TabBarTheme(
         labelColor: Colors.black,
+        dividerColor: navBarColor,
         indicator: const BoxDecoration(
           color: restScreenColor,
           borderRadius: BorderRadius.only(
               bottomLeft: Radius.circular(10),
               bottomRight: Radius.circular(10)
           ),
-          boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 20)]
+          boxShadow: [
+            BoxShadow(color: Colors.black26, blurRadius: 20,
+              spreadRadius: 1)
+          ]
         ),
         unselectedLabelColor: Colors.black.withOpacity(0.6),
       ),

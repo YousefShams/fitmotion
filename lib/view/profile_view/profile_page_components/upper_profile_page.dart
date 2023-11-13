@@ -4,6 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:onboarding/shared/constants/assets_data.dart';
+import 'package:onboarding/shared/services/utils.dart';
 
 import '../../../shared/styles/app_styles.dart';
 
@@ -105,7 +106,8 @@ class UserName extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children:  [
-          Text(name, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+          Text(Utils.capitalizeText(name),
+            style: const TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
           )
         ],
       ),

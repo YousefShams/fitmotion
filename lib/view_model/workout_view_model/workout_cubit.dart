@@ -83,7 +83,8 @@ class WorkoutCubit extends Cubit<WorkoutState> {
   void onPosePressed(context, pose) {
     ExerciseVariables.setExerciseMode(ExerciseMode.practice);
     ExerciseVariables.setExercises([pose]);
-    Navigator.pushNamed(context, AppRoutes.poseDetailsRoute, arguments: {"pose":pose, "visible" : true});
+    Navigator.pushNamed(context, AppRoutes.poseDetailsRoute,
+        arguments: {"pose":pose, "visible" : true});
   }
 
   void resetView(int index) {

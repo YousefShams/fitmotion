@@ -67,9 +67,11 @@ class ExerciseVariables {
     return currentExerciseIndex==currentExercises[exerciseMode]!.length-1;
   }
 
-  static void update(int seconds, Map<int,int> errors, List<double> accuracies, Activity exercise) {
+  static void update(int seconds, Map<int,int> errors, List<double> accuracies,
+      double exerciseCalsPerMin) {
+
     updateAccuracies(accuracies);
-    updateCalories(exercise, seconds);
+    updateCalories(exerciseCalsPerMin, seconds);
     updateSecondsSpent(seconds);
     updateReportErrors(errors);
   }
@@ -87,11 +89,12 @@ class ExerciseVariables {
   }
 
   static void updateAccuracies (List<double> accuracies) {
-    allAccuracies.addAll(accuracies);
+    final result = accuracies.isEmpty ? 0.0 : accuracies.average;
+    allAccuracies.add(result);
   }
 
-  static void updateCalories (Activity exercise, int seconds) {
-    calories += seconds/60 * exercise.calories;
+  static void updateCalories (double exerciseCalsPerMin, int seconds) {
+    calories += seconds/60 * exerciseCalsPerMin;
   }
 
   static double getCalories() {

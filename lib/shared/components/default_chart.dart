@@ -1,21 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
-
-import '../styles/app_styles.dart';
+import '../../model/chart_line_object.dart';
 
 class DefaultChart extends StatelessWidget {
   final String title;
-  final String xAxisTitle;
-  final String yAxisTitle;
+  final List<ChartLineData> lines;
   final List<Map<String,dynamic>> data;
   final double? maxValue;
-  final String xKey;
-  final String yKey;
-  final Color color;
   final String? subtitle;
+  final String xAxisTitle;
   final double pV;
-  const DefaultChart({Key? key, this.maxValue, required this.data, required this.xKey, required this.yKey, required this.title, required this.xAxisTitle, required this.yAxisTitle, this.subtitle
-  , this.pV = 50.0, this.color = AppStyles.primaryColorDarker}) : super(key: key);
+  const DefaultChart({Key? key, this.maxValue, required this.data,
+    required this.title, this.subtitle
+  , this.pV = 50.0, required this.lines, required this.xAxisTitle,}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -33,10 +30,10 @@ class DefaultChart extends StatelessWidget {
                   Text(
                     title,
                     style: const TextStyle(
-                        decoration: TextDecoration.none,
-                        fontSize: 18.0,
-                        color: Colors.black,
-                        fontWeight: FontWeight.bold
+                      decoration: TextDecoration.none,
+                      fontSize: 18.0,
+                      color: Colors.black,
+                      fontWeight: FontWeight.bold
                     ),
                   ),
                   SizedBox(height: (subtitle==null) ? 0 : 7),
@@ -60,7 +57,6 @@ class DefaultChart extends StatelessWidget {
                     enableDoubleTapZooming: true,
                     zoomMode: ZoomMode.x
                 ),
-
                 primaryXAxis: CategoryAxis(
                     axisLine: AxisLine(color: Colors.blueGrey[50]!, width: 3),
                     maximumLabels: 10
@@ -70,22 +66,29 @@ class DefaultChart extends StatelessWidget {
                     maximum: maxValue, maximumLabels: maxValue?.ceil().toInt(),
                     decimalPlaces: 0
                 ),
-                tooltipBehavior: TooltipBehavior(enable: true,
-                    format: "Horizontal axis: $xAxisTitle\n"
-                        "Vertical axis: $yAxisTitle "
+                tooltipBehavior: TooltipBehavior(enable: true),
+                legend: Legend(
+                  isVisible: true, position: LegendPosition.bottom,
+                  alignment: ChartAlignment.near,
+                  overflowMode: LegendItemOverflowMode.wrap
                 ),
-                series: <ChartSeries<Map<String,dynamic>, String>>[
-                  LineSeries<Map<String,dynamic>, String>(
-                      color: color,
+                series: List.generate(lines.length, (i) =>
+                    LineSeries<Map<String,dynamic>, String>(
+                      color: lines[i].color,
                       dataSource: data,
-                      xValueMapper: (Map<String,dynamic> trackers, _) => trackers[xKey].toString(),
-                      yValueMapper: (Map<String,dynamic> trackers, _) => trackers[yKey],
-                      name: "Tracker Point",
-                      xAxisName: "Days of the month",
-                      yAxisName: "Exercises performed each day",
-                      dataLabelSettings: const DataLabelSettings(isVisible: false)
-                  )
-                ])
+                      animationDuration: 200,
+                      xValueMapper: (Map<String,dynamic> trackers, _) => trackers[lines[i].xKey].toString(),
+                      yValueMapper: (Map<String,dynamic> trackers, _) => trackers[lines[i].yKey],
+                      name: "$xAxisTitle : ${lines[i].yAxisTitle}",
+                      xAxisName: lines[i].xAxisName,
+                      yAxisName: lines[i].yAxisName,
+                      legendItemText: lines[i].yAxisTitle,
+                      legendIconType: LegendIconType.horizontalLine,
+                      isVisibleInLegend: true,
+                      enableTooltip: true,
+                    )
+                )
+            )
           ]
       ),
     );

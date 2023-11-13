@@ -16,7 +16,7 @@ class PoseFinishAccuracy extends StatelessWidget {
       height: circleRadius*2.65,
       padding: EdgeInsets.only(bottom: h/22),
       child: ShaderMask(
-        shaderCallback: (rect)=>const LinearGradient(
+        shaderCallback: (rect) => const LinearGradient(
           colors: [AppStyles.primaryColor, AppStyles.primaryColorDarker],
           begin: Alignment.topCenter,
         ).createShader(rect),

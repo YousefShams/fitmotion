@@ -20,8 +20,9 @@ class PoseFinishViewModel {
   int accuracy = ExerciseVariables.getAccuracy();
   int maxPoseLevel = 1;
   int progressionNum = 0;
-  int secondsSpent = 0;
-  int totalScore = 0;
+  int secondsSpent = ExerciseVariables.getSecondsSpent();
+  int calories = ExerciseVariables.getCalories().round();
+  int totalScore = ExerciseVariables.getAccuracy() * ExerciseVariables.getCurrentExercises().length;
   bool notInPractice = ExerciseVariables.exerciseMode != ExerciseMode.practice;
   bool inRecommended = ExerciseVariables.exerciseMode == ExerciseMode.journey;
   late UserModel newUserData;
@@ -39,10 +40,8 @@ class PoseFinishViewModel {
   void _calculateStats() {
     //progressionNum, level, secondsSpent ,previousPoses, totalScore, accuracy
     for (var pose in poses) {
-      if(pose.difficulty > maxPoseLevel) {  maxPoseLevel = pose.difficulty;  }
+      if(pose.difficulty > maxPoseLevel) maxPoseLevel = pose.difficulty;
       progressionNum += pose.difficulty;
-      secondsSpent += pose.time;
-      totalScore += accuracy;
     }
   }
 
@@ -50,8 +49,12 @@ class PoseFinishViewModel {
   Future _combineStats() async {
     final user = (await userRepo.getCurrentUserFromLocal())!;
 
-    final currentProgressionNum = (inRecommended) ? user.progressionNum + progressionNum : user.progressionNum;
-    final currentLevel = (inRecommended) ? max(maxPoseLevel, user.level) : user.level;
+    final currentProgressionNum = (inRecommended)
+        ? user.progressionNum + progressionNum : user.progressionNum;
+
+    final currentLevel = (inRecommended)
+        ? max(maxPoseLevel, user.level) : user.level;
+
     final currentSecondsSpent = user.secondsSpent + secondsSpent;
     final posesNames = List<String>.from(poses.map((pose) => pose.name).toList());
     final List<String> currentPreviousPosesNames = [...user.previousPosesNames, ...posesNames];
@@ -71,9 +74,10 @@ class PoseFinishViewModel {
 
   Future _sendStatsToLocal() async {
     await userRepo.saveCurrentUserInLocal(newUserData.toDatabase());
-    await userRepo.saveExerciseTrackerInLocal(exercisesLen: poses.length);
+    await userRepo.saveExerciseTrackerInLocal(poses.length, calories, secondsSpent);
+
     if(inRecommended) await userRepo.saveCompletedRecommendedPosesInLocal();
-    if(ExerciseVariables.exerciseMode==ExerciseMode.monthlyPlan) {
+    if(ExerciseVariables.exerciseMode == ExerciseMode.monthlyPlan) {
       await userRepo.savePlanDaysCompleted(ExerciseVariables.plan);
     }
   }

@@ -30,9 +30,14 @@ class PlanDayContainer extends StatelessWidget {
             if(index==7) {
               return FittedBox(
                 child: Transform.scale(
-                    alignment: const Alignment(-0.47, -0.10),
-                    scale: 0.5,
-                    child: const Icon(FontAwesomeIcons.medal, color: Colors.orange)),
+                  alignment: const Alignment(-0.47, -0.10),
+                  scale: 0.5,
+                  child: Icon(
+                    FontAwesomeIcons.medal,
+                    color: (monthlyPlan.weeksCompleted >= weekIndex+1)
+                           ? Colors.orange : Colors.grey
+                  )
+                ),
               );
             }
             return PlanDayButton(index: dayIndex, monthlyPlan: monthlyPlan,);

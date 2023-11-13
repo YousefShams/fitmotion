@@ -49,7 +49,7 @@ class ProgressPage extends StatelessWidget {
                             const SizedBox(height: 40,),
                             UserAccuracy(accuracy: cubit.user.accuracy,),
                             const SizedBox(height: 70,),
-                            UserLevel(icon: Icons.leaderboard, text: 'Your Level',level:cubit.user.level.toDouble(),),
+                            UserLevel(icon: Icons.leaderboard, text: 'Fit Level',level:cubit.user.level.toDouble(),),
                             const SizedBox(height: 30,),
                             TimeSpent(icon: Icons.access_time_rounded, text: 'Time Spent', duration: cubit.user.secondsSpent,),
                             const SizedBox(height: 30,),

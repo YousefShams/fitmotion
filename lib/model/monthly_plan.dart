@@ -23,6 +23,7 @@ class MonthlyPlan implements Plan<List<Activity>> {
 
   bool get isExercisingOnPreviousDay => selectedDayIndex < daysCompleted ;
   List<Activity> get dayExercises => exercises[selectedDayIndex];
+  int get weeksCompleted => (daysCompleted/7).floor();
 
   int get daysCompletedPercentage => (daysCompleted/28*100).ceil();
   int get daysRemaining => 28 - daysCompleted;

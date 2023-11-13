@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:onboarding/data/local/local_api.dart';
 import 'package:onboarding/data/network/remote_api.dart';
 import 'package:onboarding/data/plans/plans_data.dart';
+import 'package:onboarding/model/exercise_tracker.dart';
 import 'package:onboarding/model/monthly_plan.dart';
 import 'package:onboarding/model/recommended_poses.dart';
 import 'package:onboarding/model/user_model.dart';
@@ -146,50 +147,61 @@ class UserRepository {
     return List<String>.from(result);
   }
 
-  Future saveExerciseTrackerInLocal({int exercisesLen=1}) async {
+  Future saveExerciseTrackerInLocal(int exercisesLen, int cals, int seconds) async {
 
-    final exerciseTrackers = await localApi.getData(databaseName: DBKeys.settingsBoxKey,
-        id: DBKeys.exerciseTrackerKey);
+    final exerciseTrackers = Map<String,dynamic>.from(await localApi.getData(
+        databaseName: DBKeys.settingsBoxKey, id: DBKeys.exerciseTrackerKey,
+        defaultValue: {}));
 
-    final todayKey = DateTime.now().toString().substring(0,10);
 
-    if(exerciseTrackers==null) {
-      Map<String, int> tracker = { todayKey: exercisesLen };
-      await localApi.saveData(value: { DBKeys.exerciseTrackerKey: tracker }
-          , databaseName: DBKeys.settingsBoxKey);
+    final today = DateTime.now();
+
+    final tracker = ExerciseTracker(seconds, cals, exercisesLen, today);
+
+    if(exerciseTrackers.isEmpty) {
+      await localApi.saveData(databaseName: DBKeys.settingsBoxKey, value: {
+        DBKeys.exerciseTrackerKey: {tracker.id: tracker.toJson()}
+      });
     }
 
     else {
-      if(exerciseTrackers[todayKey] == null) {
-        exerciseTrackers[todayKey] = exercisesLen;
+      if(exerciseTrackers[tracker.id] == null) {
+        exerciseTrackers[tracker.id] = tracker.toJson();
       }
       else {
-        exerciseTrackers[todayKey] = exercisesLen + exerciseTrackers[todayKey];
+        final other = ExerciseTracker.fromJson(exerciseTrackers[tracker.id]);
+        exerciseTrackers[tracker.id] = tracker.combineTrackers(other).toJson();
       }
-      await localApi.saveData(value: {DBKeys.exerciseTrackerKey: exerciseTrackers}
-          , databaseName: DBKeys.settingsBoxKey);
+      await localApi.saveData(databaseName: DBKeys.settingsBoxKey,
+        value: {DBKeys.exerciseTrackerKey: exerciseTrackers});
     }
 
     }
 
   Future<List<ExerciseChartModel>> getExerciseTrackerFromLocal() async {
     const lastNumOfDays = 7;
-    final exerciseTrackers = await localApi.getData(databaseName: DBKeys.settingsBoxKey,
-        id: DBKeys.exerciseTrackerKey);
+
+    final exerciseTrackersJson = Map<String,dynamic>.from(await localApi.getData(
+        defaultValue: {}, databaseName: DBKeys.settingsBoxKey,
+        id: DBKeys.exerciseTrackerKey));
+
+    final Map<String, ExerciseTracker> exerciseTrackers = exerciseTrackersJson.map(
+            (key, tracker) => MapEntry(key, ExerciseTracker.fromJson(tracker)));
 
     final today = DateTime.now();
 
     List<ExerciseChartModel> trackers = [];
     for(int i = 0 ; i < lastNumOfDays ; i++) {
       final date = DateTime(today.year, today.month, today.day-i);
-      final dateKey = date.toString().substring(0,10);
 
-      if(exerciseTrackers==null) {
-        trackers.add(ExerciseChartModel(date.day, 0));
+      if(exerciseTrackers.isEmpty) {
+        trackers.add(ExerciseChartModel(date.day, 0, 0, 0));
       }
       else {
-        final exercisesNum = exerciseTrackers[dateKey] ?? 0;
-        trackers.add(ExerciseChartModel(date.day, exercisesNum));
+        final dateKey = date.millisecondsSinceEpoch.toString();
+        final tracker = exerciseTrackers[dateKey] ?? ExerciseTracker(0, 0, 0, date);
+        trackers.add(ExerciseChartModel(date.day, tracker.exercisesNumber,
+            tracker.calories, tracker.secondsSpent/60));
       }
     }
 

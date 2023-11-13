@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:onboarding/model/chart_line_object.dart';
 import 'package:onboarding/model/exercise_chart_model.dart';
+import 'package:onboarding/shared/styles/app_styles.dart';
 import '../../../../shared/components/default_chart.dart';
 
 class ExerciseChart extends StatelessWidget {
@@ -9,15 +11,19 @@ class ExerciseChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return DefaultChart(
       data: data.map((e) => e.toDatabase()).toList(),
       title: "Exercise Weekly Tracker",
       xAxisTitle: "Day in month",
-      yAxisTitle: "Exercises performed",
+      lines: const [
+        ChartLineData("dayOfMonth", "exercisesPerDay", "Day in month",
+            "Exercises performed", Colors.blue, "xAxisName", "yAxisName"),
+        ChartLineData("dayOfMonth", "calsPerDay", "Day in month",
+            "Calories burned", AppStyles.primaryColor, "xAxisName", "yAxisName"),
+        ChartLineData("dayOfMonth", "minsPerDay", "Day in month",
+            "Minutes spent", Colors.pinkAccent, "xAxisName", "yAxisName"),
+      ],
       maxValue: maxValue,
-      xKey:"dayOfMonth",
-      yKey:"exercisesPerDay",
     );
   }
 }

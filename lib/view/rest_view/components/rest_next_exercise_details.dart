@@ -36,12 +36,15 @@ class RestExerciseDetails extends StatelessWidget {
                     const SizedBox(width: 1,),
                     IconButton(
                       onPressed: (){ onPressed(context); },
-                      icon:const Icon(Icons.help_outline_outlined,size: 20,color: Colors.white,),
+                      icon:const Icon(
+                        Icons.help_outline_outlined,
+                        size: 20,color: Colors.white
+                      ),
                     ),
                     const Spacer(),
                     (pose.calculator.getType() == ActivityType.yoga) ?
                     Text(Utils.formatSeconds(pose.length), style: style) :
-                    Text("${pose.length} Repetitions", style: style),
+                    Text("x ${pose.length}", style: style),
                   ],),
                 ]),
 

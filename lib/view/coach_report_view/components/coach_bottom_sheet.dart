@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:onboarding/model/chart_line_object.dart';
 import '../../../shared/components/default_chart.dart';
 
 Future showChartBottomSheet(context, List<Map<String,dynamic>> data) async {
@@ -30,14 +31,14 @@ Future showChartBottomSheet(context, List<Map<String,dynamic>> data) async {
 
                 DefaultChart(
                   data: data,
-                  xKey  : "name",
-                  yKey  :  "errorTime",
+                  xAxisTitle: "Body part",
+                  lines: const [
+                    ChartLineData("name", "errorTime", "Body part name",
+                    "Error duration (seconds)", Colors.redAccent, "", "")
+                  ],
                   title:  "Exercise Error Tracker",
-                  xAxisTitle: "Body part name",
-                  yAxisTitle: "Error duration (seconds)",
                   subtitle: "*you can zoom in for more details",
                   pV: 0,
-                  color: Colors.redAccent,
                 ),
                 const SizedBox(height: 50,)
               ],

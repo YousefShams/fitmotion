@@ -35,7 +35,6 @@ class CalculatorRepository {
     return Angle(points[1], angle, predAccuracy: accuracy);
   }
 
-
   static AngleResult calculatePoseAngleResult(Angle userAngle, Angle? poseAngle, Map thresholds) {
 
     if(poseAngle == null)
@@ -80,7 +79,37 @@ class CalculatorRepository {
 
 
     return (len > 0 && found) ? poseAccuracy/len : null;
+  }
 
+  static List<double> calculateAccuracyList(Map<int, AngleResult> angleResults,
+      double currentScore, ActivityType type, int poseLength, List<double> prevAccuracies) {
+
+    if(type==ActivityType.yoga) {
+      double poseAccuracy = 0;
+      bool found = false;
+      int len = angleResults.length;
+
+      angleResults.forEach((angleIndex, angle) {
+
+        if(!(angle.isError)) {
+          if(angle.accuracyPercentage != null) {
+            found = true;
+            poseAccuracy += angle.accuracyPercentage!;
+          }
+          else len -= 1;
+        }
+      });
+
+
+      if(len > 0 && found) {
+        return [...prevAccuracies, poseAccuracy/len ];
+      }
+      return prevAccuracies.toList();
+    }
+
+    else {
+      return [min(currentScore/ExerciseConsts.fitnessScoreAddFactor/poseLength*100, 100)];
+    }
   }
 
   static double calculateAngleDifferences(double first, double second) {
@@ -256,8 +285,8 @@ class CalculatorRepository {
     return false;
   }
 
-  int updateTimesPerformed(currentScore, exerciseCounter, type, inRecommended) {
-    if(!inRecommended) return 0;
+  int updateTimesPerformed(currentScore, exerciseCounter, type, inExerciseList) {
+    if(!inExerciseList) return 0;
 
     else {
       if(type == ActivityType.yoga) {
