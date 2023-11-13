@@ -25,7 +25,7 @@ class BottomNavBar extends StatelessWidget {
       type: BottomNavigationBarType.fixed,
       showUnselectedLabels: false,
       backgroundColor: Colors.white,
-      elevation: 10,
+      elevation: 20,
       onTap: (index){ function(index, mainContext); },
       items:  [
         BottomNavigationBarItem(

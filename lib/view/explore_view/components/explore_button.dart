@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/enums/activity_categories_enum.dart';
+import 'package:onboarding/model/plan_type.dart';
 import '../../../shared/routes/app_routes.dart';
 import 'explore_button_image_container.dart';
 import 'explore_button_text.dart';
@@ -8,9 +8,12 @@ class ExploreButton extends StatelessWidget {
   final Color color;
   final String title;
   final String subtitle;
-  final ActivityCategory category;
+  final PlanType planType;
   final String imgPath;
-  const ExploreButton({Key? key, required this.color, required this.title, required this.subtitle, required this.category, required this.imgPath}) : super(key: key);
+
+  const ExploreButton({Key? key, required this.color, required this.title,
+    required this.subtitle, required this.planType,
+    required this.imgPath}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +25,7 @@ class ExploreButton extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20,0,20,20),
       child: GestureDetector(
         onTap: (){
-          Navigator.pushNamed(context, AppRoutes.programExercisesRoute, arguments: category);
+          Navigator.pushNamed(context, AppRoutes.programExercisesRoute, arguments: planType);
         },
         child: SizedBox(
           height: buttonHeight,

@@ -1,2 +1,3 @@
-enum ActivityCategory {fullBody , lowerBody, upperBody, morning, night, recommended }
+enum ActivityCategory {morning, night, fatBurner, fullBody , lowerBody,
+  upperBody, muscleBuilding}
 

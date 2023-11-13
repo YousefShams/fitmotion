@@ -3,7 +3,7 @@ import 'branding_image.dart';
 
 
 // ignore: non_constant_identifier_names
-AppBar FitkitAppBar () => AppBar(
+AppBar FitkitAppBar (context) => AppBar(
   title: const BrandingImage(),
   shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.only(
@@ -11,6 +11,7 @@ AppBar FitkitAppBar () => AppBar(
         bottomRight: Radius.circular(24),
       )
   ),
+  elevation: 0,
   toolbarHeight: 65,
 );
 
@@ -18,7 +19,7 @@ AppBar FitkitAppBar () => AppBar(
 AppBar FitkitAppBarWithBack (context, {backRoute}) => AppBar(
   leading: IconButton(
     padding: EdgeInsets.zero,
-    icon: const Icon(Icons.arrow_left_rounded, color: Colors.black, size: 55),
+    icon: const Icon(Icons.arrow_left_rounded, color: Colors.black, size: 47),
     onPressed: (){
       if(backRoute != null) {
         Navigator.pushReplacementNamed(context, backRoute);
@@ -28,6 +29,7 @@ AppBar FitkitAppBarWithBack (context, {backRoute}) => AppBar(
       }
     }
     ),
+  elevation: 0,
   title: const BrandingImage(),
   shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.only(

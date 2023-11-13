@@ -39,7 +39,7 @@ class MainScreen extends StatelessWidget {
               return ShowCaseWidget(
                 builder: Builder(builder: (context) =>
                     Scaffold(
-                      appBar: FitkitAppBar(),
+                      appBar: FitkitAppBar(context),
                       extendBody: true,
                       body: cubit.body,
                       bottomNavigationBar: BottomNavBar(

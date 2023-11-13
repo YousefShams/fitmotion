@@ -211,22 +211,24 @@ class UserRepository {
   }
 
   Future<List<MonthlyPlan>> getMonthlyPlans() async {
-    List<MonthlyPlan> monthlyPlans = [];
-    final plansIds = plans.keys.toList();
+    List<MonthlyPlan> plans = [];
+    final plansIds = monthlyPlans.keys.toList();
 
     for(var planId in plansIds) {
       final daysDone = (await localApi.getData(
           databaseName: DBKeys.plansDaysBoxKey, id: planId)) ?? 0;
-      monthlyPlans.add(MonthlyPlan.fromJson(plans[planId]!, daysDone));
+      plans.add(MonthlyPlan.fromJson(monthlyPlans[planId]!, daysDone));
     }
 
-    return monthlyPlans;
+    return plans;
   }
 
   Future savePlanDaysCompleted(MonthlyPlan plan) async {
-    await localApi.saveData(
-      value: { plan.id: plan.daysCompleted+1 },
-      databaseName: DBKeys.plansDaysBoxKey
-    );
+    if( ! plan.isExercisingOnPreviousDay) {
+      await localApi.saveData(
+          value: { plan.id: plan.daysCompleted+1 },
+          databaseName: DBKeys.plansDaysBoxKey
+      );
+    }
   }
 }

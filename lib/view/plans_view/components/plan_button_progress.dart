@@ -3,9 +3,12 @@ import 'package:onboarding/shared/styles/app_styles.dart';
 
 class PlanButtonProgress extends StatelessWidget {
   final int daysCompleted;
+  final int completePercentage;
+  final int dayRemaining;
 
   const PlanButtonProgress({Key? key,
-    required this.daysCompleted}) : super(key: key);
+    required this.daysCompleted, required this.completePercentage,
+    required this.dayRemaining}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -18,21 +21,22 @@ class PlanButtonProgress extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
-                child: Text("${28-daysCompleted} days left", maxLines: 1,
+                child: Text("$dayRemaining days left", maxLines: 1,
                   overflow: TextOverflow.clip,
                   style: const TextStyle(color: Colors.blueGrey, fontSize: 12),),
               ),
-              Text("${(daysCompleted/28*100).round()}%", style:
+              Text("$completePercentage%", style:
               const TextStyle(color: Colors.blueGrey, fontSize: 12,
                   fontWeight: FontWeight.w500),),
 
             ],
           ),
           const SizedBox(height: 10),
-          LinearProgressIndicator(value: daysCompleted/28, minHeight: 5,
+          LinearProgressIndicator(
+            value: completePercentage/100, minHeight: 7,
             borderRadius: BorderRadius.circular(20),
             backgroundColor: AppStyles.primaryColorDarker.withOpacity(0.3),
-            color: AppStyles.primaryColor,
+            color: AppStyles.primaryColorDark,
           )
         ],
       ),

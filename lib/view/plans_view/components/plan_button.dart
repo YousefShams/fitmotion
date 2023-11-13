@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/model/monthly_plan.dart';
-import '../../../shared/routes/app_routes.dart';
+import 'package:onboarding/shared/routes/app_routes.dart';
 import '../../../shared/styles/app_styles.dart';
 import 'plan_button_image_container.dart';
 import 'plan_button_text.dart';
@@ -19,7 +19,7 @@ class PlanButton extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20,0,20,20),
       child: GestureDetector(
         onTap: (){
-          Navigator.pushNamed(context, AppRoutes.monthlyPlanExercisesListRoute,
+          Navigator.pushNamed(context, AppRoutes.planDayPickerRoute,
               arguments: monthlyPlan);
         },
         child: SizedBox(
@@ -30,9 +30,13 @@ class PlanButton extends StatelessWidget {
               PlanButtonContent(
                   title: monthlyPlan.name,
                   daysCompleted: monthlyPlan.daysCompleted,
-                  color: bgColor, height : bgHeight),
+                  dayRemaining : monthlyPlan.daysRemaining,
+                  completePercentage : monthlyPlan.daysCompletedPercentage,
+                  color: bgColor, height : bgHeight
+              ),
               PlanButtonImage(
-                  color: AppStyles.primaryColorDarker, imgPath: monthlyPlan.animationPath,
+                  color: AppStyles.primaryColorDarker,
+                  imgPath: monthlyPlan.animationPath,
                   bgColor: bgColor, height: buttonHeight, bgHeight : bgHeight
               )
             ],

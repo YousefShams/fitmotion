@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/enums/activity_categories_enum.dart';
+import 'package:onboarding/data/plans/plans_data.dart';
+import 'package:onboarding/model/daily_plan.dart';
+import 'package:onboarding/model/plan_type.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
-import 'package:onboarding/shared/constants/assets_data.dart';
+import 'package:onboarding/shared/styles/app_styles.dart';
 import 'package:onboarding/view/explore_view/components/explore_button.dart';
 import '../../shared/components/page_subtitle.dart';
 import 'components/explore_title.dart';
@@ -12,36 +14,47 @@ class ExploreScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = [const Color(0xFFF5BEA0),const Color(0xFF9F7DFD),const Color(0xFFA7F5A0),const Color(0xFFF5A0F1),Colors.lightBlue,Colors.redAccent];
+    final allPlans = dailyPlans.values.map((e) => DailyPlan.fromJson(e)).toList();
+    final programs = allPlans.where((e) => e.title == AppStrings.dailyPrograms).toList();
+    final plans = allPlans.where((e) => e.title == AppStrings.dailyPlans).toList();
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const ExploreTitle(),
           const PageSubtitle(subtitle: AppStrings.dailyPrograms),
-          ExploreButton(color: colors[0], title: AppStrings.exploreMorningTitle,
-              subtitle: AppStrings.exploreMorningSubtitle,
-              category: ActivityCategory.morning, imgPath: AssetsData.morningExercises, key: const Key("1")),
-          ExploreButton(color: colors[1], title: AppStrings.exploreBedtimeTitle, subtitle: AppStrings.exploreBedtimeSubtitle,
-              category: ActivityCategory.night, imgPath: AssetsData.bedtimeExercises, key: const Key("2")),
+          ListView.builder(
+            physics: const NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
+            itemCount: programs.length,
+            padding: EdgeInsets.zero,
+            itemBuilder: (context, index) => ExploreButton(
+                color: AppStyles.explorePlansColors[programs[index].category]
+                    ?? AppStyles.primaryColor,
+                title: programs[index].name,
+                subtitle: programs[index].subtitle,
+                planType: PlanType(false, programs[index].id),
+                imgPath: programs[index].animationPath, key: Key("$index")),
+          ),
           const PageSubtitle(subtitle: AppStrings.dailyPlans),
-          ExploreButton(color: colors[2], title: AppStrings.exploreUpperBodyTitle, subtitle: AppStrings.exploreUpperBodySubtitle,
-              category: ActivityCategory.upperBody, imgPath: AssetsData.upperExercises, key: const Key("3")),
-          ExploreButton(color: colors[3], title: AppStrings.exploreLowerBodyTitle, subtitle: AppStrings.exploreLowerBodySubtitle,
-              category: ActivityCategory.lowerBody, imgPath: AssetsData.lowerExercises, key: const Key("4")),
-          ExploreButton(color: colors[4], title: AppStrings.exploreFullBodyTitle, subtitle: AppStrings.exploreFullBodySubtitle,
-              category: ActivityCategory.fullBody, imgPath: AssetsData.fullBodyExercises, key: const Key("5")),
-          const PageSubtitle(subtitle: "Recommended"),
-          ExploreButton(
-              color: colors[5],
-              title: AppStrings.exploreRecommendedTitle,
-              subtitle: AppStrings.exploreRecommendedSubtitle,
-              category: ActivityCategory.recommended,
-              imgPath: AssetsData.squatsImage, key: const Key("6")
+          ListView.builder(
+            padding: EdgeInsets.zero,
+            physics: const NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
+            itemCount: plans.length,
+            itemBuilder: (context, index) {
+              return ExploreButton(
+                  color: AppStyles.explorePlansColors[plans[index].category]
+                      ?? AppStyles.primaryColor,
+                  title: plans[index].name,
+                  subtitle: plans[index].subtitle,
+                  planType: PlanType(false, plans[index].id),
+                  imgPath: plans[index].animationPath, key: Key(plans[index].id)
+              );
+            },
           ),
           const SizedBox(height: 60)
-        ],
-      ),
-    );
+        ]
+    ));
   }
 }

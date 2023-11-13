@@ -64,6 +64,9 @@ class AppStrings {
   static const exploreFullBodyTitle = "Full-Body";
   static const exploreFullBodySubtitle = "improve your full body";
 
+  static const exploreFatBurnerTitle = "Fat Burner";
+  static const exploreFatBurnerSubtitle = "Burn fats as fast as possible";
+
   static const exploreRecommendedTitle = "For you";
   static const exploreRecommendedSubtitle = "workouts for you based on history";
   static const dailyExercises = "Daily Exercises";
@@ -72,13 +75,15 @@ class AppStrings {
   static const email = "email";
   static const city = "city";
   static const dailyPlans = "Daily Plans";
-  static const monthlyPlans = "4x7 Plans";
+  static const monthlyPlans = "4 Week Plans";
   //Coach Strings
   static const getReady = "Get Ready";
   static const start = "Start";
 
-  static const cheeringStrings = ["Good work", "Keep up",
-    "You are doing a great job", "Impressive", "You rock",  "Awesome"];
+  static const cheeringStrings = [
+    "Good work", "Keep up", "You are doing a great job", "Impressive",
+    "You rock",  "Awesome"
+  ];
 
   static final categoriesStrings = {
     ActivityCategory.night: "Bedtime",
@@ -86,12 +91,12 @@ class AppStrings {
     ActivityCategory.fullBody: "Full-Body",
     ActivityCategory.upperBody: "Upper-Body",
     ActivityCategory.lowerBody: "Lower-Body",
-    ActivityCategory.recommended: "Recommended"
+    ActivityCategory.fatBurner : exploreFatBurnerTitle
   };
 
   static String getProgramTitle(String programName) => "$programName Plan";
-  static String getMonthlyPlanTitle(String planName, int planDay) =>
-      "$planName Day ${planDay+1}";
+  static String getMonthlyPlanTitle(String planName, int dayIndex) =>
+      "$planName Day ${dayIndex+1}";
 
 
 }

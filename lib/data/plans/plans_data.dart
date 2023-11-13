@@ -1,13 +1,185 @@
+import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/shared/enums/activity_categories_enum.dart';
 
-final plans = {
+final dailyPlans = {
+  "morning" : {
+    "name": AppStrings.exploreMorningTitle,
+    "id": "morning",
+    "title" : AppStrings.dailyPrograms,
+    "subtitle" : AppStrings.exploreMorningSubtitle,
+    "category": ActivityCategory.morning,
+    "animationPath": AssetsData.morningExercises,
+    "exercises" : [
+      {"name": "Chair", "length": 30},
+      {"name": "Downdog", "length": 30},
+      {"name": "Goddess", "length": 30},
+      {"name": "Half Moon", "length": 30},
+      {"name": "Mountain", "length": 30},
+      {"name": "Warrior I", "length": 30},
+      {"name": "Star", "length": 30},
+      {"name": "Right High Stepping", "length": 5},
+      {"name": "Left High Stepping", "length": 5},
+      {"name": "Right Leg Kickback", "length": 5},
+      {"name": "Left Leg Kickback", "length": 5},
+      {"name": "Side Hip Abduction", "length": 5},
+      {"name": "Bridge", "length": 5},
+      {"name": "Abs Crunches", "length": 5},
+      {"name": "Upward Dog", "length": 5},
+      {"name": "Squats", "length": 5},
+      {"name": "Reverse Crunches", "length": 5},
+      {"name": "Jumping Jacks", "length": 5},
+      {"name": "Leg Raises", "length": 5},
+    ]
+  },
+  "bedtime" : {
+    "id": "bedtime",
+    "name": AppStrings.exploreBedtimeTitle,
+    "title" : AppStrings.dailyPrograms,
+    "subtitle" : AppStrings.exploreBedtimeSubtitle,
+    "category": ActivityCategory.night,
+    "animationPath": AssetsData.bedtimeExercises,
+    "exercises" : [
+      {'name' : 'Chair', 'length' : 30},
+      {'name' : 'Cobra', 'length' : 30},
+      {'name' : 'Plank', 'length' : 30},
+      {'name' : 'Revolved Triangle', 'length' : 30},
+      {'name' : 'Side Plank', 'length' : 30},
+      {'name' : 'Tree', 'length' : 30},
+      {'name' : 'Warrior II', 'length' : 30},
+      {'name' : 'Warrior III', 'length' : 30},
+      {'name' : 'Push-ups', 'length' : 5},
+      {'name' : 'Bridge', 'length' : 5},
+      {'name' : 'Abs Crunches', 'length' : 5},
+      {'name' : 'Triceps dips', 'length' : 5},
+      {'name' : 'Leg Raises', 'length' : 5},
+    ]
+  },
+  "dailyFatBurner" : {
+    "id": "dailyFatBurner",
+    "title" : AppStrings.dailyPlans,
+    "name": AppStrings.exploreFatBurnerTitle,
+    "subtitle" : AppStrings.exploreFatBurnerSubtitle,
+    "category": ActivityCategory.fatBurner,
+    "animationPath": AssetsData.squatsImage,
+    "exercises" : [
+      {"name": "Jumping Jacks", "length": 10},
+      {"name": "Squats", "length": 10},
+      {"name": "Push-ups", "length": 8},
+      {"name": "Right Leg Kickback", "length": 10},
+      {"name": "Left Leg Kickback", "length": 10},
+      {"name": "Jumping Jacks", "length": 10},
+      {"name": "Bridge", "length": 15},
+      {"name": "Abs Crunches", "length": 12},
+      {"name": "Right Lunges", "length": 10},
+      {"name": "Left Lunges", "length": 10},
+      {"name": "Upward Dog", "length": 10},
+      {"name": "Reverse Crunches", "length": 12},
+      {"name": "Triceps Dips", "length": 8},
+      {"name": "Leg Raises", "length": 12},
+      {"name": "Push-ups", "length": 5},
+      {"name": "Plank", "length": 20},
+      {"name": "Downdog", "length": 15},
+    ]
+  },
+  "dailyUpperBody" : {
+    "id": "dailyUpperBody",
+    "title" : AppStrings.dailyPlans,
+    "name": AppStrings.exploreUpperBodyTitle,
+    "subtitle" : AppStrings.exploreUpperBodySubtitle,
+    "category": ActivityCategory.upperBody,
+    "animationPath": AssetsData.pushupImage,
+    "exercises" : [
+      {'name' : 'Chair', 'length' : 30},
+      {'name' : 'Cobra', 'length' : 30},
+      {'name' : 'Downdog', 'length' : 30},
+      {'name' : 'Plank', 'length' : 30},
+      {'name' : 'Revolved Triangle', 'length' : 30},
+      {'name' : 'Side Plank', 'length' : 30},
+      {'name' : 'Warrior II', 'length' : 30},
+      {'name' : 'Warrior III', 'length' : 30},
+      {'name' : 'Push-ups', 'length' : 5},
+      {'name' : 'Right High Stepping', 'length' : 5},
+      {'name' : 'Left High Stepping', 'length' : 5},
+      {'name' : 'Abs Crunches', 'length' : 5},
+      {'name' : 'Triceps dips', 'length' : 5},
+    ]
+  },
+  "dailyLowerBody" : {
+    "id": "dailyLowerBody",
+    "name": AppStrings.exploreLowerBodyTitle,
+    "title" : AppStrings.dailyPlans,
+    "subtitle" : AppStrings.exploreLowerBodySubtitle,
+    "category": ActivityCategory.lowerBody,
+    "animationPath": AssetsData.bridgeImage,
+    "exercises" : [
+      {'name' : 'Chair', 'length' : 30},
+      {'name' : 'Goddess', 'length' : 30},
+      {'name' : 'Half Moon', 'length' : 30},
+      {'name' : 'Mountain', 'length' : 30},
+      {'name' : 'Tree', 'length' : 30},
+      {'name' : 'Warrior I', 'length' : 30},
+      {'name' : 'Warrior II', 'length' : 30},
+      {'name' : 'Warrior III', 'length' : 30},
+      {'name' : 'Right High Stepping', 'length' : 5},
+      {'name' : 'Left High Stepping', 'length' : 5},
+      {'name' : 'Right Leg Kickback', 'length' : 5},
+      {'name' : 'Left Leg Kickback', 'length' : 5},
+      {'name' : 'Side Hip Abduction', 'length' : 5},
+      {'name' : 'Bridge', 'length' : 5},
+      {'name' : 'Right Lunges', 'length' : 5},
+      {'name' : 'Left Lunges', 'length' : 5},
+      {'name' : 'Squats', 'length' : 5},
+      {'name' : 'Reverse Crunches', 'length' : 5},
+      {'name' : 'Leg Raises', 'length' : 5},
+    ]
+  },
+  "dailyFullBody" : {
+    "id": "dailyFullBody",
+    "title" : AppStrings.dailyPlans,
+    "name": AppStrings.exploreFullBodyTitle,
+    "subtitle" : AppStrings.exploreFullBodySubtitle,
+    "category": ActivityCategory.fullBody,
+    "animationPath": AssetsData.absCrunchesImage,
+    "exercises" : [
+      {'name' : 'Boat', 'length' : 30},
+      {'name' : 'Chair', 'length' : 30},
+      {'name' : 'Cobra', 'length' : 30},
+      {'name' : 'Downdog', 'length' : 30},
+      {'name' : 'Plank', 'length' : 30},
+      {'name' : 'Side Plank', 'length' : 30},
+      {'name' : 'Tree', 'length' : 30},
+      {'name' : 'Star', 'length' : 30},
+      {'name' : 'Push-ups', 'length' : 5},
+      {'name' : 'Right High Stepping', 'length' : 5},
+      {'name' : 'Left High Stepping', 'length' : 5},
+      {'name' : 'Right Leg Kickback', 'length' : 5},
+      {'name' : 'Left Leg Kickback', 'length' : 5},
+      {'name' : 'Side Hip Abduction', 'length' : 5},
+      {'name' : 'Bridge', 'length' : 5},
+      {'name' : 'Abs Crunches', 'length' : 5},
+      {'name' : 'Right Lunges', 'length' : 5},
+      {'name' : 'Left Lunges', 'length' : 5},
+      {'name' : 'Upward Dog', 'length' : 5},
+      {'name' : 'Squats', 'length' : 5},
+      {'name' : 'Reverse Crunches', 'length' : 5},
+      {'name' : 'Jumping Jacks', 'length' : 5},
+      {'name' : 'Triceps dips', 'length' : 5},
+      {'name' : 'Leg Raises', 'length' : 5},
+      {'name' : 'V Crunches', 'length' : 5},
+      {'name' : 'Plank Downdog', 'length' : 5},
+    ]
+  },
+};
+
+final monthlyPlans = {
   "fullBody": {
-    "name": "Full-Body",
+    "name": AppStrings.exploreFullBodyTitle,
+    "subtitle": AppStrings.exploreFullBodySubtitle,
     "id": "fullBody",
     "category": ActivityCategory.fullBody,
     "animationPath": AssetsData.absCrunchesImage,
-    "daysExercises": [
+    "exercises": [
       [
         {"name": "Jumping Jacks", "length": 7},
         {"name": "Squats", "length": 15},
@@ -218,12 +390,13 @@ final plans = {
       ],
     ]
   },
-  "upperBody" : {
-    "name": "Upper-Body",
+  "upperBody": {
+    "name": AppStrings.exploreUpperBodyTitle,
+    "subtitle": AppStrings.exploreUpperBodySubtitle,
     "id": "upperBody",
     "category": ActivityCategory.upperBody,
     "animationPath": AssetsData.pushupImage,
-    "daysExercises": [
+    "exercises": [
       [
         {"name": "Push-ups", "length": 12},
         {"name": "Triceps Dips", "length": 15},
@@ -535,11 +708,12 @@ final plans = {
     ]
   },
   "lowerBody": {
-    "name": "Lower-Body",
+    "name": AppStrings.exploreLowerBodyTitle,
+    "subtitle": AppStrings.exploreLowerBodySubtitle,
     "id": "lowerBody",
     "category": ActivityCategory.lowerBody,
     "animationPath": AssetsData.legKickbackImage,
-    "daysExercises": [
+    "exercises": [
       [
         {"name": "Jumping Jacks", "length": 7},
         {"name": "Squats", "length": 15},
@@ -867,6 +1041,685 @@ final plans = {
         {"name": "Side Plank", "length": 20},
         // Add your new exercises here
       ]
+    ]
+  },
+  "fatBurner": {
+    "name": AppStrings.exploreFatBurnerTitle,
+    "subtitle": AppStrings.exploreFatBurnerSubtitle,
+    "id": "fatBurner",
+    "category": ActivityCategory.fatBurner,
+    "animationPath": AssetsData.squatsImage,
+    "exercises": [
+      [
+        {"name": "Jumping Jacks", "length": 7},
+        {"name": "Squats", "length": 7},
+        {"name": "Push-ups", "length": 7},
+        {"name": "Plank", "length": 15},
+        {"name": "Right Leg Kickback", "length": 7},
+        {"name": "Left High Stepping", "length": 10},
+        {"name": "Side Plank", "length": 10},
+        {"name": "Cobra", "length": 10},
+      ],
+
+// Day 2
+      [
+        {"name": "Leg Raises", "length": 7},
+        {"name": "Left Leg Kickback", "length": 7},
+        {"name": "Boat", "length": 10},
+        {"name": "Chair", "length": 10},
+        {"name": "Right High Stepping", "length": 10},
+        {"name": "Downdog", "length": 15},
+        {"name": "Mountain", "length": 10},
+        {"name": "Goddess", "length": 10},
+      ],
+
+// Day 3
+      [
+        {"name": "Reverse Crunches", "length": 7},
+        {"name": "Right Lunges", "length": 7},
+        {"name": "Left Lunges", "length": 7},
+        {"name": "Side Hip Abduction", "length": 10},
+        {"name": "Bridge", "length": 10},
+        {"name": "Upward Dog", "length": 10},
+        {"name": "Triceps Dips", "length": 7},
+        {"name": "V Crunches", "length": 7},
+      ],
+
+// Day 4
+      [
+        {"name": "Jumping Jacks", "length": 10},
+        {"name": "Squats", "length": 10},
+        {"name": "Push-ups", "length": 10},
+        {"name": "Plank", "length": 20},
+        {"name": "Right Leg Kickback", "length": 10},
+        {"name": "Left High Stepping", "length": 12},
+        {"name": "Side Plank", "length": 12},
+        {"name": "Cobra", "length": 12},
+      ],
+// Day 5
+      [
+        {"name": "Leg Raises", "length": 10},
+        {"name": "Left Leg Kickback", "length": 10},
+        {"name": "Boat", "length": 12},
+        {"name": "Chair", "length": 12},
+        {"name": "Right High Stepping", "length": 12},
+        {"name": "Downdog", "length": 20},
+        {"name": "Mountain", "length": 12},
+        {"name": "Goddess", "length": 12},
+      ],
+// Day 6
+      [
+        {"name": "Reverse Crunches", "length": 10},
+        {"name": "Right Lunges", "length": 10},
+        {"name": "Left Lunges", "length": 10},
+        {"name": "Side Hip Abduction", "length": 12},
+        {"name": "Bridge", "length": 12},
+        {"name": "Upward Dog", "length": 12},
+        {"name": "Triceps Dips", "length": 10},
+        {"name": "V Crunches", "length": 10},
+      ],
+// Day 7
+      [
+        {"name": "Jumping Jacks", "length": 12},
+        {"name": "Squats", "length": 12},
+        {"name": "Push-ups", "length": 12},
+        {"name": "Plank", "length": 22},
+        {"name": "Right Leg Kickback", "length": 12},
+        {"name": "Left High Stepping", "length": 15},
+        {"name": "Side Plank", "length": 15},
+        {"name": "Cobra", "length": 15},
+      ],
+// Day 8
+      [
+        {"name": "Leg Raises", "length": 12},
+        {"name": "Left Leg Kickback", "length": 12},
+        {"name": "Boat", "length": 15},
+        {"name": "Chair", "length": 15},
+        {"name": "Right High Stepping", "length": 15},
+        {"name": "Downdog", "length": 22},
+        {"name": "Mountain", "length": 15},
+        {"name": "Goddess", "length": 15},
+      ],
+// Day 9
+      [
+        {"name": "Reverse Crunches", "length": 12},
+        {"name": "Right Lunges", "length": 12},
+        {"name": "Left Lunges", "length": 12},
+        {"name": "Side Hip Abduction", "length": 15},
+        {"name": "Bridge", "length": 15},
+        {"name": "Upward Dog", "length": 15},
+        {"name": "Triceps Dips", "length": 12},
+        {"name": "V Crunches", "length": 12},
+      ],
+// Day 10
+      [
+        {"name": "Jumping Jacks", "length": 15},
+        {"name": "Squats", "length": 15},
+        {"name": "Push-ups", "length": 10},
+        {"name": "Plank", "length": 30},
+        {"name": "Right Leg Kickback", "length": 15},
+        {"name": "Left High Stepping", "length": 20},
+        {"name": "Side Plank", "length": 20},
+        {"name": "Cobra", "length": 20},
+      ],
+// Day 11
+      [
+        {"name": "Leg Raises", "length": 11},
+        {"name": "Left Leg Kickback", "length": 15},
+        {"name": "Boat", "length": 20},
+        {"name": "Chair", "length": 20},
+        {"name": "Right High Stepping", "length": 20},
+        {"name": "Downdog", "length": 30},
+        {"name": "Mountain", "length": 20},
+        {"name": "Goddess", "length": 20},
+      ],
+// Day 12
+      [
+        {"name": "Reverse Crunches", "length": 15},
+        {"name": "Right Lunges", "length": 15},
+        {"name": "Left Lunges", "length": 15},
+        {"name": "Side Hip Abduction", "length": 15},
+        {"name": "Bridge", "length": 20},
+        {"name": "Upward Dog", "length": 20},
+        {"name": "Triceps Dips", "length": 15},
+        {"name": "V Crunches", "length": 15},
+      ],
+// Day 13
+      [
+        {"name": "Jumping Jacks", "length": 20},
+        {"name": "Squats", "length": 20},
+        {"name": "Push-ups", "length": 15},
+        {"name": "Plank", "length": 40},
+        {"name": "Right Leg Kickback", "length": 20},
+        {"name": "Left High Stepping", "length": 25},
+        {"name": "Side Plank", "length": 25},
+        {"name": "Cobra", "length": 25},
+      ],
+// Day 14
+      [
+        {"name": "Leg Raises", "length": 15},
+        {"name": "Left Leg Kickback", "length": 15},
+        {"name": "Boat", "length": 25},
+        {"name": "Chair", "length": 25},
+        {"name": "Right High Stepping", "length": 25},
+        {"name": "Downdog", "length": 40},
+        {"name": "Mountain", "length": 25},
+        {"name": "Goddess", "length": 25},
+      ],
+// Day 15
+      [
+        {"name": "Reverse Crunches", "length": 15},
+        {"name": "Right Lunges", "length": 15},
+        {"name": "Left Lunges", "length": 15},
+        {"name": "Side Hip Abduction", "length": 15},
+        {"name": "Bridge", "length": 20},
+        {"name": "Upward Dog", "length": 25},
+        {"name": "Triceps Dips", "length": 15},
+        {"name": "V Crunches", "length": 15},
+      ],
+// Day 16
+      [
+        {"name": "Jumping Jacks", "length": 17},
+        {"name": "Squats", "length": 15},
+        {"name": "Push-ups", "length": 10},
+        {"name": "Plank", "length": 33},
+        {"name": "Right Leg Kickback", "length": 17},
+        {"name": "Left High Stepping", "length": 22},
+        {"name": "Side Plank", "length": 22},
+        {"name": "Cobra", "length": 22},
+      ],
+// Day 17
+      [
+        {"name": "Leg Raises", "length": 12},
+        {"name": "Left Leg Kickback", "length": 11},
+        {"name": "Boat", "length": 22},
+        {"name": "Chair", "length": 22},
+        {"name": "Right High Stepping", "length": 22},
+        {"name": "Downdog", "length": 33},
+        {"name": "Mountain", "length": 22},
+        {"name": "Goddess", "length": 22},
+      ],
+// Day 18
+      [
+        {"name": "Reverse Crunches", "length": 17},
+        {"name": "Right Lunges", "length": 17},
+        {"name": "Left Lunges", "length": 17},
+        {"name": "Side Hip Abduction", "length": 22},
+        {"name": "Bridge", "length": 22},
+        {"name": "Upward Dog", "length": 22},
+        {"name": "Triceps Dips", "length": 17},
+        {"name": "V Crunches", "length": 17},
+      ],
+// Day 19
+      [
+        {"name": "Jumping Jacks", "length": 20},
+        {"name": "Squats", "length": 15},
+        {"name": "Push-ups", "length": 13},
+        {"name": "Plank", "length": 43},
+        {"name": "Right Leg Kickback", "length": 15},
+        {"name": "Left High Stepping", "length": 15},
+        {"name": "Side Plank", "length": 28},
+        {"name": "Cobra", "length": 28},
+      ],
+// Day 20
+      [
+        {"name": "Squats", "length": 20},
+        {"name": "Jumping Jacks", "length": 20},
+        {"name": "Revolved Triangle", "length": 25},
+        {"name": "Side Hip Abduction", "length": 15},
+        {"name": "Cobra", "length": 25},
+        {"name": "Downdog", "length": 30},
+        {"name": "Reverse Crunches", "length": 15},
+        {"name": "Goddess", "length": 30},
+      ],
+
+// Day 21
+      [
+        {"name": "Push-ups", "length": 17},
+        {"name": "Right Lunges", "length": 20},
+        {"name": "Chair", "length": 25},
+        {"name": "Upward Dog", "length": 23},
+        {"name": "Left Leg Kickback", "length": 20},
+        {"name": "Mountain", "length": 27},
+        {"name": "Side Plank", "length": 25},
+        {"name": "V Crunches", "length": 15},
+      ],
+
+// Day 22
+      [
+        {"name": "Jumping Jacks", "length": 20},
+        {"name": "Boat", "length": 25},
+        {"name": "Plank", "length": 28},
+        {"name": "Right Leg Kickback", "length": 12},
+        {"name": "Left High Stepping", "length": 20},
+        {"name": "Tree", "length": 23},
+        {"name": "Chair", "length": 25},
+        {"name": "Goddess", "length": 28},
+      ],
+
+// Day 23
+      [
+        {"name": "Push-ups", "length": 15},
+        {"name": "Left Lunges", "length": 20},
+        {"name": "Upward Dog", "length": 23},
+        {"name": "Right High Stepping", "length": 20},
+        {"name": "Leg Raises", "length": 15},
+        {"name": "Side Plank", "length": 25},
+        {"name": "Downdog", "length": 28},
+        {"name": "Warrior II", "length": 25},
+      ],
+
+// Day 24
+      [
+        {"name": "Squats", "length": 20},
+        {"name": "Jumping Jacks", "length": 20},
+        {"name": "Revolved Triangle", "length": 28},
+        {"name": "Side Hip Abduction", "length": 12},
+        {"name": "Cobra", "length": 28},
+        {"name": "Downdog", "length": 30},
+        {"name": "Reverse Crunches", "length": 15},
+        {"name": "Goddess", "length": 30},
+      ],
+
+// Day 25
+      [
+        {"name": "Push-ups", "length": 17},
+        {"name": "Right Lunges", "length": 13},
+        {"name": "Chair", "length": 28},
+        {"name": "Upward Dog", "length": 25},
+        {"name": "Left Leg Kickback", "length": 17},
+        {"name": "Mountain", "length": 30},
+        {"name": "Side Plank", "length": 28},
+        {"name": "V Crunches", "length": 15},
+      ],
+
+// Day 26
+      [
+        {"name": "Jumping Jacks", "length": 25},
+        {"name": "Boat", "length": 28},
+        {"name": "Plank", "length": 30},
+        {"name": "Right Leg Kickback", "length": 15},
+        {"name": "Left High Stepping", "length": 15},
+        {"name": "Tree", "length": 25},
+        {"name": "Chair", "length": 28},
+        {"name": "Goddess", "length": 30},
+      ],
+
+// Day 27
+      [
+        {"name": "Push-ups", "length": 18},
+        {"name": "Left Lunges", "length": 12},
+        {"name": "Upward Dog", "length": 25},
+        {"name": "Right High Stepping", "length": 12},
+        {"name": "Leg Raises", "length": 14},
+        {"name": "Side Plank", "length": 28},
+        {"name": "Downdog", "length": 28},
+        {"name": "Warrior II", "length": 28},
+      ],
+
+// Day 28
+      [
+        {"name": "Squats", "length": 20},
+        {"name": "Jumping Jacks", "length": 20},
+        {"name": "Revolved Triangle", "length": 28},
+        {"name": "Side Hip Abduction", "length": 28},
+        {"name": "Cobra", "length": 28},
+        {"name": "Downdog", "length": 30},
+        {"name": "Reverse Crunches", "length": 15},
+        {"name": "Goddess", "length": 30},
+      ]
+    ]
+  },
+  "muscleBuilding": {
+    "name": "Muscle Builder",
+    "subtitle" : "Helps you to grow your muscles in a 4 weeks plan",
+    "id": "muscleBuilding",
+    "category": ActivityCategory.muscleBuilding,
+    "animationPath": AssetsData.vCrunchImage,
+    "exercises": [
+      // Day 1
+      [
+        {"name": "Push-ups", "length": 15},
+        {"name": "Right High Stepping", "length": 20},
+        {"name": "Left High Stepping", "length": 20},
+        {"name": "Right Leg Kickback", "length": 15},
+        {"name": "Left Leg Kickback", "length": 15},
+        {"name": "Side Hip Abduction", "length": 20},
+        {"name": "Bridge", "length": 20},
+        {"name": "Abs Crunches", "length": 15},
+        {"name": "Right Lunges", "length": 15},
+      ],
+
+      // Day 2
+      [
+        {"name": "Left Lunges", "length": 15},
+        {"name": "Squats", "length": 20},
+        {"name": "Reverse Crunches", "length": 15},
+        {"name": "Jumping Jacks", "length": 15},
+        {"name": "Push-ups", "length": 15},
+        {"name": "Triceps Dips", "length": 20},
+        {"name": "Leg Raises", "length": 15},
+        {"name": "V Crunches", "length": 15},
+        {"name": "Plank Downdog", "length": 45},
+      ],
+
+      // Day 3
+      [
+        {"name": "Boat", "length": 20},
+        {"name": "Chair", "length": 20},
+        {"name": "Cobra", "length": 20},
+        {"name": "Goddess", "length": 20},
+        {"name": "Push-ups", "length": 15},
+        {"name": "Mountain", "length": 20},
+        {"name": "Plank", "length": 30},
+        {"name": "Revolved Triangle", "length": 20},
+        {"name": "Side Plank", "length": 20},
+      ],
+
+      // Day 4
+      [
+        {"name": "Right High Stepping", "length": 25},
+        {"name": "Left High Stepping", "length": 25},
+        {"name": "Right Leg Kickback", "length": 20},
+        {"name": "Left Leg Kickback", "length": 20},
+        {"name": "Side Hip Abduction", "length": 25},
+        {"name": "Bridge", "length": 25},
+        {"name": "Abs Crunches", "length": 20},
+        {"name": "Right Lunges", "length": 20},
+      ],
+
+// Day 5
+      [
+        {"name": "Left Lunges", "length": 20},
+        {"name": "Squats", "length": 25},
+        {"name": "Reverse Crunches", "length": 20},
+        {"name": "Jumping Jacks", "length": 35},
+        {"name": "Triceps Dips", "length": 25},
+        {"name": "Push-ups", "length": 15},
+        {"name": "Leg Raises", "length": 20},
+        {"name": "V Crunches", "length": 20},
+        {"name": "Plank Downdog", "length": 50},
+      ],
+
+// Day 6
+      [
+        {"name": "Boat", "length": 25},
+        {"name": "Chair", "length": 25},
+        {"name": "Cobra", "length": 25},
+        {"name": "Goddess", "length": 25},
+        {"name": "Mountain", "length": 25},
+        {"name": "Push-ups", "length": 15},
+        {"name": "Plank", "length": 35},
+        {"name": "Revolved Triangle", "length": 25},
+        {"name": "Side Plank", "length": 25},
+      ],
+
+// Day 7
+      [
+        {"name": "Right High Stepping", "length": 30},
+        {"name": "Left High Stepping", "length": 30},
+        {"name": "Right Leg Kickback", "length": 25},
+        {"name": "Left Leg Kickback", "length": 25},
+        {"name": "Side Hip Abduction", "length": 30},
+        {"name": "Bridge", "length": 30},
+        {"name": "Abs Crunches", "length": 25},
+        {"name": "Right Lunges", "length": 25},
+      ],
+
+// Day 8
+      [
+        {"name": "Left Lunges", "length": 25},
+        {"name": "Squats", "length": 30},
+        {"name": "Reverse Crunches", "length": 25},
+        {"name": "Jumping Jacks", "length": 40},
+        {"name": "Triceps Dips", "length": 30},
+        {"name": "Leg Raises", "length": 25},
+        {"name": "V Crunches", "length": 25},
+        {"name": "Plank Downdog", "length": 55},
+      ],
+
+// Day 9
+      [
+        {"name": "Boat", "length": 30},
+        {"name": "Chair", "length": 30},
+        {"name": "Cobra", "length": 30},
+        {"name": "Goddess", "length": 30},
+        {"name": "Mountain", "length": 30},
+        {"name": "Plank", "length": 40},
+        {"name": "Revolved Triangle", "length": 30},
+        {"name": "Side Plank", "length": 30},
+      ],
+
+// Day 10
+      [
+        {"name": "Right High Stepping", "length": 35},
+        {"name": "Left High Stepping", "length": 35},
+        {"name": "Right Leg Kickback", "length": 30},
+        {"name": "Left Leg Kickback", "length": 30},
+        {"name": "Side Hip Abduction", "length": 35},
+        {"name": "Bridge", "length": 35},
+        {"name": "Abs Crunches", "length": 30},
+        {"name": "Right Lunges", "length": 30},
+      ],
+      [
+        {"name": "Push-ups", "length": 15},
+        {"name": "Right High Stepping", "length": 20},
+        {"name": "Left High Stepping", "length": 20},
+        {"name": "Right Leg Kickback", "length": 15},
+        {"name": "Left Leg Kickback", "length": 15},
+        {"name": "Side Hip Abduction", "length": 20},
+        {"name": "Bridge", "length": 20},
+        {"name": "Abs Crunches", "length": 15},
+        {"name": "Right Lunges", "length": 15},
+      ],
+
+      // Day 2
+      [
+        {"name": "Left Lunges", "length": 15},
+        {"name": "Squats", "length": 20},
+        {"name": "Reverse Crunches", "length": 15},
+        {"name": "Jumping Jacks", "length": 15},
+        {"name": "Push-ups", "length": 15},
+        {"name": "Triceps Dips", "length": 20},
+        {"name": "Leg Raises", "length": 15},
+        {"name": "V Crunches", "length": 15},
+        {"name": "Plank Downdog", "length": 45},
+      ],
+
+      // Day 3
+      [
+        {"name": "Boat", "length": 20},
+        {"name": "Chair", "length": 20},
+        {"name": "Cobra", "length": 20},
+        {"name": "Goddess", "length": 20},
+        {"name": "Push-ups", "length": 15},
+        {"name": "Mountain", "length": 20},
+        {"name": "Plank", "length": 30},
+        {"name": "Revolved Triangle", "length": 20},
+        {"name": "Side Plank", "length": 20},
+      ],
+
+      // Day 4
+      [
+        {"name": "Right High Stepping", "length": 25},
+        {"name": "Left High Stepping", "length": 25},
+        {"name": "Right Leg Kickback", "length": 20},
+        {"name": "Left Leg Kickback", "length": 20},
+        {"name": "Side Hip Abduction", "length": 25},
+        {"name": "Bridge", "length": 25},
+        {"name": "Abs Crunches", "length": 20},
+        {"name": "Right Lunges", "length": 20},
+      ],
+
+// Day 5
+      [
+        {"name": "Left Lunges", "length": 20},
+        {"name": "Squats", "length": 25},
+        {"name": "Reverse Crunches", "length": 20},
+        {"name": "Jumping Jacks", "length": 35},
+        {"name": "Triceps Dips", "length": 25},
+        {"name": "Push-ups", "length": 15},
+        {"name": "Leg Raises", "length": 20},
+        {"name": "V Crunches", "length": 20},
+        {"name": "Plank Downdog", "length": 50},
+      ],
+
+// Day 6
+      [
+        {"name": "Boat", "length": 25},
+        {"name": "Chair", "length": 25},
+        {"name": "Cobra", "length": 25},
+        {"name": "Goddess", "length": 25},
+        {"name": "Mountain", "length": 25},
+        {"name": "Push-ups", "length": 15},
+        {"name": "Plank", "length": 35},
+        {"name": "Revolved Triangle", "length": 25},
+        {"name": "Side Plank", "length": 25},
+      ],
+
+// Day 7
+      [
+        {"name": "Right High Stepping", "length": 30},
+        {"name": "Left High Stepping", "length": 30},
+        {"name": "Right Leg Kickback", "length": 25},
+        {"name": "Left Leg Kickback", "length": 25},
+        {"name": "Side Hip Abduction", "length": 30},
+        {"name": "Bridge", "length": 30},
+        {"name": "Abs Crunches", "length": 25},
+        {"name": "Right Lunges", "length": 25},
+      ],
+
+// Day 8
+      [
+        {"name": "Left Lunges", "length": 25},
+        {"name": "Squats", "length": 30},
+        {"name": "Reverse Crunches", "length": 25},
+        {"name": "Jumping Jacks", "length": 40},
+        {"name": "Triceps Dips", "length": 30},
+        {"name": "Leg Raises", "length": 25},
+        {"name": "V Crunches", "length": 25},
+        {"name": "Plank Downdog", "length": 55},
+      ],
+
+// Day 9
+      [
+        {"name": "Boat", "length": 30},
+        {"name": "Chair", "length": 30},
+        {"name": "Cobra", "length": 30},
+        {"name": "Goddess", "length": 30},
+        {"name": "Mountain", "length": 30},
+        {"name": "Plank", "length": 40},
+        {"name": "Revolved Triangle", "length": 30},
+        {"name": "Side Plank", "length": 30},
+      ],
+
+// Day 10
+      [
+        {"name": "Right High Stepping", "length": 35},
+        {"name": "Left High Stepping", "length": 35},
+        {"name": "Right Leg Kickback", "length": 30},
+        {"name": "Left Leg Kickback", "length": 30},
+        {"name": "Side Hip Abduction", "length": 35},
+        {"name": "Bridge", "length": 35},
+        {"name": "Abs Crunches", "length": 30},
+        {"name": "Right Lunges", "length": 30},
+      ],
+
+// Day 11
+      [
+        {"name": "Left Lunges", "length": 30},
+        {"name": "Squats", "length": 35},
+        {"name": "Reverse Crunches", "length": 30},
+        {"name": "Jumping Jacks", "length": 45},
+        {"name": "Triceps Dips", "length": 35},
+        {"name": "Leg Raises", "length": 30},
+        {"name": "V Crunches", "length": 30},
+        {"name": "Plank Downdog", "length": 60},
+      ],
+
+// Day 12
+      [
+        {"name": "Boat", "length": 35},
+        {"name": "Chair", "length": 35},
+        {"name": "Cobra", "length": 35},
+        {"name": "Goddess", "length": 35},
+        {"name": "Mountain", "length": 35},
+        {"name": "Plank", "length": 45},
+        {"name": "Revolved Triangle", "length": 35},
+        {"name": "Side Plank", "length": 35},
+      ],
+
+// Day 13
+      [
+        {"name": "Right High Stepping", "length": 40},
+        {"name": "Left High Stepping", "length": 40},
+        {"name": "Right Leg Kickback", "length": 35},
+        {"name": "Left Leg Kickback", "length": 35},
+        {"name": "Side Hip Abduction", "length": 40},
+        {"name": "Bridge", "length": 40},
+        {"name": "Abs Crunches", "length": 35},
+        {"name": "Right Lunges", "length": 35},
+      ],
+
+// Day 14
+      [
+        {"name": "Left Lunges", "length": 35},
+        {"name": "Squats", "length": 40},
+        {"name": "Reverse Crunches", "length": 35},
+        {"name": "Jumping Jacks", "length": 50},
+        {"name": "Triceps Dips", "length": 40},
+        {"name": "Leg Raises", "length": 35},
+        {"name": "V Crunches", "length": 35},
+        {"name": "Plank Downdog", "length": 65},
+      ],
+
+// Day 15
+      [
+        {"name": "Boat", "length": 40},
+        {"name": "Chair", "length": 40},
+        {"name": "Cobra", "length": 40},
+        {"name": "Goddess", "length": 40},
+        {"name": "Mountain", "length": 40},
+        {"name": "Plank", "length": 50},
+        {"name": "Revolved Triangle", "length": 40},
+        {"name": "Side Plank", "length": 40},
+      ],
+      [
+        {"name": "Boat", "length": 20},
+        {"name": "Chair", "length": 20},
+        {"name": "Cobra", "length": 20},
+        {"name": "Goddess", "length": 20},
+        {"name": "Push-ups", "length": 15},
+        {"name": "Mountain", "length": 20},
+        {"name": "Plank", "length": 30},
+        {"name": "Revolved Triangle", "length": 20},
+        {"name": "Side Plank", "length": 20},
+      ],
+
+      // Day 4
+      [
+        {"name": "Right High Stepping", "length": 25},
+        {"name": "Left High Stepping", "length": 25},
+        {"name": "Right Leg Kickback", "length": 20},
+        {"name": "Left Leg Kickback", "length": 20},
+        {"name": "Side Hip Abduction", "length": 25},
+        {"name": "Bridge", "length": 25},
+        {"name": "Abs Crunches", "length": 20},
+        {"name": "Right Lunges", "length": 20},
+      ],
+
+// Day 5
+      [
+        {"name": "Left Lunges", "length": 20},
+        {"name": "Squats", "length": 25},
+        {"name": "Reverse Crunches", "length": 20},
+        {"name": "Jumping Jacks", "length": 35},
+        {"name": "Triceps Dips", "length": 25},
+        {"name": "Push-ups", "length": 15},
+        {"name": "Leg Raises", "length": 20},
+        {"name": "V Crunches", "length": 20},
+        {"name": "Plank Downdog", "length": 50},
+      ],
     ]
   }
 };

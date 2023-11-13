@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/view_model/exercise_view_model/exercise_cubit.dart';
-
 import 'exercise_camera.dart';
 
 class ExerciseCameraWithLandmarks extends StatelessWidget {
@@ -17,7 +16,7 @@ class ExerciseCameraWithLandmarks extends StatelessWidget {
     return Align(
       alignment: Alignment.bottomCenter,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(10),
         child: AspectRatio(
           aspectRatio: aspectRatio,
           child: Stack(

@@ -7,6 +7,7 @@ import 'package:onboarding/view/continue_journey_view/continue_journey.dart';
 import 'package:onboarding/view/exercise_view/exercise.dart';
 import 'package:onboarding/view/explore_view/explore.dart';
 import 'package:onboarding/view/monthly_plan_exercises_view/monthly_plan_exercises.dart';
+import 'package:onboarding/view/plan_day_picker_view/plan_day_picker.dart';
 import 'package:onboarding/view/plans_view/plans_view.dart';
 import 'package:onboarding/view/pose_details_view/pose_details.dart';
 import 'package:onboarding/view/pose_finish_view/pose_finish.dart';
@@ -43,7 +44,7 @@ class AppRoutes {
   static String profileRoute = "/profile";
   static String plansRoute = "/plans";
   static String monthlyPlanExercisesListRoute = "/monthlyPlanExercisesList";
-
+  static String planDayPickerRoute = "/planDayPicker";
   static String leaderboardsRoute = "/leaderboards";
   static String poseDetailsRoute = "/pose-details";
   static String editProfileRoute = '/EditProfilePage';
@@ -85,7 +86,8 @@ class AppRoutes {
     programExercisesRoute: const ProgramExercisesScreen(),
     settingTtsRoute: const SettingTtsScreen(),
     plansRoute : const PlansScreen(),
-    monthlyPlanExercisesListRoute : const MonthlyPlanExercisesScreen()
+    monthlyPlanExercisesListRoute : const MonthlyPlanExercisesScreen(),
+    planDayPickerRoute : const PlanDayPickerScreen()
   };
 
   //routes

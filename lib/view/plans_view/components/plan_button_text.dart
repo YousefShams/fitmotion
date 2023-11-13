@@ -4,11 +4,13 @@ import 'package:onboarding/view/plans_view/components/plan_button_progress.dart'
 class PlanButtonContent extends StatelessWidget {
   final String title;
   final int daysCompleted;
+  final int dayRemaining;
+  final int completePercentage;
   final Color color;
   final double height;
   const PlanButtonContent({Key? key, required this.title,
-    required this.daysCompleted, required this.color,
-    required this.height}) : super(key: key);
+    required this.daysCompleted, required this.color, required this.height,
+    required this.completePercentage, required this.dayRemaining}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +35,9 @@ class PlanButtonContent extends StatelessWidget {
             Text(title, maxLines: 2, overflow: TextOverflow.clip,
                 style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
             const Spacer(flex : 2),
-            PlanButtonProgress(daysCompleted: daysCompleted),
+            PlanButtonProgress(daysCompleted: daysCompleted,
+                dayRemaining : dayRemaining,
+                completePercentage: completePercentage),
             const Spacer(flex: 1),
           ],
         ),

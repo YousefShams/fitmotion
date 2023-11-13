@@ -12,7 +12,7 @@ class MonthlyPlanExercisesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final monthlyPlan = ModalRoute.of(context)!.settings.arguments as MonthlyPlan;
-    final exercises = monthlyPlan.daysExercises[monthlyPlan.daysCompleted];
+    final exercises = monthlyPlan.dayExercises;
     return ExerciseListScreen(
       exercises: exercises,
       onStartPressed: (context) {
@@ -23,7 +23,7 @@ class MonthlyPlanExercisesScreen extends StatelessWidget {
       },
       seconds: exercises.isEmpty ? 0 : exercises.fold(0, (prev, curr) => prev+curr.time),
       isRecommendedList: false,
-      title: AppStrings.getMonthlyPlanTitle(monthlyPlan.name,monthlyPlan.daysCompleted),
+      title: AppStrings.getMonthlyPlanTitle(monthlyPlan.name,monthlyPlan.selectedDayIndex),
     );
   }
 }

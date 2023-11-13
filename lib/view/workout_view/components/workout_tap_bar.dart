@@ -9,6 +9,7 @@ class WorkoutTapBar extends StatelessWidget {
     return Container(
       color: AppStyles.navBarColor,
       child: TabBar(
+        indicatorSize: TabBarIndicatorSize.tab,
         tabs: [
           Tab(
             child: Text(

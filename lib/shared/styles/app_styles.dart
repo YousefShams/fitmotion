@@ -1,6 +1,7 @@
 // ignore_for_file: file_names
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:onboarding/shared/enums/activity_categories_enum.dart';
 
 
 class AppStyles {
@@ -8,6 +9,7 @@ class AppStyles {
   //Primary Colors
   static const primaryColor = Color.fromARGB(235, 36, 255, 162);
   static const primaryColorDarker = Color.fromARGB(235, 36, 215, 162);
+  static const primaryColorDark = Color.fromARGB(235, 46, 225, 172);
 
   //Colors
   static const appBarShadowColor = Color.fromARGB(50, 0, 255, 150);
@@ -24,13 +26,24 @@ class AppStyles {
 
   static const double landmarkLineWidth = 9;
   static const double landmarkCircleSize = 10;
+  static const exploreColors = [
+    Color(0xFFF5BEA0),
+    Color(0xFF9F7DFD),
+    Colors.redAccent,
+    Colors.lightBlue,
+    Color(0xFFF5A0F1),
+    Color(0xFFA7F5A0),
+    Colors.pink
+  ];
 
-
+  static final explorePlansColors = ActivityCategory.values.asMap().map(
+          (index, category) => MapEntry(category, exploreColors[index]));
 
   //App Light and Dark Modes
   static lightTheme(context) => ThemeData(
-      //useMaterial3: true,
+      useMaterial3: true,
       primaryColor: primaryColor,
+      splashColor: primaryColor,
       inputDecorationTheme: InputDecorationTheme(
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(20),
@@ -41,18 +54,26 @@ class AppStyles {
         ),
         prefixIconColor: Colors.greenAccent,
       ),
+      outlinedButtonTheme: const OutlinedButtonThemeData(
+        style: ButtonStyle(
+          padding: MaterialStatePropertyAll(EdgeInsets.zero),
+          shape: MaterialStatePropertyAll(CircleBorder()),
+          side: MaterialStatePropertyAll(BorderSide(color: primaryColorDark,width: 2))
+        ),
+      ),
       appBarTheme: const AppBarTheme(
         systemOverlayStyle: SystemUiOverlayStyle(
           statusBarColor: Colors.white,
-          statusBarIconBrightness: Brightness.dark, //<-- For Android SEE HERE (dark icons)
-          statusBarBrightness: Brightness.dark, //<-- For iOS SEE HERE (dark icons)
+          statusBarIconBrightness: Brightness.dark,
+          statusBarBrightness: Brightness.dark,
         ),
         centerTitle: true,
-        shadowColor: appBarShadowColor,
+        shadowColor: Colors.transparent,
         backgroundColor: Colors.white,
-        elevation: 20,
+        elevation: 0,
       ),
       tabBarTheme: TabBarTheme(
+        labelColor: Colors.black,
         indicator: const BoxDecoration(
           color: restScreenColor,
           borderRadius: BorderRadius.only(
@@ -130,7 +151,7 @@ class AppStyles {
   }
 
   //Home
-  static titleStyle({Color? color}) {
+  static TextStyle titleStyle({Color? color}) {
     return TextStyle(
         fontSize: 24,
         fontWeight: FontWeight.w700,

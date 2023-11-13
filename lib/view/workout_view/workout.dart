@@ -40,10 +40,12 @@ class WorkoutScreen extends StatelessWidget {
                       child: Column(
                         children: [
                           const WorkoutTapBar(),
-                          WorkoutPagesContainer(yogaData: cubit.yogaDataView, fitnessData: cubit.fitnessDataView,),
+                          WorkoutPagesContainer(yogaData: cubit.yogaDataView,
+                            fitnessData: cubit.fitnessDataView,),
                         ],
                       ),
-                    )),
+                    )
+                ),
               ),
             );
             }
