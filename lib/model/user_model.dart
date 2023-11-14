@@ -1,7 +1,6 @@
-import 'package:onboarding/model/yoga_activity_model.dart';
-
-import '../data/exercises/poses_data.dart';
+import 'package:onboarding/model/daily_plan.dart';
 import '../shared/enums/user_goals_enum.dart';
+import 'monthly_plan.dart';
 
 
 class UserModel {
@@ -21,6 +20,9 @@ class UserModel {
   var totalScore =0;
   var accuracy = 0;
   late UserGoal goal;
+  List<MonthlyPlan> savedMonthlyPlans = [];
+  List<DailyPlan> savedDailyPlans = [];
+
 
   UserModel({
     required this.name,
@@ -38,10 +40,12 @@ class UserModel {
     this.previousPosesNames=const[],
     this.totalScore = 0,
     this.accuracy = 0,
+    this.savedMonthlyPlans = const[],
+    this.savedDailyPlans = const[],
   });
 
-  Map<String, dynamic> toDatabase() {
 
+  Map<String, dynamic> toDatabase() {
     return {
       'name': name,
       'email': email,
@@ -56,10 +60,12 @@ class UserModel {
       "level" : level,
       "secondsSpent" : secondsSpent,
       "previousPoses" : previousPosesNames,
-      "goal" : goal.name
+      "goal" : goal.name,
+      "savedMonthlyPlans" : savedMonthlyPlans.map((e) => e.toJson()).toList(),
+      "savedDailyPlans" : savedDailyPlans.map((e) => e.toJson()).toList()
     };
-
   }
+
 
   UserModel.fromDatabase(json){
     name = json["name"];
@@ -76,29 +82,32 @@ class UserModel {
     secondsSpent = json["secondsSpent"];
     previousPosesNames = List<String>.from(json["previousPoses"]);
     goal = UserGoal.values.firstWhere((e) => e.name == json["goal"]);
+    savedMonthlyPlans = (json['savedMonthlyPlans'] as List).map(
+            (e) => MonthlyPlan.fromJson(Map<String,dynamic>.from(e))).toList();
+    savedDailyPlans = (json['savedDailyPlans'] as List).map(
+            (e) => DailyPlan.fromJson(Map<String,dynamic>.from(e))).toList();
   }
 
   UserModel copyWith({required newProgressionNum, required List<String> newPreviousPoses,
-    required newLevel, required newSecondsSpent, required newTotalScore, required newAccuracy
-  }) {
+    required newLevel, required newSecondsSpent, required newTotalScore,
+    required newAccuracy, monthlyPlans = const[], dailyPlans = const[] }) {
+
     return UserModel(
       name: name, email: email, id: id, password: password, age: age,
       gender: gender, weight: weight, imgUrl:  imgUrl,
       previousPosesNames: newPreviousPoses, progressionNum: newProgressionNum,
       level: newLevel, secondsSpent: newSecondsSpent, totalScore: newTotalScore,
-      accuracy: newAccuracy, goal: goal
+      accuracy: newAccuracy, goal: goal, savedMonthlyPlans : monthlyPlans,
     );
+
   }
 
-  List<YogaActivity> getPreviousPoses() {
-    List<YogaActivity> poses = [];
-    for(String prevPoseName in previousPosesNames) {
-      for (var poseJson in YogaExercisesData) {
-        final pose = YogaActivity.fromDatabase(poseJson);
-        if(prevPoseName == pose.name) poses.add(pose);
-      }
-    }
-    return poses;
+
+  void setDailyPlans(List<DailyPlan> plans) {
+    savedDailyPlans = plans.toList();
   }
 
+  void setMonthlyPlans(List<MonthlyPlan> plans) {
+    savedMonthlyPlans = plans.toList();
+  }
 }

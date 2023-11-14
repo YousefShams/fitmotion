@@ -30,7 +30,7 @@ class TtsRepository{
 
   static Future initialize() async {
     final localApi = LocalApi();
-    final ttsSettings = await localApi.getAllData(DBKeys.settingsBoxKey);
+    final ttsSettings = localApi.getAllData(DBKeys.settingsBoxKey);
     if(ttsSettings[DBKeys.ttsPitchKey]!=null) {
       await setTtsSettings(ttsSettings[DBKeys.ttsPitchKey], ttsSettings[DBKeys.ttsSpeedKey]);
     }

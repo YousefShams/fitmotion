@@ -1,10 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/data/plans/plans_data.dart';
 import 'package:onboarding/model/daily_plan.dart';
-import 'package:onboarding/model/plan_type.dart';
-import 'package:onboarding/shared/enums/activity_categories_enum.dart';
-import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/enums/exercise_mode.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
@@ -21,35 +17,27 @@ class ProgramExercisesCubit extends Cubit<ProgramExercisesState> {
   static ProgramExercisesCubit get(context) => BlocProvider.of(context);
 
   //VARIABLES
-  List<Activity> poses = [];
-  late PlanType planType;
-  late ActivityCategory category;
+  late DailyPlan plan;
 
 
   //EVENTS
-  void getPoses(PlanType type) async {
+  void getPoses(DailyPlan dailyPlan) async {
     emit(ProgramExercisesLoadingState());
-    planType = type;
 
-    final plan = DailyPlan.fromJson(dailyPlans[planType.planId]!);
-    // print('[');
-    // exercises.forEach((ex) => print("{'name' : '${ex.name}', 'length' : '${ex.length}'},"));
-    // print(']');
+    plan = dailyPlan;
 
-    poses = plan.exercises.toList();
-    category = plan.category;
     emit(ProgramExercisesSuccessState());
   }
 
 
   int getSeconds() {
-    return exerciseRepo.calculateExerciseEstimatedTime(poses);
+    return exerciseRepo.calculateExerciseEstimatedTime(plan.exercises);
   }
 
   Future onStartPressed(context) async {
-    getPoses(planType);
+    getPoses(plan);
     ExerciseVariables.setExerciseMode(ExerciseMode.dailyPlan);
-    ExerciseVariables.setExercises(poses);
+    ExerciseVariables.setExercises(plan.exercises);
     Navigator.pushNamed(context, AppRoutes.restRoute);
   }
 

@@ -335,7 +335,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     final localApi = LocalApi();
     const countdownKey = DBKeys.countdownSecondsKey;
     const camQualityKey = DBKeys.cameraQualityKey;
-    final settingsData = await localApi.getAllData(DBKeys.settingsBoxKey);
+    final settingsData = localApi.getAllData(DBKeys.settingsBoxKey);
 
     if(settingsData[DBKeys.exerciseTrackerKey] == null) {
       isExerciseTrackerEmpty = true;

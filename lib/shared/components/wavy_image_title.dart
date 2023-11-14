@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
+import 'package:onboarding/shared/components/default_media.dart';
 import 'package:onboarding/shared/components/wave_shape.dart';
 import '../styles/app_styles.dart';
 
 class WavyImageTitle extends StatelessWidget {
   final String title;
-  final String animationAsset;
+  final String asset;
 
   const WavyImageTitle({Key? key,
-    required this.title, required this.animationAsset}) : super(key: key);
+    required this.title, required this.asset}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +26,7 @@ class WavyImageTitle extends StatelessWidget {
               children: [
                 Align(
                   alignment: AlignmentDirectional.centerEnd,
-                  child: Lottie.asset(animationAsset, height: height,
+                  child: DefaultMedia(asset: asset, height: height,
                       fit: BoxFit.cover)
                 ),
                 Container(

@@ -13,14 +13,14 @@ class PlanButton extends StatelessWidget {
   Widget build(BuildContext context) {
     const buttonHeight = 150.0;
     const bgHeight = (buttonHeight-20);
-    final bgColor = AppStyles.primaryColorDarker.withOpacity(0.17);
+    final bgColor = AppStyles.navBarColor.withOpacity(0.17);
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(20,0,20,20),
       child: GestureDetector(
         onTap: (){
           Navigator.pushNamed(context, AppRoutes.planDayPickerRoute,
-              arguments: monthlyPlan);
+            arguments: monthlyPlan);
         },
         child: SizedBox(
           height: buttonHeight,
@@ -35,9 +35,11 @@ class PlanButton extends StatelessWidget {
                   color: bgColor, height : bgHeight
               ),
               PlanButtonImage(
-                  color: AppStyles.primaryColorDarker,
+                  color: AppStyles.navBarColor,
                   imgPath: monthlyPlan.animationPath,
-                  bgColor: bgColor, height: buttonHeight, bgHeight : bgHeight
+                  bgColor: bgColor,
+                  height: buttonHeight,
+                  bgHeight : bgHeight
               )
             ],
           ),

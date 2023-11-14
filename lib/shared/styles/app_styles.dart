@@ -1,7 +1,6 @@
 // ignore_for_file: file_names
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:onboarding/shared/enums/activity_categories_enum.dart';
 
 
 class AppStyles {
@@ -36,8 +35,6 @@ class AppStyles {
     Colors.pink
   ];
 
-  static final explorePlansColors = ActivityCategory.values.asMap().map(
-          (index, category) => MapEntry(category, exploreColors[index]));
 
   //App Light and Dark Modes
   static lightTheme(context) => ThemeData(

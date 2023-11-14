@@ -37,7 +37,7 @@ class _PlanDayPickerScreenState extends State<PlanDayPickerScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               WavyImageTitle(title: "${monthlyPlan!.name} Plan",
-                animationAsset: monthlyPlan!.animationPath),
+                asset: monthlyPlan!.animationPath),
               Stepper(
                 currentStep: activeStep,
                 onStepTapped: (index) { setState(() { activeStep = index; }); },

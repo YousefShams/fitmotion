@@ -13,7 +13,7 @@ class RemoteApi implements BaseApi {
 
   static final firestoreInstance = FirebaseFirestore.instance;
 
-  final _timeoutDuration = const Duration(seconds: 25);
+  final _timeoutDuration = const Duration(seconds: 40);
 
   final timeoutException = FirebaseException(plugin: "Connection Timeout", message: AppStrings.connectionError);
 
@@ -47,7 +47,7 @@ class RemoteApi implements BaseApi {
   Future<List<Map<String,dynamic>>> getAllData(databaseName) async {
     try {
       final collection = await firestoreInstance.collection(databaseName).get()
-          .timeout(const Duration(seconds: 10), onTimeout: (){throw timeoutException;});
+          .timeout(_timeoutDuration, onTimeout: (){throw timeoutException;});
 
       List<Map<String,dynamic>> data = [];
       final docs = collection.docs;
@@ -68,7 +68,8 @@ class RemoteApi implements BaseApi {
   Future<List<DocumentSnapshot>> getAllDataOrderedLimited(dbName,
       String orderedBy, int limit, {bool descending = true, DocumentSnapshot? lastDocSnapshot}) async {
     try {
-      Query query = firestoreInstance.collection(dbName).orderBy(orderedBy, descending: true).limit(limit);
+      Query query = firestoreInstance.collection(dbName)
+          .orderBy(orderedBy, descending: true).limit(limit);
 
       if(lastDocSnapshot != null) {
         query = query.startAfterDocument(lastDocSnapshot);

@@ -11,7 +11,7 @@ class LoginPasswordField extends StatelessWidget {
   Widget build(BuildContext context) {
     return DefaultTextField(
         keyboardType: TextInputType.visiblePassword, //text?
-        placeholder: "Password",
+        hint: "Password",
         icon: Icons.password,
         controller: cubit.passwordController,
         pattern: RegExp(r"\w+"),

@@ -1,9 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:hive/hive.dart';
-import 'package:onboarding/data/base/base_api.dart';
 import '../../shared/constants/database_keys.dart';
 
-class LocalApi implements BaseApi {
+class LocalApi {
 
   LocalApi._internal();
   
@@ -19,15 +18,14 @@ class LocalApi implements BaseApi {
     databases[DBKeys.recommendedPosesBoxKey] = await Hive.openBox(DBKeys.recommendedPosesBoxKey);
     databases[DBKeys.plansDaysBoxKey] = await Hive.openBox(DBKeys.plansDaysBoxKey);
 
-    debugPrint(databases[DBKeys.recommendedPosesBoxKey]!.keys.toList().toString());
-    debugPrint(databases[DBKeys.recommendedPosesBoxKey]!.values.toList().toString());
+    debugPrint(databases[DBKeys.userBoxKey]!.keys.toList().toString());
+    debugPrint(databases[DBKeys.userBoxKey]!.values.toList().toString());
 
   }
   
   factory LocalApi() => instance;
   
-  @override
-  Future<Map> getAllData(databaseName) async {
+  Map getAllData(databaseName) {
 
     final Box database = databases[databaseName]!;
     final keys = database.keys.toList();
@@ -43,17 +41,18 @@ class LocalApi implements BaseApi {
   }
 
 
-  @override
-  Future getData({required databaseName, required id, defaultValue}) async {
+  dynamic getData({required databaseName, required id, defaultValue}) {
     final Box database = databases[databaseName]!;
     return database.get(id, defaultValue: defaultValue);
   }
 
-  @override
   Future saveData({id, required Map<String,dynamic> value, required databaseName}) async {
     final Box database = databases[databaseName]!;
     await database.putAll(value);
   }
 
+  static int getPlanDaysCompleted(String planId) {
+    return databases[DBKeys.plansDaysBoxKey]?.get(planId,defaultValue: 0);
+  }
 
 }

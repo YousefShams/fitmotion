@@ -33,11 +33,11 @@ class SignupScreen extends StatelessWidget {
         },
         builder: (cubitContext, state) {
           final cubit = SignupCubit.get(cubitContext);
-          if(state is! SignUpLoadingState && !cubit.isSignedUp) {
+          if(state is! SignUpLoadingState) {
             return Scaffold(
                 body: SafeArea(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    padding: const EdgeInsets.fromLTRB(20,20,20,0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [

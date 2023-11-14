@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/data/plans/plans_data.dart';
 import 'package:onboarding/model/daily_plan.dart';
-import 'package:onboarding/model/plan_type.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/styles/app_styles.dart';
 import 'package:onboarding/view/explore_view/components/explore_button.dart';
@@ -29,12 +28,9 @@ class ExploreScreen extends StatelessWidget {
             itemCount: programs.length,
             padding: EdgeInsets.zero,
             itemBuilder: (context, index) => ExploreButton(
-                color: AppStyles.explorePlansColors[programs[index].category]
-                    ?? AppStyles.primaryColor,
-                title: programs[index].name,
-                subtitle: programs[index].subtitle,
-                planType: PlanType(false, programs[index].id),
-                imgPath: programs[index].animationPath, key: Key("$index")),
+             color: AppStyles.exploreColors[index],
+             dailyPlan: programs[index],
+            )
           ),
           const PageSubtitle(subtitle: AppStrings.dailyPlans),
           ListView.builder(
@@ -44,12 +40,8 @@ class ExploreScreen extends StatelessWidget {
             itemCount: plans.length,
             itemBuilder: (context, index) {
               return ExploreButton(
-                  color: AppStyles.explorePlansColors[plans[index].category]
-                      ?? AppStyles.primaryColor,
-                  title: plans[index].name,
-                  subtitle: plans[index].subtitle,
-                  planType: PlanType(false, plans[index].id),
-                  imgPath: plans[index].animationPath, key: Key(plans[index].id)
+                  color: AppStyles.exploreColors[index+2],
+                  dailyPlan: plans[index],
               );
             },
           ),

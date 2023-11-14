@@ -96,10 +96,32 @@ class AppStrings {
   static const city = "city";
   static const dailyPlans = "Daily Plans";
   static const monthlyPlans = "4 Week Plans";
+  static const your4WeekPlans = "Your 4 Week Plans";
+  static const yourDailyPlans = "Your Daily Plans";
 
   static const getReady = "Get Ready";
   static const start = "Start";
+  static const addPlan = "Add Plan";
+  static const planGeneralInfo = "Plan General Info";
+  static const planName= "Plan Name";
+  static const planDuration= "Plan Name";
+  static const oneDayPlan= "1 Day Plan";
+  static const fourWeekPlan= "4 Week Plan";
+  static const planNameError= "plan name can't be empty";
+  static const planExercisesError= "please enter some exercises";
+  static const next= "Next";
+  static const done= "Done";
+  static const planExerciseDurationError = "Please enter the duration of the exercise before proceeding";
+  static const customPlanTitle= "Custom Plans";
+  static const customPlanSubtitle= "Custom plan made by you";
+  static const makePlan = "Make a plan!";
 
+
+  static String planDayExercises(int day) => "Exercises Day $day";
+
+  static const String exerciseName = "Exercise Name";
+  static const String exerciseDuration = "Exercise Duration";
+  static const longPressToDelete = "Hold the delete button to delete plans";
   static const cheeringStrings = [
     "Good work", "Keep up", "You are doing a great job", "Impressive",
     "You rock",  "Awesome"

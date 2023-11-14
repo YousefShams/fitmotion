@@ -88,7 +88,7 @@ class _SettingTtsScreenState extends State<SettingTtsScreen> {
 
   Future<Map> getSettingsData() async {
     final localApi = LocalApi();
-    final settingsData = await localApi.getAllData(DBKeys.settingsBoxKey);
+    final settingsData = localApi.getAllData(DBKeys.settingsBoxKey);
     return settingsData;
   }
 }

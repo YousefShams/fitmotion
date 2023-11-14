@@ -29,7 +29,7 @@ class LeaderboardsCubit extends Cubit<LeaderboardsState> {
 
   Future getCurrentUserData() async {
     try {
-      currentUser = await userRepo.getCurrentUserFromLocal();
+      currentUser = userRepo.getCurrentUserFromLocal();
       userImgPath = Utils.getUserImagePath(currentUser?.imgUrl, currentUser!.gender);
     }
     catch(e) {

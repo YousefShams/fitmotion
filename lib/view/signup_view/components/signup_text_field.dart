@@ -69,7 +69,7 @@ class SignupTextField extends StatelessWidget {
 
     return DefaultTextField(
       keyboardType: kt,
-      placeholder: placeholder,
+      hint: placeholder,
       icon: icon,
       obscure: obscure,
       controller: controller,

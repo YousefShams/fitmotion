@@ -33,7 +33,7 @@ class SettingsCubit extends Cubit<SettingsState> {
   //EVENTS
   Future getLocalSettings() async {
     emit(SettingsLoadingState());
-    final settingsMap = await localApi.getAllData(DBKeys.settingsBoxKey);
+    final settingsMap = localApi.getAllData(DBKeys.settingsBoxKey);
     allowNotifications = settingsMap[DBKeys.allowNotificationsKey] ?? true;
     restTime = settingsMap[DBKeys.restSecondsKey] ?? ExerciseConsts.restTime;
     countdownTime = settingsMap[DBKeys.countdownSecondsKey] ?? ExerciseConsts.countdownTime;

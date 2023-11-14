@@ -1,7 +1,5 @@
-
 import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/model/plan.dart';
-import 'package:onboarding/shared/enums/activity_categories_enum.dart';
 import 'package:onboarding/shared/services/utils.dart';
 
 class DailyPlan implements Plan<Activity> {
@@ -12,17 +10,27 @@ class DailyPlan implements Plan<Activity> {
   final String subtitle;
   @override
   final String animationPath;
-  @override
-  final ActivityCategory category;
+
   @override
   final String id;
   @override
   final List<Activity> exercises;
   final String title;
 
-  DailyPlan(this.name,this.category, this.exercises,
+  DailyPlan(this.name,this.exercises,
       this.animationPath, this.id, this.subtitle, this.title);
 
+  Map<String,dynamic> toJson() {
+    return {
+      "name" : name,
+      "subtitle" : subtitle,
+      "animationPath" : animationPath,
+      "id" : id,
+      "title" : title,
+      "exercises" : exercises.map((e) => {'name':e.name,
+        'length':e.length}).toList(),
+    };
+  }
 
   factory DailyPlan.fromJson(Map<String,dynamic> json) {
     final allExercises = [...Utils.loadExercises(null).first,...Utils.loadExercises(null).last];
@@ -35,12 +43,11 @@ class DailyPlan implements Plan<Activity> {
 
     return DailyPlan(
       json["name"],
-      json["category"],
       exercises,
       json["animationPath"],
       json["id"],
       json["subtitle"],
-      json['title']
+      json['title'] ?? ""
     );
   }
 

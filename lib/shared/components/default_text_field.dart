@@ -1,56 +1,68 @@
 import 'package:flutter/material.dart';
-
+import 'package:flutter/services.dart';
 import '../styles/app_styles.dart';
 
 class DefaultTextField extends StatelessWidget {
 
   final TextInputType keyboardType;
-  final String placeholder;
+  final String hint;
   final IconData icon;
-  final TextEditingController controller;
-  final RegExp pattern;
+  final TextEditingController? controller;
+  final RegExp? pattern;
   final String errorMessage;
   final bool autoValidate;
   final bool obscure;
+  final Function(String)? onChanged;
+  final bool padding;
+  final List<TextInputFormatter> inputFormatter;
+  final FocusNode? focusNode;
+  final TextInputAction? action;
 
   const DefaultTextField ( {
-    required this.keyboardType,
-    required this.placeholder,
+    required this.hint,
     required this.icon,
-    required this.controller,
-    required this.pattern,
-    required this.errorMessage,
-    required this.autoValidate,
+    this.pattern,
+    this.autoValidate = false,
+    this.errorMessage = "Please enter the information correctly",
+    this.controller,
+    this.onChanged,
+    this.keyboardType = TextInputType.text,
     this.obscure = false,
-    Key? key}) : super(key: key);
+    this.padding = true,
+    this.inputFormatter = const[],
+    Key? key, this.focusNode, this.action
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(0,0,0,25),
       child: Container(
-        padding: const EdgeInsets.all(5),
+        padding: EdgeInsets.all(padding ? 5 : 0),
         decoration: BoxDecoration(
             color: Colors.grey[200],
             borderRadius: BorderRadius.circular(15),
             boxShadow: [
               BoxShadow(
-                  color: AppStyles.primaryColor.withOpacity(0.39),
-                  offset: const Offset(0, 4),
-                  blurRadius: 10
+                color: AppStyles.primaryColor.withOpacity(0.39),
+                offset: const Offset(0, 4),
+                blurRadius: 10
               )
             ]
         ),
         child: TextFormField(
+          focusNode: focusNode,
           keyboardType: keyboardType,
-          textInputAction: TextInputAction.next,
+          textInputAction: action ?? TextInputAction.next ,
           controller: controller,
+          inputFormatters: inputFormatter,
           obscureText: obscure,
+          onChanged: onChanged,
           decoration: InputDecoration(
-            hintText: placeholder,
+            hintText: hint,
             labelStyle: TextStyle(
-                color: Colors.grey[600],
-                fontSize: 13
+              color: Colors.grey[600],
+              fontSize: 13
             ),
             prefixIcon: Icon(icon),
             border: const OutlineInputBorder(
@@ -63,12 +75,15 @@ class DefaultTextField extends StatelessWidget {
           ),
           autovalidateMode: autoValidate ? AutovalidateMode.always : AutovalidateMode.disabled ,
           validator: (text) {
-            if(pattern.hasMatch(text!)) {
-              return null;
+            if(pattern!=null) {
+              if(pattern!.hasMatch(text!)) {
+                return null;
+              }
+              else {
+                return errorMessage;
+              }
             }
-            else {
-              return errorMessage;
-            }
+            return null;
           },
         ),
       ),

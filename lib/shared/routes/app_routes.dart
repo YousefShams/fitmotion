@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/components/page_transition.dart';
+import 'package:onboarding/view/add_plan_view/add_plan_screen.dart';
 import 'package:onboarding/view/coach_report_view/coach_report.dart';
 import 'package:onboarding/view/continue_journey_view/continue_journey.dart';
 import 'package:onboarding/view/exercise_view/exercise.dart';
@@ -56,7 +57,7 @@ class AppRoutes {
   static String coachReportRoute = '/coachReport';
   static String programExercisesRoute = '/programExercises';
   static String settingTtsRoute = '/settingTts';
-
+  static String addPlanRoute = '/addPlan';
 
 
 
@@ -87,7 +88,8 @@ class AppRoutes {
     settingTtsRoute: const SettingTtsScreen(),
     plansRoute : const PlansScreen(),
     monthlyPlanExercisesListRoute : const MonthlyPlanExercisesScreen(),
-    planDayPickerRoute : const PlanDayPickerScreen()
+    planDayPickerRoute : const PlanDayPickerScreen(),
+    addPlanRoute : const AddPlanScreen()
   };
 
   //routes

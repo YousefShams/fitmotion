@@ -39,7 +39,6 @@ class SignupCubit extends Cubit<SignupState> {
   double age = 25;
   double weight = 75;
   bool autoValidate = false;
-  bool isSignedUp = false;
   String? imgUrl;
   bool imageLoading = false;
   bool isFormValid = false;
@@ -116,14 +115,17 @@ class SignupCubit extends Cubit<SignupState> {
         imgUrl: imgUrl,
       );
 
-      authRepo.signUpUser(user, passwordController.text).then((value) {
+      try {
+        await authRepo.signUpUser(user, passwordController.text);
         Navigator.pushNamedAndRemoveUntil(context, AppRoutes.mainRoute, (_) => false);
         emit(SignUpSuccessState());
-      }).onError((error, _) {
+      }
+
+      catch(e) {
         currentPage = 0;
         isFormValid = false;
-        emit(SignUpErrorState(error.toString()));
-      });
+        emit(SignUpErrorState(e.toString()));
+      }
 
     }
 

@@ -49,7 +49,7 @@ class PoseFinishViewModel {
 
 
   Future _combineStats() async {
-    final user = (await userRepo.getCurrentUserFromLocal())!;
+    final user = (userRepo.getCurrentUserFromLocal())!;
 
     final currentProgressionNum = (inRecommended)
         ? user.progressionNum + progressionNum : user.progressionNum;

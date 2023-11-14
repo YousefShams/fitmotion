@@ -1,19 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/model/plan_type.dart';
+import 'package:onboarding/model/daily_plan.dart';
 import '../../../shared/routes/app_routes.dart';
 import 'explore_button_image_container.dart';
 import 'explore_button_text.dart';
 
 class ExploreButton extends StatelessWidget {
   final Color color;
-  final String title;
-  final String subtitle;
-  final PlanType planType;
-  final String imgPath;
+  final DailyPlan dailyPlan;
 
-  const ExploreButton({Key? key, required this.color, required this.title,
-    required this.subtitle, required this.planType,
-    required this.imgPath}) : super(key: key);
+  const ExploreButton({Key? key, required this.color,
+    required this.dailyPlan}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -25,16 +21,17 @@ class ExploreButton extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20,0,20,20),
       child: GestureDetector(
         onTap: (){
-          Navigator.pushNamed(context, AppRoutes.programExercisesRoute, arguments: planType);
+          Navigator.pushNamed(context, AppRoutes.programExercisesRoute,
+              arguments: dailyPlan);
         },
         child: SizedBox(
           height: buttonHeight,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              ExploreButtonText(title: title, subtitle: subtitle,
+              ExploreButtonText(title: dailyPlan.name, subtitle: dailyPlan.subtitle,
                 color: bgColor, height : bgHeight),
-              ExploreButtonImage(color: color, imgPath: imgPath,
+              ExploreButtonImage(color: color, imgPath: dailyPlan.animationPath,
                   bgColor: bgColor, height: buttonHeight, bgHeight : bgHeight)
             ],
           ),

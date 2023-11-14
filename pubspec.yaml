@@ -69,6 +69,7 @@ dependencies:
   audioplayers: ^3.0.0
   youtube_player_flutter: ^8.1.2
   showcaseview: ^1.1.8
+  string_similarity: ^2.0.0
 
 dependency_overrides:
   fluttertoast: 8.1.1

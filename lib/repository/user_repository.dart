@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:onboarding/data/local/local_api.dart';
 import 'package:onboarding/data/network/remote_api.dart';
 import 'package:onboarding/data/plans/plans_data.dart';
+import 'package:onboarding/model/daily_plan.dart';
 import 'package:onboarding/model/exercise_tracker.dart';
 import 'package:onboarding/model/monthly_plan.dart';
 import 'package:onboarding/model/recommended_poses.dart';
@@ -20,7 +21,7 @@ class UserRepository {
   UserRepository(this.localApi, this.remoteApi);
 
   Future<Map> getAllDataFromLocal(dbName) async {
-    final data = await localApi.getAllData(dbName);
+    final data = localApi.getAllData(dbName);
     return data;
   }
 
@@ -36,11 +37,12 @@ class UserRepository {
 
     catch(e) {
       Utils.showToastMessage(e.toString());
+      rethrow;
     }
   }
 
-  Future<UserModel?> getCurrentUserFromLocal() async {
-    Map userData = await localApi.getAllData(DBKeys.userBoxKey);
+  UserModel? getCurrentUserFromLocal() {
+    Map userData = localApi.getAllData(DBKeys.userBoxKey);
     if(userData.isEmpty) {
       return null;
     }
@@ -76,6 +78,7 @@ class UserRepository {
     }
     catch(e) {
       Utils.showToastMessage(e.toString());
+      rethrow;
     }
   }
 
@@ -96,7 +99,7 @@ class UserRepository {
     DateTime now = DateTime.now();
     const dbName = DBKeys.recommendedPosesBoxKey;
 
-    final prevRecommendedJson = await localApi.getAllData(dbName);
+    final prevRecommendedJson = localApi.getAllData(dbName);
     final RecommendedPoses currRecommended;
 
     // if there is no records for recommended poses in local (null)
@@ -222,14 +225,12 @@ class UserRepository {
 
   }
 
-  Future<List<MonthlyPlan>> getMonthlyPlans() async {
+  Future<List<MonthlyPlan>> getAppMonthlyPlans() async {
     List<MonthlyPlan> plans = [];
     final plansIds = monthlyPlans.keys.toList();
 
     for(var planId in plansIds) {
-      final daysDone = (await localApi.getData(
-          databaseName: DBKeys.plansDaysBoxKey, id: planId)) ?? 0;
-      plans.add(MonthlyPlan.fromJson(monthlyPlans[planId]!, daysDone));
+      plans.add(MonthlyPlan.fromJson(monthlyPlans[planId]!));
     }
 
     return plans;
@@ -238,9 +239,25 @@ class UserRepository {
   Future savePlanDaysCompleted(MonthlyPlan plan) async {
     if( ! plan.isExercisingOnPreviousDay) {
       await localApi.saveData(
-          value: { plan.id: plan.daysCompleted+1 },
-          databaseName: DBKeys.plansDaysBoxKey
+        databaseName: DBKeys.plansDaysBoxKey,
+        value: { plan.id: plan.daysCompleted+1 }
       );
+    }
+  }
+
+  Future saveDailyPlan(DailyPlan plan) async {
+    final user = getCurrentUserFromLocal();
+    if(user!=null) {
+      user.setDailyPlans([...user.savedDailyPlans,plan]);
+      await saveCurrentUserInLocal(user.toDatabase());
+    }
+  }
+
+  Future saveMonthlyPlan(MonthlyPlan plan) async {
+    final user = getCurrentUserFromLocal();
+    if(user!=null) {
+      user.setMonthlyPlans([...user.savedMonthlyPlans,plan]);
+      await saveCurrentUserInLocal(user.toDatabase());
     }
   }
 }

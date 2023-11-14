@@ -10,7 +10,7 @@ class LoginEmailField extends StatelessWidget {
   Widget build(BuildContext context) {
     return DefaultTextField(
         keyboardType: TextInputType.emailAddress,
-        placeholder: "Email",
+        hint: "Email",
         icon: Icons.email,
         controller: cubit.emailController ,
         pattern: RegExp(r"\w+"),

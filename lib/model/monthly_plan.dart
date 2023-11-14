@@ -1,7 +1,6 @@
-
+import 'package:onboarding/data/local/local_api.dart';
 import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/model/plan.dart';
-import 'package:onboarding/shared/enums/activity_categories_enum.dart';
 import 'package:onboarding/shared/services/utils.dart';
 
 class MonthlyPlan implements Plan<List<Activity>> {
@@ -12,13 +11,14 @@ class MonthlyPlan implements Plan<List<Activity>> {
   final String subtitle;
   @override
   final String animationPath;
-  @override
-  final ActivityCategory category;
+
+
   int daysCompleted;
   @override
   final String id;
   @override
   final List<List<Activity>> exercises;
+
   late int selectedDayIndex;
 
   bool get isExercisingOnPreviousDay => selectedDayIndex < daysCompleted ;
@@ -32,7 +32,7 @@ class MonthlyPlan implements Plan<List<Activity>> {
   bool isDayInFuture(int dayNumber) => dayNumber > daysCompleted+1;
   bool isCurrentDay(int dayNumber) => dayNumber == daysCompleted+1;
 
-  MonthlyPlan(this.name,this.category,this.daysCompleted,
+  MonthlyPlan(this.name,this.daysCompleted,
       this.exercises, this.animationPath, this.id, this.subtitle) {
     selectedDayIndex = daysCompleted+1;
   }
@@ -41,7 +41,20 @@ class MonthlyPlan implements Plan<List<Activity>> {
     selectedDayIndex = value;
   }
 
-  factory MonthlyPlan.fromJson(Map<String,dynamic> json, int daysDone) {
+  Map<String,dynamic> toJson() {
+    return {
+      "name" : name,
+      "subtitle" : subtitle,
+      "animationPath" : animationPath,
+      "id" : id,
+      "exercises" : exercises.map((day) => day.map((e) => {'name':e.name,
+        'length':e.length}).toList()).toList(),
+    };
+  }
+
+
+
+  factory MonthlyPlan.fromJson(Map<String,dynamic> json) {
     final allExercises = [...Utils.loadExercises(null).first,...Utils.loadExercises(null).last];
 
     final List<List<Activity>> exercises = List<List<Activity>>.from(
@@ -51,8 +64,7 @@ class MonthlyPlan implements Plan<List<Activity>> {
 
     return MonthlyPlan(
         json["name"],
-        json["category"],
-        daysDone,
+        LocalApi.getPlanDaysCompleted(json["id"]),
         exercises,
         json["animationPath"],
         json["id"],

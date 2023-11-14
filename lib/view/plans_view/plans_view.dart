@@ -4,9 +4,13 @@ import 'package:onboarding/data/local/local_api.dart';
 import 'package:onboarding/data/network/remote_api.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
+import 'package:onboarding/shared/routes/app_routes.dart';
+import 'package:onboarding/view/explore_view/components/explore_button.dart';
+import 'package:onboarding/view/plans_view/components/plan_delete.dart';
 import 'package:onboarding/view_model/plans_view_model/cubit.dart';
 import 'package:onboarding/view_model/plans_view_model/states.dart';
 import '../../shared/components/page_subtitle.dart';
+import '../../shared/styles/app_styles.dart';
 import 'components/plan_button.dart';
 import 'components/plans_title.dart';
 
@@ -17,26 +21,86 @@ class PlansScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_)=>PlansCubit(UserRepository(LocalApi(), RemoteApi()))..getPlans(),
+      create: (_) => PlansCubit(UserRepository(LocalApi(), RemoteApi()))..getPlans(),
       child: BlocBuilder<PlansCubit,PlansState>(
         builder: (context,state) {
           final cubit = PlansCubit.get(context);
-          return SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const PlansTitle(),
-                const PageSubtitle(subtitle: AppStrings.monthlyPlans),
-                ListView.builder(
-                  physics: const NeverScrollableScrollPhysics(),
-                  shrinkWrap: true,
-                  itemCount: cubit.monthlyPlans.length,
-                  itemBuilder: (context, index) => PlanButton(
+          return Scaffold(
+            body: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const PlansTitle(),
+                  const PageSubtitle(subtitle: AppStrings.monthlyPlans),
+                  ListView.builder(
+                    physics: const NeverScrollableScrollPhysics(),
+                    shrinkWrap: true,
+                    itemCount: cubit.monthlyPlans.length,
+                    itemBuilder: (context, index) => PlanButton(
                       monthlyPlan: cubit.monthlyPlans[index],
                       key: Key("$index")
-                  )
-                )
-              ],
+                    ),
+                  ),
+                  Visibility(
+                    visible: cubit.savedMonthlyPlans.isNotEmpty,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const PageSubtitle(subtitle: AppStrings.your4WeekPlans,
+                            shouldTopPadding: false),
+                        ListView.builder(
+                          physics: const NeverScrollableScrollPhysics(),
+                          shrinkWrap: true,
+                          itemCount: cubit.savedMonthlyPlans.length,
+                          itemBuilder: (context, index) => PlanDelete(
+                            onDelete: cubit.onDeleteSavedPlan,
+                            monthly: true,
+                            planId: cubit.savedMonthlyPlans[index].id,
+                            child: PlanButton(
+                                monthlyPlan: cubit.savedMonthlyPlans[index],
+                                key: Key("$index")
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Visibility(
+                    visible: cubit.savedDailyPlans.isNotEmpty,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const PageSubtitle(subtitle: AppStrings.yourDailyPlans,
+                          shouldTopPadding: false),
+                        ListView.builder(
+                          physics: const NeverScrollableScrollPhysics(),
+                          shrinkWrap: true,
+                          itemCount: cubit.savedDailyPlans.length,
+                          itemBuilder: (context, index) => PlanDelete(
+                            onDelete: cubit.onDeleteSavedPlan,
+                            monthly: false,
+                            planId: cubit.savedDailyPlans[index].id,
+                            child: ExploreButton(
+                              color: AppStyles.navBarColor,
+                              dailyPlan: cubit.savedDailyPlans[index],
+                              key: Key("$index")
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            floatingActionButton: Padding(
+              padding: const EdgeInsets.only(bottom: kBottomNavigationBarHeight),
+              child: FloatingActionButton(
+                tooltip: AppStrings.makePlan,
+                child: const Icon(Icons.add_rounded, size: 30,
+                    color: Colors.white),
+                onPressed: () {Navigator.pushNamed(context, AppRoutes.addPlanRoute);},
+              ),
             ),
           );
         },

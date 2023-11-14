@@ -15,14 +15,16 @@ class AuthRepository {
     try {
       await FirebaseAuth.instance.createUserWithEmailAndPassword(email: user.email, password: password);
       await FirebaseAuth.instance.signInWithEmailAndPassword(email: user.email, password: password);
-
       await userRepo.saveCurrentUserInRemote(user.toDatabase());
       await userRepo.saveCurrentUserInLocal(user.toDatabase());
-
-      userRepo.saveDataInLocal(dbName: DBKeys.authBoxKey, value: {DBKeys.isSignedInUserKey: true});
+      await userRepo.saveDataInLocal(dbName: DBKeys.authBoxKey, value: {DBKeys.isSignedInUserKey: true});
     }
 
     on FirebaseException {
+      rethrow;
+    }
+
+    on Exception {
       rethrow;
     }
   }
