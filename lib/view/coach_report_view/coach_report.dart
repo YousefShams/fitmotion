@@ -49,8 +49,8 @@ class CoachReportScreen extends StatelessWidget {
                   ),
                   CoachReportAnalyticsInfo(
                     color: Colors.blue,
-                    title: "Accuracy",
-                    result: "${cubit.accuracy.round()}%",
+                    title: "Most Benefits",
+                    result: cubit.getBenefitsValue(),
                     icon: FontAwesomeIcons.dumbbell,
                   ),
 

@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
+import 'package:onboarding/shared/enums/user_goals_enum.dart';
 import 'package:onboarding/shared/services/exercise_variables.dart';
 import 'coach_report_states.dart';
 
@@ -46,6 +48,7 @@ class CoachReportCubit extends Cubit<CoachReportState> {
         ? "All" : ExerciseConsts.angelNames[currentBestAngle]!;
   }
 
+
  List<Map<String, dynamic>> getErrorForChart() {
     final errors = reportErrors.map((key, value) =>
         MapEntry(ExerciseConsts.angelNames[key]!, (value/1000).ceil()));
@@ -58,6 +61,23 @@ class CoachReportCubit extends Cubit<CoachReportState> {
     });
 
     return errorsForChart;
+  }
+
+  String getBenefitsValue() {
+    final poses = ExerciseVariables.getCurrentExercises();
+    List<UserGoal> posesGoals = [];
+    UserGoal mostGoal = UserGoal.stayFit;
+    int goalsCurrentNumber = 0;
+
+    for (var pose in poses) { posesGoals.addAll(pose.achievedGoals); }
+    for (var goalType in UserGoal.values) {
+      final goalsLength = posesGoals.where((e) => e==goalType).length;
+      if( goalsLength >= goalsCurrentNumber) {
+        mostGoal = goalType;
+        goalsCurrentNumber = goalsLength;
+      }
+    }
+    return AppStrings.goalsStrings[mostGoal].toString();
   }
 
   @override

@@ -19,7 +19,7 @@ class MonthlyPlanExercisesScreen extends StatelessWidget {
         ExerciseVariables.setExerciseMode(ExerciseMode.monthlyPlan);
         ExerciseVariables.setPlan(monthlyPlan);
         ExerciseVariables.setExercises(exercises);
-        Navigator.pushNamed(context, AppRoutes.exerciseRoute, arguments: exercises.first);
+        Navigator.pushNamed(context, AppRoutes.restRoute);
       },
       seconds: exercises.isEmpty ? 0 : exercises.fold(0, (prev, curr) => prev+curr.time),
       isRecommendedList: false,

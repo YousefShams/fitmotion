@@ -2,9 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:onboarding/shared/styles/app_styles.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 
-class PoseFinishAccuracy extends StatelessWidget {
-  final int accuracy;
-  const PoseFinishAccuracy({Key? key, required this.accuracy}) : super(key: key);
+
+class PoseFinishPercentage extends StatelessWidget {
+  final String title;
+  final double percentage;
+  final String valueString;
+
+  const PoseFinishPercentage({Key? key, required this.title,
+    required this.percentage, required this.valueString}):super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -29,19 +34,19 @@ class PoseFinishAccuracy extends StatelessWidget {
           startAngle: 270.0,
           circularStrokeCap: CircularStrokeCap.round,
           backgroundColor: Colors.black12,
-          percent: accuracy/100,
+          percent: percentage/100,
           center: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Text('$accuracy%', textAlign: TextAlign.center,
+              Text(valueString, textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontSize: 25,
                     fontWeight: FontWeight.w700,
                     color: AppStyles.primaryColor,
                   )
               ),
-              Text('Accuracy', textAlign: TextAlign.center,
+              Text(title, textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w500,

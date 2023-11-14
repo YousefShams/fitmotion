@@ -50,7 +50,7 @@ class ProgramExercisesCubit extends Cubit<ProgramExercisesState> {
     getPoses(planType);
     ExerciseVariables.setExerciseMode(ExerciseMode.dailyPlan);
     ExerciseVariables.setExercises(poses);
-    Navigator.pushNamed(context, AppRoutes.restRoute, arguments: true);
+    Navigator.pushNamed(context, AppRoutes.restRoute);
   }
 
 }

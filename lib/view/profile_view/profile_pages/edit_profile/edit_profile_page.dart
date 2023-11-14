@@ -1,11 +1,9 @@
 // ignore_for_file: use_build_context_synchronously
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/data/local/local_api.dart';
 import 'package:onboarding/shared/components/loading_screen.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
-import 'package:onboarding/shared/services/utils.dart';
 import 'package:onboarding/view_model/profile_view_model/profile_cubit.dart';
 import 'package:onboarding/view_model/profile_view_model/profile_states.dart';
 import '../../../../data/network/remote_api.dart';
@@ -60,8 +58,7 @@ class EditProfilePage extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 30, horizontal: 20),
                   child: DefaultButton2(
                     onPressed: () async {
-                      await cubit.onSave().timeout(const Duration(seconds: 15),
-                          onTimeout: (){Utils.showToastMessage("Check your connection");});
+                      await cubit.onSave();
                       Navigator.pushReplacementNamed(context, AppRoutes.mainRoute);
                     },
                     text: 'Save',

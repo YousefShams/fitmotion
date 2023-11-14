@@ -12,11 +12,14 @@ class RestBloc extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => RestCubit(LocalApi())..speakPoseDetails()..startCounter(context),
+      create: (context) => RestCubit(LocalApi())..init()
+        ..speakPoseDetails()..startCounter(context),
       child: BlocBuilder<RestCubit,RestState>(
         builder: (context, state) {
          RestCubit cubit = RestCubit.get(context);
-         return builder(cubit);
+         return (state is RestLoadingState)
+             ? const SizedBox.shrink()
+             : builder(cubit);
         }
       ),
     );

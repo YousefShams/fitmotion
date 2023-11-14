@@ -11,6 +11,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:onboarding/model/exercise_chart_model.dart';
 import 'package:onboarding/model/user_model.dart';
 import 'package:onboarding/repository/user_repository.dart';
+import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/shared/constants/database_keys.dart';
 import 'package:onboarding/shared/services/utils.dart';
@@ -60,40 +61,47 @@ class ProfileCubit extends Cubit<ProfileStates> {
   }
 
   Future onSave() async {
-    emit(ProfileLoadingState());
-    bool imageDone = false;
-    bool nameDone = false;
 
-    if(pickedImage == null) imageDone = true;
-    if(controller.text.isEmpty) nameDone = true;
+    try {
+      emit(ProfileLoadingState());
+      bool imageDone = false;
+      bool nameDone = false;
 
-    if(pickedImage != null) {
+      if(pickedImage == null) imageDone = true;
+      if(controller.text.isEmpty) nameDone = true;
 
-      final ref = FirebaseStorage.instance.ref().child(user.email);
-      final upload = ref.putFile(File(pickedImage!.path));
-      final snapshot = await upload.whenComplete((){});
-      imgUrl = await snapshot.ref.getDownloadURL();
+      if(pickedImage != null) {
 
-      await userRepo.saveDataInLocal(dbName: DBKeys.userBoxKey, value: {DBKeys.imgUrlUserKey: imgUrl,});
+        final ref = FirebaseStorage.instance.ref().child(user.email);
+        final upload = ref.putFile(File(pickedImage!.path));
+        final snapshot = await upload.whenComplete((){}).timeout(
+            const Duration(seconds: 25), onTimeout: (){ throw Exception(); });
+        imgUrl = await snapshot.ref.getDownloadURL();
 
-      userRepo.updateCurrentUserInRemote(key: DBKeys.imgUrlUserKey, value: imgUrl).then((_){
-        imageDone = true;
-        if(nameDone && imageDone) emit(ProfileSaveSuccessState());
-      }).onError((error, _){
-        Utils.showToastMessage("Couldn't send data to the cloud");
-        emit(ProfileErrorState());
-      });
+        await userRepo.saveDataInLocal(dbName: DBKeys.userBoxKey, value: {DBKeys.imgUrlUserKey: imgUrl,});
+
+        await userRepo.updateCurrentUserInRemote(key: DBKeys.imgUrlUserKey,
+            value: imgUrl).then((_){
+          imageDone = true;
+          if(nameDone && imageDone) emit(ProfileSaveSuccessState());
+        }).onError((error, _){
+          Utils.showToastMessage(AppStrings.connectionError);
+          emit(ProfileErrorState());
+        });
+      }
+
+      if(controller.text.isNotEmpty) {
+        await userRepo.saveDataInLocal(dbName: DBKeys.userBoxKey, value: {DBKeys.nameUserKey: controller.text});
+        await userRepo.updateCurrentUserInRemote(key: DBKeys.nameUserKey, value: controller.text).then((_){
+          nameDone = true;
+          if(nameDone && imageDone) emit(ProfileSaveSuccessState());
+        }).onError((error, _){
+          Utils.showToastMessage(AppStrings.connectionError);
+        });
+      }
     }
-
-    if(controller.text.isNotEmpty) {
-      await userRepo.saveDataInLocal(dbName: DBKeys.userBoxKey, value: {DBKeys.nameUserKey: controller.text});
-      await userRepo.updateCurrentUserInRemote(key: DBKeys.nameUserKey, value: controller.text).then((_){
-        nameDone = true;
-        if(nameDone && imageDone) emit(ProfileSaveSuccessState());
-      }).onError((error, _){
-        Utils.showToastMessage("Couldn't send data to the cloud");
-        emit(ProfileErrorState());
-      });
+    catch(e) {
+      Utils.showToastMessage(AppStrings.connectionError);
     }
 
   }
@@ -116,6 +124,7 @@ class ProfileCubit extends Cubit<ProfileStates> {
     maxExercisePerformed = max(exercisesNumbers.max,1);
     emit(ProfileSuccessState());
   }
+
   @override
   Future close() async {
     controller.dispose();

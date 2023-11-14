@@ -14,7 +14,7 @@ import 'rest_states.dart';
 
 class RestCubit extends Cubit<RestState> {
   final LocalApi localApi;
-  RestCubit(this.localApi) : super(RestInitialState());
+  RestCubit(this.localApi) : super(RestLoadingState());
 
   static RestCubit get(context) => BlocProvider.of(context);
 
@@ -22,10 +22,17 @@ class RestCubit extends Cubit<RestState> {
   int restCounter = ExerciseConsts.restTime;
   Timer? restTimer;
   int restTimeAddFactor = 20;
-  Activity pose = ExerciseVariables.getCurrentExercise();
-  bool isFirstPose = ExerciseVariables.isFirstExercise();
+  late Activity pose;
+  late bool isFirstPose;
 
   //EVENTS
+  void init() {
+    emit(RestLoadingState());
+    pose = ExerciseVariables.getCurrentExercise();
+    isFirstPose = ExerciseVariables.isFirstExercise();
+    emit(RestSuccessState());
+  }
+
   void speakPoseDetails() {
     final lengthType = pose.calculator.getType() == ActivityType.yoga ? "seconds" : "repetitions";
     final restText = !isFirstPose ? "Take a rest, " : "";

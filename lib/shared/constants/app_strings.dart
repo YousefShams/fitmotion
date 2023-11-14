@@ -1,6 +1,7 @@
 // ignore_for_file: file_names
 
 import '../enums/activity_categories_enum.dart';
+import '../enums/user_goals_enum.dart';
 
 class AppStrings {
 
@@ -103,6 +104,12 @@ class AppStrings {
     "Good work", "Keep up", "You are doing a great job", "Impressive",
     "You rock",  "Awesome"
   ];
+
+  static const goalsStrings = {
+    UserGoal.stayFit : "General Fitness",
+    UserGoal.fatLoss : "Fat Burning",
+    UserGoal.buildingMuscles : "Muscle Building"
+  };
 
   static final categoriesStrings = {
     ActivityCategory.night: "Bedtime",

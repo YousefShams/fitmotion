@@ -108,7 +108,7 @@ class CalculatorRepository {
     }
 
     else {
-      return [min(currentScore/ExerciseConsts.fitnessScoreAddFactor/poseLength*100, 100)];
+      return [currentScore/ExerciseConsts.fitnessScoreAddFactor/poseLength*100];
     }
   }
 

@@ -43,8 +43,15 @@ class _PoseFinishScreenState extends State<PoseFinishScreen> {
           appBar: FitkitAppBarWithBack(context),
           body: Column(
             children: [
-              PoseFinishTop(celebrateTitle: viewModel.getCelebrationTitle(), animPath: viewModel.getExerciseFinishAsset(), ),
-              PoseFinishAccuracy(accuracy: viewModel.accuracy),
+              PoseFinishTop(
+                celebrateTitle: viewModel.getCelebrationTitle(),
+                animPath: viewModel.getExerciseFinishAsset()
+              ),
+              PoseFinishPercentage(
+                title: viewModel.getPercentageTitle(),
+                percentage : viewModel.accuracy.toDouble(),
+                valueString : viewModel.getValueString()
+              ),
               PoseFinishDetails(
                 firstTitle: "Exercises", firstValue: viewModel.poses.length,
                 secondTitle: "Seconds", secondValue: viewModel.getSeconds()

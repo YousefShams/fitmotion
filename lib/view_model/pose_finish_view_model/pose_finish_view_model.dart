@@ -1,5 +1,6 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 import 'dart:math';
+import 'package:flutter/cupertino.dart';
 import 'package:onboarding/model/user_model.dart';
 import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/shared/constants/database_keys.dart';
@@ -9,6 +10,7 @@ import 'package:onboarding/shared/services/exercise_variables.dart';
 import '../../repository/exercise_repository.dart';
 import '../../repository/user_repository.dart';
 import '../../repository/tts_repository.dart';
+import '../../shared/enums/activity_type_enum.dart';
 
 class PoseFinishViewModel {
 
@@ -84,7 +86,12 @@ class PoseFinishViewModel {
 
 
   Future _sendStatsToRemote() async {
-    userRepo.saveCurrentUserInRemote(newUserData.toDatabase());
+    try {
+      userRepo.saveCurrentUserInRemote(newUserData.toDatabase());
+    }
+    catch(e) {
+      debugPrint(e.toString());
+    }
   }
 
   Future _reset() async {
@@ -101,6 +108,26 @@ class PoseFinishViewModel {
   bool shouldCelebrate() {
     if (accuracy >= 70) return true;
     else return false;
+  }
+
+  String getValueString() {
+    final String result;
+    if(poses.length==1 && poses.first.calculator.getType()==ActivityType.fitness) {
+      result = ((accuracy*poses.first.length)/100).toStringAsFixed(0);
+    }
+    else {
+      result = "${min(accuracy, 100).toStringAsFixed(0)}%";
+    }
+    return result;
+  }
+
+  String getPercentageTitle() {
+    if(poses.length==1 && poses.first.calculator.getType()==ActivityType.fitness) {
+      return "Repetitions";
+    }
+    else {
+      return "Accuracy";
+    }
   }
 
   String getCelebrationTitle() {
