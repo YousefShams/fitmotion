@@ -19,12 +19,14 @@ class ShowCaseView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Showcase(
-        key: globalKey,
-        title: title,
-        contentPadding: const EdgeInsets.all(20),
-        description: description,
-        shapeBorder: shapeBorder,
-        child: child
+      key: globalKey,
+      title: title,
+      contentPadding: const EdgeInsets.all(20),
+      description: description,
+      radius: BorderRadius.circular(50),
+      overlayPadding: const EdgeInsets.fromLTRB(5,3,5,10),
+      shapeBorder: shapeBorder,
+      child: child
     );
   }
 }
