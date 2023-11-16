@@ -2,13 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:onboarding/model/community_plan.dart';
 import 'package:onboarding/model/daily_plan.dart';
 import 'package:onboarding/model/monthly_plan.dart';
-import 'package:onboarding/shared/components/page_subtitle.dart';
 import 'package:onboarding/view/community_plans_view/components/community_empty_plans.dart';
 import 'package:onboarding/view/community_plans_view/components/community_plans_item_container.dart';
 import 'package:onboarding/view/explore_view/components/explore_button.dart';
 import 'package:onboarding/view/plans_view/components/plan_button.dart';
 
-import '../../../shared/constants/app_strings.dart';
 
 class CommunityPlansList extends StatelessWidget {
   final bool isMonthly;

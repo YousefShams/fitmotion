@@ -24,7 +24,7 @@ class PlanDelete extends StatelessWidget {
             onLongPress: () { onDelete(plan,monthly); },
             child: FloatingActionButton(
               mini: true,
-              backgroundColor: Colors.red,
+              backgroundColor: Colors.red.withOpacity(0.85),
               onPressed: (){
                 Utils.showToastMessage(AppStrings.longPressToDelete, isInfo: true);
               }, child:

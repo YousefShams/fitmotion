@@ -32,7 +32,7 @@ class PlansScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const PlansTitle(),
+                  PlansTitle(refresh: cubit.getPlans),
                   const PageSubtitle(subtitle: AppStrings.monthlyPlans),
                   ListView.builder(
                     physics: const NeverScrollableScrollPhysics(),
@@ -100,8 +100,9 @@ class PlansScreen extends StatelessWidget {
               child: FloatingActionButton(
                 tooltip: AppStrings.makePlan,
                 child: const Icon(
-                    Icons.add_rounded, size: 30,
-                    color: Colors.white),
+                  Icons.add_rounded, size: 30,
+                  color: Colors.black
+                ),
                 onPressed: () {Navigator.pushNamed(context, AppRoutes.addPlanRoute);},
               ),
             ),

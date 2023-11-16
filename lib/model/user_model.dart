@@ -17,6 +17,7 @@ class UserModel {
   var progressionNum = 0;
   var level = 1;
   var secondsSpent = 0;
+  var calories = 0;
   List<String> previousPosesNames=[];
   var totalScore =0;
   var accuracy = 0;
@@ -41,6 +42,7 @@ class UserModel {
     this.previousPosesNames=const[],
     this.totalScore = 0,
     this.accuracy = 0,
+    this.calories = 0,
     this.savedMonthlyPlans = const[],
     this.savedDailyPlans = const[],
   });
@@ -58,6 +60,7 @@ class UserModel {
       'weight': weight,
       "totalScore" : totalScore,
       "accuracy" : accuracy,
+      "calories" : calories,
       "level" : level,
       "secondsSpent" : secondsSpent,
       "previousPoses" : previousPosesNames,
@@ -87,15 +90,17 @@ class UserModel {
             (e) => MonthlyPlan.fromJson(Map<String,dynamic>.from(e))).toList();
     savedDailyPlans = (json['savedDailyPlans'] as List).map(
             (e) => DailyPlan.fromJson(Map<String,dynamic>.from(e))).toList();
+    calories = json["calories"];
   }
 
   UserModel copyWith({required newProgressionNum, required List<String> newPreviousPoses,
     required newLevel, required newSecondsSpent, required newTotalScore,
-    required newAccuracy, monthlyPlans = const[], dailyPlans = const[] }) {
+    required newAccuracy, required newCalories, monthlyPlans = const[],
+    dailyPlans = const[] }) {
 
     return UserModel(
       name: name, email: email, id: id, password: password, age: age,
-      gender: gender, weight: weight, imgUrl:  imgUrl,
+      gender: gender, weight: weight, imgUrl:  imgUrl, calories: newCalories,
       previousPosesNames: newPreviousPoses, progressionNum: newProgressionNum,
       level: newLevel, secondsSpent: newSecondsSpent, totalScore: newTotalScore,
       accuracy: newAccuracy, goal: goal, savedMonthlyPlans : monthlyPlans,

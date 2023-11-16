@@ -5,7 +5,6 @@ import 'package:onboarding/data/network/remote_api.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
 import 'package:onboarding/view/profile_view/profile_pages/progress/exercise_chart.dart';
-
 import '../../../../shared/components/loading_screen.dart';
 import '../../../../shared/components/page_title.dart';
 import '../../../../shared/components/progress_data.dart';
@@ -20,9 +19,8 @@ class ProgressPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  BlocProvider(create: (BuildContext context)=>
-    ProfileCubit(UserRepository(LocalApi(),RemoteApi()))..getUser()
-      ..getExerciseChartTrackers(),
+    return  BlocProvider(create: (BuildContext context)=> ProfileCubit(
+        UserRepository(LocalApi(),RemoteApi()))..getUser()..getExerciseChartTrackers(),
       child:  BlocBuilder<ProfileCubit,ProfileStates>(
         builder: (context, state){
           ProfileCubit cubit = ProfileCubit.get(context); //call object from bloc
@@ -49,11 +47,23 @@ class ProgressPage extends StatelessWidget {
                             const SizedBox(height: 40,),
                             UserAccuracy(accuracy: cubit.user.accuracy,),
                             const SizedBox(height: 70,),
-                            UserLevel(icon: Icons.leaderboard, text: 'Fit Level',level:cubit.user.level.toDouble(),),
+                            UserLevel(
+                              icon: Icons.leaderboard,
+                              level:cubit.user.level.toDouble(),
+                              text: 'Fit Level',
+                            ),
                             const SizedBox(height: 30,),
-                            TimeSpent(icon: Icons.access_time_rounded, text: 'Time Spent', duration: cubit.user.secondsSpent,),
+                            TimeSpent(
+                              icon: Icons.access_time_rounded,
+                              duration: cubit.user.secondsSpent,
+                              text: 'Time Spent',
+                            ),
                             const SizedBox(height: 30,),
-                            Calories( icon: Icons.light_mode_outlined,text: 'Calories Burnt', secondsSpent: cubit.user.secondsSpent, ),
+                            Calories(
+                              icon: Icons.light_mode_outlined,
+                              text: 'Calories Burnt',
+                              secondsSpent: cubit.user.secondsSpent,
+                            ),
                           ],
                         ),
                       ),

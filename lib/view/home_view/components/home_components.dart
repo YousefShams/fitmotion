@@ -81,8 +81,8 @@ class HomeBigButton extends StatelessWidget {
                       text,
                       style: TextStyle(
                         color: Colors.white,
-                        fontWeight: FontWeight.w500,
-                        fontSize: screenWidth * (6/100),
+                        fontWeight: FontWeight.w600,
+                        fontSize: screenWidth * (61/1000),
                       ),
                     ),
                   ],

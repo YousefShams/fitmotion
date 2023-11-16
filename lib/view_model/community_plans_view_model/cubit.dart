@@ -42,9 +42,9 @@ class CommunityCubit extends Cubit<CommunityState> {
     }
   }
 
-  void onTogglePlanType(bool value) {
-    isMonthly = value;
-    currentViewPlans = (isMonthly) ? monthlyPlans.toList() : dailyPlans.toList();
+  void onTogglePlanType(bool monthly) {
+    isMonthly = monthly;
+    currentViewPlans = (monthly) ? monthlyPlans.toList() : dailyPlans.toList();
     emit(CommunitySuccessState());
   }
 
@@ -97,8 +97,10 @@ class CommunityCubit extends Cubit<CommunityState> {
   bool getIsLiked(int index) {
     final user = _userRepo.getCurrentUserFromLocal();
     if(user!=null) {
-      return user.savedDailyPlans.where((p) => p.id == currentViewPlans[index].plan.id).isNotEmpty
-      || user.savedMonthlyPlans.where((p) => p.id == currentViewPlans[index].plan.id).isNotEmpty;
+      return user.savedDailyPlans.where(
+              (p) => p.id == currentViewPlans[index].plan.id).isNotEmpty ||
+          user.savedMonthlyPlans.where(
+                  (p) => p.id == currentViewPlans[index].plan.id).isNotEmpty;
     }
     return false;
   }
@@ -106,8 +108,9 @@ class CommunityCubit extends Cubit<CommunityState> {
   void removeUserPlansFromView() {
     final user = _userRepo.getCurrentUserFromLocal();
     if(user!=null) {
-      dailyPlans.removeWhere((e) => user.savedDailyPlans.map((x) => x.id).toList().contains(e.plan.id));
-      monthlyPlans.removeWhere((e) => user.savedMonthlyPlans.map((x) => x.id).toList().contains(e.plan.id));
+      dailyPlans.removeWhere((e) => e.userId == user.id);
+      monthlyPlans.removeWhere((e) => e.userId == user.id);
+      currentViewPlans= (isMonthly) ? monthlyPlans.toList() : dailyPlans.toList();
     }
   }
 }

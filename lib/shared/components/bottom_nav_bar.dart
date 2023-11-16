@@ -17,7 +17,7 @@ class BottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const double navItemRadius = 10;
+    const double navItemRadius = 20;
     MainCubit cubit = MainCubit.get(context);
     return BottomNavigationBar(
       key: navKey,
@@ -25,8 +25,9 @@ class BottomNavBar extends StatelessWidget {
       currentIndex: index,
       type: BottomNavigationBarType.fixed,
       showUnselectedLabels: false,
-      backgroundColor: Colors.white,
       elevation: 20,
+      selectedIconTheme: const IconThemeData(color: AppStyles.primaryColor),
+      unselectedIconTheme: IconThemeData(color: Theme.of(context).textTheme.titleLarge?.color),
       onTap: (index){ function(index, mainContext); },
       items:  [
         BottomNavigationBarItem(
@@ -35,9 +36,7 @@ class BottomNavBar extends StatelessWidget {
             globalKey: cubit.navBarKeys[0],
             title: AppStrings.leaderboardsTitle,
             description: AppStrings.leaderboardsDescription,
-            child: FaIcon(FontAwesomeIcons.rankingStar, size: navItemRadius*2,
-              color: (index==0) ? AppStyles.primaryColor : Colors.black,
-            ),
+            child: const FaIcon(FontAwesomeIcons.rankingStar, size: navItemRadius),
           ),
         ),
         BottomNavigationBarItem(
@@ -46,8 +45,7 @@ class BottomNavBar extends StatelessWidget {
               globalKey: cubit.navBarKeys[1],
               title: AppStrings.plansTitle,
               description: AppStrings.plansDescription,
-              child: FaIcon(FontAwesomeIcons.fire, size: navItemRadius*2,
-                color: (index==1) ? AppStyles.primaryColor : Colors.black,)
+              child: const FaIcon(FontAwesomeIcons.fire, size: navItemRadius)
           ),
         ),
 
@@ -57,8 +55,7 @@ class BottomNavBar extends StatelessWidget {
               globalKey: cubit.navBarKeys[2],
               title: AppStrings.homeTitle,
               description: AppStrings.homeDescription,
-              child: FaIcon(FontAwesomeIcons.house, size: navItemRadius*2,
-                color: (index==2) ? AppStyles.primaryColor : Colors.black,)
+              child: const FaIcon(FontAwesomeIcons.house, size: navItemRadius)
           ),
         ),
 
@@ -68,9 +65,7 @@ class BottomNavBar extends StatelessWidget {
               globalKey: cubit.navBarKeys[3],
               title: AppStrings.exploreTitle,
               description: AppStrings.exploreDescription,
-              child: FaIcon(FontAwesomeIcons.dumbbell, size: navItemRadius*2,
-                color: (index==3) ? AppStyles.primaryColor : Colors.black,
-              )
+              child: const FaIcon(FontAwesomeIcons.dumbbell, size: navItemRadius)
           ),
         ),
         BottomNavigationBarItem(
@@ -79,8 +74,7 @@ class BottomNavBar extends StatelessWidget {
               globalKey: cubit.navBarKeys[4],
               title: AppStrings.profileTitle,
               description: AppStrings.profileDescription,
-              child: FaIcon(FontAwesomeIcons.solidUser, size: navItemRadius*2,
-                color: (index==4) ? AppStyles.primaryColor : Colors.black,)
+              child: const FaIcon(FontAwesomeIcons.solidUser, size: navItemRadius)
           ),
         ),
 

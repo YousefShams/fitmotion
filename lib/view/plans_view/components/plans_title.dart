@@ -4,7 +4,8 @@ import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
 
 class PlansTitle extends StatelessWidget {
-  const PlansTitle({Key? key}) : super(key: key);
+  final Function refresh;
+  const PlansTitle({Key? key, required this.refresh}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +18,8 @@ class PlansTitle extends StatelessWidget {
             child: FloatingActionButton(
               mini: true,
               child: const Icon(Icons.group_rounded),
-              onPressed: () { Navigator.pushNamed(context, AppRoutes.communityPlansRoute); },
+              onPressed: () { Navigator.pushNamed(context,
+                  AppRoutes.communityPlansRoute).then((value) => refresh()); },
             ),
           ),
         )

@@ -58,6 +58,8 @@ class PoseFinishViewModel {
         ? max(maxPoseLevel, user.level) : user.level;
 
     final currentSecondsSpent = user.secondsSpent + secondsSpent;
+    final currentCalories = user.calories + calories;
+
     final posesNames = List<String>.from(poses.map((pose) => pose.name).toList());
     final List<String> currentPreviousPosesNames = [...user.previousPosesNames, ...posesNames];
 
@@ -68,9 +70,10 @@ class PoseFinishViewModel {
     final currentTotalScore = user.totalScore + totalScore;
 
     newUserData = user.copyWith(
-      newProgressionNum: currentProgressionNum.toInt(), newPreviousPoses: currentPreviousPosesNames,
+      newProgressionNum: currentProgressionNum.toInt(),
+      newPreviousPoses: currentPreviousPosesNames, newCalories: currentCalories,
       newLevel: currentLevel.toInt(), newSecondsSpent: currentSecondsSpent.toInt(),
-      newTotalScore: currentTotalScore.toInt(), newAccuracy: currentAccuracy.toInt()
+      newTotalScore: currentTotalScore.toInt(), newAccuracy: currentAccuracy.toInt(),
     );
   }
 

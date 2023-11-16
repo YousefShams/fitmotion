@@ -36,7 +36,7 @@ class AppStrings {
   static const leaderboardsDescription = "List of globally ranked users based on their progress and points";
 
   static const plansTitle = "Challenges";
-  static const plansDescription = "Elevate your fitness in 4 weeks! Our curated plans blend yoga and dynamic exercises for a sculpted body, flexibility, and overall well-being. Daily motivation for a vibrant you!";
+  static const plansDescription = "Elevate your fitness in 4 weeks! Our curated plans blend yoga and dynamic exercises for a sculpted body, flexibility, and overall well-being. Daily motivation for a fit version of you!";
 
   static const homeTitle = "Home";
   static const homeDescription = "The place that lets you navigate to our training centers and it also lets you to perform your daily exercises";

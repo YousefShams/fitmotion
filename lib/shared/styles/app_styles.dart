@@ -135,19 +135,18 @@ class AppStyles {
     return const TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Colors.white);
   }
 
+  static const List<Shadow> defaultTextShadows = [Shadow(
+        color: AppStyles.primaryColor,
+        offset: Offset(2, 2),
+        blurRadius: 0
+  )];
 
   //Signup
   static signupTitleStyle() {
     return const TextStyle(
       fontSize: 42,
       fontWeight: FontWeight.w700,
-      shadows: [
-        Shadow(
-        color: AppStyles.primaryColor,
-        offset: Offset(2, 2),
-        blurRadius: 0
-      )
-      ]
+      shadows: defaultTextShadows
     );
   }
 

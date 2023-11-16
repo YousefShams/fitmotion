@@ -20,12 +20,13 @@ class PlansCubit extends Cubit<PlansState> {
 
   //EVENTS
   Future getPlans() async {
+    emit(PlansLoadingState());
     monthlyPlans = await _userRepo.getAppMonthlyPlans();
     final user = _userRepo.getCurrentUserFromLocal();
 
     if(user!=null) {
-      savedMonthlyPlans.addAll(user.savedMonthlyPlans);
-      savedDailyPlans.addAll(user.savedDailyPlans);
+      savedMonthlyPlans = user.savedMonthlyPlans.toList();
+      savedDailyPlans = user.savedDailyPlans.toList();
       savedMonthlyPlans.sort((a,b)=> b.id.compareTo(a.id));
       savedDailyPlans.sort((a,b)=> b.id.compareTo(a.id));
     }

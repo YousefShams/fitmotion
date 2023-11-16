@@ -34,9 +34,9 @@ class WavyImageTitle extends StatelessWidget {
                   width: double.infinity, height: height,
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                      colors: [Colors.black.withOpacity(0.65), Colors.black.withOpacity(0.10)],
-                      begin: AlignmentDirectional.centerEnd,
-                      end: AlignmentDirectional.centerStart
+                      colors: [Colors.black.withOpacity(0.6), Colors.black.withOpacity(0.10)],
+                      begin: AlignmentDirectional.centerStart,
+                      end: AlignmentDirectional.bottomEnd
                     )
                   ),
                 ),
@@ -46,8 +46,10 @@ class WavyImageTitle extends StatelessWidget {
                       padding: const EdgeInsets.only(top: 20, bottom: 10),
                       child: Text(
                           title.toUpperCase(),
-                          style: const TextStyle(color: Colors.white,
-                              fontWeight: FontWeight.w700, fontSize: 22)
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 22)
                       ),
                     )
                 ),

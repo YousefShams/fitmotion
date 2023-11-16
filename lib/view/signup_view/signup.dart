@@ -92,14 +92,17 @@ class SignupScreen extends StatelessWidget {
                               ),
                               const Spacer(),
                               FloatingActionButton(
-                                  onPressed: () { cubit.onPageChange(true,context);},
-                                  elevation: 0,
-                                  child: Icon(
-                                    (cubit.currentPage==cubit.maxPageIndex)
-                                      ? Icons.check_rounded
-                                      : Icons.arrow_forward_ios_rounded,
-                                    color: Colors.white
-                                  ),
+                                onPressed: state is ImageUploadLoadingState
+                                    ? null :() { cubit.onPageChange(true,context);},
+                                elevation: 0,
+                                backgroundColor: state is ImageUploadLoadingState
+                                    ? Colors.grey : null,
+                                child: Icon(
+                                  (cubit.currentPage==cubit.maxPageIndex)
+                                    ? Icons.check_rounded
+                                    : Icons.arrow_forward_ios_rounded,
+                                  color: Colors.white
+                                ),
                               ),
                             ],
                           ),
