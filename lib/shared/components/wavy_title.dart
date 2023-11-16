@@ -6,7 +6,8 @@ import '../styles/app_styles.dart';
 
 class WavyTitle extends StatelessWidget {
   final String title;
-  const WavyTitle({Key? key, required this.title}) : super(key: key);
+  final Widget? action;
+  const WavyTitle({Key? key, required this.title, this.action}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +20,15 @@ class WavyTitle extends StatelessWidget {
           padding: const EdgeInsets.only(left: 20, top: 15),
           child: Padding(
             padding: const EdgeInsets.only(bottom: 25),
-              child: PageTitle(title)),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  PageTitle(title),
+                  action ?? const SizedBox.shrink()
+                ],
+              )
+          ),
         ),
       ),
     );

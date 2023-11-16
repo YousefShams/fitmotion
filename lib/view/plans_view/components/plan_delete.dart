@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:onboarding/model/plan.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/services/utils.dart';
 
 class PlanDelete extends StatelessWidget {
   final Function onDelete;
   final bool monthly;
-  final String planId;
+  final Plan plan;
   final Widget child;
   const PlanDelete({Key? key, required this.onDelete,
     required this.child, required this.monthly,
-    required this.planId}) : super(key: key);
+    required this.plan}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +21,7 @@ class PlanDelete extends StatelessWidget {
         Padding(
           padding: const EdgeInsetsDirectional.only(end: 8.0),
           child: GestureDetector(
-            onLongPress: () { onDelete(planId,monthly); },
+            onLongPress: () { onDelete(plan,monthly); },
             child: FloatingActionButton(
               mini: true,
               backgroundColor: Colors.red,

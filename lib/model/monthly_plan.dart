@@ -1,6 +1,7 @@
 import 'package:onboarding/data/local/local_api.dart';
 import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/model/plan.dart';
+import 'package:onboarding/shared/constants/database_keys.dart';
 import 'package:onboarding/shared/services/utils.dart';
 
 class MonthlyPlan implements Plan<List<Activity>> {
@@ -11,7 +12,12 @@ class MonthlyPlan implements Plan<List<Activity>> {
   final String subtitle;
   @override
   final String animationPath;
-
+  @override
+  final bool public;
+  @override
+  final String dbKey = DBKeys.communityMonthlyPlansKey;
+  @override
+  String get userDbKey => DBKeys.savedMonthlyPlansKey;
 
   int daysCompleted;
   @override
@@ -33,7 +39,7 @@ class MonthlyPlan implements Plan<List<Activity>> {
   bool isCurrentDay(int dayNumber) => dayNumber == daysCompleted+1;
 
   MonthlyPlan(this.name,this.daysCompleted,
-      this.exercises, this.animationPath, this.id, this.subtitle) {
+      this.exercises, this.animationPath, this.id, this.subtitle, this.public) {
     selectedDayIndex = daysCompleted+1;
   }
 
@@ -63,12 +69,13 @@ class MonthlyPlan implements Plan<List<Activity>> {
         == exercise.name.toLowerCase())..setLength(eMap['length'])))).toList());
 
     return MonthlyPlan(
-        json["name"],
-        LocalApi.getPlanDaysCompleted(json["id"]),
-        exercises,
-        json["animationPath"],
-        json["id"],
-        json["subtitle"]
+      json["name"],
+      LocalApi.getPlanDaysCompleted(json["id"]),
+      exercises,
+      json["animationPath"],
+      json["id"],
+      json["subtitle"],
+      json["public"] ?? false
     );
   }
 

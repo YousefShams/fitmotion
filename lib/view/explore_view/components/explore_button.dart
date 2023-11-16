@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/model/daily_plan.dart';
+import 'package:onboarding/shared/styles/app_styles.dart';
 import '../../../shared/routes/app_routes.dart';
 import 'explore_button_image_container.dart';
 import 'explore_button_text.dart';
@@ -8,7 +9,7 @@ class ExploreButton extends StatelessWidget {
   final Color color;
   final DailyPlan dailyPlan;
 
-  const ExploreButton({Key? key, required this.color,
+  const ExploreButton({Key? key, this.color = AppStyles.primaryColorDarker,
     required this.dailyPlan}) : super(key: key);
 
   @override

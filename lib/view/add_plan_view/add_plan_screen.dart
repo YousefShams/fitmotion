@@ -5,6 +5,7 @@ import 'package:onboarding/data/network/remote_api.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
 import 'package:onboarding/shared/components/default_button.dart';
+import 'package:onboarding/shared/components/loading_screen.dart';
 import 'package:onboarding/view/add_plan_view/components/add_plan_exercise_day_page.dart';
 import 'package:onboarding/view/add_plan_view/components/add_plan_general_page.dart';
 import 'package:onboarding/view_model/add_plan_view_model/cubit.dart';
@@ -23,7 +24,8 @@ class AddPlanScreen extends StatelessWidget {
       child: BlocBuilder<AddPlanCubit, AddPlanState>(
         builder: (cubitContext, state) {
           final cubit = AddPlanCubit.get(cubitContext);
-          return Scaffold(
+          return (state is AddPlanLoadingState) ? const LoadingScreen() :
+          Scaffold(
             appBar: FitkitAppBarWithBack(context),
             resizeToAvoidBottomInset: false,
             body: Column(

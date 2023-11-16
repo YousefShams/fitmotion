@@ -3,6 +3,9 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:onboarding/data/local/local_api.dart';
 import 'package:onboarding/data/network/remote_api.dart';
 import 'package:onboarding/data/plans/plans_data.dart';
+import 'package:onboarding/model/community_daily_plan.dart';
+import 'package:onboarding/model/community_monthly_plan.dart';
+import 'package:onboarding/model/community_plan.dart';
 import 'package:onboarding/model/daily_plan.dart';
 import 'package:onboarding/model/exercise_tracker.dart';
 import 'package:onboarding/model/monthly_plan.dart';
@@ -10,6 +13,7 @@ import 'package:onboarding/model/recommended_poses.dart';
 import 'package:onboarding/model/user_model.dart';
 import 'package:onboarding/shared/services/utils.dart';
 import '../model/exercise_chart_model.dart';
+import '../model/plan.dart';
 import '../shared/constants/database_keys.dart';
 
 
@@ -52,7 +56,8 @@ class UserRepository {
   Future<UserModel?> getCurrentUserFromRemote() async {
     try {
       final userId = FirebaseAuth.instance.currentUser?.email;
-      final userData = await remoteApi.getData(databaseName: DBKeys.userBoxKey, id: "$userId");
+      final userData = await remoteApi.getData(
+          databaseName: DBKeys.remoteUsersKey, id: "$userId");
       return UserModel.fromDatabase(userData);
     }
     on FirebaseException {
@@ -62,7 +67,7 @@ class UserRepository {
 
   Future<List<DocumentSnapshot>> getTopLeaderboardUsersFromRemote(int numOfUsers, DocumentSnapshot? lastSnapshot) async {
     try {
-      final usersDocs = await remoteApi.getAllDataOrderedLimited(DBKeys.userBoxKey,
+      final usersDocs = await remoteApi.getAllDataOrderedLimited(DBKeys.remoteUsersKey,
           DBKeys.totalScoreUserKey, 10, lastDocSnapshot: lastSnapshot);
 
       return usersDocs;
@@ -85,7 +90,8 @@ class UserRepository {
   Future saveCurrentUserInRemote(userJson) async {
 
     try {
-      await remoteApi.saveData(databaseName: DBKeys.userBoxKey, id: userJson[DBKeys.idUserKey], value: userJson);
+      await remoteApi.saveData(databaseName: DBKeys.remoteUsersKey,
+          id: userJson[DBKeys.idUserKey], value: userJson);
     }
 
     on FirebaseException {
@@ -215,7 +221,7 @@ class UserRepository {
 
     try {
       final currentUserId = FirebaseAuth.instance.currentUser?.email;
-      await remoteApi.updateData(databaseName: DBKeys.userBoxKey,
+      await remoteApi.updateData(databaseName: DBKeys.remoteUsersKey,
           id: currentUserId, key: key, value: value);
     }
 
@@ -245,11 +251,36 @@ class UserRepository {
     }
   }
 
+  Future savePlanRemote(CommunityPlan plan) async {
+    final user = getCurrentUserFromLocal();
+    await remoteApi.saveData(id: plan.id, value: plan.toJson(),
+        databaseName: plan.plan.dbKey);
+    if(user!=null) {
+      await remoteApi.saveData(id: plan.userId, value: user.toDatabase(),
+          databaseName: DBKeys.remoteUsersKey);
+    }
+  }
+
+  Future deletePlanRemote(Plan plan, String userId) async {
+    final id = CommunityPlan.getId(plan,userId);
+    await remoteApi.deleteData(id: id, databaseName: plan.dbKey);
+    final user = getCurrentUserFromLocal();
+    user?.deletePlan(plan);
+
+    if(user!=null) {
+      await remoteApi.saveData(id: userId,
+          value: user.toDatabase(), databaseName: DBKeys.remoteUsersKey);
+    }
+  }
+
+
   Future saveDailyPlan(DailyPlan plan) async {
     final user = getCurrentUserFromLocal();
     if(user!=null) {
       user.setDailyPlans([...user.savedDailyPlans,plan]);
       await saveCurrentUserInLocal(user.toDatabase());
+      final communityPlan = CommunityDailyPlan(plan, user.id, 0);
+      await savePlanRemote(communityPlan);
     }
   }
 
@@ -258,6 +289,28 @@ class UserRepository {
     if(user!=null) {
       user.setMonthlyPlans([...user.savedMonthlyPlans,plan]);
       await saveCurrentUserInLocal(user.toDatabase());
+      final communityPlan = CommunityMonthlyPlan(plan, user.id, 0);
+      await savePlanRemote(communityPlan);
+    }
+  }
+
+  Future<List<CommunityMonthlyPlan>> getCommunityMonthlyPlans() async {
+    try {
+      final results = await remoteApi.getAllData(DBKeys.communityMonthlyPlansKey);
+      return results.map((e) => CommunityMonthlyPlan.fromJson(e)).toList();
+    }
+    on FirebaseException {
+      rethrow;
+    }
+  }
+
+  Future<List<CommunityDailyPlan>> getCommunityDailyPlans() async {
+    try {
+      final results = await remoteApi.getAllData(DBKeys.communityDailyPlansKey);
+      return results.map((e) => CommunityDailyPlan.fromJson(e)).toList();
+    }
+    on FirebaseException {
+      rethrow;
     }
   }
 }

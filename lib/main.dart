@@ -12,6 +12,7 @@ void main() async {
 }
 
 
+final navigatorKey = GlobalKey<NavigatorState>();
 class MyApp extends StatelessWidget {
 
   final Route<dynamic> initialRoute;
@@ -21,6 +22,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      navigatorKey: navigatorKey,
       theme: AppStyles.lightTheme(context),
       darkTheme: AppStyles.darkTheme(context),
       themeMode: ThemeMode.light,

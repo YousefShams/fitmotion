@@ -1,4 +1,5 @@
 import 'package:onboarding/model/daily_plan.dart';
+import 'package:onboarding/model/plan.dart';
 import '../shared/enums/user_goals_enum.dart';
 import 'monthly_plan.dart';
 
@@ -109,5 +110,10 @@ class UserModel {
 
   void setMonthlyPlans(List<MonthlyPlan> plans) {
     savedMonthlyPlans = plans.toList();
+  }
+
+  void deletePlan(Plan plan) {
+    savedDailyPlans.removeWhere((p) => p.id == plan.id);
+    savedMonthlyPlans.removeWhere((p) => p.id == plan.id);
   }
 }

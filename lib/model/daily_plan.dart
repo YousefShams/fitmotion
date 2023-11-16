@@ -1,5 +1,6 @@
 import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/model/plan.dart';
+import 'package:onboarding/shared/constants/database_keys.dart';
 import 'package:onboarding/shared/services/utils.dart';
 
 class DailyPlan implements Plan<Activity> {
@@ -10,15 +11,21 @@ class DailyPlan implements Plan<Activity> {
   final String subtitle;
   @override
   final String animationPath;
-
   @override
   final String id;
   @override
   final List<Activity> exercises;
+  @override
+  final bool public;
+  @override
+  final String dbKey = DBKeys.communityDailyPlansKey;
+  @override
+  String get userDbKey => DBKeys.savedDailyPlansKey;
+
   final String title;
 
-  DailyPlan(this.name,this.exercises,
-      this.animationPath, this.id, this.subtitle, this.title);
+  DailyPlan(this.name,this.exercises, this.animationPath, this.id,
+      this.subtitle, this.title, this.public);
 
   Map<String,dynamic> toJson() {
     return {
@@ -27,6 +34,7 @@ class DailyPlan implements Plan<Activity> {
       "animationPath" : animationPath,
       "id" : id,
       "title" : title,
+      "public" : public,
       "exercises" : exercises.map((e) => {'name':e.name,
         'length':e.length}).toList(),
     };
@@ -47,9 +55,13 @@ class DailyPlan implements Plan<Activity> {
       json["animationPath"],
       json["id"],
       json["subtitle"],
-      json['title'] ?? ""
+      json['title'],
+      json["public"] ?? false
     );
   }
+
+
+
 
 
 

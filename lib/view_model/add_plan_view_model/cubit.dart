@@ -1,17 +1,17 @@
 import 'dart:async';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:onboarding/main.dart';
 import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/model/daily_plan.dart';
 import 'package:onboarding/model/exercise_search_result.dart';
 import 'package:onboarding/model/monthly_plan.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/enums/activity_type_enum.dart';
-import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/shared/services/utils.dart';
 import 'package:string_similarity/string_similarity.dart';
 import '../../repository/user_repository.dart';
+import '../../shared/routes/app_routes.dart';
 import 'state.dart';
 
 class AddPlanCubit extends Cubit<AddPlanState> {
@@ -21,6 +21,7 @@ class AddPlanCubit extends Cubit<AddPlanState> {
 
 
   //Variables
+  final pageController = PageController();
   final planNameController = TextEditingController();
   final exerciseNameController = TextEditingController();
   final exerciseDurationController = TextEditingController();
@@ -30,13 +31,16 @@ class AddPlanCubit extends Cubit<AddPlanState> {
   List<Activity> allExercises = [];
   List<Activity> searchedExercises = [];
   List<List<Activity>> daysExercises = [[]];
-  final pageController = PageController();
+  bool public = true;
+
   int currentPage = 0;
   int get currentDayIndex => currentPage-1;
   bool get isFinalPage => currentPage == planDuration;
   String get buttonText => isFinalPage ? AppStrings.done : AppStrings.next;
   Timer? unfocusFuture;
   String exerciseHintText = AppStrings.exerciseDuration;
+
+
   //EVENTS
   void init() {
     final fitnessYoga = Utils.loadExercises(null);
@@ -58,12 +62,7 @@ class AddPlanCubit extends Cubit<AddPlanState> {
       }
     }
     else if (isFinalPage) {
-      if(daysExercises[currentDayIndex].isNotEmpty) {
-        await savePlan();
-        Navigator.pushNamedAndRemoveUntil(context,AppRoutes.mainRoute,(_)=>false);
-      } else {
-        Utils.showToastMessage(AppStrings.planExercisesError);
-      }
+      await savePlan(context);
     }
     else {
       if(daysExercises[currentPage-1].isNotEmpty) {
@@ -129,22 +128,35 @@ class AddPlanCubit extends Cubit<AddPlanState> {
         ? "Exercise Duration in Seconds" : "Exercise Repetitions";
   }
 
-  Future savePlan() async {
-    final name = planNameController.text;
-    final image = daysExercises.first.first.imageUrl;
-    final id = "${planNameController.text}${DateTime.now().millisecondsSinceEpoch}";
+  Future savePlan(BuildContext context) async {
+    try {
+      if(daysExercises[currentDayIndex].isNotEmpty) {
+        emit(AddPlanLoadingState());
+        final name = planNameController.text;
+        final image = daysExercises.first.first.imageUrl;
+        final id = "${planNameController.text}${DateTime.now().millisecondsSinceEpoch}";
 
-    if(planDuration==1) {
-      final plan = DailyPlan(
-        name, daysExercises.first, image, id,
-        AppStrings.customPlanSubtitle, AppStrings.customPlanTitle
-      );
-      await _userRepo.saveDailyPlan(plan);
+        if(planDuration==1) {
+          final plan = DailyPlan(
+              name, daysExercises.first, image, id,
+              AppStrings.customPlanSubtitle, AppStrings.customPlanTitle, public
+          );
+          await _userRepo.saveDailyPlan(plan);
+        }
+        else {
+          final plan = MonthlyPlan(name, 0, daysExercises.toList(),
+              image, id, AppStrings.customPlanSubtitle, public);
+          await _userRepo.saveMonthlyPlan(plan);
+        }
+        navigatorKey.currentState?.pushNamedAndRemoveUntil(AppRoutes.mainRoute,(_)=>false);
+      }
+
+      else {
+        Utils.showToastMessage(AppStrings.planExercisesError);
+      }
     }
-    else {
-      final plan = MonthlyPlan(name, 0, daysExercises.toList(),
-          image, id, AppStrings.customPlanSubtitle);
-      await _userRepo.saveMonthlyPlan(plan);
+    catch(e) {
+      emit(AddPlanErrorState());
     }
   }
 
@@ -161,6 +173,11 @@ class AddPlanCubit extends Cubit<AddPlanState> {
     currentPage+=1;
     searchedExercises.clear();
     resetTextFields();
+    emit(AddPlanSuccessState());
+  }
+
+  void togglePublic(bool value) {
+    public = !public;
     emit(AddPlanSuccessState());
   }
 }

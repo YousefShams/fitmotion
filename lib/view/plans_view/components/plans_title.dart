@@ -1,14 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/components/wavy_title.dart';
+import 'package:onboarding/shared/constants/app_strings.dart';
+import 'package:onboarding/shared/routes/app_routes.dart';
 
 class PlansTitle extends StatelessWidget {
   const PlansTitle({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.only(bottom: 0),
-        child: WavyTitle(title: "Challenges")
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 0),
+        child: WavyTitle(
+          title: AppStrings.challenges,
+          action: Padding(
+            padding: const EdgeInsetsDirectional.only(end: 20, top: 10),
+            child: FloatingActionButton(
+              mini: true,
+              child: const Icon(Icons.group_rounded),
+              onPressed: () { Navigator.pushNamed(context, AppRoutes.communityPlansRoute); },
+            ),
+          ),
+        )
     );
   }
 }

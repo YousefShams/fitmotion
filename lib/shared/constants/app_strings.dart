@@ -33,7 +33,7 @@ class AppStrings {
   static const homeFitnessShowcase = '''Here is your fitness center, where you can choose a specific fitness exercise and practice it as you like''';
 
   static const leaderboardsTitle = "Leaderboards";
-  static const leaderboardsDescription = "List of globally ranked users based on their prgress and points";
+  static const leaderboardsDescription = "List of globally ranked users based on their progress and points";
 
   static const plansTitle = "Challenges";
   static const plansDescription = "Elevate your fitness in 4 weeks! Our curated plans blend yoga and dynamic exercises for a sculpted body, flexibility, and overall well-being. Daily motivation for a vibrant you!";
@@ -98,6 +98,8 @@ class AppStrings {
   static const monthlyPlans = "4 Week Plans";
   static const your4WeekPlans = "Your 4 Week Plans";
   static const yourDailyPlans = "Your Daily Plans";
+  static const challenges = "Challenges";
+
 
   static const getReady = "Get Ready";
   static const start = "Start";
@@ -113,8 +115,13 @@ class AppStrings {
   static const done= "Done";
   static const planExerciseDurationError = "Please enter the duration of the exercise before proceeding";
   static const customPlanTitle= "Custom Plans";
-  static const customPlanSubtitle= "Custom plan made by you";
+  static const customPlanSubtitle= "A Custom made plan";
   static const makePlan = "Make a plan!";
+  static const public = "Public to Community";
+  static const communityPlans = "Community Plans";
+  static const noPlans = "No Community Plans for now, comeback later";
+
+
 
 
   static String planDayExercises(int day) => "Exercises Day $day";

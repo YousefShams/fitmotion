@@ -13,7 +13,7 @@ class RemoteApi implements BaseApi {
 
   static final firestoreInstance = FirebaseFirestore.instance;
 
-  final _timeoutDuration = const Duration(seconds: 40);
+  final _timeoutDuration = const Duration(seconds: 20);
 
   final timeoutException = FirebaseException(plugin: "Connection Timeout", message: AppStrings.connectionError);
 
@@ -92,6 +92,19 @@ class RemoteApi implements BaseApi {
     try {
       await firestoreInstance.collection(databaseName).doc(id).set(value)
           // ignore: void_checks
+          .timeout(_timeoutDuration, onTimeout: (){throw timeoutException;});
+    }
+
+    on FirebaseException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future deleteData({required id, required databaseName}) async {
+    try {
+      await firestoreInstance.collection(databaseName).doc(id).delete()
+      // ignore: void_checks
           .timeout(_timeoutDuration, onTimeout: (){throw timeoutException;});
     }
 

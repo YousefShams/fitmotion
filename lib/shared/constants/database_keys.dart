@@ -20,7 +20,8 @@ class DBKeys {
   static const levelUserKey = "level";
   static const secondsSpentUserKey = "secondsSpent";
   static const previousPosesUserKey = "previousPoses";
-
+  static const savedMonthlyPlansKey = "savedMonthlyPlans";
+  static const savedDailyPlansKey = "savedDailyPlans";
 
   static const authBoxKey = "auth";
   static const isOnBoardUserKey = "isOnBoard";
@@ -54,8 +55,8 @@ class DBKeys {
 
 
   static const remoteUsersKey = "users";
-  static const remoteTraineeKey = "trainee";
-
+  static const communityMonthlyPlansKey = "communityMonthlyPlans";
+  static const communityDailyPlansKey = "communityDailyPlans";
 
 
 }
