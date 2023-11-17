@@ -95,7 +95,7 @@ class UserModel {
 
   UserModel copyWith({required newProgressionNum, required List<String> newPreviousPoses,
     required newLevel, required newSecondsSpent, required newTotalScore,
-    required newAccuracy, required newCalories, monthlyPlans = const[],
+    required newAccuracy, required newCalories,
     dailyPlans = const[] }) {
 
     return UserModel(
@@ -103,7 +103,7 @@ class UserModel {
       gender: gender, weight: weight, imgUrl:  imgUrl, calories: newCalories,
       previousPosesNames: newPreviousPoses, progressionNum: newProgressionNum,
       level: newLevel, secondsSpent: newSecondsSpent, totalScore: newTotalScore,
-      accuracy: newAccuracy, goal: goal, savedMonthlyPlans : monthlyPlans,
+      accuracy: newAccuracy, goal: goal,
     );
 
   }

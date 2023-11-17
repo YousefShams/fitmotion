@@ -41,7 +41,7 @@ class ExerciseConsts {
   static const cameraQuality = 1;
   static const camQualities = {1: ResolutionPreset.low, 2 : ResolutionPreset.high, 3: ResolutionPreset.veryHigh};
 
-
+  static const landmarkLineSize = 5.0;
 
   static final partsToDraw = [
     leftHand1,
@@ -121,7 +121,9 @@ class ExerciseConsts {
 
   static const secondsPerFitnessMove = 7;
 
-  static const errorDurationForSpeech = 5;
+  static const errorDurationForYogaSpeech = 5;
+
+  static const errorDurationForFitnessSpeech = 0;
 
   static const speakEverySeconds = 10;
 

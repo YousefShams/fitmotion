@@ -41,7 +41,8 @@ class YogaExerciseRepository implements BaseExerciseCalculatorRepository {
     if(poseDirection != directionType) {
       final errorResults = angleResults.map(
               (key, value) => MapEntry(key, AngleResult(value.name, 0, true,
-                  ActivityStatus.poseFailed, "Please adjust the direction of your body"))
+                  ActivityStatus.poseFailed, "Please adjust the direction of your body")
+              )
       );
       return errorResults;
     }

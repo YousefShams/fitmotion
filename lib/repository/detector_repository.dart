@@ -1,5 +1,4 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
-
 import 'dart:math';
 import 'package:camera/camera.dart';
 import 'package:flutter/services.dart';
@@ -8,9 +7,12 @@ import '../model/angle_model.dart';
 import '../model/landmark_model.dart';
 import '../shared/constants/exercise_constants.dart';
 import 'exercise_repository.dart';
-
+import 'package:collection/collection.dart';
 
 class DetectorRepository {
+
+  List<double> lastFramesBodyWidthRatio = [];
+  bool lastResult = true;
 
   InputImage prepareImageForModel(CameraImage cameraImage, sensorOrientation) {
 
@@ -98,16 +100,38 @@ class DetectorRepository {
     double bodyHeight2 = _manhattanDistance(landmarks[12], landmarks[24]);
     double bodyHeight = min(bodyHeight1, bodyHeight2);
     double bodyWidth = _manhattanDistance(landmarks[23],landmarks[24]);
+    const sideThreshold = 3.8;
 
 
 
-    double ratio = bodyHeight/bodyWidth;
+    lastFramesBodyWidthRatio.add(bodyHeight/bodyWidth);
 
-    const sideThreshold = 3.2;
+    print(lastFramesBodyWidthRatio.length);
 
-    final isUserSide = ratio > sideThreshold;
+    if(lastFramesBodyWidthRatio.length >= 10) {
 
-    return  isPoseSide == isUserSide;
+      lastFramesBodyWidthRatio.remove(lastFramesBodyWidthRatio.max);
+      lastFramesBodyWidthRatio.remove(lastFramesBodyWidthRatio.max);
+      lastFramesBodyWidthRatio.remove(lastFramesBodyWidthRatio.max);
+      lastFramesBodyWidthRatio.remove(lastFramesBodyWidthRatio.max);
+
+      final ratioAverage = lastFramesBodyWidthRatio.fold(
+          0.0, (prev, curr) => prev+curr) / lastFramesBodyWidthRatio.length;
+
+      print(lastFramesBodyWidthRatio);
+      print("${ratioAverage.toStringAsFixed(1)} \n"*20);
+
+      lastFramesBodyWidthRatio.clear();
+      final isUserSide = ratioAverage > sideThreshold;
+      final result = isPoseSide == isUserSide;
+      lastResult = result;
+      print("Match? $result");
+      return result;
+    }
+    else {
+      print("Match? $lastResult");
+      return lastResult;
+    }
   }
 
 

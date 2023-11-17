@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:onboarding/shared/constants/exercise_constants.dart';
 
 
 class ExerciseLineLandmark extends StatelessWidget {
@@ -29,8 +30,9 @@ class Line extends CustomPainter {
   Line({required this.color,required this.landmark1, required this.landmark2});
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = color
-      ..strokeWidth = 3;
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = ExerciseConsts.landmarkLineSize;
 
     canvas.drawLine(landmark1, landmark2, paint);
   }

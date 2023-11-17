@@ -47,9 +47,10 @@ class MainCubit extends Cubit<MainState> {
 
 
   Future startShowcase(context) async {
-    final isFirst = await localApi.getData(databaseName: DBKeys.authBoxKey, id: DBKeys.isFirstShowcase);
+    final isFirst = await localApi.getData(databaseName: DBKeys.authBoxKey,
+        id: DBKeys.isFirstShowcase);
 
-    if(isFirst == true) {
+    if(isFirst != true) {
       WidgetsBinding.instance.addPostFrameCallback((_) =>
           ShowCaseWidget.of(context).startShowCase([journeyKey, yogaKey, fitnessKey, ...navBarKeys])
       );
