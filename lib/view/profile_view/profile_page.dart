@@ -17,17 +17,13 @@ class ProfilePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(create: (BuildContext context)=>
         ProfileCubit(UserRepository(LocalApi(), RemoteApi()))..getUser(),
-        child:  BlocConsumer<ProfileCubit,ProfileStates>(
-        listener:(context, state){} ,
+        child: BlocBuilder<ProfileCubit,ProfileStates>(
         builder: (context, state){
           ProfileCubit cubit = ProfileCubit.get(context);
 
-          if(state is ProfileLoadingState)
-          {
+          if(state is ProfileLoadingState) {
             return const LoadingScreen();
-          }
-          else
-            {
+          } else {
               return RefreshIndicator(
                 onRefresh: () async {await cubit.getUser();},
                 child: Scaffold(

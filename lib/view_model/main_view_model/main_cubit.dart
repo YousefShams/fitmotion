@@ -30,8 +30,8 @@ class MainCubit extends Cubit<MainState> {
   final navBarKey = GlobalKey();
 
   final journeyKey = GlobalKey();
-  final yogaKey = GlobalKey();
-  final fitnessKey = GlobalKey();
+  final trainingKey = GlobalKey();
+  final practiceKey = GlobalKey();
 
   final navBarKeys = [GlobalKey(debugLabel: "1"),GlobalKey(debugLabel: "2"),
     GlobalKey(debugLabel: "3"),GlobalKey(debugLabel: "4"),GlobalKey(debugLabel: "5")];
@@ -39,7 +39,7 @@ class MainCubit extends Cubit<MainState> {
 
 
   // EVENTS
-  void ToggleNavBar(index, context) {
+  void toggleNavBar(index, context) {
     navBarIndex = index;
     body = AppRoutes.navBarScreens[navBarIndex];
     emit(PageChangeState());
@@ -52,7 +52,7 @@ class MainCubit extends Cubit<MainState> {
 
     if(isFirst != true) {
       WidgetsBinding.instance.addPostFrameCallback((_) =>
-          ShowCaseWidget.of(context).startShowCase([journeyKey, yogaKey, fitnessKey, ...navBarKeys])
+          ShowCaseWidget.of(context).startShowCase([journeyKey, trainingKey, practiceKey, ...navBarKeys])
       );
       localApi.saveData(databaseName: DBKeys.authBoxKey, value: {DBKeys.isFirstShowcase:true});
     }
@@ -67,7 +67,7 @@ class MainCubit extends Cubit<MainState> {
   }
 
 
-  void GetUserLocalData() async {
+  void getUserLocalData() async {
     emit(DatabaseLoadingState());
 
     user = userRepo.getCurrentUserFromLocal();

@@ -123,24 +123,24 @@ class HomeContinue extends StatelessWidget {
   }
 }
 
-class HomeYoga extends StatelessWidget {
+class HomeTraining extends StatelessWidget {
   final double height;
   final VoidCallback changeEvent;
   final GlobalKey globalKey;
 
-  const HomeYoga(this.height, this.changeEvent,  {Key? key, required this.globalKey}) : super(key: key);
+  const HomeTraining(this.height, this.changeEvent,  {Key? key, required this.globalKey}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return ShowCaseView(
         globalKey: globalKey,
-        title: "Practice Yoga Poses",
-        description: AppStrings.homeYogaShowcase,
+        title: "Training Center",
+        description: AppStrings.homeTrainingShowcase,
         child: HomeBigButton(
             color: const Color.fromARGB(255, 99, 205, 129),
             x: 1.0,
-            text: AppStrings.homeYoga,
-            image: AssetsData.homeYogaImage,
+            text: AppStrings.homeTraining,
+            image: AssetsData.homeTrainingImage,
             textStart: true,
             height: height,
             shadow: Colors.green[600],
@@ -150,23 +150,23 @@ class HomeYoga extends StatelessWidget {
   }
 }
 
-class HomeFitness extends StatelessWidget {
+class HomePractice extends StatelessWidget {
   final double height;
   final VoidCallback changeEvent;
   final GlobalKey globalKey;
 
-  const HomeFitness(this.height, this.changeEvent, {Key? key, required this.globalKey}) : super(key: key);
+  const HomePractice(this.height, this.changeEvent, {Key? key, required this.globalKey}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return ShowCaseView(
         globalKey: globalKey,
-        title: "Practice Fitness Exercises",
-        description: AppStrings.homeFitnessShowcase,
+        title: "Practice Area",
+        description: AppStrings.homePracticeShowcase,
         child: HomeBigButton(
             color: const Color.fromARGB(255, 97, 157, 200),
             x: -0.8,
-            text: AppStrings.homeFitness,
+            text: AppStrings.homePractice,
             image: AssetsData.homeFitnessImage,
             textStart: false,
             height: height,

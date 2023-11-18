@@ -35,6 +35,7 @@ class AddPlanScreen extends StatelessWidget {
                 Expanded(
                   child: PageView(
                     controller: cubit.pageController,
+                    physics: const NeverScrollableScrollPhysics(),
                     pageSnapping: false,
                     children: [
                       AddPlanGeneralPage(cubit: cubit),

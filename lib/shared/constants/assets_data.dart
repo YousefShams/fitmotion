@@ -33,7 +33,7 @@ class AssetsData {
   //Home
   static const homeContinueImage = "${imagesPath}running.png";
 
-  static const homeYogaImage = "${imagesPath}yoga.png";
+  static const homeTrainingImage = "${imagesPath}yoga.png";
 
   static const homeFitnessImage = "${imagesPath}fitness.png";
 

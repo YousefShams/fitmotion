@@ -31,10 +31,13 @@ class ExerciseConsts {
   static const leftPart = [11, 23]; //part from left shoulder to the left hip
   static const rightPart = [12, 24]; //part from right shoulder to the right hip
 
+  static const bodyFirstHalfIndices = [11,13,23,25,27];
+  static const bodySecondHalfIndices = [12,14,24,26,28];
+
   static const yogaScoreMultiplier = 10;
   static const fitnessScoreAddFactor = 100;
 
-  static const yogaAccuracyThreshold = 80; //accuracy of angles should be more than 80%
+  static const yogaAccuracyThreshold = 78; //accuracy of angles should be more than 80%
   static const fitnessAccuracyThreshold = 75;
   static const purifyAngleThreshold = 20;
 

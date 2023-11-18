@@ -35,8 +35,8 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               HomeTitle("${cubit.user?.name}", context),
               HomeContinue(height: screenHeight, prevPosesLen: cubit.user!.previousPosesNames.length, globalKey: cubit.journeyKey,),
-              HomeYoga(screenHeight, () { Navigator.push(context, PageTransition(const WorkoutScreen(0)));}, globalKey: cubit.yogaKey,),
-              HomeFitness(screenHeight, () {  Navigator.push(context, PageTransition(const WorkoutScreen(1))); }, globalKey: cubit.fitnessKey,)
+              HomeTraining(screenHeight, () { cubit.toggleNavBar(1, context); }, globalKey: cubit.trainingKey,),
+              HomePractice(screenHeight, () {  Navigator.push(context, PageTransition(const WorkoutScreen(0))); }, globalKey: cubit.practiceKey,)
             ],
           ),
       ),

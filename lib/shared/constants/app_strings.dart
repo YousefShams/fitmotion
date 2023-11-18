@@ -25,12 +25,12 @@ class AppStrings {
   static const homeStartJourneyShowcase = '''Here our coach provides you a list of daily exercises based on your goals and your previous progress, it the best place to progress more and more everyday''';
 
 
-  static const homeYoga = "Yoga\nCenter";
-  static const homeYogaShowcase = '''Here is your yoga center, where you can choose a specific yoga pose and practice it as you like''';
+  static const homeTraining = "Training\nCenter";
+  static const homeTrainingShowcase = '''Here is your training center, where you can choose or make a plan that fits you, from there we will take care of you!''';
 
 
-  static const homeFitness = "Fitness\nCenter";
-  static const homeFitnessShowcase = '''Here is your fitness center, where you can choose a specific fitness exercise and practice it as you like''';
+  static const homePractice = "Practice\nArena";
+  static const homePracticeShowcase = '''This is the right place for you to practice any yoga pose or any fitness exercise you want, you can choose a specific pose or exercise and our intelligent coach will provide you realtime feedback while you are practicing.''';
 
   static const leaderboardsTitle = "Leaderboards";
   static const leaderboardsDescription = "List of globally ranked users based on their progress and points";
@@ -95,6 +95,10 @@ class AppStrings {
   static const email = "email";
   static const city = "city";
   static const dailyPlans = "Daily Plans";
+  static const dailyYoga = "Daily Yoga";
+
+  static const relaxationYoga = "Relaxing Yoga";
+  static const relaxationYogaDescription = "Relaxing Yoga Flow for Stress Relief";
   static const monthlyPlans = "4 Week Plans";
   static const your4WeekPlans = "Your 4 Week Plans";
   static const yourDailyPlans = "Your Daily Plans";

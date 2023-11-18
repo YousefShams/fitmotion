@@ -111,7 +111,9 @@ class ExerciseCubit extends Cubit<ExerciseState> {
         isCamInit = true;
 
         //data that will help in the preprocessing of the image for model
-        frameDimensions = {"width" : camController?.value.previewSize!.height, "height" : camController?.value.previewSize!.width};
+        frameDimensions = {"width" : camController?.value.previewSize!.height,
+          "height" : camController?.value.previewSize!.width};
+
         final sensorOrientation = camController?.description.sensorOrientation;
         screenHeight = screenWidth * (frameDimensions["height"]!/ frameDimensions["width"]!);
         //camController?.setExposureOffset(-0.125);
@@ -121,7 +123,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
         // Showing the instructions to the user if it's the first time
         if(isExerciseTrackerEmpty) {
-          await showModalBottomSheet(context: context, builder: (context)=>const InstructionsGuide(), shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))));
+          await showModalBottomSheet(context: context,
+              builder: (context)=>const InstructionsGuide(), shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))));
         }
 
 
@@ -156,7 +159,6 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
 
             final userOrientationMatch = detectorRepo.bodyOrientationMatch(exercise.side, landmarks);
-
 
 
             if(userOrientationMatch && inFrame)  {
@@ -213,7 +215,9 @@ class ExerciseCubit extends Cubit<ExerciseState> {
             }
 
             else {
-              lastSpeak = await errorDisplayRepo.speakVisibilityError(exercise.side, lastSpeak, inFrame);
+              lastSpeak = await errorDisplayRepo.speakVisibilityError(
+                  exercise.side, lastSpeak, inFrame);
+
               landmarksLineWidgets = [];
             }
 

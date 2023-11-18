@@ -56,8 +56,9 @@ class YogaExerciseRepository implements BaseExerciseCalculatorRepository {
 
   @override
   Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults,
-      Map<int,bool> mirror, bool? shouldMirror) {
+      Map<int,bool> isIndexHasMirror, bool? shouldMirror) {
 
+    return angleResults;
     if (shouldMirror == false) return angleResults;
 
     Map<int, AngleResult> purifiedAngles = {};
@@ -65,16 +66,17 @@ class YogaExerciseRepository implements BaseExerciseCalculatorRepository {
     angleResults.forEach((index, angleResult) {
 
       if (index % 2 == 0) {
-        final prevIndex = index - 1;
+        final mirrorIndex = index - 1;
 
-        final isError = angleResult.isError || angleResults[prevIndex]!.isError;
+        final isError = angleResult.isError || angleResults[mirrorIndex]!.isError;
 
-        if( mirror[index]! && isError && angleResult.accuracyPercentage!=null
-            && angleResults[prevIndex]?.accuracyPercentage!=null)  {
+        if(isIndexHasMirror[index]! && isError
+            && angleResult.accuracyPercentage!=null
+            && angleResults[mirrorIndex]?.accuracyPercentage!=null)  {
 
           final betterResult = (angleResult.accuracyPercentage! >
-              angleResults[prevIndex]!.accuracyPercentage!)
-              ? angleResult : angleResults[prevIndex]!;
+              angleResults[mirrorIndex]!.accuracyPercentage!)
+              ? angleResult : angleResults[mirrorIndex]!;
 
           final correctionString = betterResult.correctionString?.replaceFirst(
               "${betterResult.name.split(" ")[0]} ", "");
@@ -83,13 +85,13 @@ class YogaExerciseRepository implements BaseExerciseCalculatorRepository {
               betterResult.accuracyPercentage, betterResult.isError,
               betterResult.status, correctionString);
 
-          purifiedAngles[prevIndex] = AngleResult(angleResults[prevIndex]!.name, betterResult.accuracyPercentage,
+          purifiedAngles[mirrorIndex] = AngleResult(angleResults[mirrorIndex]!.name, betterResult.accuracyPercentage,
               betterResult.isError, betterResult.status, correctionString);
         }
 
         else {
           purifiedAngles[index] = angleResult;
-          purifiedAngles[prevIndex] = angleResults[prevIndex]!;
+          purifiedAngles[mirrorIndex] = angleResults[mirrorIndex]!;
         }
       }
 

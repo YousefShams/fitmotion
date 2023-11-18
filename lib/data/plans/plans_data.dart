@@ -170,6 +170,27 @@ final dailyPlans = {
       {'name' : 'Plank Downdog', 'length' : 5},
     ]
   },
+  "yogaRelax" : {
+    "id": "yogaRelax",
+    "title" : AppStrings.dailyYoga,
+    "name": AppStrings.relaxationYoga,
+    "subtitle" : AppStrings.relaxationYogaDescription,
+    "category": ActivityCategory.fullBody,
+    "animationPath": AssetsData.treeImage,
+    "exercises" : [
+      {"name": "Downdog", "length": 45},
+      {"name": "Goddess", "length": 40},
+      {"name": "Half Moon", "length": 30},
+      {"name": "Mountain", "length": 50},
+      {"name": "Revolved Triangle", "length": 35},
+      {"name": "Side Plank", "length": 40},
+      {"name": "Tree", "length": 45},
+      {"name": "Warrior I", "length": 35},
+      {"name": "Warrior II", "length": 40},
+      {"name": "Warrior III", "length": 30},
+      {"name": "Star", "length": 35}
+    ]
+  },
 };
 
 final monthlyPlans = {

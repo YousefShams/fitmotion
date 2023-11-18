@@ -22,7 +22,7 @@ class MainScreen extends StatelessWidget {
         BlocProvider(create: (_) =>
         MainCubit(RecommendationRepository(), UserRepository(LocalApi(), RemoteApi()), LocalApi())
           ..playWelcomeSound()
-          ..GetUserLocalData()
+          ..getUserLocalData()
         ),
       ],
 
@@ -44,7 +44,7 @@ class MainScreen extends StatelessWidget {
                       body: cubit.body,
                       bottomNavigationBar: BottomNavBar(
                         cubit.navBarIndex,
-                        cubit.ToggleNavBar,
+                        cubit.toggleNavBar,
                         cubit.navBarKey,
                         context,
                       ),

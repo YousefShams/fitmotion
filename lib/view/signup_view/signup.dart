@@ -44,7 +44,8 @@ class SignupScreen extends StatelessWidget {
                         Expanded(
                           child: PageView(
                             controller: cubit.pageController,
-                            physics:  const BouncingScrollPhysics(),
+                            physics: const NeverScrollableScrollPhysics(),
+                            pageSnapping: false,
                             children: [
                               SingleChildScrollView(
                                 child: Form(

@@ -28,7 +28,7 @@ class SettingsCubit extends Cubit<SettingsState> {
   late double yogaVolume;
   late double fitnessVolume;
   static String qtStr = "Quality Detection";   static String spStr = "Speed Detection";
-  final labels = {1 : "Low $qtStr\nMax $spStr", 2: "High $qtStr\nMedium $spStr", 3: "Max $qtStr\nLowest $spStr"};
+  final labels = {1 : "\n Low $qtStr\nMax $spStr\n", 2: "\n High $qtStr\nMedium $spStr \n", 3: "Max $qtStr\nLowest $spStr"};
 
   //EVENTS
   Future getLocalSettings() async {

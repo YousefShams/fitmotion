@@ -16,6 +16,8 @@ class ExploreScreen extends StatelessWidget {
     final allPlans = dailyPlans.values.map((e) => DailyPlan.fromJson(e)).toList();
     final programs = allPlans.where((e) => e.title == AppStrings.dailyPrograms).toList();
     final plans = allPlans.where((e) => e.title == AppStrings.dailyPlans).toList();
+    final yogaPlans = allPlans.where((e) => e.title == AppStrings.dailyYoga).toList();
+
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -40,11 +42,25 @@ class ExploreScreen extends StatelessWidget {
             itemCount: plans.length,
             itemBuilder: (context, index) {
               return ExploreButton(
-                  color: AppStyles.exploreColors[index+2],
+                  color: AppStyles.exploreColors[index+programs.length],
                   dailyPlan: plans[index],
               );
             },
           ),
+          const PageSubtitle(subtitle: AppStrings.dailyYoga),
+          ListView.builder(
+            padding: EdgeInsets.zero,
+            physics: const NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
+            itemCount: yogaPlans.length,
+            itemBuilder: (context, index) {
+              return ExploreButton(
+                color: AppStyles.exploreColors[index+programs.length+plans.length],
+                dailyPlan: yogaPlans[index],
+              );
+            },
+          ),
+
           const SizedBox(height: 60)
         ]
     ));

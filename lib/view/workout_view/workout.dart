@@ -1,5 +1,4 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/shared/components/animated_opacity_widget.dart';
@@ -35,6 +34,7 @@ class WorkoutScreen extends StatelessWidget {
                         image: DecorationImage(
                           image: Image.asset(AssetsData.dumbellsImage).image,
                           repeat: ImageRepeat.repeat,
+                          opacity: 0.5
                         )
                       ),
                       child: Column(

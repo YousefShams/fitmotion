@@ -195,7 +195,10 @@ class UserRepository {
         id: DBKeys.exerciseTrackerKey));
 
     final Map<String, ExerciseTracker> exerciseTrackers = exerciseTrackersJson.map(
-            (key, tracker) => MapEntry(key, ExerciseTracker.fromJson(tracker)));
+            (key, tracker) => MapEntry(
+                key, ExerciseTracker.fromJson(Map<String,dynamic>.from(tracker))
+            )
+    );
 
     final today = DateTime.now();
 

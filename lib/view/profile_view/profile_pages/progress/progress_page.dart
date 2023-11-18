@@ -62,7 +62,7 @@ class ProgressPage extends StatelessWidget {
                             Calories(
                               icon: Icons.light_mode_outlined,
                               text: 'Calories Burnt',
-                              secondsSpent: cubit.user.secondsSpent,
+                              secondsSpent: cubit.user.calories,
                             ),
                           ],
                         ),

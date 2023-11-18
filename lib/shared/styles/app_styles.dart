@@ -29,10 +29,10 @@ class AppStyles {
     Color(0xFFF5BEA0),
     Color(0xFF9F7DFD),
     Colors.redAccent,
-    Colors.lightBlue,
+    Colors.deepOrange,
     Color(0xFFF5A0F1),
     Color(0xFFA7F5A0),
-    Colors.pink
+    Colors.lightBlue
   ];
 
 

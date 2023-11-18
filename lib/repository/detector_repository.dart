@@ -12,7 +12,7 @@ import 'package:collection/collection.dart';
 class DetectorRepository {
 
   List<double> lastFramesBodyWidthRatio = [];
-  bool lastResult = true;
+  bool lastResult = false;
 
   InputImage prepareImageForModel(CameraImage cameraImage, sensorOrientation) {
 
@@ -100,44 +100,51 @@ class DetectorRepository {
     double bodyHeight2 = _manhattanDistance(landmarks[12], landmarks[24]);
     double bodyHeight = min(bodyHeight1, bodyHeight2);
     double bodyWidth = _manhattanDistance(landmarks[23],landmarks[24]);
-    const sideThreshold = 3.8;
+    final ratio = (bodyWidth*2) / bodyHeight;
 
 
+    lastFramesBodyWidthRatio.add(ratio);
 
-    lastFramesBodyWidthRatio.add(bodyHeight/bodyWidth);
-
-    print(lastFramesBodyWidthRatio.length);
-
-    if(lastFramesBodyWidthRatio.length >= 10) {
+    if(lastFramesBodyWidthRatio.length >= 5) {
 
       lastFramesBodyWidthRatio.remove(lastFramesBodyWidthRatio.max);
       lastFramesBodyWidthRatio.remove(lastFramesBodyWidthRatio.max);
-      lastFramesBodyWidthRatio.remove(lastFramesBodyWidthRatio.max);
-      lastFramesBodyWidthRatio.remove(lastFramesBodyWidthRatio.max);
+
 
       final ratioAverage = lastFramesBodyWidthRatio.fold(
           0.0, (prev, curr) => prev+curr) / lastFramesBodyWidthRatio.length;
 
-      print(lastFramesBodyWidthRatio);
-      print("${ratioAverage.toStringAsFixed(1)} \n"*20);
-
       lastFramesBodyWidthRatio.clear();
-      final isUserSide = ratioAverage > sideThreshold;
+
+      final bool isUserSide;
+      if(ratioAverage > 0.65){
+        isUserSide = false;
+
+      } else if(ratioAverage < 0.5) {
+        isUserSide = true;
+      } else {
+        isUserSide = isPoseSide;
+      }
+
       final result = isPoseSide == isUserSide;
       lastResult = result;
-      print("Match? $result");
       return result;
     }
     else {
-      print("Match? $lastResult");
       return lastResult;
     }
   }
 
 
   bool areAllLandmarksInFrame(List<Landmark> landmarks) {
-    final landmarksInFrame = landmarks.where((landmark) => landmark.accuracy > 60).toList().length;
-    return landmarksInFrame == 33;
+    if(landmarks.length < 33) return false;
+
+    final isEssentialLandmarksInFrame = landmarks.sublist(0,27).where(
+            (landmark) => landmark.accuracy > 70).length;
+    final isBottomEdgesLandmarksInFrame = landmarks.sublist(27,landmarks.length)
+        .where((landmark) => landmark.accuracy > 35).length;
+
+    return isEssentialLandmarksInFrame+isBottomEdgesLandmarksInFrame == 33;
   }
 
 

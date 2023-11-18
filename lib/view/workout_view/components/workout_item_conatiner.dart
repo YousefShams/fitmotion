@@ -26,7 +26,7 @@ class WorkoutItemContainer extends StatelessWidget {
           boxShadow: [BoxShadow(
               color: AppStyles.primaryColorDarker.withOpacity(0.5),
               blurRadius: 15,
-              offset: const Offset(3, 1)
+              offset: const Offset(3, 10)
           )],
           gradient: const LinearGradient(
             colors: [Color.fromARGB(255, 178, 22, 233), AppStyles.primaryColor],
