@@ -52,10 +52,18 @@ class SettingsPage extends StatelessWidget {
                     text: "Detection Quality",
                     onTap: (){},
                     child: SizedBox(width: 120, child:
-                    Slider(
-                        value: cubit.cameraQuality.toDouble(),
-                        divisions: 2, label: cubit.labels[cubit.cameraQuality],
-                        min: 1, max: 3, onChanged: cubit.updateCameraQuality)
+                    SliderTheme(
+                      data: SliderThemeData(
+                        trackHeight: 10,
+                        valueIndicatorColor: Theme.of(context).scaffoldBackgroundColor,
+                      ),
+                      child: Slider(
+                          value: cubit.cameraQuality.toDouble(),
+                          divisions: 2, label: cubit.labels[cubit.cameraQuality],
+                        inactiveColor: AppStyles.appBarShadowColor,
+                        min: 1, max: 3, onChanged: cubit.updateCameraQuality,
+                      ),
+                    )
                     ),
                   ),
                   const SettingSubtitle(subtitle: "Coach Sound"),
@@ -75,6 +83,7 @@ class SettingsPage extends StatelessWidget {
                         value: cubit.yogaVolume,
                         label: "${cubit.yogaVolume*100.0}",
                         min: 0.0, max: 1.0, onChanged: cubit.updateYogaVolume,
+                        inactiveColor: AppStyles.appBarShadowColor,
                         //activeColor: AppStyles.primaryColor.withOpacity(cubit.yogaVolume),
                       ),
                     ),
@@ -89,6 +98,7 @@ class SettingsPage extends StatelessWidget {
                           value: cubit.fitnessVolume,
                           label: "${cubit.fitnessVolume*100.0}%",
                           min: 0.0, max: 1.0, onChanged: cubit.updateFitnessVolume,
+                          inactiveColor: AppStyles.appBarShadowColor,
                         //activeColor: AppStyles.primaryColor.withOpacity(cubit.fitnessVolume),
                       ),
                     ),

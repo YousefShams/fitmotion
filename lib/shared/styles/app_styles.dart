@@ -19,12 +19,15 @@ class AppStyles {
   static final greyBorderColor = Colors.blueGrey[50];
 
   //Exercise Colors
-  static const perfectPoseColor = primaryColor;
+  static const perfectPoseColor = signupCircleColor;
   static const correctColor = Colors.blueAccent;
-  static const wrongColor = Colors.pink;
+  static const wrongColor = Colors.red;
+  static const bodyColor = Colors.lightBlue;
+  static const correctionColor = Colors.yellowAccent;
 
   static const double landmarkLineWidth = 9;
   static const double landmarkCircleSize = 10;
+
   static const exploreColors = [
     Color(0xFFF5BEA0),
     Color(0xFF9F7DFD),
@@ -35,6 +38,13 @@ class AppStyles {
     Colors.lightBlue
   ];
 
+
+  static final List<Color> colorList = [
+  ...List.generate(40, (i) => wrongColor),
+  ...List.generate(20, (i) => Colors.pink),
+    ...List.generate(20, (i) => Colors.deepOrange),
+  ...List.generate(30, (i) => perfectPoseColor),
+  ];
 
   //App Light and Dark Modes
   static lightTheme(context) => ThemeData(

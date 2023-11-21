@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/repository/detector_repository.dart';
-import 'package:onboarding/repository/exercise_repository.dart';
+import 'package:onboarding/repository/calculator_repository.dart';
 import 'package:onboarding/repository/landmarks_widgets_repository.dart';
 import 'package:onboarding/repository/status_calculator_repository.dart';
 import 'package:onboarding/view_model/exercise_view_model/exercise_cubit.dart';

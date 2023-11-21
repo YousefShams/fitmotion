@@ -26,12 +26,14 @@ abstract class Activity {
   final List<UserGoal> achievedGoals;
   final String? tutorialId;
   final bool? mirror;
+  final bool? isSideRight;
 
 
   Activity({required this.calculator, required this.name, required this.difficulty, required this.description,
     required this.benefits, required this.imageUrl, required this.calories, required this.directionType,
     required this.time, required this.achievedGoals, required this.length, required this.type,
-    required this.side, required this.categories, this.mirror, this.tutorialId});
+    required this.side, required this.categories, this.mirror, this.tutorialId,
+    this.isSideRight});
 
 
   Map toDatabase ();

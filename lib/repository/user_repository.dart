@@ -178,7 +178,7 @@ class UserRepository {
         exerciseTrackers[tracker.id] = tracker.toJson();
       }
       else {
-        final other = ExerciseTracker.fromJson(exerciseTrackers[tracker.id]);
+        final other = ExerciseTracker.fromJson(Map<String,dynamic>.from(exerciseTrackers[tracker.id]));
         exerciseTrackers[tracker.id] = tracker.combineTrackers(other).toJson();
       }
       await localApi.saveData(databaseName: DBKeys.settingsBoxKey,

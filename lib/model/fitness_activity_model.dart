@@ -18,8 +18,8 @@ class FitnessActivity extends Activity {
     required String name, required int difficulty, required String description,
     required DirectionType directionType, required String benefits,
     required String imageUrl, required double calories, required bool side,
-    required List<UserGoal> achievedGoals,
-    required List<ActivityCategory> categories, bool? mirror, String? tutorialId})
+    required List<UserGoal> achievedGoals, required List<ActivityCategory> categories,
+    required bool? isSideRight, bool? mirror, String? tutorialId})
 
       : super(name : name, difficulty: difficulty, benefits: benefits, side: side,
       description: description, imageUrl: imageUrl, type: "fitness", length: length,
@@ -27,6 +27,7 @@ class FitnessActivity extends Activity {
       directionType: directionType, achievedGoals : achievedGoals,
       categories : categories, mirror: mirror, tutorialId: tutorialId,
       calculator: FitnessExerciseRepository(startAngles, endAngles, directionType, side),
+      isSideRight: isSideRight
     );
 
 
@@ -47,7 +48,8 @@ class FitnessActivity extends Activity {
       "directionType" : directionType,
       "startAngles": startAngles.map((index, angle) => MapEntry(index, (angle==null) ? null : angle.toDatabase())),
       "endAngles": endAngles.map((index, angle) => MapEntry(index, (angle==null) ? null : angle.toDatabase())),
-      "achievedGoals" : achievedGoals.map((e) => e.name).toList()
+      "achievedGoals" : achievedGoals.map((e) => e.name).toList(),
+      "isSideRight" : isSideRight
     };
   }
 
@@ -62,8 +64,9 @@ class FitnessActivity extends Activity {
       name: json["name"], difficulty:json["difficulty"], description: json["description"],
       benefits: json["benefits"], imageUrl: json["imageUrl"], calories: json["calories"],
       categories: json["categories"], mirror: json["mirror"],
-      tutorialId : json["tutorialId"],
-      achievedGoals: json["achievedGoals"]
+      tutorialId : json["tutorialId"], achievedGoals: json["achievedGoals"],
+      isSideRight: json["isSideRight"]
+
     );
   }
 

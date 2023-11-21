@@ -14,14 +14,15 @@ class YogaActivity extends Activity {
     required int time, required String description, required String benefits,
     required DirectionType directionType, required String imageUrl,
     required double calories, required bool side, required List<UserGoal> achievedGoals,
-    required List<ActivityCategory> categories, bool? mirror, String? tutorialId})
+    required List<ActivityCategory> categories, required bool? isSideRight,
+    bool? mirror, String? tutorialId,})
 
       : super(name : name, difficulty: difficulty, benefits: benefits,
       length: time, description: description, imageUrl: imageUrl,  directionType: directionType,
       calories : calories, time: time, side : side, categories : categories ,
       achievedGoals : achievedGoals, type: "yoga", mirror: mirror,
       calculator: YogaExerciseRepository(angles, directionType, side),
-      tutorialId:tutorialId
+      tutorialId:tutorialId, isSideRight: isSideRight
     );
 
   @override
@@ -40,7 +41,8 @@ class YogaActivity extends Activity {
       "tutorialId": tutorialId,
       "mirror": mirror,
       "angles": angles.map((index, angle) => MapEntry(index, (angle==null) ? null : angle.toDatabase())),
-      "achievedGoals" : achievedGoals.map((e) => e.name).toList()
+      "achievedGoals" : achievedGoals.map((e) => e.name).toList(),
+      "isSideRight" : isSideRight
     };
   }
 
@@ -52,7 +54,8 @@ class YogaActivity extends Activity {
       time: json["time"], side: json["side"], directionType: json["directionType"],
       categories: json["categories"], mirror: json["mirror"],
       tutorialId : json["tutorialId"],
-      achievedGoals: json["achievedGoals"]
+      achievedGoals: json["achievedGoals"],
+      isSideRight: json["isSideRight"]
     );
   }
 

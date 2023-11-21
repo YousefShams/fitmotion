@@ -11,7 +11,7 @@ import 'package:onboarding/view/pose_finish_view/components/pose_finish_button.d
 import 'package:onboarding/view/pose_finish_view/components/pose_finish_details.dart';
 import 'package:onboarding/view/pose_finish_view/components/pose_finish_top.dart';
 import 'package:onboarding/view_model/pose_finish_view_model/pose_finish_view_model.dart';
-import '../../repository/exercise_repository.dart';
+import '../../repository/calculator_repository.dart';
 import 'components/pose_finish_report_button.dart';
 
 

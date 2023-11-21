@@ -1,4 +1,5 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
+import 'package:onboarding/repository/calculator_repository.dart';
 import 'package:onboarding/repository/tts_repository.dart';
 import 'package:onboarding/shared/enums/activity_type_enum.dart';
 import '../model/angle_result_model.dart';
@@ -7,24 +8,6 @@ import '../shared/constants/exercise_constants.dart';
 
 
 class ErrorSpeechRepository {
-
-  Map<int,int> calculateReportErrors(Map<int, AngleResult> angleResults,
-      Map<int, int> prevErrors, DateTime frameStart, {required bool isSpeech}) {
-
-    Map<int,int> errors = prevErrors;
-    final errorTimeMs = DateTime.now().difference(frameStart).inMilliseconds;
-
-    angleResults.forEach((index, angleResult) {
-      if(angleResult.isError && angleResult.accuracyPercentage != null) {
-        errors[index] = errors[index]! + errorTimeMs;
-      }
-      else {
-        if(isSpeech) errors[index] = 0;
-      }
-    });
-
-    return errors;
-  }
 
 
   Future<bool> speakExerciseErrors(Map<int, int> anglesErrorTimes, DateTime lastSpeak,
@@ -39,7 +22,8 @@ class ErrorSpeechRepository {
           ? ExerciseConsts.errorDurationForYogaSpeech
           : ExerciseConsts.errorDurationForFitnessSpeech;
 
-      final index= getHighestErrorIndex(anglesErrorTimes,errorDurationForSpeech);
+      final index= CalculatorRepository.getHighestErrorIndex(anglesErrorTimes,
+          errorDurationForSpeech);
 
       if(angleResults[index]!= null && angleResults[index]?.correctionString!=null
           && anglesErrorTimes[index]!/1000 >= errorDurationForSpeech) {
@@ -75,14 +59,4 @@ class ErrorSpeechRepository {
   }
 
 
-  int getHighestErrorIndex(Map<int,int> reportErrors, int errorDurationForSpeech) {
-    //error.value is error seconds , error.key is angle index
-    final errors = reportErrors.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
-    for(var error in errors) {
-      if(!ExerciseConsts.hips.contains(error.key)) {
-        if(error.value >= errorDurationForSpeech) return error.key;
-      }
-    }
-    return errors.first.key;
-  }
 }

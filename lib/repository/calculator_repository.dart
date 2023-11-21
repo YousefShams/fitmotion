@@ -25,9 +25,12 @@ class CalculatorRepository {
     double x3 = landmarks[ points[2] ].x;  double y3 = landmarks[ points[2] ].y;
 
 
-    double angle = ( atan2(y3 - y2, x3 - x2) - atan2(y1 - y2, x1 - x2) ) * 180 / pi;
+    double angle = ( atan2(y3 - y2, x3 - x2) - atan2(y1 - y2, x1 - x2) )* 180/pi;
 
     if(angle < 0) angle += 360;
+
+    //print("Angle ${landmarks[points[1]].type}: $angle");
+
 
     double accuracy = min(landmarks[ points[0] ].accuracy,
         min(landmarks[ points[1] ].accuracy,landmarks[ points[2] ].accuracy));
@@ -82,7 +85,8 @@ class CalculatorRepository {
   }
 
   static List<double> calculateAccuracyList(Map<int, AngleResult> angleResults,
-      double currentScore, ActivityType type, int poseLength, List<double> prevAccuracies) {
+    double currentScore, ActivityType type, int poseLength,
+    List<double> prevAccuracies) {
 
     if(type==ActivityType.yoga) {
       double poseAccuracy = 0;
@@ -196,6 +200,7 @@ class CalculatorRepository {
 
   }
 
+
   static String? calculateCorrectionString(bool isError, CorrectionType correctionType,
       CorrectionDirection correctionDir, Angle poseAngle) {
 
@@ -297,6 +302,18 @@ class CalculatorRepository {
       }
     }
   }
+
+  static int getHighestErrorIndex(Map<int,int> reportErrors, int errorDurationForSpeech) {
+    //error.value is error seconds , error.key is angle index
+    final errors = reportErrors.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
+    for(var error in errors) {
+      if(!ExerciseConsts.hips.contains(error.key)) {
+        if(error.value >= errorDurationForSpeech) return error.key;
+      }
+    }
+    return errors.first.key;
+  }
+
 
 }
 

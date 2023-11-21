@@ -26,7 +26,7 @@ class ProfileCubit extends Cubit<ProfileStates> {
   final poses = ExerciseVariables.getCurrentExercises();
   List<ExerciseChartModel> trackers = [];
   late UserModel newUserData;
-  int maxExercisePerformed = 0;
+  int maxYValueChart = 0;
 
 
 
@@ -121,7 +121,9 @@ class ProfileCubit extends Cubit<ProfileStates> {
   Future getExerciseChartTrackers() async {
     trackers = await userRepo.getExerciseTrackerFromLocal();
     final exercisesNumbers = trackers.map((e) => e.exercisesPerDay).toList();
-    maxExercisePerformed = max(exercisesNumbers.max,1);
+    final caloriesBurnt = trackers.map((e) => e.calsPerDay).toList();
+    final minutesSpent = trackers.map((e) => e.minsPerDay).toList();
+    maxYValueChart = max(exercisesNumbers.max,max(caloriesBurnt.max, minutesSpent.max.toInt()));
     emit(ProfileSuccessState());
   }
 

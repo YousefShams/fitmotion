@@ -1,4 +1,5 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
+import 'package:onboarding/model/exercise_frame_result.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
 import '../model/angle_model.dart';
 import '../model/angle_result_model.dart';
@@ -6,7 +7,7 @@ import '../shared/enums/activity_direction_enum.dart';
 import '../shared/enums/activity_status_enum.dart';
 import '../shared/enums/activity_type_enum.dart';
 import 'base_exercise_calculator_repository.dart';
-import 'exercise_repository.dart';
+import 'calculator_repository.dart';
 
 
 class FitnessExerciseRepository implements BaseExerciseCalculatorRepository {
@@ -42,22 +43,26 @@ class FitnessExerciseRepository implements BaseExerciseCalculatorRepository {
     return anglesResults;
   }
 
-
   @override
-  Map<int, AngleResult> getResults(Map<int,Angle> userAngles, userDirection) {
+  ExerciseFrameResult getResults(Map<int,Angle> userAngles, userDirection,
+      ActivityStatus status, isUserSideInversed) {
 
     final startInverted = CalculatorRepository.calculateInvertedAngles(poseStartAngles);
     final endInverted = CalculatorRepository.calculateInvertedAngles(poseEndAngles);
+    final destinationAngles = status==ActivityStatus.start ? poseEndAngles : poseStartAngles;
 
     final results = calculateAllAnglesResult(userAngles, poseStartAngles, endAngles: poseEndAngles);
     final invertedResults = calculateAllAnglesResult(userAngles, startInverted, endAngles: endInverted);
 
     final errorResults = results.map((key, value) {
       final acc = (value.accuracyPercentage==null) ? null : 0.0;
-      return MapEntry(key, AngleResult(value.name, acc, true, ActivityStatus.poseFailed, "Please adjust your body direction"));
+      return MapEntry(key, AngleResult(value.name, acc, true,
+          ActivityStatus.poseFailed, "Please adjust your body direction"));
     });
 
-    if(poseDirection != DirectionType.none && poseDirection != userDirection) return errorResults;
+    if(poseDirection != DirectionType.none && poseDirection != userDirection) {
+      return ExerciseFrameResult(errorResults, destinationAngles);
+    }
 
     double totalNoErrors = 0;
     double totalNoErrorsInverted = 0;
@@ -74,16 +79,15 @@ class FitnessExerciseRepository implements BaseExerciseCalculatorRepository {
       if(angle.accuracyPercentage != null) totalAccuracyInverted+=angle.accuracyPercentage!;
     });
 
-    if(totalNoErrors > totalNoErrorsInverted) return results;
+    if(totalNoErrors > totalNoErrorsInverted) return ExerciseFrameResult(results, destinationAngles);
 
     else if(totalNoErrors == totalNoErrorsInverted) {
-      if(totalAccuracy>=totalAccuracyInverted) return results;
-      else return invertedResults;
+      if(totalAccuracy>=totalAccuracyInverted) return ExerciseFrameResult(results, destinationAngles);
+      else return ExerciseFrameResult(invertedResults, destinationAngles);
     }
 
-    else return invertedResults;
+    else return ExerciseFrameResult(invertedResults, destinationAngles);
   }
-
 
 
   @override
@@ -119,7 +123,6 @@ class FitnessExerciseRepository implements BaseExerciseCalculatorRepository {
       return AngleResult(userAngle.name, 0, true, status, correctionString);
     }
   }
-
 
   @override
   Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults,
@@ -182,7 +185,6 @@ class FitnessExerciseRepository implements BaseExerciseCalculatorRepository {
     return purifiedAngles;
   }
 
-
   @override
   double calculateCurrentScore(Map<int, AngleResult> angleResults, DateTime frameStartTime, currStatus) {
     if(currStatus == ActivityStatus.end) return ExerciseConsts.fitnessScoreAddFactor.toDouble();
@@ -214,7 +216,6 @@ class FitnessExerciseRepository implements BaseExerciseCalculatorRepository {
     if(difference < threshold) return false;
     return true;
   }
-
 
   @override
   ActivityStatus getInitialStatus() {
@@ -293,4 +294,5 @@ class FitnessExerciseRepository implements BaseExerciseCalculatorRepository {
 
     return "$angleName angle is $angleOpeningType much more than the $exceedType angle";
   }
+
 }

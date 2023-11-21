@@ -7,7 +7,7 @@ import 'package:onboarding/shared/constants/database_keys.dart';
 import 'package:onboarding/shared/enums/exercise_mode.dart';
 import 'package:onboarding/shared/services/audio_service.dart';
 import 'package:onboarding/shared/services/exercise_variables.dart';
-import '../../repository/exercise_repository.dart';
+import '../../repository/calculator_repository.dart';
 import '../../repository/user_repository.dart';
 import '../../repository/tts_repository.dart';
 import '../../shared/enums/activity_type_enum.dart';

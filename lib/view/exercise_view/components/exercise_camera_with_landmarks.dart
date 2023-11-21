@@ -16,7 +16,10 @@ class ExerciseCameraWithLandmarks extends StatelessWidget {
     return Align(
       alignment: Alignment.bottomCenter,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(25),
+          topRight: Radius.circular(25),
+        ),
         child: AspectRatio(
           aspectRatio: aspectRatio,
           child: Stack(

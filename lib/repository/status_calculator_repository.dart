@@ -1,7 +1,7 @@
 
 // ignore_for_file: curly_braces_in_flow_control_structures
 
-import 'package:onboarding/repository/exercise_repository.dart';
+import 'package:onboarding/repository/calculator_repository.dart';
 
 import '../model/activity_model.dart';
 import '../model/angle_result_model.dart';
@@ -44,19 +44,19 @@ class StatusCalculatorRepository {
 
 
       if(currentStatus == ActivityStatus.start && newStatus == ActivityStatus.end)
-        return ActivityStatus.end;
+        return ActivityStatus.end; // to start
 
       else if(newStatus == ActivityStatus.start)
-        return ActivityStatus.start;
+        return ActivityStatus.start; // to end
 
       else if(currentStatus == ActivityStatus.end && newStatus == ActivityStatus.inRange)
-        return ActivityStatus.inRange;
+        return ActivityStatus.inRange; // to start
 
       else if(currentStatus == ActivityStatus.start && newStatus == ActivityStatus.inRange)
-        return ActivityStatus.start;
+        return ActivityStatus.start; //to end
 
       else
-        return ActivityStatus.outOfRange;
+        return ActivityStatus.outOfRange; // to start
     }
   }
 

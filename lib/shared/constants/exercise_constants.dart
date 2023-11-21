@@ -25,7 +25,10 @@ class ExerciseConsts {
   static const rightLeg1 = [24, 26]; //part in right leg, from hip to knee
   static const rightLeg2 = [26, 28]; //part in right leg, from knee to ankle
 
-  static const hips = [23, 24]; //hip part
+  static const rightHip = 24;
+  static const leftHip = 23;
+
+  static const hips = [leftHip, rightHip]; //hip part
 
   static const shoulders = [11, 12]; //shoulder part
   static const leftPart = [11, 23]; //part from left shoulder to the left hip
@@ -37,7 +40,7 @@ class ExerciseConsts {
   static const yogaScoreMultiplier = 10;
   static const fitnessScoreAddFactor = 100;
 
-  static const yogaAccuracyThreshold = 78; //accuracy of angles should be more than 80%
+  static const yogaAccuracyThreshold = 83; //accuracy of angles should be more than 80%
   static const fitnessAccuracyThreshold = 75;
   static const purifyAngleThreshold = 20;
 
@@ -68,7 +71,8 @@ class ExerciseConsts {
   // the name and index are additional info, and they are like id to the points calculated
 
   static const List<List<int>> points4AngleCalcs = [
-     [23, 11, 13], [11, 13, 15], [24, 12, 14], [12, 14, 16], [11, 23, 25], [23, 25, 27], [12, 24, 26], [24, 26, 28],
+     [23, 11, 13], [11, 13, 15], [24, 12, 14], [12, 14, 16], [11, 23, 25],
+    [23, 25, 27], [12, 24, 26], [24, 26, 28],
   ];
 
   static const directionLine = [12,24];
@@ -125,6 +129,8 @@ class ExerciseConsts {
   static const secondsPerFitnessMove = 7;
 
   static const errorDurationForYogaSpeech = 5;
+
+  static const errorDurationForLandmarkCorrection = 5;
 
   static const errorDurationForFitnessSpeech = 0;
 

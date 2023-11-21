@@ -5,7 +5,7 @@ import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/enums/exercise_mode.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/view_model/program_exercises_view_model/program_exercises_states.dart';
-import '../../repository/exercise_repository.dart';
+import '../../repository/calculator_repository.dart';
 import '../../shared/services/exercise_variables.dart';
 
 

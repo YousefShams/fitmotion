@@ -19,11 +19,17 @@ class SettingsItem extends StatelessWidget {
           border: Border.symmetric(horizontal: BorderSide(width: 1, color: Colors.grey[50]!))
         ),
         child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Icon(iconData, color: AppStyles.primaryColorDarker),
-            const SizedBox(width: 15),
-            Expanded(flex:6, child: Text(text, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w300))),
-            const Spacer(),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(iconData, color: AppStyles.primaryColorDarker),
+                const SizedBox(width: 15),
+                Text(text, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w300)),
+              ],
+            ),
             (child !=null) ? child! : Container(
               width: 30,
               height: 30,

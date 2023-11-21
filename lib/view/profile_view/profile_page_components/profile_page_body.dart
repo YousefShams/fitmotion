@@ -12,16 +12,16 @@ class ProfilePageBody extends StatelessWidget {
     return  Column(
       children: [
         const  SizedBox(height: 20),
-        Divider(color: Colors.blueGrey[100]!.withOpacity(0.5), height: 0),
+        Divider(color: Colors.blueGrey[50]!.withOpacity(0.5), height: 0),
         ProfileMenuWidget(title: 'Progress', icon: Icons.arrow_upward_sharp,
           onPress: () {
             Navigator.pushNamed(context, AppRoutes.progressRoute);
           },),
-        Divider(color: Colors.blueGrey[100]!.withOpacity(0.5), height: 0),
+        Divider(color: Colors.blueGrey[50]!.withOpacity(0.5), height: 0),
         ProfileMenuWidget(title: 'Edit Profile', icon: Icons.edit, onPress: () { Navigator.pushReplacementNamed(context, AppRoutes.editProfileRoute); },),
-        Divider(color: Colors.blueGrey[100]!.withOpacity(0.5), height: 0),
+        Divider(color: Colors.blueGrey[50]!.withOpacity(0.5), height: 0),
         ProfileMenuWidget(title: 'Settings', icon: Icons.settings, onPress: () { Navigator.pushNamed(context, AppRoutes.settingsRoute); },),
-        Divider(color: Colors.blueGrey[100]!.withOpacity(0.5), height: 0),
+        Divider(color: Colors.blueGrey[50]!.withOpacity(0.5), height: 0),
         const SizedBox(height: 60),
         DefaultButton(
           icon: Icons.logout, bellSound: false,
@@ -79,11 +79,11 @@ class ProfileMenuWidget extends StatelessWidget {
         height: 30,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(100),
-          color: Colors.blueGrey[50],
+          color: Colors.blueGrey[50]!.withOpacity(0.7),
         ),
-        child: const Icon(
+        child: Icon(
           Icons.arrow_forward_ios_rounded,
-          color: Colors.grey,
+          color: Colors.blueGrey[400],
           size: 18,
         ),
       ):null,

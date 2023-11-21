@@ -67,7 +67,10 @@ class ProgressPage extends StatelessWidget {
                           ],
                         ),
                       ),
-                      ExerciseChart(data: cubit.trackers, maxValue: cubit.maxExercisePerformed.toDouble(),)
+                      ExerciseChart(
+                        data: cubit.trackers,
+                        maxValue: cubit.maxYValueChart.toDouble()
+                      )
                     ]
                 ),
               )

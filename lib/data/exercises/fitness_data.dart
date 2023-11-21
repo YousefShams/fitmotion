@@ -25,9 +25,9 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "startAngles" : Utils.getPoseAngles(lShoulder: 80.0, rShoulder: 80.0, lElbow: 180.0, rElbow: 180.0,
       lWaist: 180.0, rWaist: 180.0, lKnee: 180.0, rKnee: 180.0),
     "endAngles" : Utils.getPoseAngles(lShoulder: 0.0, rShoulder: 0.0, lElbow: 275.0, rElbow: 275.0,
-        lWaist: 180.0, rWaist: 180.0, lKnee: 180.0, rKnee: 180.0,
-    )
-  },
+        lWaist: 180.0, rWaist: 180.0, lKnee: 180.0, rKnee: 180.0),
+    "isSideRight" : true,
+ },
 
   {
     "name"      : "Right High Stepping",
@@ -45,7 +45,8 @@ List<Map<String,dynamic>> FitnessExercisesData = [
         lWaist: 180.0, rWaist: 180, lKnee: 180.0, rKnee: 180),
     "endAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
         lWaist: 180, rWaist: 270.0, lKnee: 180, rKnee: 90.0),
-  },
+    "isSideRight" : true,
+ },
 
   {
     "name"      : "Left High Stepping",
@@ -63,7 +64,8 @@ List<Map<String,dynamic>> FitnessExercisesData = [
         lWaist: 180.0, rWaist: 180, lKnee: 180.0, rKnee: 180),
     "endAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
         lWaist: 270, rWaist: 180.0, lKnee: 90, rKnee: 180.0),
-  },
+    "isSideRight" : true,
+ },
 
   {
     "name"      : "Right Leg Kickback",
@@ -78,11 +80,12 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "length" : ExerciseConsts.fitnessExerciseMoves,
     "directionType" : DirectionType.horizontal,
     "tutorialId": "D4gxkgZQkAg",
-    "startAngles" : Utils.getPoseAngles(lShoulder: 280, rShoulder: 280, lElbow: 180, rElbow: 180,
-        lWaist: 90.0, rWaist: 90.0, lKnee: 270.0, rKnee: 270.0),
-    "endAngles" : Utils.getPoseAngles(lShoulder: 280, rShoulder: 280, lElbow: 180, rElbow: 180,
-        lWaist: 85.0, rWaist: 190.0, lKnee: 275.0, rKnee: 190.0),
-  },
+    "startAngles" : Utils.getPoseAngles(lShoulder: 82, rShoulder: 83, lElbow: 185, rElbow: 185,
+        lWaist: 265.0, rWaist: 265.0, lKnee: 95.0, rKnee: 95.0),
+    "endAngles" : Utils.getPoseAngles(lShoulder: 82, rShoulder: 83, lElbow: 185, rElbow: 185,
+        lWaist: 265.0, rWaist: 175.0, lKnee: 95.0, rKnee: 175.0),
+    "isSideRight" : true,
+ },
 
   {
     "name"      : "Left Leg Kickback",
@@ -97,11 +100,12 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "length" : ExerciseConsts.fitnessExerciseMoves,
     "directionType" : DirectionType.horizontal,
     "tutorialId": "D4gxkgZQkAg",
-    "startAngles" : Utils.getPoseAngles(lShoulder: 280, rShoulder: 280, lElbow: 180, rElbow: 180,
-        lWaist: 90.0, rWaist: 90.0, lKnee: 270.0, rKnee: 270.0),
-    "endAngles" : Utils.getPoseAngles(lShoulder: 280, rShoulder: 280, lElbow: 180, rElbow: 180,
-        lWaist: 190.0, rWaist: 85.0, lKnee: 190.0, rKnee: 275.0),
-  },
+    "startAngles" : Utils.getPoseAngles(lShoulder: 82, rShoulder: 83, lElbow: 185, rElbow: 185,
+        lWaist: 265.0, rWaist: 265.0, lKnee: 95.0, rKnee: 95.0),
+    "endAngles" : Utils.getPoseAngles(lShoulder: 82, rShoulder: 83, lElbow: 185, rElbow: 185,
+        lWaist: 175.0, rWaist: 265.0, lKnee: 175.0, rKnee: 95.0),
+    "isSideRight" : true,
+ },
 
   {
     "name" : "Side Hip Abduction",
@@ -119,8 +123,9 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
         lWaist: 185.0, rWaist: 185.0, lKnee: 180.0, rKnee: 180.0),
     "endAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
-        lWaist: 180.0, rWaist: 215.0, lKnee: 180.0, rKnee: 175.0),
-  },
+        lWaist: 155.0, rWaist: 185.0, lKnee: 180.0, rKnee: 175.0),
+    "isSideRight" : null,
+ },
 
   {
     "name"      : "Bridge",
@@ -136,10 +141,11 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "directionType" : DirectionType.none,
     "tutorialId": "9qo48CYN06w",
     "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
-        lWaist: 135.0, rWaist: 135.0, lKnee: 293.0, rKnee: 293.0),
+        lWaist: 237.0, rWaist: 237.0, lKnee: 50.0, rKnee: 50.0),
     "endAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
-        lWaist: 185.0, rWaist: 185.0, lKnee: 282.0, rKnee: 282.0),
-  },
+        lWaist: 180.0, rWaist: 180.0, lKnee: 65.0, rKnee: 65.0),
+    "isSideRight" : true,
+ },
 
   {
     "name"      : "Abs Crunches",
@@ -155,10 +161,11 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "directionType" : DirectionType.horizontal,
     "tutorialId": "RUNrHkbP4Pc",
     "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
-        lWaist: 210.0, rWaist: 210.0, lKnee: 110.0, rKnee: 110.0),
+        lWaist: 135.0, rWaist: 135.0, lKnee: 280.0, rKnee: 280.0),
     "endAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
-        lWaist: 240.0, rWaist: 240.0, lKnee: 110.0, rKnee: 110.0),
-  },
+        lWaist: 105.0, rWaist: 105.0, lKnee: 280.0, rKnee: 280.0),
+    "isSideRight" : false,
+ },
 
   {
     "name"      : "Right Lunges",
@@ -176,8 +183,9 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
         lWaist: 185.0, rWaist: 185.0, lKnee: 185.0, rKnee: 185.0),
     "endAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
-        lWaist: 265.0, rWaist: 185.0, lKnee: 80.0, rKnee: 105.0),
-  },
+        lWaist: 95.0, rWaist: 180.0, lKnee: 275.0, rKnee: 275.0),
+    "isSideRight" : false,
+ },
 
   {
     "name"      : "Left Lunges",
@@ -195,8 +203,9 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
         lWaist: 185.0, rWaist: 185.0, lKnee: 185.0, rKnee: 185.0),
     "endAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
-        rWaist: 265.0, lWaist: 185.0, rKnee: 80.0, lKnee: 105.0),
-  },
+        lWaist: 180.0, rWaist: 95.0, lKnee: 275.0, rKnee: 275.0),
+    "isSideRight" : false,
+ },
 
   {
     "name"      : "Upward Dog",
@@ -210,11 +219,12 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "side" : true,
     "length" : ExerciseConsts.fitnessExerciseMoves,
     "directionType" : DirectionType.none,
-    "startAngles" : Utils.getPoseAngles(lShoulder: 70.0, rShoulder: 70.0, lElbow: 200.0, rElbow: 200.0,
+    "startAngles" : Utils.getPoseAngles(lShoulder: 290.0, rShoulder: 290.0, lElbow: 180.0, rElbow: 180.0,
         lWaist: 180.0, rWaist: 180.0, lKnee: 180.0, rKnee: 180.0),
     "endAngles" : Utils.getPoseAngles(lShoulder: 70.0, rShoulder: 70.0, lElbow: 200.0, rElbow: 200.0,
-        lWaist: 150.0, rWaist: 150.0, lKnee: 180.0, rKnee: 180.0),
-  },
+        lWaist: 220.0, rWaist: 220.0, lKnee: 180.0, rKnee: 180.0),
+    "isSideRight" : false,
+ },
 
   {
     "name"      : "Squats",
@@ -231,10 +241,11 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "directionType" : DirectionType.none,
     "tutorialId": "42bFodPahBU",
     "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
-        lWaist: 170.0, rWaist: 170.0, lKnee: 180.0, rKnee: 180.0),
+        lWaist: 175.0, rWaist: 175.0, lKnee: 180.0, rKnee: 180.0),
     "endAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
-      lWaist: 300.0, rWaist: 300.0, lKnee: 70.0, rKnee: 70.0,)
-  },
+      lWaist: 300.0, rWaist: 300.0, lKnee: 85.0, rKnee: 85.0,),
+    "isSideRight" : true,
+ },
 
   {
     "name"      : "Reverse Crunches",
@@ -250,10 +261,11 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "directionType" : DirectionType.horizontal,
     "tutorialId": "UwRfRN5fYRg",
     "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
-        lWaist: 110.0, rWaist: 110.0, lKnee: null, rKnee: null),
+        lWaist: 250.0, rWaist: 250.0, lKnee: null, rKnee: null),
     "endAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
-        lWaist: 38.0, rWaist: 38.0, lKnee: null, rKnee: null),
-  },
+        lWaist: 315.0, rWaist: 315.0, lKnee: null, rKnee: null),
+    "isSideRight" : true,
+ },
 
   {
     "name"      : "Jumping Jacks",
@@ -268,11 +280,12 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "length" : ExerciseConsts.fitnessExerciseMoves,
     "directionType" : DirectionType.none,
     "tutorialId": "2W4ZNSwoW_4",
-    "startAngles" : Utils.getPoseAngles(lShoulder: 335.0, rShoulder: 25.0, lElbow: null, rElbow: null,
-      lWaist: 175.0, rWaist: 186.0, lKnee: null, rKnee: null),
-    "endAngles" : Utils.getPoseAngles(lShoulder: 210.0, rShoulder: 150.0, lElbow: null, rElbow: null,
-      lWaist: 155.0, rWaist: 203.0, lKnee: null, rKnee: null),
-  },
+    "startAngles" : Utils.getPoseAngles(lShoulder: 25.0, rShoulder: 340.0, lElbow: null, rElbow: null,
+      lWaist: 185.0, rWaist: 175.0, lKnee: null, rKnee: null),
+    "endAngles" : Utils.getPoseAngles(lShoulder: 150.0, rShoulder: 210.0, lElbow: null, rElbow: null,
+      lWaist: 205.0, rWaist: 155.0, lKnee: null, rKnee: null),
+    "isSideRight" : null,
+ },
 
   {
     "name"      : "Triceps dips",
@@ -287,11 +300,12 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "length" : ExerciseConsts.fitnessExerciseMoves,
     "directionType" : DirectionType.none,
     "tutorialId": "geNkbcZ6qDo",
-    "startAngles" : Utils.getPoseAngles(lShoulder: 77.0, rShoulder: 77.0, lElbow: 115.0, rElbow: 115.0,
-        lWaist: 107.0, rWaist: 107.0, lKnee: 240.0, rKnee: 240.0),
-    "endAngles" : Utils.getPoseAngles(lShoulder: 77.0, rShoulder: 77.0, lElbow: 175.0, rElbow: 175.0,
-        lWaist: 107.0, rWaist: 107.0, lKnee: 240.0, rKnee: 240.0),
-  },
+    "startAngles" : Utils.getPoseAngles(lShoulder: 283.0, rShoulder: 283.0, lElbow: 225.0, rElbow: 225.0,
+        lWaist: 255.0, rWaist: 255.0, lKnee: 120.0, rKnee: 120.0),
+    "endAngles" : Utils.getPoseAngles(lShoulder: 283.0, rShoulder: 283.0, lElbow: 165.0, rElbow: 165.0,
+        lWaist: 255.0, rWaist: 255.0, lKnee: 120.0, rKnee: 120.0),
+    "isSideRight" : true,
+ },
 
   {
     "name"      : "Leg Raises",
@@ -306,11 +320,12 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "length" : ExerciseConsts.fitnessExerciseMoves,
     "directionType" : DirectionType.horizontal,
     "tutorialId": "dGKbTKLnym4",
-    "startAngles" : Utils.getPoseAngles(lShoulder: 0.0, rShoulder: 0.0, lElbow: 175.0, rElbow: 175.0,
-      lWaist: 175.0, rWaist: 175.0, lKnee: 175.0, rKnee: 175.0,),
-    "endAngles" : Utils.getPoseAngles(lShoulder: 0.0, rShoulder: 0.0, lElbow: 175.0, rElbow: 175.0,
-      lWaist: 270.0, rWaist: 270.0, lKnee: 175.0, rKnee: 175.0,),
-  },
+    "startAngles" : Utils.getPoseAngles(lShoulder: 180.0, rShoulder: 180.0, lElbow: 180.0, rElbow: 185.0,
+      lWaist: 185.0, rWaist: 185.0, lKnee: 180.0, rKnee: 180.0),
+    "endAngles" : Utils.getPoseAngles(lShoulder: 180.0, rShoulder: 180.0, lElbow: 180.0, rElbow: 185.0,
+        lWaist: 90.0, rWaist: 90.0, lKnee: 180.0, rKnee: 180.0),
+    "isSideRight" : false,
+ },
 
   {
     "name"      : "V Crunches",
@@ -326,10 +341,11 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "directionType" : DirectionType.none,
     "tutorialId": "AkHgaJiwtFE",
     "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
-      lWaist: 160.0, rWaist: 160.0, lKnee: 185.0, rKnee: 185.0,),
+      lWaist: 200.0, rWaist: 200.0, lKnee: 175.0, rKnee: 175.0,),
     "endAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
-      lWaist: 80.0, rWaist: 80.0, lKnee: 265.0, rKnee: 265.0,),
-  },
+      lWaist: 280.0, rWaist: 280.0, lKnee: 95.0, rKnee: 95.0,),
+    "isSideRight" : true,
+ },
 
   {
     "name"      : "Plank Downdog",
@@ -344,11 +360,12 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "length" : ExerciseConsts.fitnessExerciseMoves,
     "directionType" : DirectionType.none,
     "tutorialId": "d_B55dng_bs",
-    "startAngles" : Utils.getPoseAngles(lShoulder: 285.0, rShoulder: 285.0, lElbow: 173.0, rElbow: 173.0,
+    "startAngles" : Utils.getPoseAngles(lShoulder: 80.0, rShoulder: 80.0, lElbow: 180.0, rElbow: 180.0,
         lWaist: 180.0, rWaist: 180.0, lKnee: 180.0, rKnee: 180.0),
-    "endAngles" : Utils.getPoseAngles(lShoulder: 195.0, rShoulder: 195.0, lElbow: 173.0, rElbow: 173.0,
-        lWaist: 125.0, rWaist: 125.0, lKnee: 180.0, rKnee: 180.0),
-  },
+    "endAngles" : Utils.getPoseAngles(lShoulder: 170.0, rShoulder: 170.0, lElbow: 185.0, rElbow: 185.0,
+        lWaist: 240.0, rWaist: 240.0, lKnee: 185.0, rKnee: 185.0),
+    "isSideRight" : true,
+ },
 
 
 

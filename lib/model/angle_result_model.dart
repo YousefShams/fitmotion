@@ -8,6 +8,6 @@ class AngleResult {
   final bool isError;
   final ActivityStatus status;
   final String? correctionString;
-
+  double? get errorPercentage => (accuracyPercentage!=null) ? 100 - accuracyPercentage! : null;
   const AngleResult(this.name, this.accuracyPercentage, this.isError, this.status, this.correctionString);
 }

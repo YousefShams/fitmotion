@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 import 'package:onboarding/data/local/local_api.dart';
 import 'package:onboarding/repository/error_speech_repository.dart';
-import 'package:onboarding/repository/exercise_repository.dart';
+import 'package:onboarding/repository/calculator_repository.dart';
 import 'package:onboarding/repository/status_calculator_repository.dart';
 import 'package:onboarding/repository/success_speech_repository.dart';
 import 'package:onboarding/repository/tts_repository.dart';
@@ -158,7 +158,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
             final inFrame = detectorRepo.areAllLandmarksInFrame(landmarks);
 
 
-            final userOrientationMatch = detectorRepo.bodyOrientationMatch(exercise.side, landmarks);
+            final userOrientationMatch = detectorRepo.bodyOrientationMatch(
+                exercise.side, landmarks);
 
 
             if(userOrientationMatch && inFrame)  {
@@ -167,14 +168,20 @@ class ExerciseCubit extends Cubit<ExerciseState> {
               final angles = detectorRepo.calculateAnglesFromLandmarks(landmarks);
 
 
-              final directionType = calculatorRepo.calculateDirectionType(landmarks, exercise.directionType);
+              final directionType = calculatorRepo.calculateDirectionType(
+                  landmarks, exercise.directionType);
 
+
+              final isUserInversed = detectorRepo.detectIsUserSideInversed(landmarks,
+                  exercise.isSideRight);
 
               //comparing the calculated angles with the real pose angles
-              final angleResultsUnpurified = exerciseCalculator.getResults(angles, directionType);
+              final frameResults = exerciseCalculator.getResults(angles,
+                  directionType, status, isUserInversed);
 
 
-              final angleResults = exerciseCalculator.purifyResults(angleResultsUnpurified, isPoseMirrored, exercise.mirror);
+              final angleResults = exerciseCalculator.purifyResults(
+                  frameResults.angleResults, isPoseMirrored, exercise.mirror);
 
 
               accuracies = CalculatorRepository.calculateAccuracyList(
@@ -182,27 +189,34 @@ class ExerciseCubit extends Cubit<ExerciseState> {
                   exercise.length, accuracies.toList());
 
 
-              coachErrors = errorDisplayRepo.calculateReportErrors(angleResults, coachErrors, startTime, isSpeech: true);
+              coachErrors = detectorRepo.calculateReportErrors(angleResults,
+                  coachErrors, startTime, isSpeech: true);
 
 
               status = statusRepo.updateStatus(angleResults, exercise, status, coachErrors);
 
+              final correctedLandmarks = detectorRepo.getCorrectedLandmarkForMostError(
+                  coachErrors, landmarks, exercise, frameResults.destinationAngles,
+                  frameResults.isInvertedAnglesSame);
 
               prevCurrentScore = currentScore;
 
-
-              currentScore += exerciseCalculator.calculateCurrentScore(angleResults, startTime, status);
+              currentScore += exerciseCalculator.calculateCurrentScore(
+                  angleResults, startTime, status);
 
 
               handleScorePointsAnimation();
 
 
               //list of widgets that is drawn between each two points
-              landmarksLineWidgets = landmarkUiRepo.generateLandmarkLineWidgets(landmarks,
-                   screenHeight, screenWidth, angleResults, guideVisible, guideScreenFactor, frameDimensions);
+              landmarksLineWidgets = landmarkUiRepo.generateLandmarkLineWidgets(
+                  landmarks, correctedLandmarks, screenHeight, screenWidth,
+                  angleResults, guideVisible, guideScreenFactor, frameDimensions
+              );
 
 
-              reportErrors = errorDisplayRepo.calculateReportErrors(angleResults, reportErrors, startTime, isSpeech: false);
+              reportErrors = detectorRepo.calculateReportErrors(
+                  angleResults, reportErrors, startTime, isSpeech: false);
 
 
               final hasSpoke = await errorDisplayRepo.speakExerciseErrors(coachErrors, lastSpeak, angleResults, exercise.calculator.getType());

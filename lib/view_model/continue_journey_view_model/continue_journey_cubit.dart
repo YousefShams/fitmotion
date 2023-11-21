@@ -8,7 +8,7 @@ import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/shared/constants/database_keys.dart';
 import 'package:onboarding/shared/services/utils.dart';
 import 'package:onboarding/view_model/continue_journey_view_model/continue_journey_states.dart';
-import '../../repository/exercise_repository.dart';
+import '../../repository/calculator_repository.dart';
 import '../../shared/services/exercise_variables.dart';
 
 class ContinueJourneyCubit extends Cubit<ContinueJourneyState> {
