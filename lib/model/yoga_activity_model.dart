@@ -66,4 +66,6 @@ class YogaActivity extends Activity {
     calories = (newLength/60) * ExerciseConsts.averageYogaCaloriesPerMin;
   }
 
+  @override
+  int get errorDurationForSpeech => ExerciseConsts.errorDurationForYogaSpeech;
 }

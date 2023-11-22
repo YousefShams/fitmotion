@@ -28,7 +28,6 @@ abstract class Activity {
   final bool? mirror;
   final bool? isSideRight;
 
-
   Activity({required this.calculator, required this.name, required this.difficulty, required this.description,
     required this.benefits, required this.imageUrl, required this.calories, required this.directionType,
     required this.time, required this.achievedGoals, required this.length, required this.type,
@@ -46,5 +45,7 @@ abstract class Activity {
     else if(difficulty ==2) return Colors.deepOrangeAccent;
     else return AppStyles.primaryColor;
   }
+
+  int get errorDurationForSpeech;
 
 }

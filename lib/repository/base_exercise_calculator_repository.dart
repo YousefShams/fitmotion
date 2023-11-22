@@ -26,5 +26,4 @@ abstract class BaseExerciseCalculatorRepository {
   ActivityType getType();
 
   ActivityStatus getInitialStatus();
-
 }

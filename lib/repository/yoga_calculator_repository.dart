@@ -145,4 +145,5 @@ class YogaExerciseRepository implements BaseExerciseCalculatorRepository {
   ActivityType getType() {
     return ActivityType.yoga;
   }
+
 }

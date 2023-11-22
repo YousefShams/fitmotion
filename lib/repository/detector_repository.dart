@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/model/correction_landmark.dart';
+import 'package:onboarding/shared/enums/activity_type_enum.dart';
 import '../model/angle_model.dart';
 import '../model/angle_result_model.dart';
 import '../model/landmark_model.dart';
@@ -155,70 +156,67 @@ class DetectorRepository {
       Map<int,int> anglesErrorTimes, List<Landmark> landmarks, Activity exercise,
       Map<int,Angle?> poseAngles, bool isSameInvertedAngles) {
 
+    //return [];
     List<CorrectionLandmark> correctedLandmarks = [];
+
 
     //1- Getting most wrong angle index
     final mostErrorIndex= CalculatorRepository.getHighestErrorIndex(
         anglesErrorTimes, ExerciseConsts.errorDurationForLandmarkCorrection);
 
-    if(anglesErrorTimes[mostErrorIndex]!/1000 < ExerciseConsts.
-    errorDurationForLandmarkCorrection || isSameInvertedAngles) return [];
+    if(anglesErrorTimes[mostErrorIndex]!/1000 < exercise.errorDurationForSpeech
+        || isSameInvertedAngles) return [];
 
 
+    final isYoga = exercise.calculator.getType() == ActivityType.yoga;
     final startNum = [11,12,23,24].contains(mostErrorIndex) ? 0 : -1;
+    final partsLists = isYoga ? [List.generate(2, (i) =>
+      [mostErrorIndex+((startNum+i)*2), mostErrorIndex+(2*((startNum+i)+1))])]
+    : ExerciseConsts.partsForCorrection;
+
+    for(var partsList in partsLists) {
+      List<CorrectionLandmark> currentCorrections = [];
+      for(var part in partsList) {
+
+        //2- Getting most wrong body part
+        final errorLandmark = (currentCorrections.isEmpty) ? landmarks[part[0]] :
+        currentCorrections.first.landmark;
+        final nextLandmark = landmarks[part[1]];
+
+        //3- Getting body part length
+        final partLength = sqrt(pow(landmarks[part[1]].x - landmarks[part[0]].x, 2)
+            + pow(landmarks[part[1]].y - landmarks[part[0]].y, 2));
 
 
-    for(int i = startNum; i < startNum+2; i++) {
+        //4- Getting the correct landmark
+        if(poseAngles[errorLandmark.index] == null) continue;
+        final p1p2Angle = poseAngles[errorLandmark.index]!.value;
+        final p2 = errorLandmark;
+        final p1Index = ExerciseConsts.points4AngleCalcs.firstWhere((e) => e[1]==p2.index).first;
+        final p1 = landmarks[p1Index];
 
-      //2- Getting most wrong body part
-      final part = [mostErrorIndex+(i*2), mostErrorIndex+(2*(i+1))];
-      final errorLandmark = (correctedLandmarks.isEmpty) ? landmarks[part[0]] :
-      correctedLandmarks.first.landmark;
-      final nextLandmark = landmarks[part[1]];
-
-      //3- Getting body part length
-      final partLength = sqrt(pow(landmarks[part[1]].x - landmarks[part[0]].x, 2)
-          + pow(landmarks[part[1]].y - landmarks[part[0]].y, 2));
+        final lineSlopeAngle = atan((p2.y - p1.y)/(p2.x - p1.x)) * 180/pi;
 
 
-      //4- Getting the correct landmark
-      final p1p2Angle = poseAngles[errorLandmark.index]!.value;
-      final p2 = errorLandmark;
-      final p1Index = ExerciseConsts.points4AngleCalcs.firstWhere((e) => e[1]==p2.index).first;
-      final p1 = landmarks[p1Index];
+        bool isError = false;
+        late Landmark result;
 
-      final lineSlopeAngle = atan((p2.y - p1.y)/(p2.x - p1.x)) * 180/pi;
+        //5- Correcting the line direction
+        do {
+          final lineSlopeAngleNorm = lineSlopeAngle + (isError ? 180 : 0);
+          double angle = lineSlopeAngleNorm + p1p2Angle;
+          final angleRadians = angle * pi / 180;
+          double x3 = p2.x + (partLength * cos(angleRadians));
+          double y3 = p2.y + (partLength * sin(angleRadians));
+          result= Landmark(x3, y3, 0,nextLandmark.type,nextLandmark.index,100);
+          final calcAngle= CalculatorRepository.calculateAngle([0,1,2],[p1,p2,result]);
+          isError = CalculatorRepository.calculateAngleDifferences(calcAngle.value, p1p2Angle) > 25;
+          if(!isError) break;
+        } while(isError);
 
-      // final isLeft = ExerciseConsts.angelNames[errorLandmark.index]!.toLowerCase().contains("left");
-      //
-      // final isError = (!isLeft && p1p2Angle>=180 && lineSlopeAngle.isNegative)
-      //  || (!isLeft && p1p2Angle<180 && !lineSlopeAngle.isNegative)
-      //  || (isLeft && p1p2Angle<180 && lineSlopeAngle.isNegative)
-      //  || (isLeft && p1p2Angle>=180 && !lineSlopeAngle.isNegative);
-      //
-      // final lineSlopeAngleNorm = lineSlopeAngle + (isError ? 180 : 0);
-      // double angle = lineSlopeAngleNorm - p1p2Angle;
-      // print(lineSlopeAngle);
-      // //print(lineSlopeAngleNorm);
-      // print(angle);
-      // print(p1p2Angle);
-
-      bool isError = false;
-      late Landmark result;
-
-      do {
-        final lineSlopeAngleNorm = lineSlopeAngle + (isError ? 180 : 0);
-        double angle = lineSlopeAngleNorm + p1p2Angle;
-        final angleRadians = angle * pi / 180;
-        double x3 = p2.x + (partLength * cos(angleRadians));
-        double y3 = p2.y + (partLength * sin(angleRadians));
-        result= Landmark(x3, y3, 0,nextLandmark.type,nextLandmark.index,100);
-        final calcAngle= CalculatorRepository.calculateAngle([0,1,2],[p1,p2,result]);
-        isError = CalculatorRepository.calculateAngleDifferences(calcAngle.value, p1p2Angle) > 25;
-        if(!isError) break;
-      } while(isError);
-
-      correctedLandmarks.add(CorrectionLandmark(result));
+        currentCorrections.add(CorrectionLandmark(result));
+      }
+      correctedLandmarks.addAll(currentCorrections);
     }
     return correctedLandmarks;
   }

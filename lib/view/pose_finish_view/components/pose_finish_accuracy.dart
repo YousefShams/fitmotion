@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/styles/app_styles.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
@@ -34,7 +36,7 @@ class PoseFinishPercentage extends StatelessWidget {
           startAngle: 270.0,
           circularStrokeCap: CircularStrokeCap.round,
           backgroundColor: Colors.black12,
-          percent: percentage/100,
+          percent: min(max(percentage/100, 0.0), 1.0),
           center: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,

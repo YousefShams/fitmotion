@@ -13,6 +13,11 @@ class ExerciseConsts {
   //but here we want to access two points at a time, these 2 point will have x and y,
   //the x,y of the 2 points will be used to draw line between the 2 point in the ui
 
+  static const List<List<List<int>>> partsForCorrection = [
+    [leftHand1, leftHand2], [rightHand1, rightHand2],
+    [leftLeg1, leftLeg2], [rightLeg1, rightLeg2]
+  ];
+
   static const leftHand1 = [11, 13]; //part in left hand, from shoulder to elbow
   static const leftHand2 = [13, 15]; //part in left hand, from elbow to wrist
 
@@ -34,8 +39,6 @@ class ExerciseConsts {
   static const leftPart = [11, 23]; //part from left shoulder to the left hip
   static const rightPart = [12, 24]; //part from right shoulder to the right hip
 
-  static const bodyFirstHalfIndices = [11,13,23,25,27];
-  static const bodySecondHalfIndices = [12,14,24,26,28];
 
   static const yogaScoreMultiplier = 10;
   static const fitnessScoreAddFactor = 100;
@@ -49,20 +52,13 @@ class ExerciseConsts {
 
   static const landmarkLineSize = 5.0;
 
-  static final partsToDraw = [
-    leftHand1,
-    leftHand2,
-    rightHand1,
-    rightHand2,
-    leftLeg1,
-    leftLeg2,
-    rightLeg1,
-    rightLeg2,
-    hips,
-    shoulders,
-    leftPart,
-    rightPart,
+  static const partsToDraw = [
+    leftHand1, leftHand2, rightHand1, rightHand2,
+    leftLeg1, leftLeg2, rightLeg1, rightLeg2, hips,
+    shoulders, leftPart, rightPart,
   ];
+
+
 
 
   //the angle is calculated on 3 points, for example if we want to calculate

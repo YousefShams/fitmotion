@@ -76,6 +76,9 @@ class FitnessActivity extends Activity {
     time = newLength * ExerciseConsts.secondsPerFitnessMove;
     calories = (time/60) * ExerciseConsts.averageFitnessCaloriesPerMin;
   }
+
+  @override
+  int get errorDurationForSpeech => ExerciseConsts.errorDurationForFitnessSpeech;
   
 
 }

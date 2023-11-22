@@ -30,11 +30,13 @@ class FitnessExerciseRepository implements BaseExerciseCalculatorRepository {
         final isFitness = isFitnessAngle(startAngle, endAngles[index]);
 
         if(isFitness) {
-          anglesResults[index] = calculateExerciseAngleResult(userAngles[index]!, startAngle!, fitnessEnd:endAngles[index]!);
+          anglesResults[index] = calculateExerciseAngleResult(
+              userAngles[index]!, startAngle!, fitnessEnd:endAngles[index]!);
         }
 
         else {
-          anglesResults[index] = CalculatorRepository.calculatePoseAngleResult(userAngles[index]!, startAngle, ExerciseConsts.fitnessAngleThresholds);
+          anglesResults[index] = CalculatorRepository.calculatePoseAngleResult(
+              userAngles[index]!, startAngle, ExerciseConsts.fitnessAngleThresholds);
         }
 
       });
@@ -45,16 +47,25 @@ class FitnessExerciseRepository implements BaseExerciseCalculatorRepository {
 
   @override
   ExerciseFrameResult getResults(Map<int,Angle> userAngles, userDirection,
-      ActivityStatus status, isUserSideInversed) {
+      ActivityStatus status, bool isUserSideInversed) {
 
     final startInverted = CalculatorRepository.calculateInvertedAngles(poseStartAngles);
     final endInverted = CalculatorRepository.calculateInvertedAngles(poseEndAngles);
-    final destinationAngles = status==ActivityStatus.start ? poseEndAngles : poseStartAngles;
+    final Map<int,AngleResult> result;
+    final Map<int, Angle?> destinationAngles;
+    bool closerToEnd = isCloserToEnd(userAngles, poseStartAngles, endAngles: poseEndAngles);
+    final isEndDestinationAngle = status==ActivityStatus.start ||
+        (status==ActivityStatus.outOfRange && closerToEnd);
 
-    final results = calculateAllAnglesResult(userAngles, poseStartAngles, endAngles: poseEndAngles);
-    final invertedResults = calculateAllAnglesResult(userAngles, startInverted, endAngles: endInverted);
+    if(!isUserSideInversed) {
+      result = calculateAllAnglesResult(userAngles, poseStartAngles, endAngles: poseEndAngles);
+      destinationAngles = isEndDestinationAngle ? poseEndAngles : poseStartAngles;
+    } else {
+      result = calculateAllAnglesResult(userAngles, startInverted, endAngles: endInverted);
+      destinationAngles = isEndDestinationAngle ? endInverted : startInverted;
+    }
 
-    final errorResults = results.map((key, value) {
+    final errorResults = result.map((key, value) {
       final acc = (value.accuracyPercentage==null) ? null : 0.0;
       return MapEntry(key, AngleResult(value.name, acc, true,
           ActivityStatus.poseFailed, "Please adjust your body direction"));
@@ -64,29 +75,7 @@ class FitnessExerciseRepository implements BaseExerciseCalculatorRepository {
       return ExerciseFrameResult(errorResults, destinationAngles);
     }
 
-    double totalNoErrors = 0;
-    double totalNoErrorsInverted = 0;
-    double totalAccuracy = 0;
-    double totalAccuracyInverted = 0;
-
-    results.forEach((index, angle) {
-      if(!angle.isError) totalNoErrors+= 1;
-      if(angle.accuracyPercentage != null) totalAccuracy+=angle.accuracyPercentage!;
-    });
-
-    invertedResults.forEach((index, angle) {
-      if(!angle.isError)  totalNoErrorsInverted+= 1;
-      if(angle.accuracyPercentage != null) totalAccuracyInverted+=angle.accuracyPercentage!;
-    });
-
-    if(totalNoErrors > totalNoErrorsInverted) return ExerciseFrameResult(results, destinationAngles);
-
-    else if(totalNoErrors == totalNoErrorsInverted) {
-      if(totalAccuracy>=totalAccuracyInverted) return ExerciseFrameResult(results, destinationAngles);
-      else return ExerciseFrameResult(invertedResults, destinationAngles);
-    }
-
-    else return ExerciseFrameResult(invertedResults, destinationAngles);
+    return ExerciseFrameResult(result, destinationAngles);
   }
 
 
@@ -107,7 +96,7 @@ class FitnessExerciseRepository implements BaseExerciseCalculatorRepository {
     final inStart = userInStart(startAngle.value, fitnessEnd.value, userAngle.value, errorThreshold);
     final inEnd = userInEnd(startAngle.value, fitnessEnd.value, userAngle.value, errorThreshold);
 
-    final ActivityStatus status;
+    ActivityStatus status;
     if(!inRange && !inStart && !inEnd) { status= ActivityStatus.outOfRange; }
     else if(inRange && !inStart && !inEnd) { status = ActivityStatus.inRange; }
     else if(inEnd) { status= ActivityStatus.end;}
@@ -117,7 +106,8 @@ class FitnessExerciseRepository implements BaseExerciseCalculatorRepository {
     if(status != ActivityStatus.outOfRange) return AngleResult(userAngle.name,100,false,status,null);
 
     else {
-      final isExceedEnd = exceedsEnd(startAngle.value, fitnessEnd.value, userAngle.value, errorThreshold);
+      final isExceedEnd = exceedsEnd(startAngle.value, fitnessEnd.value,
+          userAngle.value, errorThreshold);
       final isWidening = isFitnessAngleWidening(startAngle.value, fitnessEnd.value);
       final correctionString = generateCorrectionString(isWidening, isExceedEnd, userAngle.name);
       return AngleResult(userAngle.name, 0, true, status, correctionString);
@@ -295,4 +285,21 @@ class FitnessExerciseRepository implements BaseExerciseCalculatorRepository {
     return "$angleName angle is $angleOpeningType much more than the $exceedType angle";
   }
 
+  bool isCloserToEnd(userAngles, Map<int,Angle?> startAngles, {endAngles}) {
+    double startAnglesAccuracy = 0;
+    double endAnglesAccuracy = 0;
+
+    if (userAngles.length == startAngles.length) {
+      startAngles.forEach((index, startAngle) {
+        startAnglesAccuracy += CalculatorRepository.calculatePoseAngleResult(
+            userAngles[index]!, startAngle, ExerciseConsts.fitnessAngleThresholds).accuracyPercentage??0;
+      });
+      endAngles.forEach((index, endAngle) {
+        endAnglesAccuracy+= CalculatorRepository.calculatePoseAngleResult(
+            userAngles[index]!, endAngle, ExerciseConsts.yogaAngleThresholds).accuracyPercentage??0;
+      });
+    }
+
+    return endAnglesAccuracy >= startAnglesAccuracy;
+  }
 }

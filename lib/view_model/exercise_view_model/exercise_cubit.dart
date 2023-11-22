@@ -193,7 +193,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
                   coachErrors, startTime, isSpeech: true);
 
 
-              status = statusRepo.updateStatus(angleResults, exercise, status, coachErrors);
+              status = statusRepo.updateStatus(frameResults, exercise, status, coachErrors);
 
               final correctedLandmarks = detectorRepo.getCorrectedLandmarkForMostError(
                   coachErrors, landmarks, exercise, frameResults.destinationAngles,

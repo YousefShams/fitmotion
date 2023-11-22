@@ -1,21 +1,19 @@
 
 // ignore_for_file: curly_braces_in_flow_control_structures
-
+import 'package:onboarding/model/exercise_frame_result.dart';
 import 'package:onboarding/repository/calculator_repository.dart';
-
 import '../model/activity_model.dart';
-import '../model/angle_result_model.dart';
 import '../shared/constants/exercise_constants.dart';
 import '../shared/enums/activity_status_enum.dart';
 import '../shared/enums/activity_type_enum.dart';
 
 class StatusCalculatorRepository {
 
-  ActivityStatus updateStatus(Map<int, AngleResult> angleResults, Activity pose,
+  ActivityStatus updateStatus(ExerciseFrameResult frameResults, Activity pose,
       ActivityStatus currentStatus, Map<int,int> speechErrors) {
 
     if(pose.calculator.getType() == ActivityType.yoga) {
-      final accuracy = CalculatorRepository.calculateAccuracyPercentage(angleResults) ?? 0;
+      final accuracy = CalculatorRepository.calculateAccuracyPercentage(frameResults.angleResults) ?? 0;
       return accuracy < ExerciseConsts.yogaAccuracyThreshold ? ActivityStatus.poseFailed : ActivityStatus.poseSuccess;
     }
 
@@ -25,7 +23,7 @@ class StatusCalculatorRepository {
       bool inStart = false;
       bool inEnd = false;
 
-      angleResults.forEach((index, value) {
+      frameResults.angleResults.forEach((index, value) {
         if(value.status == ActivityStatus.outOfRange || value.status == ActivityStatus.poseFailed) {
           if(speechErrors[index]! > 1000) outOfRange = true;
           else inStart = true;
@@ -54,6 +52,7 @@ class StatusCalculatorRepository {
 
       else if(currentStatus == ActivityStatus.start && newStatus == ActivityStatus.inRange)
         return ActivityStatus.start; //to end
+
 
       else
         return ActivityStatus.outOfRange; // to start

@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:onboarding/model/correction_landmark.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
@@ -55,7 +56,8 @@ class LandmarksWidgetsRepository {
 
     for(List<int> part in ExerciseConsts.partsToDraw) {
       if(part[1] >= landmarks.length-1) continue;
-      if(correctedLandmarks.any((cL) => cL.prevIndex==part.first)) continue;
+      if(correctedLandmarks.any((cL) => (cL.prevIndex==part[0] && cL.currentIndex==part[1])
+        || (cL.currentIndex==part[0] && cL.currentIndex+2==part[1]))) continue;
 
       lines.add(
         ExerciseLineLandmark(
@@ -74,14 +76,17 @@ class LandmarksWidgetsRepository {
       CorrectionLandmark(getUiLandmarks([e.landmark], frameDimensions).first)).toList();
 
     for(int i = 0; i < correctedLandmarks.length; i++) {
+
+      final Landmark previousLandmark = correctedLandmarks.firstWhereOrNull(
+         (cL) => cL.currentIndex== correctedLandmarks[i].prevIndex)?.landmark ??
+          landmarks[correctedLandmarks[i].prevIndex];
+
       lines.add(
           ExerciseLineLandmark(
             width: width,
             height: height,
-            x1: (i==0) ? landmarks[correctedLandmarks[i].prevIndex].x
-                : correctedLandmarks[i-1].landmark.x,
-            y1: (i==0) ? landmarks[correctedLandmarks[i].prevIndex].y
-                : correctedLandmarks[i-1].landmark.y,
+            x1: previousLandmark.x,
+            y1: previousLandmark.y,
             x2: correctedLandmarks[i].landmark.x,
             y2: correctedLandmarks[i].landmark.y,
             color: AppStyles.correctionColor,
