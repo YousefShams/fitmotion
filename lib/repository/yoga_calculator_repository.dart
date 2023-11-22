@@ -1,4 +1,5 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
+import 'package:onboarding/model/correction_text.dart';
 import 'package:onboarding/repository/base_exercise_calculator_repository.dart';
 import 'package:onboarding/repository/calculator_repository.dart';
 import '../model/angle_model.dart';
@@ -38,7 +39,7 @@ class YogaExerciseRepository implements BaseExerciseCalculatorRepository {
     if(poseDirection != directionType) {
       final errorResults = result.angleResults.map(
         (key, value) => MapEntry(key, AngleResult(value.name, 0, true,
-            ActivityStatus.poseFailed, "Please adjust the direction of your body")
+            ActivityStatus.poseFailed, CorrectionText.invalidBodyDirection())
         )
       );
       return ExerciseFrameResult(errorResults, poseAngles);

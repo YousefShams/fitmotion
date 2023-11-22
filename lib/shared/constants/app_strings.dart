@@ -1,5 +1,9 @@
 // ignore_for_file: file_names
 
+import 'package:onboarding/shared/enums/correction_direction_enum.dart';
+import 'package:onboarding/shared/enums/correction_range_enum.dart';
+import 'package:onboarding/shared/enums/correction_type_enum.dart';
+
 import '../enums/activity_categories_enum.dart';
 import '../enums/user_goals_enum.dart';
 
@@ -151,6 +155,32 @@ class AppStrings {
     ActivityCategory.upperBody: "Upper-Body",
     ActivityCategory.lowerBody: "Lower-Body",
     ActivityCategory.fatBurner : exploreFatBurnerTitle
+  };
+
+  static final correctionTypeStrings = {
+    CorrectionType.widen : "widened",
+    CorrectionType.tighten : "tightened"
+  };
+
+  static final correctionRangeStrings = {
+    CorrectionRange.fullyWide : "fully wide or straight",
+    CorrectionRange.closeFullWide : "close to be fully wide or straight",
+    CorrectionRange.partiallyWide : "partially wide or straight",
+    CorrectionRange.closeNinety : "close to 90 degrees",
+    CorrectionRange.ninetyDegrees : "exactly 90 degrees",
+    CorrectionRange.partiallyTight : "partially tight",
+    CorrectionRange.closeFullTight : "close to be tight",
+    CorrectionRange.fullyTight : "fully tight or closed",
+  };
+
+  static final correctionDirStrings = {
+    CorrectionDirection.sameDirection : "",
+    CorrectionDirection.otherDirection : "at the opposite direction"
+  };
+
+  static final correctionFitnessExceedStrings = {
+    true : "starting",
+    false : "ending"
   };
 
   static String getProgramTitle(String programName) => "$programName Plan";

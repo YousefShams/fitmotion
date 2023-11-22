@@ -1,6 +1,8 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
+import 'package:onboarding/model/correction_text.dart';
 import 'package:onboarding/model/exercise_frame_result.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
+import 'package:onboarding/shared/enums/correction_type_enum.dart';
 import '../model/angle_model.dart';
 import '../model/angle_result_model.dart';
 import '../shared/enums/activity_direction_enum.dart';
@@ -68,7 +70,7 @@ class FitnessExerciseRepository implements BaseExerciseCalculatorRepository {
     final errorResults = result.map((key, value) {
       final acc = (value.accuracyPercentage==null) ? null : 0.0;
       return MapEntry(key, AngleResult(value.name, acc, true,
-          ActivityStatus.poseFailed, "Please adjust your body direction"));
+          ActivityStatus.poseFailed, CorrectionText.invalidBodyDirection()));
     });
 
     if(poseDirection != DirectionType.none && poseDirection != userDirection) {
@@ -133,34 +135,28 @@ class FitnessExerciseRepository implements BaseExerciseCalculatorRepository {
         ) {
           final AngleResult betterResult;
 
-          if(angleResult.status == ActivityStatus.end || angleResults[prevIndex]!.status == ActivityStatus.end) {
-            betterResult = const AngleResult("", 100, false, ActivityStatus.end, null);
-          }
-
-          else if(angleResult.status == ActivityStatus.inRange || angleResults[prevIndex]!.status == ActivityStatus.inRange) {
-            betterResult = const AngleResult("", 100, false, ActivityStatus.inRange, null);
-          }
-
-          else if(angleResult.status == ActivityStatus.start || angleResults[prevIndex]!.status == ActivityStatus.start) {
-            betterResult = const AngleResult("", 100, false, ActivityStatus.start, null);
-          }
-
-          else if(angleResult.status == ActivityStatus.poseSuccess || angleResults[prevIndex]!.status == ActivityStatus.poseSuccess) {
-            betterResult = const AngleResult("", 100, false, ActivityStatus.poseSuccess, null);
+          if(angleResult.status ==  angleResults[prevIndex]!.status && (
+              angleResult.status==ActivityStatus.end ||
+              angleResult.status == ActivityStatus.inRange ||
+              angleResult.status == ActivityStatus.start ||
+              angleResult.status == ActivityStatus.poseSuccess
+              ))
+          {
+            betterResult = AngleResult("", 100, false, angleResult.status, null);
           }
 
           else {
             betterResult = (angleResult.accuracyPercentage! > angleResults[prevIndex]!.accuracyPercentage!) ? angleResult : angleResults[prevIndex]!;
           }
 
-          final correctionString = betterResult.correctionString?.replaceFirst("${betterResult.name.split(" ")[0]} ", "");
+          final correctionText = betterResult.correctionText;
 
 
           purifiedAngles[index] = AngleResult(angleResult.name, betterResult.accuracyPercentage,
-              betterResult.isError, betterResult.status, correctionString);
+              betterResult.isError, betterResult.status, correctionText);
 
           purifiedAngles[prevIndex] = AngleResult(angleResults[prevIndex]!.name, betterResult.accuracyPercentage,
-              betterResult.isError, betterResult.status, correctionString);
+              betterResult.isError, betterResult.status, correctionText);
         }
 
         else {
@@ -278,11 +274,12 @@ class FitnessExerciseRepository implements BaseExerciseCalculatorRepository {
     return endDiffFrom180 < startDiffFrom180;
   }
 
-  static String generateCorrectionString(bool isWidening, bool isExceedEnd, String angleName) {
-    String angleOpeningType = isWidening ? "widened" : "tightened";
-    String exceedType = isExceedEnd ? "ending" : "starting";
+  static CorrectionText generateCorrectionString(bool isWidening, bool isExceedEnd, String angleName) {
+    final angleOpeningType = isWidening ? CorrectionType.widen : CorrectionType.tighten; //"tightened" , "widened"
+    final exceedStart = isExceedEnd ? false : true; // "ending" , "starting"
 
-    return "$angleName angle is $angleOpeningType much more than the $exceedType angle";
+    return CorrectionText(true, angleOpeningType, null, null, exceedStart);
+    //return "$angleName angle is $angleOpeningType much more than the $exceedType angle";
   }
 
   bool isCloserToEnd(userAngles, Map<int,Angle?> startAngles, {endAngles}) {

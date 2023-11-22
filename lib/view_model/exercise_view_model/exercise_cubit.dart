@@ -219,7 +219,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
                   angleResults, reportErrors, startTime, isSpeech: false);
 
 
-              final hasSpoke = await errorDisplayRepo.speakExerciseErrors(coachErrors, lastSpeak, angleResults, exercise.calculator.getType());
+              final hasSpoke = await errorDisplayRepo.speakExerciseErrors(coachErrors,
+                  lastSpeak, angleResults, exercise.calculator.getType(), isPoseMirrored);
               handleLastSpeakError(hasSpoke);
               handleGuideAnimation(hasSpoke);
 

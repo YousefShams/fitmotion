@@ -1,8 +1,10 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/model/angle_result_model.dart';
+import 'package:onboarding/model/correction_text.dart';
 import 'package:onboarding/model/landmark_model.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
+import 'package:onboarding/shared/enums/correction_range_enum.dart';
 import 'dart:math';
 import 'dart:core';
 import '../model/angle_model.dart';
@@ -201,36 +203,33 @@ class CalculatorRepository {
   }
 
 
-  static String? calculateCorrectionString(bool isError, CorrectionType correctionType,
-      CorrectionDirection correctionDir, Angle poseAngle) {
+  static CorrectionText? calculateCorrectionString(bool isError,
+      CorrectionType correctionType, CorrectionDirection correctionDir, Angle poseAngle) {
 
     if(!isError) return null;
 
     final angle180Diff = calculateAngleDifferences(poseAngle.value, 180);
-    final correctionTypeStr = correctionType==CorrectionType.widen ? "widen" : "tighten";
-    final correctionDirStr = correctionDir==CorrectionDirection.sameDirection ? "" : "at the opposite direction";
-    final String wideningRangeStr;
+    //==CorrectionType.widen ? "widen" : "tighten";
+    //==CorrectionDirection.sameDirection ? "" : "at the opposite direction";
+    final CorrectionRange wideningRange;
 
-    if(angle180Diff >= 0 && angle180Diff< 10) wideningRangeStr = "is fully wide or straight";
-    else if (angle180Diff >= 10 && angle180Diff< 30) wideningRangeStr = "is close to be fully wide";
-    else if (angle180Diff >= 30 && angle180Diff< 60) wideningRangeStr = "is partially wide";
-    else if (angle180Diff >= 60 && angle180Diff< 85) wideningRangeStr = "is close to 90 degrees";
-    else if (angle180Diff >= 85 && angle180Diff< 95) wideningRangeStr = "is exactly 90 degrees";
-    else if (angle180Diff >= 95 && angle180Diff< 120) wideningRangeStr = "is close to 90 degrees";
-    else if (angle180Diff >= 120 && angle180Diff< 150) wideningRangeStr = "is partially tight";
-    else if (angle180Diff >= 150 && angle180Diff< 170) wideningRangeStr = "is close to be fully tight";
-    else wideningRangeStr = "is fully tight or closed";
+    if(angle180Diff >= 0 && angle180Diff< 10) wideningRange = CorrectionRange.fullyWide;//"is fully wide or straight";
+    else if (angle180Diff >= 10 && angle180Diff< 30) wideningRange = CorrectionRange.closeFullWide;//"is close to be fully wide";
+    else if (angle180Diff >= 30 && angle180Diff< 60) wideningRange = CorrectionRange.partiallyWide;//"is partially wide";
+    else if (angle180Diff >= 60 && angle180Diff< 85) wideningRange = CorrectionRange.closeNinety;//"is close to 90 degrees";
+    else if (angle180Diff >= 85 && angle180Diff< 95) wideningRange = CorrectionRange.ninetyDegrees;//"is exactly 90 degrees";
+    else if (angle180Diff >= 95 && angle180Diff< 120) wideningRange = CorrectionRange.closeNinety;//"is close to 90 degrees";
+    else if (angle180Diff >= 120 && angle180Diff< 150) wideningRange = CorrectionRange.partiallyTight;//"is partially tight";
+    else if (angle180Diff >= 150 && angle180Diff< 170) wideningRange = CorrectionRange.closeFullTight;//"is close to be fully tight";
+    else wideningRange = CorrectionRange.fullyTight;//"is fully tight or closed";
 
-    return "Please $correctionTypeStr your ${poseAngle.name} angle $correctionDirStr so it $wideningRangeStr";
+    return CorrectionText(true, correctionType, wideningRange, correctionDir, null);
   }
 
   static Map<int,bool> checkIfSideMirrored(Map<int, Angle?> poseAngles, bool side) {
 
-    Map<int,bool> isMirror = {};
-
-    for(final index in ExerciseConsts.angelNames.keys.toList()) {
-      isMirror[index] = false;
-    }
+    Map<int,bool> isMirror = ExerciseConsts.angelNames.keys.toList().asMap().map
+      ((i,k) => MapEntry(k, false));
 
     if(!side) {
       return isMirror;
