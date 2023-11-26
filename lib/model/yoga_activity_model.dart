@@ -67,5 +67,5 @@ class YogaActivity extends Activity {
   }
 
   @override
-  int get errorDurationForSpeech => ExerciseConsts.errorDurationForYogaSpeech;
+  double get errorDurationForSpeech => ExerciseConsts.errorDurationForYogaSpeech;
 }

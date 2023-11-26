@@ -96,8 +96,8 @@ class SettingsPage extends StatelessWidget {
                       width: 150,
                       child: Slider(
                           value: cubit.fitnessVolume,
-                          label: "${cubit.fitnessVolume*100.0}%",
-                          min: 0.0, max: 1.0, onChanged: cubit.updateFitnessVolume,
+                          label: "${cubit.fitnessVolume*40.0}%",
+                          min: 0.0, max: 0.4, onChanged: cubit.updateFitnessVolume,
                           inactiveColor: AppStyles.appBarShadowColor,
                         //activeColor: AppStyles.primaryColor.withOpacity(cubit.fitnessVolume),
                       ),

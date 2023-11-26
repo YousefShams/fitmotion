@@ -32,7 +32,7 @@ class ExploreButtonText extends StatelessWidget {
             Text(title, maxLines: 2, overflow: TextOverflow.clip,
                 style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
             const Spacer(),
-            Text(subtitle, maxLines: 2, overflow: TextOverflow.clip,
+            Text(subtitle.toLowerCase(), maxLines: 2, overflow: TextOverflow.clip,
                 style: TextStyle(fontSize: 14,
                     fontWeight: FontWeight.w300, color: Colors.blueGrey[300])),
             const Spacer(flex: 2),

@@ -46,6 +46,6 @@ abstract class Activity {
     else return AppStyles.primaryColor;
   }
 
-  int get errorDurationForSpeech;
+  double get errorDurationForSpeech;
 
 }

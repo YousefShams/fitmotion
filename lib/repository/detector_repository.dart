@@ -16,7 +16,7 @@ import 'package:collection/collection.dart';
 class DetectorRepository {
 
   List<double> lastFramesBodyWidthRatio = [];
-  bool lastResult = false;
+  bool lastResult = true;
 
   InputImage prepareImageForModel(CameraImage cameraImage, sensorOrientation) {
 
@@ -100,18 +100,13 @@ class DetectorRepository {
 
     if(landmarks.isEmpty) return true;
 
-    double bodyHeight1 = _manhattanDistance(landmarks[11], landmarks[23]);
-    double bodyHeight2 = _manhattanDistance(landmarks[12], landmarks[24]);
-    double bodyHeight = min(bodyHeight1, bodyHeight2);
-    double bodyWidth = _manhattanDistance(landmarks[23],landmarks[24]);
-    final ratio = (bodyWidth*2) / bodyHeight;
+    final ratio = CalculatorRepository.calculateBodyOrientationRatio(landmarks)!;
 
 
     lastFramesBodyWidthRatio.add(ratio);
 
     if(lastFramesBodyWidthRatio.length >= 5) {
 
-      lastFramesBodyWidthRatio.remove(lastFramesBodyWidthRatio.max);
       lastFramesBodyWidthRatio.remove(lastFramesBodyWidthRatio.max);
 
 
@@ -123,7 +118,6 @@ class DetectorRepository {
       final bool isUserSide;
       if(ratioAverage > 0.65){
         isUserSide = false;
-
       } else if(ratioAverage < 0.5) {
         isUserSide = true;
       } else {
@@ -154,19 +148,17 @@ class DetectorRepository {
 
   List<CorrectionLandmark> getCorrectedLandmarkForMostError(
       Map<int,int> anglesErrorTimes, List<Landmark> landmarks, Activity exercise,
-      Map<int,Angle?> poseAngles, bool isSameInvertedAngles) {
+      Map<int,Angle?> poseAngles) {
 
-    //return [];
     List<CorrectionLandmark> correctedLandmarks = [];
-
 
     //1- Getting most wrong angle index
     final mostErrorIndex= CalculatorRepository.getHighestErrorIndex(
         anglesErrorTimes, ExerciseConsts.errorDurationForLandmarkCorrection);
 
-    if(anglesErrorTimes[mostErrorIndex]!/1000 < exercise.errorDurationForSpeech
-        || isSameInvertedAngles) return [];
-
+    if(anglesErrorTimes[mostErrorIndex]!/1000 < exercise.errorDurationForSpeech){
+      return [];
+    }
 
     final isYoga = exercise.calculator.getType() == ActivityType.yoga;
     final startNum = [11,12,23,24].contains(mostErrorIndex) ? 0 : -1;
@@ -229,6 +221,11 @@ class DetectorRepository {
     return isPoseRight != isUserRight;
   }
 
+  bool? isUserCurrentSideRight(bool isUserInversed, bool? isPoseRight) {
+    if(isPoseRight==null) return null;
+    return (!isUserInversed && isPoseRight) || (isUserInversed && !isPoseRight);
+  }
+
   Map<int,int> calculateReportErrors(Map<int, AngleResult> angleResults,
       Map<int, int> prevErrors, DateTime frameStart, {required bool isSpeech}) {
 
@@ -247,11 +244,4 @@ class DetectorRepository {
     return errors;
   }
 
-
-  double _manhattanDistance(Landmark point1, Landmark point2) {
-    double distanceX = (point2.x - point1.x).abs();
-    double distanceY = (point2.y - point1.y).abs();
-    double distance = (distanceX + distanceY) / 2;
-    return distance;
-  }
 }

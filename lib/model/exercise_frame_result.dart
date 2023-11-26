@@ -5,8 +5,6 @@ class ExerciseFrameResult {
 
   final Map<int, AngleResult> angleResults;
   final Map<int,Angle?> destinationAngles;
-  final bool isInvertedAnglesSame;
 
-  const ExerciseFrameResult(this.angleResults, this.destinationAngles, {
-  this.isInvertedAnglesSame = false});
+  const ExerciseFrameResult(this.angleResults, this.destinationAngles);
 }

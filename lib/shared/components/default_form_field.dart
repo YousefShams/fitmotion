@@ -14,16 +14,17 @@ class defaultFormField extends StatelessWidget{
       controller: controller,
       decoration: InputDecoration(
         labelText: label,
-        prefixIcon: Icon(prefix),
+        prefixIcon: Padding(
+          padding: const EdgeInsetsDirectional.only(start: 8.0, end: 3),
+          child: Icon(prefix),
+        ),
         enabledBorder: OutlineInputBorder(
-          // width: 0.0 produces a thin "hairline" border
-            borderRadius: BorderRadius.circular(20),
-            borderSide: const BorderSide(color: Colors.greenAccent, width: 2.0),
+          borderRadius: BorderRadius.circular(24),
+          borderSide: const BorderSide(color: Colors.blueGrey, width: 1.0),
         ),
-        border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(20)
-        ),
-        prefixIconColor: Colors.greenAccent,
+        labelStyle: TextStyle(color: Colors.blueGrey[600]),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(20)),
+        prefixIconColor: Colors.blueGrey,
       ),
     );
 }

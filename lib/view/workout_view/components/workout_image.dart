@@ -25,7 +25,7 @@ class _WorkoutItemImageState extends State<WorkoutItemImage> {
           builder: (context, snapshot) {
             var composition = snapshot.data;
             if (composition != null) {
-              return Lottie(composition: composition, frameRate: FrameRate(60));
+              return Lottie(composition: composition, frameRate: FrameRate(30));
             } else {
               return const Center(child: CircularProgressIndicator());
             }

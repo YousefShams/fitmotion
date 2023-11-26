@@ -39,7 +39,8 @@ class ExerciseListItem extends StatelessWidget {
                 ),
                 (!pose.imageUrl.contains("json")) ?
                 Image.asset(pose.imageUrl, fit: BoxFit.contain,height: h*0.09, width: h*0.09) :
-                Lottie.asset(pose.imageUrl, fit: BoxFit.contain,height: h*0.09, width: h*0.09)
+                Lottie.asset(pose.imageUrl, fit: BoxFit.contain,
+                    height: h*0.09, width: h*0.09, frameRate: FrameRate(20))
               ],
             ),
           ),

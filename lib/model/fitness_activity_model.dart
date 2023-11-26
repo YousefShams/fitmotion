@@ -78,7 +78,7 @@ class FitnessActivity extends Activity {
   }
 
   @override
-  int get errorDurationForSpeech => ExerciseConsts.errorDurationForFitnessSpeech;
+  double get errorDurationForSpeech => ExerciseConsts.errorDurationForFitnessSpeech;
   
 
 }

@@ -33,25 +33,28 @@ class CalculatorRepository {
 
     //print("Angle ${landmarks[points[1]].type}: $angle");
 
-
     double accuracy = min(landmarks[ points[0] ].accuracy,
         min(landmarks[ points[1] ].accuracy,landmarks[ points[2] ].accuracy));
+
+    //print("Angle pred accuracy ${landmarks[points[1]].type}: $accuracy");
 
     return Angle(points[1], angle, predAccuracy: accuracy);
   }
 
-  static AngleResult calculatePoseAngleResult(Angle userAngle, Angle? poseAngle, Map thresholds) {
+  static AngleResult calculatePoseAngleResult(Angle userAngle, Angle? poseAngle,
+      Map thresholds) {
 
     if(poseAngle == null)
       return AngleResult(userAngle.name, 100, false, ActivityStatus.none, null);
 
     if(userAngle.predAccuracy < 25)
-      return AngleResult(userAngle.name, null, true, ActivityStatus.poseFailed, null);
+      return AngleResult(userAngle.name,null,true,ActivityStatus.poseFailed,null);
 
     final difference = calculateAngleDifferences(poseAngle.value, userAngle.value);
 
     final accuracy = calculatePoseAccuracy(difference, poseAngle.index, thresholds);
 
+    //print("${userAngle.name} pose acc: $accuracy%");
     final isError = calculateError(accuracy, poseAngle.index);
 
     final correctionType = calculateCorrectionType(isError, userAngle.value, poseAngle.value);
@@ -67,23 +70,30 @@ class CalculatorRepository {
 
   static double? calculateAccuracyPercentage(Map<int, AngleResult> angleResults) {
 
-    double poseAccuracy = 0;
-    bool found = false;
-    int len = angleResults.length;
+    double poseAccuracyTotal = 0;
+    bool foundAccuracy = false;
+    bool foundError = false;
+    int accuraciesLength = angleResults.length;
 
     angleResults.forEach((angleIndex, angle) {
 
-      if(!(angle.isError)) {
+      if(!angle.isError) {
         if(angle.accuracyPercentage != null) {
-          found = true;
-          poseAccuracy += angle.accuracyPercentage!;
+          foundAccuracy = true;
+          poseAccuracyTotal += angle.accuracyPercentage!;
         }
-        else len -= 1;
+        else accuraciesLength -= 1;
+      }
+      else {
+        foundError = true;
       }
     });
 
-
-    return (len > 0 && found) ? poseAccuracy/len : null;
+    if(accuraciesLength <= 0 && !foundAccuracy) return null;
+    final poseAccuracyPercentage = poseAccuracyTotal/accuraciesLength;
+    final successPercentage = (!foundError && foundAccuracy) ? 100 : 0;
+    final accuracyPercentage = (poseAccuracyPercentage*0.7)+(successPercentage*0.3);
+    return accuracyPercentage;
   }
 
   static List<double> calculateAccuracyList(Map<int, AngleResult> angleResults,
@@ -91,26 +101,8 @@ class CalculatorRepository {
     List<double> prevAccuracies) {
 
     if(type==ActivityType.yoga) {
-      double poseAccuracy = 0;
-      bool found = false;
-      int len = angleResults.length;
-
-      angleResults.forEach((angleIndex, angle) {
-
-        if(!(angle.isError)) {
-          if(angle.accuracyPercentage != null) {
-            found = true;
-            poseAccuracy += angle.accuracyPercentage!;
-          }
-          else len -= 1;
-        }
-      });
-
-
-      if(len > 0 && found) {
-        return [...prevAccuracies, poseAccuracy/len ];
-      }
-      return prevAccuracies.toList();
+     final accuracy = calculateAccuracyPercentage(angleResults);
+     return (accuracy!=null) ? [...prevAccuracies, accuracy ] : prevAccuracies.toList();
     }
 
     else {
@@ -142,8 +134,7 @@ class CalculatorRepository {
       if(angle != null) {
         double angleInverted = (angle.value - 360).abs();
         result[index] = Angle(index, angleInverted);
-      }
-      else {
+      } else {
         result[index] = null;
       }
     });
@@ -302,7 +293,7 @@ class CalculatorRepository {
     }
   }
 
-  static int getHighestErrorIndex(Map<int,int> reportErrors, int errorDurationForSpeech) {
+  static int getHighestErrorIndex(Map<int,int> reportErrors, double errorDurationForSpeech) {
     //error.value is error seconds , error.key is angle index
     final errors = reportErrors.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
     for(var error in errors) {
@@ -313,6 +304,22 @@ class CalculatorRepository {
     return errors.first.key;
   }
 
+  static double? calculateBodyOrientationRatio(List<Landmark> landmarks) {
+    if(landmarks.isEmpty) return null;
+    double bodyHeight1 = CalculatorRepository.calculateManhattanDistance(landmarks[11], landmarks[23]);
+    double bodyHeight2 = CalculatorRepository.calculateManhattanDistance(landmarks[12], landmarks[24]);
+    double bodyHeight = min(bodyHeight1, bodyHeight2);
+    double bodyWidth = CalculatorRepository.calculateManhattanDistance(landmarks[23],landmarks[24]);
+    final ratio = (bodyWidth*2) / bodyHeight;
+    return ratio;
+  }
+
+  static double calculateManhattanDistance(Landmark point1, Landmark point2) {
+    double distanceX = (point2.x - point1.x).abs();
+    double distanceY = (point2.y - point1.y).abs();
+    double distance = (distanceX + distanceY) / 2;
+    return distance;
+  }
 
 }
 

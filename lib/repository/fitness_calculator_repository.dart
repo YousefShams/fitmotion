@@ -118,54 +118,52 @@ class FitnessExerciseRepository implements BaseExerciseCalculatorRepository {
 
   @override
   Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults,
-      Map<int,bool> mirror, bool? shouldMirror) {
+      Map<int,bool> mirrors, bool? shouldMirror, bool? isSideRight,
+      Map<int,bool> shouldMirrorResults) {
 
-    if (shouldMirror == false) return angleResults;
+    if (shouldMirror == false || isSideRight == null) return angleResults;
 
     Map<int, AngleResult> purifiedAngles = {};
 
 
     angleResults.forEach((index, angleResult) {
 
-      if (index % 2 == 0) {
-        final prevIndex = index - 1;
+      final isCurrentSideAngle = isSideRight ? index%2==0 : index%2!=0;
+      if(isCurrentSideAngle) {
+        final mirrorIndex = isSideRight ? index-1 : index+1;
 
-        if(mirror[index] == true && mirror[prevIndex] == true && angleResult.accuracyPercentage!=null
-            && angleResults[prevIndex]?.accuracyPercentage!=null
-        ) {
-          final AngleResult betterResult;
+        if(mirrors[index] == true && mirrors[mirrorIndex] == true
+            && angleResult.accuracyPercentage!=null && shouldMirrorResults[mirrorIndex]!
+            && angleResults[mirrorIndex]?.accuracyPercentage!=null) {
 
-          if(angleResult.status ==  angleResults[prevIndex]!.status && (
-              angleResult.status==ActivityStatus.end ||
-              angleResult.status == ActivityStatus.inRange ||
-              angleResult.status == ActivityStatus.start ||
-              angleResult.status == ActivityStatus.poseSuccess
-              ))
-          {
-            betterResult = AngleResult("", 100, false, angleResult.status, null);
-          }
+          final betterResult = angleResult;
 
-          else {
-            betterResult = (angleResult.accuracyPercentage! > angleResults[prevIndex]!.accuracyPercentage!) ? angleResult : angleResults[prevIndex]!;
-          }
-
-          final correctionText = betterResult.correctionText;
-
+          // if(angleResult.status ==  angleResults[mirrorIndex]!.status && (
+          //     angleResult.status==ActivityStatus.end ||
+          //     angleResult.status == ActivityStatus.inRange ||
+          //     angleResult.status == ActivityStatus.start ||
+          //     angleResult.status == ActivityStatus.poseSuccess
+          // )) {
+          //   betterResult = AngleResult("", 100, false, angleResult.status, null);
+          // }
+          //
+          // else {
+          //   betterResult = (angleResult.accuracyPercentage! > angleResults[mirrorIndex]!.accuracyPercentage!) ? angleResult : angleResults[mirrorIndex]!;
+          // }
 
           purifiedAngles[index] = AngleResult(angleResult.name, betterResult.accuracyPercentage,
-              betterResult.isError, betterResult.status, correctionText);
+              betterResult.isError, betterResult.status, betterResult.correctionText);
 
-          purifiedAngles[prevIndex] = AngleResult(angleResults[prevIndex]!.name, betterResult.accuracyPercentage,
-              betterResult.isError, betterResult.status, correctionText);
+          purifiedAngles[mirrorIndex] = AngleResult(angleResults[mirrorIndex]!.name, betterResult.accuracyPercentage,
+              betterResult.isError, betterResult.status, betterResult.correctionText);
         }
 
         else {
           purifiedAngles[index] = angleResult;
-          purifiedAngles[prevIndex] = angleResults[prevIndex]!;
+          purifiedAngles[mirrorIndex] = angleResults[mirrorIndex]!;
         }
 
       }
-
     });
 
     return purifiedAngles;
@@ -225,7 +223,7 @@ class FitnessExerciseRepository implements BaseExerciseCalculatorRepository {
 
   static bool userInStart(double startAngle, double endAngle, double userAngle, double threshold) {
 
-    const startThreshold = 0.48;
+    const startThreshold = 0.45;
     final inRange = userInRange(startAngle,endAngle,userAngle, threshold);
     final difference = CalculatorRepository.calculateAngleDifferences(startAngle,endAngle);
     //final diffAfter = difference * (1+threshold);
@@ -244,7 +242,7 @@ class FitnessExerciseRepository implements BaseExerciseCalculatorRepository {
   }
 
   static bool userInEnd(double startAngle, double endAngle, double userAngle, double threshold) {
-    const endThreshold = 0.36;
+    const endThreshold = 0.39;
     final inRange = userInRange(startAngle,endAngle,userAngle, threshold);
     final difference = CalculatorRepository.calculateAngleDifferences(startAngle,endAngle);
     //final diffAfter = difference * (1+threshold);

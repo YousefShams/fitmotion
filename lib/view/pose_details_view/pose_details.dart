@@ -11,6 +11,7 @@ import '../../../shared/components/wave_shape.dart';
 import '../../model/activity_model.dart';
 import '../../shared/routes/app_routes.dart';
 
+
 class PoseDetailsScreen extends StatelessWidget {
   const PoseDetailsScreen({Key? key}) : super(key: key);
 

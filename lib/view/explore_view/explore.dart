@@ -15,7 +15,7 @@ class ExploreScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final allPlans = dailyPlans.values.map((e) => DailyPlan.fromJson(e)).toList();
     final programs = allPlans.where((e) => e.title == AppStrings.dailyPrograms).toList();
-    final plans = allPlans.where((e) => e.title == AppStrings.dailyPlans).toList();
+    final plans = allPlans.where((e) => e.title == AppStrings.dailyWorkout).toList();
     final yogaPlans = allPlans.where((e) => e.title == AppStrings.dailyYoga).toList();
 
     return SingleChildScrollView(
@@ -34,19 +34,6 @@ class ExploreScreen extends StatelessWidget {
              dailyPlan: programs[index],
             )
           ),
-          const PageSubtitle(subtitle: AppStrings.dailyPlans),
-          ListView.builder(
-            padding: EdgeInsets.zero,
-            physics: const NeverScrollableScrollPhysics(),
-            shrinkWrap: true,
-            itemCount: plans.length,
-            itemBuilder: (context, index) {
-              return ExploreButton(
-                  color: AppStyles.exploreColors[index+programs.length],
-                  dailyPlan: plans[index],
-              );
-            },
-          ),
           const PageSubtitle(subtitle: AppStrings.dailyYoga),
           ListView.builder(
             padding: EdgeInsets.zero,
@@ -55,12 +42,24 @@ class ExploreScreen extends StatelessWidget {
             itemCount: yogaPlans.length,
             itemBuilder: (context, index) {
               return ExploreButton(
-                color: AppStyles.exploreColors[index+programs.length+plans.length],
+                color: AppStyles.exploreColors[index+programs.length],
                 dailyPlan: yogaPlans[index],
               );
             },
           ),
-
+          const PageSubtitle(subtitle: AppStrings.dailyWorkout),
+          ListView.builder(
+            padding: EdgeInsets.zero,
+            physics: const NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
+            itemCount: plans.length,
+            itemBuilder: (context, index) {
+              return ExploreButton(
+                  color: AppStyles.exploreColors[index+programs.length+yogaPlans.length],
+                  dailyPlan: plans[index],
+              );
+            },
+          ),
           const SizedBox(height: 60)
         ]
     ));

@@ -98,15 +98,21 @@ class AppStrings {
   static const fullName = "full name";
   static const email = "email";
   static const city = "city";
-  static const dailyPlans = "Daily Plans";
+  static const dailyWorkout = "Daily Workouts";
   static const dailyYoga = "Daily Yoga";
 
   static const relaxationYoga = "Relaxing Yoga";
+  static const balanceYoga = "Balance & Flexibility";
+  static const strengthYoga = "Strength & Focus";
+
   static const relaxationYogaDescription = "Relaxing Yoga Flow for Stress Relief";
+  static const balanceYogaDescription = "Harmony in Motion, Strengthening Core Balance";
+  static const strengthYogaDescription = "Empower Body, Sharpen Mind with Yoga";
+
   static const monthlyPlans = "4 Week Plans";
   static const your4WeekPlans = "Your 4 Week Plans";
   static const yourDailyPlans = "Your Daily Plans";
-  static const challenges = "Challenges";
+  static const challenges = "Plans Challenges";
 
 
   static const getReady = "Get Ready";

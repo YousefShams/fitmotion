@@ -31,11 +31,13 @@ class AppStyles {
   static const exploreColors = [
     Color(0xFFF5BEA0),
     Color(0xFF9F7DFD),
+    primaryColor,
+    Colors.lightBlueAccent,
+    Colors.yellow,
     Colors.redAccent,
-    Colors.deepOrange,
+    Colors.blueAccent,
     Color(0xFFF5A0F1),
     Color(0xFFA7F5A0),
-    Colors.lightBlue
   ];
 
 

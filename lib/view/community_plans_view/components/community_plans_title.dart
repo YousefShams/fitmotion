@@ -17,7 +17,7 @@ class CommunityPlanTitle extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           PageSubtitle(subtitle: (isMonthly)
-              ? AppStrings.monthlyPlans : AppStrings.dailyPlans),
+              ? AppStrings.monthlyPlans : AppStrings.dailyWorkout),
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 15),
             child: Switch(value: isMonthly, onChanged: onTogglePlanType),

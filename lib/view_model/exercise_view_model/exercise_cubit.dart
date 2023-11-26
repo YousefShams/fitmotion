@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 import 'package:onboarding/data/local/local_api.dart';
+import 'package:onboarding/model/mirror_checker_info.dart';
 import 'package:onboarding/repository/error_speech_repository.dart';
 import 'package:onboarding/repository/calculator_repository.dart';
 import 'package:onboarding/repository/status_calculator_repository.dart';
@@ -17,6 +18,7 @@ import 'package:onboarding/shared/services/utils.dart';
 import '../../model/activity_model.dart';
 import '../../repository/detector_repository.dart';
 import '../../repository/landmarks_widgets_repository.dart';
+import '../../repository/mirror_checker_repository.dart';
 import '../../shared/components/instructions_guide.dart';
 import '../../shared/constants/database_keys.dart';
 import '../../shared/enums/activity_status_enum.dart';
@@ -34,8 +36,10 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   final StatusCalculatorRepository statusRepo;
   final SuccessSpeechRepository successSpeechRepo;
   final LandmarksWidgetsRepository landmarkUiRepo;
-
-  ExerciseCubit(this.calculatorRepo, this.detectorRepo, this.landmarkUiRepo, this.statusRepo, this.errorDisplayRepo, this.successSpeechRepo) : super(ExerciseCameraLoadingState());
+  final MirrorCheckerRepository mirrorCheckerRepo;
+  ExerciseCubit(this.calculatorRepo, this.detectorRepo, this.landmarkUiRepo,
+      this.statusRepo, this.errorDisplayRepo, this.successSpeechRepo,
+      this.mirrorCheckerRepo) : super(ExerciseCameraLoadingState());
 
   static ExerciseCubit get(context) => BlocProvider.of(context);
 
@@ -85,7 +89,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   double fitnessVolume = AudioService.defaultVolume;
 
   bool isExerciseTrackerEmpty = true;
-
+  final mirrorCheckerInfo = MirrorCheckerInfo();
 
 
 
@@ -116,7 +120,6 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
         final sensorOrientation = camController?.description.sensorOrientation;
         screenHeight = screenWidth * (frameDimensions["height"]!/ frameDimensions["width"]!);
-        //camController?.setExposureOffset(-0.125);
 
         emit(ExerciseCameraInitializedState());
 
@@ -161,6 +164,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
             final userOrientationMatch = detectorRepo.bodyOrientationMatch(
                 exercise.side, landmarks);
 
+            final shouldMirrorResults = mirrorCheckerRepo.shouldMirror(mirrorCheckerInfo);
 
             if(userOrientationMatch && inFrame)  {
 
@@ -180,8 +184,15 @@ class ExerciseCubit extends Cubit<ExerciseState> {
                   directionType, status, isUserInversed);
 
 
-              final angleResults = exerciseCalculator.purifyResults(
-                  frameResults.angleResults, isPoseMirrored, exercise.mirror);
+              final isCurrentSideRight = detectorRepo.isUserCurrentSideRight(
+                  isUserInversed, exercise.isSideRight);
+
+              mirrorCheckerInfo.addItem(isCurrentSideRight, landmarks,
+                  angles, frameResults.angleResults);
+
+              final angleResults = exerciseCalculator.purifyResults(frameResults
+                  .angleResults, isPoseMirrored, exercise.mirror,
+                  isCurrentSideRight, shouldMirrorResults);
 
 
               accuracies = CalculatorRepository.calculateAccuracyList(
@@ -196,8 +207,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
               status = statusRepo.updateStatus(frameResults, exercise, status, coachErrors);
 
               final correctedLandmarks = detectorRepo.getCorrectedLandmarkForMostError(
-                  coachErrors, landmarks, exercise, frameResults.destinationAngles,
-                  frameResults.isInvertedAnglesSame);
+                  coachErrors, landmarks, exercise, frameResults.destinationAngles);
 
               prevCurrentScore = currentScore;
 

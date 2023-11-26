@@ -11,7 +11,6 @@ import '../shared/constants/exercise_constants.dart';
 
 class ErrorSpeechRepository {
 
-
   Future<bool> speakExerciseErrors(Map<int, int> anglesErrorTimes, DateTime lastSpeak,
       Map<int, AngleResult> angleResults, ActivityType exerciseType, Map<int,bool> mirrors) async {
 

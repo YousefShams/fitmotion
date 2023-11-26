@@ -13,7 +13,7 @@ class ExerciseConsts {
   //but here we want to access two points at a time, these 2 point will have x and y,
   //the x,y of the 2 points will be used to draw line between the 2 point in the ui
 
-  static const List<List<List<int>>> partsForCorrection = [
+  static const partsForCorrection = [
     [leftHand1, leftHand2], [rightHand1, rightHand2],
     [leftLeg1, leftLeg2], [rightLeg1, rightLeg2]
   ];
@@ -47,7 +47,7 @@ class ExerciseConsts {
   static const fitnessAccuracyThreshold = 75;
   static const purifyAngleThreshold = 20;
 
-  static const cameraQuality = 1;
+  static const cameraQuality = 2;
   static const camQualities = {1: ResolutionPreset.low, 2 : ResolutionPreset.high, 3: ResolutionPreset.veryHigh};
 
   static const landmarkLineSize = 5.0;
@@ -124,11 +124,11 @@ class ExerciseConsts {
 
   static const secondsPerFitnessMove = 7;
 
-  static const errorDurationForYogaSpeech = 5;
+  static const errorDurationForYogaSpeech = 5.0;
 
-  static const errorDurationForLandmarkCorrection = 5;
+  static const errorDurationForLandmarkCorrection = 5.0;
 
-  static const errorDurationForFitnessSpeech = 0;
+  static const errorDurationForFitnessSpeech = 0.25;
 
   static const speakEverySeconds = 10;
 

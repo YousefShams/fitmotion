@@ -161,7 +161,7 @@ class AssetsData {
   static const bellAudio = "audio/bell.mp3";
   static const cheeringAudio = "audio/cheering.mp3";
   static const whistleAudio = "audio/whistle.mp3";
-  static const positiveAudio = "audio/positive_beep.mp3";
+  static const positiveAudio = "audio/positive_beep2.mp3";
   static const yogaAudio = "audio/yoga.mp3";
   static const yoga2Audio = "audio/yoga2.mp3";
   static const fitnessAudio = "audio/workout.mp3";

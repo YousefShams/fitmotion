@@ -30,18 +30,20 @@ class WorkoutScreen extends StatelessWidget {
                 length: 2,
                 child: AnimatedOpacityTransition(
                     Container(
-                      decoration: BoxDecoration(
+                      decoration: const BoxDecoration(
                         image: DecorationImage(
-                          image: Image.asset(AssetsData.dumbellsImage).image,
+                          image: AssetImage(AssetsData.dumbellsImage),
                           repeat: ImageRepeat.repeat,
-                          opacity: 0.5
+                          opacity: 0.4
                         )
                       ),
                       child: Column(
                         children: [
                           const WorkoutTapBar(),
-                          WorkoutPagesContainer(yogaData: cubit.yogaDataView,
-                            fitnessData: cubit.fitnessDataView,),
+                          WorkoutPagesContainer(
+                            yogaData: cubit.yogaDataView,
+                            fitnessData: cubit.fitnessDataView
+                          ),
                         ],
                       ),
                     )

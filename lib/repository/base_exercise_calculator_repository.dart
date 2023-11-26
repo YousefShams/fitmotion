@@ -16,7 +16,8 @@ abstract class BaseExerciseCalculatorRepository {
   AngleResult calculateExerciseAngleResult(Angle userAngle, Angle? startAngle, {fitnessEnd});
 
   Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults,
-      Map<int,bool> mirror, bool? shouldMirror);
+      Map<int,bool> mirror, bool? shouldMirror, bool? isCurrentSideRight,
+      Map<int,bool> shouldMirrorResults);
 
   double calculateCurrentScore(Map<int, AngleResult> angleResults,
       DateTime frameStartTime, currStatus);

@@ -10,7 +10,6 @@ import '../shared/enums/activity_direction_enum.dart';
 import '../shared/enums/activity_status_enum.dart';
 import '../shared/enums/activity_type_enum.dart';
 
-
 class YogaExerciseRepository implements BaseExerciseCalculatorRepository {
 
   final Map<int, Angle?> poseAngles;
@@ -49,52 +48,50 @@ class YogaExerciseRepository implements BaseExerciseCalculatorRepository {
 
   @override
   Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults,
-      Map<int,bool> isIndexHasMirror, bool? shouldMirror) {
+      Map<int,bool> isIndexHasMirror, bool? shouldMirror, bool? isSideRight,
+      Map<int,bool> shouldMirrorResults) {
 
-    return angleResults;
-    // if (shouldMirror == false) return angleResults;
-    //
-    // Map<int, AngleResult> purifiedAngles = {};
-    //
-    // angleResults.forEach((index, angleResult) {
-    //
-    //   if (index % 2 == 0) {
-    //     final mirrorIndex = index - 1;
-    //
-    //     final isError = angleResult.isError || angleResults[mirrorIndex]!.isError;
-    //
-    //     if(isIndexHasMirror[index]! && isError
-    //         && angleResult.accuracyPercentage!=null
-    //         && angleResults[mirrorIndex]?.accuracyPercentage!=null)  {
-    //
-    //       final betterResult = (angleResult.accuracyPercentage! >
-    //           angleResults[mirrorIndex]!.accuracyPercentage!)
-    //           ? angleResult : angleResults[mirrorIndex]!;
-    //
-    //       final correctionString = betterResult.correctionString?.replaceFirst(
-    //           "${betterResult.name.split(" ")[0]} ", "");
-    //
-    //       purifiedAngles[index] = AngleResult(angleResult.name,
-    //           betterResult.accuracyPercentage, betterResult.isError,
-    //           betterResult.status, correctionString);
-    //
-    //       purifiedAngles[mirrorIndex] = AngleResult(angleResults[mirrorIndex]!.name, betterResult.accuracyPercentage,
-    //           betterResult.isError, betterResult.status, correctionString);
-    //     }
-    //
-    //     else {
-    //       purifiedAngles[index] = angleResult;
-    //       purifiedAngles[mirrorIndex] = angleResults[mirrorIndex]!;
-    //     }
-    //   }
-    //
-    // });
-    //
-    // return purifiedAngles;
+    if (shouldMirror==false || isSideRight==null) return angleResults;
+
+    Map<int, AngleResult> purifiedAngles = {};
+
+    angleResults.forEach((index, angleResult) {
+
+      final isCurrentSideAngle = isSideRight ? index%2==0 : index%2!=0;
+      if(isCurrentSideAngle) {
+        final mirrorIndex = isSideRight ? index-1 : index+1;
+        final isError= angleResult.isError || angleResults[mirrorIndex]!.isError;
+
+        if(isIndexHasMirror[index]! && isError && shouldMirrorResults[mirrorIndex]!
+            && angleResult.accuracyPercentage!=null
+            && angleResults[mirrorIndex]?.accuracyPercentage!=null)  {
+
+          final betterResult = angleResult;
+
+
+          purifiedAngles[index] = AngleResult(angleResult.name,
+              betterResult.accuracyPercentage, betterResult.isError,
+              betterResult.status, betterResult.correctionText);
+
+          purifiedAngles[mirrorIndex] = AngleResult(
+              angleResults[mirrorIndex]!.name, betterResult.accuracyPercentage,
+              betterResult.isError, betterResult.status, betterResult.correctionText);
+        }
+
+        else {
+          purifiedAngles[index] = angleResult;
+          purifiedAngles[mirrorIndex] = angleResults[mirrorIndex]!;
+        }
+      }
+
+    });
+
+    return purifiedAngles;
   }
 
   @override
-  double calculateCurrentScore(Map<int, AngleResult> angleResults, DateTime frameStartTime, currStatus) {
+  double calculateCurrentScore(Map<int, AngleResult> angleResults,
+      DateTime frameStartTime, currStatus) {
 
     final resultsKeys = angleResults.keys.toList();
 
@@ -105,6 +102,7 @@ class YogaExerciseRepository implements BaseExerciseCalculatorRepository {
     final poseAccuracy = CalculatorRepository.calculateAccuracyPercentage(angleResults) ?? 0;
 
     final frameTime = DateTime.now().difference(frameStartTime).inMilliseconds;
+    //print("${(1000/frameTime).round()} FPS");
     final double score = poseAccuracy/20.0 * frameTime/1000.0 *
         ExerciseConsts.yogaScoreMultiplier;
     return score;
