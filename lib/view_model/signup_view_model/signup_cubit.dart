@@ -2,6 +2,7 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:onboarding/model/weight_data.dart';
 import 'package:onboarding/repository/encryption_repository.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/enums/user_goals_enum.dart';
@@ -110,7 +111,7 @@ class SignupCubit extends Cubit<SignupState> {
         password: EncryptionRepository.encryptPassword(passwordController.text),
         gender: gender,
         age: age.toInt(),
-        weight: weight.toInt(),
+        weights: [WeightData(weight.toInt(), DateTime.now())],
         goal : goal,
         imgUrl: imgUrl,
       );

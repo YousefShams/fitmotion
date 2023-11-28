@@ -138,19 +138,6 @@ class FitnessExerciseRepository implements BaseExerciseCalculatorRepository {
 
           final betterResult = angleResult;
 
-          // if(angleResult.status ==  angleResults[mirrorIndex]!.status && (
-          //     angleResult.status==ActivityStatus.end ||
-          //     angleResult.status == ActivityStatus.inRange ||
-          //     angleResult.status == ActivityStatus.start ||
-          //     angleResult.status == ActivityStatus.poseSuccess
-          // )) {
-          //   betterResult = AngleResult("", 100, false, angleResult.status, null);
-          // }
-          //
-          // else {
-          //   betterResult = (angleResult.accuracyPercentage! > angleResults[mirrorIndex]!.accuracyPercentage!) ? angleResult : angleResults[mirrorIndex]!;
-          // }
-
           purifiedAngles[index] = AngleResult(angleResult.name, betterResult.accuracyPercentage,
               betterResult.isError, betterResult.status, betterResult.correctionText);
 

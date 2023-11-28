@@ -1,5 +1,6 @@
 import 'package:onboarding/model/daily_plan.dart';
 import 'package:onboarding/model/plan.dart';
+import 'package:onboarding/model/weight_data.dart';
 import '../shared/enums/user_goals_enum.dart';
 import 'monthly_plan.dart';
 
@@ -13,7 +14,7 @@ class UserModel {
   late String gender;
   String? imgUrl;
   late int age;
-  late int weight;
+  late List<WeightData> weights;
   var progressionNum = 0;
   var level = 1;
   var secondsSpent = 0;
@@ -33,7 +34,7 @@ class UserModel {
     required this.password,
     required this.gender,
     required this.age,
-    required this.weight,
+    required this.weights,
     required this.imgUrl,
     required this.goal,
     this.progressionNum = 0,
@@ -57,7 +58,7 @@ class UserModel {
       'gender': gender,
       'imgUrl': imgUrl,
       'age': age,
-      'weight': weight,
+      'weights': weights.map((e) => e.toJson()).toList(),
       "totalScore" : totalScore,
       "accuracy" : accuracy,
       "calories" : calories,
@@ -79,7 +80,8 @@ class UserModel {
     imgUrl = json["imgUrl"];
     gender= json["gender"];
     age= (json["age"] as num).toInt();
-    weight= (json["weight"] as num).toInt();
+    weights = (json["weights"] as List).map((e) => WeightData.fromJson(
+        Map<String,dynamic>.from(e))).toList();
     totalScore = json["totalScore"];
     accuracy = json["accuracy"];
     level = json["level"];
@@ -99,7 +101,7 @@ class UserModel {
 
     return UserModel(
       name: name, email: email, id: id, password: password, age: age,
-      gender: gender, weight: weight, imgUrl:  imgUrl, calories: newCalories,
+      gender: gender, weights: weights, imgUrl:  imgUrl, calories: newCalories,
       previousPosesNames: newPreviousPoses, progressionNum: newProgressionNum,
       level: newLevel, secondsSpent: newSecondsSpent, totalScore: newTotalScore,
       accuracy: newAccuracy, goal: goal,
@@ -119,5 +121,10 @@ class UserModel {
   void deletePlan(Plan plan) {
     savedDailyPlans.removeWhere((p) => p.id == plan.id);
     savedMonthlyPlans.removeWhere((p) => p.id == plan.id);
+  }
+
+  void addWeight(int weight) {
+    final weightData = WeightData(weight, DateTime.now());
+    weights.add(weightData);
   }
 }

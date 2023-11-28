@@ -112,7 +112,7 @@ class AppStrings {
   static const monthlyPlans = "4 Week Plans";
   static const your4WeekPlans = "Your 4 Week Plans";
   static const yourDailyPlans = "Your Daily Plans";
-  static const challenges = "Plans Challenges";
+  static const challenges = "Plans Center";
 
 
   static const getReady = "Get Ready";

@@ -23,4 +23,13 @@ class ExerciseChartModel {
         json["calsPerDay"], json["minsPerDay"]
     );
   }
+
+  Map<String,dynamic> toChartData() {
+    return {
+      "dayOfMonth" : dayOfMonth.toString(),
+      "exercisesPerDay" : exercisesPerDay,
+      "calsPerDay": calsPerDay,
+      "minsPerDay": minsPerDay
+    };
+  }
 }

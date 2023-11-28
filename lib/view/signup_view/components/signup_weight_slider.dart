@@ -18,17 +18,20 @@ class SignupWeightSlider extends StatelessWidget {
           children: [
             const Text("Weight"),
             const SizedBox(height: 5),
-            Slider(
-              value: value,
-              activeColor: AppStyles.primaryColor,
-              thumbColor: Colors.blue,
-              min: 30,
-              max: 200,
-              divisions: 170,
-              label: "${value.round().toString()} KG",
-              onChanged: (value) {
-                changeEvent(value);
-              },
+            SliderTheme(
+              data: const SliderThemeData(),
+              child: Slider(
+                value: value,
+                activeColor: AppStyles.primaryColor,
+                thumbColor: Colors.blue,
+                min: 30,
+                max: 200,
+                divisions: 170,
+                label: "${value.round().toString()} KG",
+                onChanged: (value) {
+                  changeEvent(value);
+                },
+              ),
             ),
           ],
         ),

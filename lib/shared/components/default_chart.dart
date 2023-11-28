@@ -10,9 +10,12 @@ class DefaultChart extends StatelessWidget {
   final String? subtitle;
   final String xAxisTitle;
   final double pV;
+  final ChartAxis primaryXAxis;
+  final Widget? action;
   const DefaultChart({Key? key, this.maxValue, required this.data,
-    required this.title, this.subtitle
-  , this.pV = 50.0, required this.lines, required this.xAxisTitle,}) : super(key: key);
+    required this.title, this.subtitle, required this.primaryXAxis,
+    this.pV = 50.0, required this.lines, required this.xAxisTitle,
+    this.action,}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -27,14 +30,20 @@ class DefaultChart extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      decoration: TextDecoration.none,
-                      fontSize: 18.0,
-                      color: Colors.black,
-                      fontWeight: FontWeight.bold
-                    ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        title,
+                        style: const TextStyle(
+                            decoration: TextDecoration.none,
+                            fontSize: 18.0,
+                            color: Colors.black,
+                            fontWeight: FontWeight.bold
+                        ),
+                      ),
+                      (action!=null) ? action! : const SizedBox.shrink()
+                    ],
                   ),
                   SizedBox(height: (subtitle==null) ? 0 : 7),
                   (subtitle==null) ? const SizedBox.shrink() : Text(
@@ -57,10 +66,7 @@ class DefaultChart extends StatelessWidget {
                     enableDoubleTapZooming: true,
                     zoomMode: ZoomMode.x
                 ),
-                primaryXAxis: CategoryAxis(
-                    axisLine: AxisLine(color: Colors.blueGrey[50]!, width: 3),
-                    maximumLabels: 10
-                ),
+                primaryXAxis: primaryXAxis,
                 primaryYAxis: NumericAxis(
                   axisLine: AxisLine(color: Colors.blueGrey[50]!, width: 3),
                   maximumLabels: 10, decimalPlaces: 0
@@ -72,13 +78,14 @@ class DefaultChart extends StatelessWidget {
                   overflowMode: LegendItemOverflowMode.wrap
                 ),
                 series: List.generate(lines.length, (i) =>
-                    LineSeries<Map<String,dynamic>, String>(
+                    LineSeries(
                       color: lines[i].color,
                       dataSource: data,
                       animationDuration: 200,
-                      xValueMapper: (Map<String,dynamic> trackers, _) => trackers[lines[i].xKey].toString(),
+                      xValueMapper: (Map<String,dynamic> trackers, _) => trackers[lines[i].xKey],
                       yValueMapper: (Map<String,dynamic> trackers, _) => trackers[lines[i].yKey],
                       name: "$xAxisTitle : ${lines[i].yAxisTitle}",
+                      markerSettings: const MarkerSettings(isVisible: true),
                       xAxisName: lines[i].xAxisName,
                       yAxisName: lines[i].yAxisName,
                       legendItemText: lines[i].yAxisTitle,

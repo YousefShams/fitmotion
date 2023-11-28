@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:onboarding/main.dart';
 import 'package:onboarding/model/exercise_chart_model.dart';
 import 'package:onboarding/model/user_model.dart';
 import 'package:onboarding/repository/user_repository.dart';
@@ -23,10 +24,17 @@ class ProfileCubit extends Cubit<ProfileStates> {
 
   final UserRepository userRepo;
   ProfileCubit(this.userRepo) : super(ProfileInitialState());
+
+
   final poses = ExerciseVariables.getCurrentExercises();
   List<ExerciseChartModel> trackers = [];
-  late UserModel newUserData;
   int maxYValueChart = 0;
+  final TextEditingController controller = TextEditingController();
+  late String imgUrl;
+  late UserModel user;
+  XFile? pickedImage;
+  File? pickedImageFile;
+  final weightController = TextEditingController();
 
 
 
@@ -36,12 +44,6 @@ class ProfileCubit extends Cubit<ProfileStates> {
   //call things from class without take object from the class--> static
   static ProfileCubit get(context)=>BlocProvider.of(context);
 
-  final TextEditingController controller = TextEditingController();
-  late String imgUrl;
-  late UserModel user;
-  XFile? pickedImage;
-  File? pickedImageFile;
-  //Edit Profile Page
 
   Future pickImage(bool fromGallery) async {
     emit(ProfileLoadingState());
@@ -118,13 +120,22 @@ class ProfileCubit extends Cubit<ProfileStates> {
      emit(ProfileUserUpdateState());
   }
 
-  Future getExerciseChartTrackers() async {
+  Future getChartTrackers() async {
     trackers = await userRepo.getExerciseTrackerFromLocal();
     final exercisesNumbers = trackers.map((e) => e.exercisesPerDay).toList();
     final caloriesBurnt = trackers.map((e) => e.calsPerDay).toList();
     final minutesSpent = trackers.map((e) => e.minsPerDay).toList();
     maxYValueChart = max(exercisesNumbers.max,max(caloriesBurnt.max, minutesSpent.max.toInt()));
     emit(ProfileSuccessState());
+  }
+
+  void submitNewWeight() async {
+    if(weightController.text.isNotEmpty) {
+      user.addWeight(int.parse(weightController.text));
+      await userRepo.saveCurrentUserInLocal(user.toDatabase());
+      navigatorKey.currentState?.pop();
+      emit(ProfileSuccessState());
+    }
   }
 
   @override

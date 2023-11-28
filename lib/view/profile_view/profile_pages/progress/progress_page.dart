@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/data/local/local_api.dart';
@@ -5,6 +6,7 @@ import 'package:onboarding/data/network/remote_api.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
 import 'package:onboarding/view/profile_view/profile_pages/progress/exercise_chart.dart';
+import 'package:onboarding/view/profile_view/profile_pages/progress/weight_chart.dart';
 import '../../../../shared/components/loading_screen.dart';
 import '../../../../shared/components/page_title.dart';
 import '../../../../shared/components/progress_data.dart';
@@ -20,7 +22,7 @@ class ProgressPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return  BlocProvider(create: (BuildContext context)=> ProfileCubit(
-        UserRepository(LocalApi(),RemoteApi()))..getUser()..getExerciseChartTrackers(),
+        UserRepository(LocalApi(),RemoteApi()))..getUser()..getChartTrackers(),
       child:  BlocBuilder<ProfileCubit,ProfileStates>(
         builder: (context, state){
           ProfileCubit cubit = ProfileCubit.get(context); //call object from bloc
@@ -41,7 +43,7 @@ class ProgressPage extends StatelessWidget {
                         ),
                       ),
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(20,0,20,20),
+                        padding: const EdgeInsets.fromLTRB(20,0,20,50),
                         child: Column(
                           children: [
                             const SizedBox(height: 40,),
@@ -70,6 +72,14 @@ class ProgressPage extends StatelessWidget {
                       ExerciseChart(
                         data: cubit.trackers,
                         maxValue: cubit.maxYValueChart.toDouble()
+                      ),
+                      WeightChart(
+                        data: cubit.user.weights,
+                        maxValue: (cubit.user.weights.isEmpty)
+                            ? 200.0
+                            : cubit.user.weights.map((e) => e.weight).max.toDouble(),
+                        controller: cubit.weightController,
+                        onWeightSubmit: cubit.submitNewWeight,
                       )
                     ]
                 ),

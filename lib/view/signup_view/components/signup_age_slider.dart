@@ -18,17 +18,20 @@ class SignupAgeSlider extends StatelessWidget {
           children: [
             const Text("Age"),
             const SizedBox(height: 5),
-            Slider(
-              value: value,
-              activeColor: AppStyles.primaryColor,
-              thumbColor: Colors.blue,
-              min: 5,
-              max: 100,
-              divisions: 95,
-              label: value.round().toString(),
-              onChanged: (value) {
-                changeEvent(value);
-              },
+            SliderTheme(
+              data: const SliderThemeData(),
+              child: Slider(
+                value: value,
+                activeColor: AppStyles.primaryColor,
+                thumbColor: Colors.blue,
+                min: 5,
+                max: 100,
+                divisions: 95,
+                label: value.round().toString(),
+                onChanged: (value) {
+                  changeEvent(value);
+                },
+              ),
             ),
           ],
         ),
