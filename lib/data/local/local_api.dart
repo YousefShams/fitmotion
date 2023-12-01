@@ -19,6 +19,12 @@ class LocalApi {
     databases[DBKeys.plansDaysBoxKey] = await Hive.openBox(DBKeys.plansDaysBoxKey);
 
 
+    // await databases[DBKeys.userBoxKey]?.clear();
+    // await databases[DBKeys.authBoxKey]?.clear();
+    // await databases[DBKeys.settingsBoxKey]?.clear();
+    // await databases[DBKeys.recommendedPosesBoxKey]?.clear();
+    // await databases[DBKeys.plansDaysBoxKey]?.clear();
+
     debugPrint(databases[DBKeys.userBoxKey]!.keys.toList().toString());
     debugPrint(databases[DBKeys.userBoxKey]!.values.toList().toString());
 

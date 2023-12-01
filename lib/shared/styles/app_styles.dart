@@ -28,16 +28,16 @@ class AppStyles {
   static const double landmarkLineWidth = 9;
   static const double landmarkCircleSize = 10;
 
-  static const exploreColors = [
-    Color(0xFFF5BEA0),
-    Color(0xFF9F7DFD),
-    primaryColor,
+  static List<Color> get exploreColors => [
+    const Color(0xFFF5BEA0),
+    const Color(0xFF9F7DFD),
+    navBarColor,
     Colors.lightBlueAccent,
-    Colors.yellow,
+    Colors.yellow[300]!,
     Colors.redAccent,
-    Colors.blueAccent,
-    Color(0xFFF5A0F1),
-    Color(0xFFA7F5A0),
+    Colors.blue[300]!,
+    const Color(0xFFF5A0F1),
+    const Color(0xFFA7F5A0),
   ];
 
 

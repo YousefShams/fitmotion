@@ -19,6 +19,7 @@ import '../../model/activity_model.dart';
 import '../../repository/detector_repository.dart';
 import '../../repository/landmarks_widgets_repository.dart';
 import '../../repository/mirror_checker_repository.dart';
+import '../../repository/user_repository.dart';
 import '../../shared/components/instructions_guide.dart';
 import '../../shared/constants/database_keys.dart';
 import '../../shared/enums/activity_status_enum.dart';
@@ -37,9 +38,10 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   final SuccessSpeechRepository successSpeechRepo;
   final LandmarksWidgetsRepository landmarkUiRepo;
   final MirrorCheckerRepository mirrorCheckerRepo;
+  final UserRepository userRepo;
   ExerciseCubit(this.calculatorRepo, this.detectorRepo, this.landmarkUiRepo,
       this.statusRepo, this.errorDisplayRepo, this.successSpeechRepo,
-      this.mirrorCheckerRepo) : super(ExerciseCameraLoadingState());
+      this.mirrorCheckerRepo, this.userRepo) : super(ExerciseCameraLoadingState());
 
   static ExerciseCubit get(context) => BlocProvider.of(context);
 
@@ -312,8 +314,9 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     Wakelock.disable();
     TtsRepository.stop();
 
+    final bodyWeight = userRepo.getCurrentUserFromLocal()!.weight;
     ExerciseVariables.update(secondsElapsed, reportErrors,
-        accuracies, exercise.calories);
+        accuracies, exercise.met, bodyWeight, exercise.calculator.getType(), currentScore);
 
 
     if(!ExerciseVariables.isLastExercise()) {

@@ -1,5 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:onboarding/model/monthly_plan.dart';
+import 'package:onboarding/shared/enums/activity_type_enum.dart';
 import '../../model/activity_model.dart';
 import '../constants/exercise_constants.dart';
 import '../enums/exercise_mode.dart';
@@ -68,10 +69,10 @@ class ExerciseVariables {
   }
 
   static void update(int seconds, Map<int,int> errors, List<double> accuracies,
-      double exerciseCalsPerMin) {
+      double exerciseMET, int bodyWeight, ActivityType exerciseType, double score) {
 
     updateAccuracies(accuracies);
-    updateCalories(exerciseCalsPerMin, seconds);
+    updateCalories(exerciseMET, seconds, bodyWeight, exerciseType, score);
     updateSecondsSpent(seconds);
     updateReportErrors(errors);
   }
@@ -93,8 +94,12 @@ class ExerciseVariables {
     allAccuracies.add(result);
   }
 
-  static void updateCalories (double exerciseCalsPerMin, int seconds) {
-    calories += seconds/60 * exerciseCalsPerMin;
+  static void updateCalories (double exerciseMET, int seconds, int userWeight,
+      ActivityType exerciseType, double score) {
+    final fitnessSeconds = score/ExerciseConsts.fitnessScoreAddFactor*5;
+    final yogaSeconds = seconds;
+    final calsSeconds = exerciseType==ActivityType.yoga ? yogaSeconds : fitnessSeconds;
+    calories +=  exerciseMET * userWeight * (calsSeconds/60/60);
   }
 
   static double getCalories() {

@@ -80,13 +80,13 @@ class AppStrings {
   static const exploreBedtimeSubtitle = "bedtime exercises for a good sleep";
 
   static const exploreUpperBodyTitle = "Upper-Body";
-  static const exploreUpperBodySubtitle = "improve your upper body";
+  static const exploreUpperBodySubtitle = "exercises to improve your upper body";
 
   static const exploreLowerBodyTitle = "Lower-Body";
-  static const exploreLowerBodySubtitle = "improve your lower body";
+  static const exploreLowerBodySubtitle = "exercises to improve your lower body";
 
   static const exploreFullBodyTitle = "Full-Body";
-  static const exploreFullBodySubtitle = "improve your full body";
+  static const exploreFullBodySubtitle = "exercises to improve your full body";
 
   static const exploreFatBurnerTitle = "Fat Burner";
   static const exploreFatBurnerSubtitle = "Burn fats as fast as possible";

@@ -20,12 +20,13 @@ class UserModel {
   var secondsSpent = 0;
   var calories = 0;
   List<String> previousPosesNames=[];
-  var totalScore =0;
+  var totalScore = 0;
   var accuracy = 0;
   late UserGoal goal;
   List<MonthlyPlan> savedMonthlyPlans = [];
   List<DailyPlan> savedDailyPlans = [];
 
+  int get weight => (weights.isEmpty) ? 0 : weights.last.weight;
 
   UserModel({
     required this.name,

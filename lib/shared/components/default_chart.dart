@@ -81,7 +81,7 @@ class DefaultChart extends StatelessWidget {
                     LineSeries(
                       color: lines[i].color,
                       dataSource: data,
-                      animationDuration: 200,
+                      animationDuration: 300,
                       xValueMapper: (Map<String,dynamic> trackers, _) => trackers[lines[i].xKey],
                       yValueMapper: (Map<String,dynamic> trackers, _) => trackers[lines[i].yKey],
                       name: "$xAxisTitle : ${lines[i].yAxisTitle}",

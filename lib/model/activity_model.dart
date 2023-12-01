@@ -15,7 +15,7 @@ abstract class Activity {
   final String description;
   final String benefits;
   final String imageUrl;
-  double calories;
+  double met;
   int time;
   final bool side;
   int length;
@@ -29,7 +29,7 @@ abstract class Activity {
   final bool? isSideRight;
 
   Activity({required this.calculator, required this.name, required this.difficulty, required this.description,
-    required this.benefits, required this.imageUrl, required this.calories, required this.directionType,
+    required this.benefits, required this.imageUrl, required this.met, required this.directionType,
     required this.time, required this.achievedGoals, required this.length, required this.type,
     required this.side, required this.categories, this.mirror, this.tutorialId,
     this.isSideRight});

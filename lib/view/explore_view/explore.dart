@@ -18,50 +18,48 @@ class ExploreScreen extends StatelessWidget {
     final plans = allPlans.where((e) => e.title == AppStrings.dailyWorkout).toList();
     final yogaPlans = allPlans.where((e) => e.title == AppStrings.dailyYoga).toList();
 
-    return SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const ExploreTitle(),
-          const PageSubtitle(subtitle: AppStrings.dailyPrograms),
-          ListView.builder(
-            physics: const NeverScrollableScrollPhysics(),
-            shrinkWrap: true,
-            itemCount: programs.length,
-            padding: EdgeInsets.zero,
-            itemBuilder: (context, index) => ExploreButton(
-             color: AppStyles.exploreColors[index],
-             dailyPlan: programs[index],
-            )
-          ),
-          const PageSubtitle(subtitle: AppStrings.dailyYoga),
-          ListView.builder(
-            padding: EdgeInsets.zero,
-            physics: const NeverScrollableScrollPhysics(),
-            shrinkWrap: true,
-            itemCount: yogaPlans.length,
-            itemBuilder: (context, index) {
-              return ExploreButton(
-                color: AppStyles.exploreColors[index+programs.length],
-                dailyPlan: yogaPlans[index],
-              );
-            },
-          ),
-          const PageSubtitle(subtitle: AppStrings.dailyWorkout),
-          ListView.builder(
-            padding: EdgeInsets.zero,
-            physics: const NeverScrollableScrollPhysics(),
-            shrinkWrap: true,
-            itemCount: plans.length,
-            itemBuilder: (context, index) {
-              return ExploreButton(
-                  color: AppStyles.exploreColors[index+programs.length+yogaPlans.length],
-                  dailyPlan: plans[index],
-              );
-            },
-          ),
-          const SizedBox(height: 60)
-        ]
-    ));
+    return ListView(
+      children: [
+        const ExploreTitle(),
+        const PageSubtitle(subtitle: AppStrings.dailyPrograms),
+        ListView.builder(
+          physics: const NeverScrollableScrollPhysics(),
+          shrinkWrap: true,
+          itemCount: programs.length,
+          padding: EdgeInsets.zero,
+          itemBuilder: (context, index) => ExploreButton(
+           color: AppStyles.exploreColors[index],
+           dailyPlan: programs[index],
+          )
+        ),
+        const PageSubtitle(subtitle: AppStrings.dailyYoga),
+        ListView.builder(
+          padding: EdgeInsets.zero,
+          physics: const NeverScrollableScrollPhysics(),
+          shrinkWrap: true,
+          itemCount: yogaPlans.length,
+          itemBuilder: (context, index) {
+            return ExploreButton(
+              color: AppStyles.exploreColors[index+programs.length],
+              dailyPlan: yogaPlans[index],
+            );
+          },
+        ),
+        const PageSubtitle(subtitle: AppStrings.dailyWorkout),
+        ListView.builder(
+          padding: EdgeInsets.zero,
+          physics: const NeverScrollableScrollPhysics(),
+          shrinkWrap: true,
+          itemCount: plans.length,
+          itemBuilder: (context, index) {
+            return ExploreButton(
+                color: AppStyles.exploreColors[index+programs.length+yogaPlans.length],
+                dailyPlan: plans[index],
+            );
+          },
+        ),
+        const SizedBox(height: 60)
+      ]
+    );
   }
 }

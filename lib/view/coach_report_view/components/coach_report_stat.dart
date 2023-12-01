@@ -16,7 +16,8 @@ class CoachReportStat extends StatelessWidget {
           Text(
             value,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 23, color: AppStyles.primaryColor),
+            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 23,
+                color: AppStyles.primaryColorDark),
           ),
           const SizedBox(height: 5),
           Text(

@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:onboarding/data/local/local_api.dart';
+import 'package:onboarding/data/network/remote_api.dart';
 import 'package:onboarding/repository/detector_repository.dart';
 import 'package:onboarding/repository/calculator_repository.dart';
 import 'package:onboarding/repository/landmarks_widgets_repository.dart';
 import 'package:onboarding/repository/mirror_checker_repository.dart';
 import 'package:onboarding/repository/status_calculator_repository.dart';
+import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/view_model/exercise_view_model/exercise_cubit.dart';
 import 'package:onboarding/view_model/exercise_view_model/exercise_states.dart';
 import '../../../model/activity_model.dart';
@@ -28,7 +31,8 @@ class ExerciseBloc extends StatelessWidget {
     return BlocProvider(
       create: (context) => ExerciseCubit(CalculatorRepository(), DetectorRepository(),
           LandmarksWidgetsRepository(), StatusCalculatorRepository(),
-          ErrorSpeechRepository(), SuccessSpeechRepository(), MirrorCheckerRepository()
+          ErrorSpeechRepository(), SuccessSpeechRepository(), MirrorCheckerRepository(),
+        UserRepository(LocalApi(), RemoteApi())
       )..processCameraFrames(pose, context, height,width),
 
       child: BlocConsumer<ExerciseCubit, ExerciseState>(

@@ -26,7 +26,9 @@ class WeightChart extends StatelessWidget {
     return DefaultChart(
       data: data.map((e) => e.toChartData()).toList(),
       title: "Weight Tracker",
-      primaryXAxis: DateTimeAxis(),
+      primaryXAxis: DateTimeAxis(
+          axisLine: AxisLine(color: Colors.blueGrey[50]!, width: 3)
+      ),
       xAxisTitle: "Date",
       pV: 20,
       lines: const [ChartLineData('date', 'weight', 'Date', 'Weight (KG)',

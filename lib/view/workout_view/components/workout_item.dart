@@ -21,7 +21,7 @@ class WorkoutItem extends StatelessWidget {
         title: WorkoutItemTitle(pose.name),
         image:  WorkoutItemImage(pose.imageUrl, index: index),
         details: WorkoutItemDetails(
-          cals: "${pose.calories.ceil()}",
+          cals: "${pose.met.ceil()}",
           difficulty: WorkoutCubit.get(context).difficultyDisplay[pose.difficulty]),
         pose: pose,
         width: screenWidth*0.7,

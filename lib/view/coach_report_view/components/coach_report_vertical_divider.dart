@@ -9,7 +9,7 @@ class CoachReportVerticalDivider extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10),
-      color: AppStyles.primaryColor,
+      color: AppStyles.primaryColor.withOpacity(0.5),
       width: 2, height: 35,
     );
   }

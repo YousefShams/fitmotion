@@ -116,10 +116,6 @@ class ExerciseConsts {
 
   static const yogaExerciseTime = 30;
 
-  static const double averageYogaCaloriesPerMin = 7;
-
-  static const double averageFitnessCaloriesPerMin = 9;
-
   static const fitnessExerciseMoves = 5;
 
   static const secondsPerFitnessMove = 7;

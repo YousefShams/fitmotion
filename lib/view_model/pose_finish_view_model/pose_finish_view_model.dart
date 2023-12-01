@@ -26,7 +26,7 @@ class PoseFinishViewModel {
   int calories = ExerciseVariables.getCalories().round();
   int totalScore = ExerciseVariables.getAccuracy() * ExerciseVariables.getCurrentExercises().length;
   bool notInPractice = ExerciseVariables.exerciseMode != ExerciseMode.practice;
-  bool inRecommended = ExerciseVariables.exerciseMode == ExerciseMode.journey;
+  bool inJourney = ExerciseVariables.exerciseMode == ExerciseMode.journey;
   late UserModel newUserData;
 
   Future sendStats() async {
@@ -51,10 +51,10 @@ class PoseFinishViewModel {
   Future _combineStats() async {
     final user = (userRepo.getCurrentUserFromLocal())!;
 
-    final currentProgressionNum = (inRecommended)
+    final currentProgressionNum = (inJourney)
         ? user.progressionNum + progressionNum : user.progressionNum;
 
-    final currentLevel = (inRecommended)
+    final currentLevel = (inJourney)
         ? max(maxPoseLevel, user.level) : user.level;
 
     final currentSecondsSpent = user.secondsSpent + secondsSpent;
@@ -67,7 +67,7 @@ class PoseFinishViewModel {
     ((user.accuracy * user.previousPosesNames.length) + (accuracy*poses.length)) /
       (user.previousPosesNames.length + poses.length) : user.accuracy;
 
-    final currentTotalScore = user.totalScore + totalScore;
+    final currentTotalScore = (inJourney) ? user.totalScore + totalScore : user.totalScore;
 
     newUserData = user.copyWith(
       newProgressionNum: currentProgressionNum.toInt(),
@@ -81,7 +81,7 @@ class PoseFinishViewModel {
     await userRepo.saveCurrentUserInLocal(newUserData.toDatabase());
     await userRepo.saveExerciseTrackerInLocal(poses.length, calories, secondsSpent);
 
-    if(inRecommended) await userRepo.saveCompletedRecommendedPosesInLocal();
+    if(inJourney) await userRepo.saveCompletedRecommendedPosesInLocal();
     if(ExerciseVariables.exerciseMode == ExerciseMode.monthlyPlan) {
       await userRepo.savePlanDaysCompleted(ExerciseVariables.plan);
     }
@@ -98,7 +98,7 @@ class PoseFinishViewModel {
   }
 
   Future _reset() async {
-    if(inRecommended) {
+    if(inJourney) {
       await userRepo.saveDataInLocal(dbName: DBKeys.recommendedPosesBoxKey,
           value: {DBKeys.posesNamesKey: <String>[]});
     }

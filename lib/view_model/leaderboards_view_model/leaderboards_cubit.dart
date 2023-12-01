@@ -19,7 +19,7 @@ class LeaderboardsCubit extends Cubit<LeaderboardsState> {
   final UserRepository userRepo;
   List<UserModel> top1000Users = [];
   List<UserModel> top100Users = [];
-  late int currentButtonNumber =1;
+  late int currentButtonNumber = 1;
 
   DocumentSnapshot? lastSnapshot;
   ScrollController scrollController = ScrollController();

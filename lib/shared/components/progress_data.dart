@@ -130,7 +130,7 @@ class TimeSpent extends StatelessWidget{
             ),
             Expanded(
               child: Text(
-                "${(duration/60/60).toStringAsFixed(1)} hours",
+                "${((duration/60).ceil()/60).toStringAsFixed(1)} hours",
                 textAlign: TextAlign.end,
                 style: const TextStyle(
                   overflow: TextOverflow.ellipsis,

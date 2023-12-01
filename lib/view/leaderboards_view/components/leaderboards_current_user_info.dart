@@ -38,9 +38,9 @@ class LeaderboardsCurrentUserInfo extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  totalScore.toString(),
+                  ("$totalScore".length<6) ? "$totalScore Journey Points" : "$totalScore",
                   style: TextStyle(
-                    fontSize: 17.0,
+                    fontSize: 14.5,
                     fontWeight: FontWeight.w700,
                     color: Colors.blueGrey[400],
                   ),
