@@ -104,8 +104,13 @@ class PoseFinishViewModel {
     }
   }
 
-  int getSeconds() {
-    return ExerciseVariables.getSecondsSpent();
+  int getTimePerformed() {
+    final seconds = ExerciseVariables.getSecondsSpent();
+    return (seconds<60) ? seconds : (seconds/60).round();
+  }
+  String getTimePerformedTitle() {
+    final seconds = ExerciseVariables.getSecondsSpent();
+    return (seconds<60) ? "Seconds" : "Minutes";
   }
 
   bool shouldCelebrate() {

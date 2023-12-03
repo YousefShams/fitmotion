@@ -12,7 +12,7 @@ class SignupGoalsRadio extends StatelessWidget {
     return Align(
       alignment: Alignment.topLeft,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(0,0,0,25),
+        padding: const EdgeInsets.fromLTRB(0,0,0,20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

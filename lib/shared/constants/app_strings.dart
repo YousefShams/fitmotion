@@ -104,10 +104,12 @@ class AppStrings {
   static const relaxationYoga = "Relaxing Yoga";
   static const balanceYoga = "Balance & Flexibility";
   static const strengthYoga = "Strength & Focus";
+  static const fatBurningYoga = "Fat-Burning Yoga";
 
   static const relaxationYogaDescription = "Relaxing Yoga Flow for Stress Relief";
   static const balanceYogaDescription = "Harmony in Motion, Strengthening Core Balance";
   static const strengthYogaDescription = "Empower Body, Sharpen Mind with Yoga";
+  static const fatBurningYogaDescription = "our daily fat-burning yoga routine";
 
   static const monthlyPlans = "4 Week Plans";
   static const your4WeekPlans = "Your 4 Week Plans";

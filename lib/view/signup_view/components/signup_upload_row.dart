@@ -10,28 +10,31 @@ class SignupUploadImageRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        SignupUploadImageButton(cubit.uploadProfilePhotoEvent),
-        const Spacer(),
-        Visibility(
-          visible: !cubit.imageLoading,
-          replacement: const CircularProgressIndicator(),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(3),
-            child: (cubit.imgUrl == null) ? Image.asset(
-              AssetsData.profileImageUrls[cubit.gender]["small"],
-              alignment: Alignment.topCenter,
-              width: 40,
-              height:40,
-              fit: BoxFit.cover,
-            )
-            : Image.network(cubit.imgUrl.toString() , height: 40,),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 35.0),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          SignupUploadImageButton(cubit.uploadProfilePhotoEvent),
+          const Spacer(),
+          Visibility(
+            visible: !cubit.imageLoading,
+            replacement: const CircularProgressIndicator(),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(3),
+              child: (cubit.imgUrl == null) ? Image.asset(
+                AssetsData.profileImageUrls[cubit.gender]["small"],
+                alignment: Alignment.topCenter,
+                width: 40,
+                height:40,
+                fit: BoxFit.cover,
+              )
+              : Image.network(cubit.imgUrl.toString() , height: 40,),
+            ),
           ),
-        ),
-        const SizedBox(width: 40)
-      ],
+          const SizedBox(width: 40)
+        ],
+      ),
     );
   }
 }

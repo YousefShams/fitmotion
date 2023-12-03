@@ -14,13 +14,15 @@ class LoginRegisterRow extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Text(
-            'Don\'t have an account?',
+            'Don\'t have an account?', style: TextStyle(fontSize: 13),
           ),
+          const SizedBox(width: 5),
           TextButton(
             onPressed: () { Navigator.pushNamed(context, AppRoutes.signupRoute); },
+            style: const ButtonStyle(padding: MaterialStatePropertyAll(EdgeInsets.zero)),
             child: const Text(
               'Register Now',
-              style: TextStyle(color: AppStyles.primaryColorDarker),
+              style: TextStyle(color: AppStyles.primaryColorDarker, fontSize:13),
             ),
           ),
         ]

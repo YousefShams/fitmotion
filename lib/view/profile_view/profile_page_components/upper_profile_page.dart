@@ -6,8 +6,8 @@ import 'package:lottie/lottie.dart';
 import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/shared/services/utils.dart';
 
+import '../../../shared/routes/app_routes.dart';
 import '../../../shared/styles/app_styles.dart';
-
 
 const double coverHeight1 =120;
 
@@ -29,8 +29,19 @@ class UpperProfilePage extends StatelessWidget {
             child: CoverImage(),
           ),
           Positioned(
-
-            child: ProfileImage(imgUrl: imgPath),
+            child: Stack(
+              alignment: AlignmentDirectional.bottomEnd,
+              children: [
+                ProfileImage(imgUrl: imgPath),
+                GestureDetector(
+                  onTap: () { Navigator.pushReplacementNamed(context, AppRoutes.editProfileRoute); },
+                  child: const CircleAvatar(
+                    backgroundColor: AppStyles.primaryColorDark,
+                    child: Icon(Icons.edit_rounded, color: Colors.black87),
+                  ),
+                )
+              ],
+            ),
           ),
         ],
       ),

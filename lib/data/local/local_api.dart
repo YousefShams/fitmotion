@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:hive/hive.dart';
 import '../../shared/constants/database_keys.dart';
 
+
 class LocalApi {
 
   LocalApi._internal();

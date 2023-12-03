@@ -23,9 +23,7 @@ class ProgramExercisesCubit extends Cubit<ProgramExercisesState> {
   //EVENTS
   void getPoses(DailyPlan dailyPlan) async {
     emit(ProgramExercisesLoadingState());
-
     plan = dailyPlan;
-
     emit(ProgramExercisesSuccessState());
   }
 
@@ -34,7 +32,7 @@ class ProgramExercisesCubit extends Cubit<ProgramExercisesState> {
     return exerciseRepo.calculateExerciseEstimatedTime(plan.exercises);
   }
 
-  Future onStartPressed(context) async {
+  void onStartPressed(context) {
     getPoses(plan);
     ExerciseVariables.setExerciseMode(ExerciseMode.dailyPlan);
     ExerciseVariables.setExercises(plan.exercises);

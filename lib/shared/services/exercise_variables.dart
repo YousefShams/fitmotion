@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:collection/collection.dart';
 import 'package:onboarding/model/monthly_plan.dart';
 import 'package:onboarding/shared/enums/activity_type_enum.dart';
@@ -38,7 +40,7 @@ class ExerciseVariables {
   }
 
   static void setExercises(List<Activity> poses) {
-    currentExercises[exerciseMode] = poses;
+    currentExercises[exerciseMode]?.addAll(poses);
   }
 
   static void setPlan(MonthlyPlan monthlyPlan) {
@@ -69,10 +71,12 @@ class ExerciseVariables {
   }
 
   static void update(int seconds, Map<int,int> errors, List<double> accuracies,
-      double exerciseMET, int bodyWeight, ActivityType exerciseType, double score) {
+      double exerciseMET, int bodyWeight, ActivityType exerciseType,
+      double score, int frameTime, int visibleTimes) {
 
     updateAccuracies(accuracies);
-    updateCalories(exerciseMET, seconds, bodyWeight, exerciseType, score);
+    updateCalories(exerciseMET, seconds, bodyWeight, exerciseType, score,
+        visibleTimes, frameTime);
     updateSecondsSpent(seconds);
     updateReportErrors(errors);
   }
@@ -95,10 +99,14 @@ class ExerciseVariables {
   }
 
   static void updateCalories (double exerciseMET, int seconds, int userWeight,
-      ActivityType exerciseType, double score) {
+      ActivityType exerciseType, double score, int visibleTimes, int frameTime) {
     final fitnessSeconds = score/ExerciseConsts.fitnessScoreAddFactor*5;
-    final yogaSeconds = seconds;
+    final userVisibilityFactor = min(1, (visibleTimes/(1000/frameTime))/seconds);
+    final yogaSeconds = seconds * userVisibilityFactor;
     final calsSeconds = exerciseType==ActivityType.yoga ? yogaSeconds : fitnessSeconds;
+    print("yogaSeconds : $visibleTimes");
+
+
     calories +=  exerciseMET * userWeight * (calsSeconds/60/60);
   }
 

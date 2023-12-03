@@ -1,6 +1,6 @@
 
 class GeneralConstants {
 
-  static const developerMail = "yousefshams232@gmail.com";
+  static const developerMail = "fitkit.dev@gmail.com";
 
 }

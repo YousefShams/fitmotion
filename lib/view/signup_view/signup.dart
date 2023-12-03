@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/shared/components/loading_screen.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
+import 'package:onboarding/view/signup_view/components/signup_agree.dart';
+import 'package:onboarding/view/signup_view/components/signup_bottom_buttons.dart';
 import 'package:onboarding/view/signup_view/components/signup_goals_radio.dart';
 import 'package:onboarding/view/signup_view/components/signup_password.dart';
 import '../../shared/services/utils.dart';
@@ -72,42 +74,14 @@ class SignupScreen extends StatelessWidget {
                                     SignupAgeSlider(cubit.age, cubit.ageChangeEvent),
                                     SignupWeightSlider(cubit.weight, cubit.weightChangeEvent),
                                     SignupUploadImageRow(cubit),
+                                    const SignupPoliciesAgree(),
                                   ],
                                 ),
                               ),
                             ],
                           ),
                         ),
-                        Padding(
-                          padding: const EdgeInsets.all(20),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Visibility(
-                                visible : cubit.currentPage != 0,
-                                child: FloatingActionButton(
-                                  onPressed: () { cubit.onPageChange(false,context); },
-                                  elevation: 0,
-                                  child: const Icon(Icons.arrow_back_ios_rounded, color: Colors.white,),
-                                ),
-                              ),
-                              const Spacer(),
-                              FloatingActionButton(
-                                onPressed: state is ImageUploadLoadingState
-                                    ? null :() { cubit.onPageChange(true,context);},
-                                elevation: 0,
-                                backgroundColor: state is ImageUploadLoadingState
-                                    ? Colors.grey : null,
-                                child: Icon(
-                                  (cubit.currentPage==cubit.maxPageIndex)
-                                    ? Icons.check_rounded
-                                    : Icons.arrow_forward_ios_rounded,
-                                  color: Colors.white
-                                ),
-                              ),
-                            ],
-                          ),
-                        )
+                        SignupBottomButtons(cubit: cubit, state: state)
                       ],
                     ),
                   ),

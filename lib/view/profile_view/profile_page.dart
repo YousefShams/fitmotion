@@ -25,7 +25,7 @@ class ProfilePage extends StatelessWidget {
             return const LoadingScreen();
           } else {
               return RefreshIndicator(
-                onRefresh: () async {await cubit.getUser();},
+                onRefresh: () async { await cubit.getUser(); },
                 child: Scaffold(
                   body: AnimatedOpacityTransition(
                       ListView(

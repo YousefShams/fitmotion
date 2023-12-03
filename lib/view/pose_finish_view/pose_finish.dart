@@ -53,8 +53,9 @@ class _PoseFinishScreenState extends State<PoseFinishScreen> {
                 valueString : viewModel.getValueString()
               ),
               PoseFinishDetails(
-                firstTitle: "Exercises", firstValue: viewModel.poses.length,
-                secondTitle: "Seconds", secondValue: viewModel.getSeconds()
+                exercisesLength: viewModel.poses.length,
+                time: viewModel.getTimePerformed(),
+                timeTitle : viewModel.getTimePerformedTitle()
               ),
               const Spacer(),
               Row(

@@ -28,12 +28,13 @@ class AppStyles {
   static const double landmarkLineWidth = 9;
   static const double landmarkCircleSize = 10;
 
-  static List<Color> get exploreColors => [
+  static final exploreColors = [
     const Color(0xFFF5BEA0),
     const Color(0xFF9F7DFD),
     navBarColor,
     Colors.lightBlueAccent,
     Colors.yellow[300]!,
+    Colors.pink[400]!,
     Colors.redAccent,
     Colors.blue[300]!,
     const Color(0xFFF5A0F1),
@@ -44,7 +45,7 @@ class AppStyles {
   static final List<Color> colorList = [
   ...List.generate(40, (i) => wrongColor),
   ...List.generate(20, (i) => Colors.pink),
-    ...List.generate(20, (i) => Colors.deepOrange),
+  ...List.generate(20, (i) => Colors.deepOrange),
   ...List.generate(30, (i) => perfectPoseColor),
   ];
 

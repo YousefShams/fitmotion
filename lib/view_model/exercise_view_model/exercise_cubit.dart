@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
@@ -70,7 +71,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   int initTimerCounter = ExerciseConsts.countdownTime;
   bool isInitTimerDone = false;
 
-  int exerciseCounter = 0;
+  int prevExerciseCounter = 0;
+  int currExerciseCounter = 0;
 
   int secondsElapsed = 0;
   bool isExerciseTimerDone = false;
@@ -93,7 +95,9 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   bool isExerciseTrackerEmpty = true;
   final mirrorCheckerInfo = MirrorCheckerInfo();
 
-
+  int get timesRemaining => exercise.length - currExerciseCounter;
+  bool get isNotInLast5 => !(timesRemaining<=5 && timesRemaining!=exercise.length);
+  List<int> frameTimes = [];
 
   //EVENTS
   void processCameraFrames(exercisePose, context, screenHeight, screenWidth) async {
@@ -227,27 +231,31 @@ class ExerciseCubit extends Cubit<ExerciseState> {
               );
 
 
-              reportErrors = detectorRepo.calculateReportErrors(
-                  angleResults, reportErrors, startTime, isSpeech: false);
+              reportErrors = detectorRepo.calculateReportErrors(angleResults,
+                  reportErrors, startTime, isSpeech: false);
 
+              final hasSpoke = await errorDisplayRepo.speakExerciseErrors(
+                  coachErrors, lastSpeak, angleResults, exercise.calculator.getType(),
+                  isPoseMirrored, isNotInLast5);
 
-              final hasSpoke = await errorDisplayRepo.speakExerciseErrors(coachErrors,
-                  lastSpeak, angleResults, exercise.calculator.getType(), isPoseMirrored);
               handleLastSpeakError(hasSpoke);
               handleGuideAnimation(hasSpoke);
 
-              lastSpeak = await successSpeechRepo.speakCheers(lastSpeak, prevCurrentScore, currentScore);
-
-
+              lastSpeak = await successSpeechRepo.speakCheers(lastSpeak,
+                  prevCurrentScore, currentScore, isNotInLast5,
+                  exercise, timesRemaining);
             }
 
             else {
-              lastSpeak = await errorDisplayRepo.speakVisibilityError(
-                  exercise.side, lastSpeak, inFrame);
+              lastSpeak = await errorDisplayRepo.speakVisibilityError(exercise.side,
+                  lastSpeak, inFrame, isNotInLast5, exercise.calculator.getType());
 
               landmarksLineWidgets = [];
             }
 
+            if(inFrame) {
+              frameTimes.add(DateTime.now().difference(startTime).inMilliseconds);
+            }
             isDetecting = false;
             emit(ExerciseCameraSuccessState());
           }
@@ -289,17 +297,20 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
   void startExerciseTimer(context) {
 
-    exerciseTimer = Timer.periodic(const Duration(seconds: 1), (timer){
+    exerciseTimer = Timer.periodic(const Duration(seconds: 1), (timer) async {
       if(isInitTimerDone) {
-        if(exerciseCounter>=exercise.length) {
+        if(currExerciseCounter>=exercise.length) {
           emit(ExerciseCameraLoadingState());
           onExerciseFinish(context);
         }
 
         else {
           secondsElapsed++;
-          exerciseCounter = calculatorRepo.updateTimesPerformed(currentScore,
-              exerciseCounter, exercise.calculator.getType(), inExerciseList);
+          prevExerciseCounter = currExerciseCounter;
+          currExerciseCounter = calculatorRepo.updateTimesPerformed(currentScore,
+              currExerciseCounter, exercise.calculator.getType(), inExerciseList);
+          lastSpeak = await successSpeechRepo.speakLast5Count(prevExerciseCounter,
+              currExerciseCounter, exercise.length, lastSpeak);
           emit(ExerciseExerciseCounterState());
         }
       }
@@ -315,8 +326,11 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     TtsRepository.stop();
 
     final bodyWeight = userRepo.getCurrentUserFromLocal()!.weight;
+
     ExerciseVariables.update(secondsElapsed, reportErrors,
-        accuracies, exercise.met, bodyWeight, exercise.calculator.getType(), currentScore);
+        accuracies, exercise.met, bodyWeight, exercise.calculator.getType(),
+        currentScore, (frameTimes.isNotEmpty) ? frameTimes.average.toInt() : 200,
+        frameTimes.length);
 
 
     if(!ExerciseVariables.isLastExercise()) {

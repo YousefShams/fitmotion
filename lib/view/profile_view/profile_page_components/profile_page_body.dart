@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:onboarding/shared/constants/privacy_policy_text.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
 import '../../../repository/authentication_repository.dart';
 import '../../../shared/components/default_button.dart';
+import '../../../shared/components/page_transition.dart';
+import '../../../shared/components/policies_screen.dart';
 import '../../../shared/styles/app_styles.dart';
 
 class ProfilePageBody extends StatelessWidget {
@@ -18,9 +21,15 @@ class ProfilePageBody extends StatelessWidget {
             Navigator.pushNamed(context, AppRoutes.progressRoute);
           },),
         Divider(color: Colors.blueGrey[50]!.withOpacity(0.5), height: 0),
-        ProfileMenuWidget(title: 'Edit Profile', icon: Icons.edit, onPress: () { Navigator.pushReplacementNamed(context, AppRoutes.editProfileRoute); },),
-        Divider(color: Colors.blueGrey[50]!.withOpacity(0.5), height: 0),
+        //ProfileMenuWidget(title: 'Edit Profile', icon: Icons.edit, onPress: () { Navigator.pushReplacementNamed(context, AppRoutes.editProfileRoute); },),
+        //Divider(color: Colors.blueGrey[50]!.withOpacity(0.5), height: 0),
         ProfileMenuWidget(title: 'Settings', icon: Icons.settings, onPress: () { Navigator.pushNamed(context, AppRoutes.settingsRoute); },),
+        Divider(color: Colors.blueGrey[50]!.withOpacity(0.5), height: 0),
+        ProfileMenuWidget(title: privacyPolicyTitle, icon: Icons.lock,
+          onPress: () {
+            Navigator.push(context, PageTransition(
+                const PolicyScreen(title: privacyPolicyTitle, text:privacyPolicyText)));
+          },),
         Divider(color: Colors.blueGrey[50]!.withOpacity(0.5), height: 0),
         const SizedBox(height: 60),
         DefaultButton(

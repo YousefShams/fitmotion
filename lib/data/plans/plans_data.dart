@@ -236,6 +236,27 @@ final dailyPlans = {
       {"name": "Mountain", "length": 30}
     ]
   },
+  "yogaFat" : {
+    "id": "yogaFat",
+    "title" : AppStrings.dailyYoga,
+    "name": AppStrings.fatBurningYoga,
+    "subtitle" : AppStrings.fatBurningYogaDescription,
+    "category": ActivityCategory.fullBody,
+    "animationPath": AssetsData.sidePlankImage,
+    "exercises" : [
+      {"name": "Mountain", "length": 90},
+      {"name": "Chair", "length": 180},
+      {"name": "Warrior II", "length": 240},
+      {"name": "Warrior III", "length": 180},
+      {"name": "Plank", "length": 120},
+      {"name": "Side Plank", "length": 180},
+      {"name": "Revolved Triangle", "length": 180},
+      {"name": "Boat", "length": 120},
+      {"name": "Mountain", "length": 120},
+      {"name": "Half Moon", "length": 180},
+      {"name": "Star", "length": 120}
+    ]
+  },
 };
 
 final monthlyPlans = {

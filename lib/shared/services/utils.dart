@@ -9,6 +9,7 @@ import '../../model/angle_model.dart';
 import '../../model/fitness_activity_model.dart';
 import '../../model/yoga_activity_model.dart';
 import '../constants/assets_data.dart';
+import '../enums/activity_type_enum.dart';
 
 class Utils {
 
@@ -166,6 +167,23 @@ class Utils {
     String minutesText = ("$minutesInt".length > 1) ? "$minutesInt" : "0$minutesInt";
     String secondsText = ("$secondsInt".length > 1) ? "$secondsInt" : "0$secondsInt";
     return "$minutesText:$secondsText";
+  }
+
+  static String getExerciseLengthTtsString(ActivityType type, int length) {
+    if(type == ActivityType.yoga) {
+      final isMinutes = length>=60;
+      final duration = (isMinutes) ? "${(length/60).floor()}" : "$length";
+      final pluralChar = (length>=120) ? "s" : "";
+      final durationUnit = (isMinutes) ? "minute$pluralChar" : "seconds";
+      final durationStr = "$duration $durationUnit";
+      final additionalSeconds = ( (length/60) - (length/60).floor() ) * 60;
+      final additionalDurationStr = (isMinutes && additionalSeconds!=0)
+          ? "and ${additionalSeconds.round()} seconds" : "";
+      return "$durationStr $additionalDurationStr";
+    }
+    else {
+      return "$length repetitions";
+    }
   }
 
 }

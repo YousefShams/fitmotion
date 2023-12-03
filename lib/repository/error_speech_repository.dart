@@ -12,30 +12,33 @@ import '../shared/constants/exercise_constants.dart';
 class ErrorSpeechRepository {
 
   Future<bool> speakExerciseErrors(Map<int, int> anglesErrorTimes, DateTime lastSpeak,
-      Map<int, AngleResult> angleResults, ActivityType exerciseType, Map<int,bool> mirrors) async {
+      Map<int, AngleResult> angleResults, ActivityType exerciseType,
+      Map<int,bool> mirrors, bool isNotInLast5) async {
 
     bool hasSpoken = false;
     if(angleResults.isEmpty) return hasSpoken;
 
-    if(DateTime.now().difference(lastSpeak).inSeconds > ExerciseConsts.speakEverySeconds) {
+    if(isNotInLast5) {
+      if(DateTime.now().difference(lastSpeak).inSeconds > ExerciseConsts.speakEverySeconds) {
 
-      final errorDurationForSpeech = (exerciseType == ActivityType.yoga )
-          ? ExerciseConsts.errorDurationForYogaSpeech
-          : ExerciseConsts.errorDurationForFitnessSpeech;
+        final errorDurationForSpeech = (exerciseType == ActivityType.yoga )
+            ? ExerciseConsts.errorDurationForYogaSpeech
+            : ExerciseConsts.errorDurationForFitnessSpeech;
 
-      final index= CalculatorRepository.getHighestErrorIndex(anglesErrorTimes,
-          errorDurationForSpeech);
+        final index= CalculatorRepository.getHighestErrorIndex(anglesErrorTimes,
+            errorDurationForSpeech);
 
-      if(angleResults[index]!= null && angleResults[index]?.correctionText!=null
-          && anglesErrorTimes[index]!/1000 >= errorDurationForSpeech) {
+        if(angleResults[index]!= null && angleResults[index]?.correctionText!=null
+            && anglesErrorTimes[index]!/1000 >= errorDurationForSpeech) {
 
-        final mirrorIndex = _getMirrorErrorIndex(index, mirrors, angleResults);
+          final mirrorIndex = _getMirrorErrorIndex(index, mirrors, angleResults);
 
-        final correction = _formatCorrectionText(angleResults[index]!.correctionText!,
-            angleResults[index]!.name, mirrorIndex);
+          final correction = _formatCorrectionText(angleResults[index]!.correctionText!,
+              angleResults[index]!.name, mirrorIndex);
 
-        await TtsRepository.speak(correction);
-        hasSpoken = true;
+          await TtsRepository.speak(correction);
+          hasSpoken = true;
+        }
       }
     }
 
@@ -43,9 +46,11 @@ class ErrorSpeechRepository {
   }
 
 
-  Future<DateTime> speakVisibilityError(bool side, lastSpeak, bool inFrame) async {
+  Future<DateTime> speakVisibilityError(bool side, lastSpeak,
+      bool inFrame, bool notInLast5, ActivityType type) async {
 
-    if(DateTime.now().difference(lastSpeak).inSeconds > ExerciseConsts.speakEverySeconds) {
+    if(DateTime.now().difference(lastSpeak).inSeconds >
+        ExerciseConsts.speakEverySeconds && (notInLast5||type==ActivityType.fitness)) {
       final String text;
 
       if(!inFrame) {
