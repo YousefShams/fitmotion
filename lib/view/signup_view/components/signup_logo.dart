@@ -19,7 +19,7 @@ class _SignupLogoState extends State<SignupLogo> with SingleTickerProviderStateM
   void initState() {
     super.initState();
 
-    controller = AnimationController(vsync: this, duration: const Duration(seconds: 6),)
+    controller = AnimationController(vsync: this, duration: const Duration(seconds: 5),)
       ..repeat(reverse: true)
       ..addListener( () {setState(() {}); } );
 
@@ -30,13 +30,14 @@ class _SignupLogoState extends State<SignupLogo> with SingleTickerProviderStateM
   @override
   Widget build(BuildContext context) {
     final animVal = (animation.value >= 0.5) ? 2*(0.5 -(animation.value-0.5)) : 2*animation.value;
+    const size = 195.0;
     return Stack(
         alignment: Alignment.bottomCenter,
         children: [
           Transform.scale(
             scale: animVal*(-25/100) + (70/100),
             child:  Container(
-                height: 170.0,
+                height: size,
                 decoration:  BoxDecoration(
                     gradient: LinearGradient(colors: [AppStyles.signupCircleColor, Colors.lightGreenAccent.withBlue((animVal*255).toInt())]),
                     //color: AppStyles.signupCircleColor,//AppStyles.primaryColor,
@@ -46,7 +47,7 @@ class _SignupLogoState extends State<SignupLogo> with SingleTickerProviderStateM
           ),
           Transform.translate(
             offset: Offset(0, animVal*-50),
-            child: Image.asset('assets/images/signup.png', width: 170),
+            child: Image.asset('assets/images/signup.png', width: size),
           ),
         ]
     );

@@ -19,7 +19,7 @@ class PolicyScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              PageTitle(title),
+              PageTitle(title, topPadding: 13),
               const SizedBox(height: 20),
               Text(text)
             ],

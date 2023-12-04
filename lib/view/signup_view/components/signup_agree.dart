@@ -14,15 +14,13 @@ class SignupPoliciesAgree extends StatelessWidget {
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         padding: MaterialStatePropertyAll(EdgeInsets.zero));
     return Align(
-      alignment: Alignment.center,
       child: Padding(
-        padding: const EdgeInsets.only(top: 8.0),
+        padding: const EdgeInsets.only(top: 8.0, bottom: 20),
         child: Wrap(
-          alignment: WrapAlignment.center,
           spacing: 5,
           runSpacing: 0,
           children: [
-            Text("By creating an account you agree to our",
+            Text("By creating an account you agree to", textAlign: TextAlign.center,
                 style: TextStyle(color: Colors.blueGrey[700],fontSize: 13.5, fontWeight: FontWeight.w500)),
             TextButton(onPressed: (){
               Navigator.push(context, PageTransition(

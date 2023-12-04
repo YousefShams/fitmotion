@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/shared/components/loading_screen.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
-import 'package:onboarding/view/signup_view/components/signup_agree.dart';
 import 'package:onboarding/view/signup_view/components/signup_bottom_buttons.dart';
 import 'package:onboarding/view/signup_view/components/signup_goals_radio.dart';
 import 'package:onboarding/view/signup_view/components/signup_password.dart';
@@ -39,7 +38,7 @@ class SignupScreen extends StatelessWidget {
             return Scaffold(
                 body: SafeArea(
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20,20,20,0),
+                    padding: const EdgeInsets.fromLTRB(20,0,20,0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
@@ -54,7 +53,7 @@ class SignupScreen extends StatelessWidget {
                                   key: cubit.formKey,
                                   child: Column(
                                     children: [
-                                      const SizedBox(height: 10),
+                                      const SizedBox(height: 30),
                                       const SignupLogo(),
                                       const SignupTitle(),
                                       SignupTextField(AppStrings.fullName, cubit),
@@ -68,13 +67,12 @@ class SignupScreen extends StatelessWidget {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    const SizedBox(height: 10),
+                                    const SizedBox(height: 30),
                                     SignupGenderRadio(cubit.gender, cubit.genderToggleEvent),
                                     SignupGoalsRadio(cubit.goal, cubit.goalToggleEvent),
                                     SignupAgeSlider(cubit.age, cubit.ageChangeEvent),
                                     SignupWeightSlider(cubit.weight, cubit.weightChangeEvent),
                                     SignupUploadImageRow(cubit),
-                                    const SignupPoliciesAgree(),
                                   ],
                                 ),
                               ),

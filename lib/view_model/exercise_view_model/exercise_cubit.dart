@@ -133,7 +133,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
         // Showing the instructions to the user if it's the first time
         if(isExerciseTrackerEmpty) {
           await showModalBottomSheet(context: context,
-              builder: (context)=>const InstructionsGuide(), shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))));
+              builder: (context)=>const InstructionsGuide(), shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20)))
+          );
         }
 
 
@@ -256,8 +257,13 @@ class ExerciseCubit extends Cubit<ExerciseState> {
             if(inFrame) {
               frameTimes.add(DateTime.now().difference(startTime).inMilliseconds);
             }
+
             isDetecting = false;
             emit(ExerciseCameraSuccessState());
+
+            if(timesRemaining <= 0) {
+              await onExerciseFinish(context);
+            }
           }
         });
 
@@ -299,12 +305,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
     exerciseTimer = Timer.periodic(const Duration(seconds: 1), (timer) async {
       if(isInitTimerDone) {
-        if(currExerciseCounter>=exercise.length) {
-          emit(ExerciseCameraLoadingState());
-          onExerciseFinish(context);
-        }
-
-        else {
+        if(timesRemaining > 0) {
           secondsElapsed++;
           prevExerciseCounter = currExerciseCounter;
           currExerciseCounter = calculatorRepo.updateTimesPerformed(currentScore,
@@ -318,18 +319,21 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   }
 
 
-  void onExerciseFinish(context) {
+  Future onExerciseFinish(context) async {
+
+    emit(ExerciseCameraLoadingState());
 
     isExerciseTimerDone = true;
     exerciseTimer?.cancel();
-    Wakelock.disable();
-    TtsRepository.stop();
+    await closeStream();
+    await Wakelock.disable();
+    await TtsRepository.stop();
 
     final bodyWeight = userRepo.getCurrentUserFromLocal()!.weight;
     final frameTime = (frameTimes.isNotEmpty) ? frameTimes.average.toInt() : 200;
 
     ExerciseVariables.update(secondsElapsed, reportErrors, accuracies, exercise.met,
-        bodyWeight, exercise.calculator.getType(), currentScore, frameTime, frameTimes.length
+      bodyWeight, exercise.calculator.getType(), currentScore, frameTime, frameTimes.length
     );
 
 
@@ -397,21 +401,21 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     fitnessVolume = settingsData[DBKeys.fitnessVolumeKey] ?? fitnessVolume;
   }
 
-
-  @override
-  // close is a built-in cubit function that we override to perform some function
-  //when the cubit is close, or in another words when the screen that has that cubit is closed
-  Future<void> close() async {
-
+  Future closeStream() async {
     if(isCamInit) {
       await camController?.stopImageStream();
-      final CameraController? oldController = camController;
-      if (oldController != null) {
-        camController = null;
-        await oldController.dispose();
-      }
+      isCamInit = false;
     }
+  }
 
+  @override
+  Future<void> close() async {
+    await closeStream();
+    final CameraController? oldController = camController;
+    if (oldController != null) {
+      camController = null;
+      await oldController.dispose();
+    }
     await model.close();
     await audioService.stopWorkoutMusic();
     initTimer?.cancel();

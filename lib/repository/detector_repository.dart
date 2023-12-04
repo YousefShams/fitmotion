@@ -203,7 +203,9 @@ class DetectorRepository {
           double x3 = p2.x + (partLength * cos(angleRadians));
           double y3 = p2.y + (partLength * sin(angleRadians));
           result= Landmark(x3, y3, 0,nextLandmark.type,nextLandmark.index,100);
+          print('correction');
           final calcAngle= CalculatorRepository.calculateAngle([0,1,2],[p1,p2,result]);
+          print('end');
           isError = CalculatorRepository.calculateAngleDifferences(calcAngle.value, p1p2Angle) > 25;
           if(!isError) break;
         } while(isError);
@@ -220,6 +222,7 @@ class DetectorRepository {
     final leftHipCameraDistance = landmarks[ExerciseConsts.leftHip].z;
     final rightHipCameraDistance = landmarks[ExerciseConsts.rightHip].z;
     final isUserRight = rightHipCameraDistance <= leftHipCameraDistance;
+    print("IS USER INVERSED : ${isPoseRight != isUserRight}");
     return isPoseRight != isUserRight;
   }
 

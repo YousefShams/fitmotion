@@ -7,6 +7,7 @@ import 'package:onboarding/repository/encryption_repository.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/enums/user_goals_enum.dart';
 import 'package:onboarding/shared/services/utils.dart';
+import '../../main.dart';
 import '../../model/user_model.dart';
 import '../../repository/authentication_repository.dart';
 import 'signup_states.dart';
@@ -116,9 +117,10 @@ class SignupCubit extends Cubit<SignupState> {
         imgUrl: imgUrl,
       );
 
+
       try {
         await authRepo.signUpUser(user, passwordController.text);
-        Navigator.pushNamedAndRemoveUntil(context, AppRoutes.mainRoute, (_) => false);
+        navigatorKey.currentState?.pushNamedAndRemoveUntil(AppRoutes.mainRoute, (_) => false);
         emit(SignUpSuccessState());
       }
 
