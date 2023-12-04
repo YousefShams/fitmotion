@@ -35,9 +35,14 @@ class UpperProfilePage extends StatelessWidget {
                 ProfileImage(imgUrl: imgPath),
                 GestureDetector(
                   onTap: () { Navigator.pushReplacementNamed(context, AppRoutes.editProfileRoute); },
-                  child: const CircleAvatar(
-                    backgroundColor: AppStyles.primaryColorDark,
-                    child: Icon(Icons.edit_rounded, color: Colors.black87),
+                  child: Container(
+                    padding: const EdgeInsets.all(8.5),
+                    decoration: BoxDecoration(
+                      color: AppStyles.primaryColor,
+                      shape: BoxShape.circle,
+                      border: Border.all(width: 4, color: Theme.of(context).scaffoldBackgroundColor)
+                    ),
+                    child: const Icon(Icons.edit_rounded, color: Colors.black),
                   ),
                 )
               ],

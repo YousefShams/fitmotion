@@ -118,7 +118,7 @@ class DetectorRepository {
       final bool isUserSide;
       if(ratioAverage > 0.65){
         isUserSide = false;
-      } else if(ratioAverage < 0.5) {
+      } else if(ratioAverage < 0.45) {
         isUserSide = true;
       } else {
         isUserSide = isPoseSide;
@@ -150,6 +150,7 @@ class DetectorRepository {
       Map<int,int> anglesErrorTimes, List<Landmark> landmarks, Activity exercise,
       Map<int,Angle?> poseAngles) {
 
+    //return [];
     List<CorrectionLandmark> correctedLandmarks = [];
 
     //1- Getting most wrong angle index
@@ -192,6 +193,7 @@ class DetectorRepository {
 
         bool isError = false;
         late Landmark result;
+
 
         //5- Correcting the line direction
         do {

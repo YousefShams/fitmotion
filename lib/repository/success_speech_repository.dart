@@ -21,7 +21,9 @@ class SuccessSpeechRepository {
   Future<DateTime> speakCheers(DateTime lastSpeak, double prevCounter,
       double currCounter, bool notInLast5, Activity exercise, int timesRemaining) async {
 
-    if(currCounter >= prevCounter+ExerciseConsts.fitnessScoreAddFactor) audio.play(AssetsData.positiveAudio);
+    if(currCounter >= prevCounter+ExerciseConsts.fitnessScoreAddFactor) {
+      audio.play(AssetsData.positiveAudio, volume: 0.6);
+    }
 
     final type = exercise.calculator.getType();
     if(canSpeak(lastSpeak) && (notInLast5 || type == ActivityType.fitness)) {

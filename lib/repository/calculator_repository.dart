@@ -142,6 +142,27 @@ class CalculatorRepository {
     return result;
   }
 
+  static Map<int, Angle?> calculateBodyInvertedAngles(Map<int, Angle?> poseAngles) {
+
+    Map<int,Angle?> result = {};
+    poseAngles.forEach((index, angle) {
+      if(angle != null) {
+        if(angle.index % 2 == 0) {
+          final temp = angle.copyWith();
+          final prevAngle = poseAngles[index-1];
+          final angle1 = angle.copyWith(newValue: prevAngle?.value, newPredAcc: prevAngle?.predAccuracy);
+          final angle2 = prevAngle?.copyWith(newValue: temp.value, newPredAcc: temp.predAccuracy);
+          result[angle1.index] = angle1;
+          if(angle2!=null) result[angle2.index] = angle2;
+        }
+      } else {
+        result[index] = null;
+      }
+    });
+
+    return result;
+  }
+
   static Angle calculateInvertedAngle(Angle poseAngle) {
     Angle result = Angle(poseAngle.index,(poseAngle.value - 360).abs());
     return result;
@@ -169,7 +190,8 @@ class CalculatorRepository {
       final poseAngleDiffFrom180 = calculateAngleDifferences(poseAngle, 180);
       final userAngleDiffFrom180 = calculateAngleDifferences(userAngle, 180);
 
-      return poseAngleDiffFrom180 < userAngleDiffFrom180 ? CorrectionType.widen: CorrectionType.tighten;
+      return poseAngleDiffFrom180 < userAngleDiffFrom180
+          ? CorrectionType.widen: CorrectionType.tighten;
     }
 
   }

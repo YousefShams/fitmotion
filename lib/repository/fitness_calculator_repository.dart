@@ -12,7 +12,7 @@ import 'base_exercise_calculator_repository.dart';
 import 'calculator_repository.dart';
 
 
-class FitnessExerciseRepository implements BaseExerciseCalculatorRepository {
+class FitnessExerciseRepository extends BaseExerciseCalculatorRepository {
   
   final Map<int, Angle?> poseStartAngles;
   final Map<int, Angle?> poseEndAngles;
@@ -48,32 +48,41 @@ class FitnessExerciseRepository implements BaseExerciseCalculatorRepository {
   }
 
   @override
-  ExerciseFrameResult getResults(Map<int,Angle> userAngles, userDirection,
+  ExerciseFrameResult getResults(Map<int,Angle> userAngles, directionType,
       ActivityStatus status, bool isUserSideInversed) {
 
-    final startInverted = CalculatorRepository.calculateInvertedAngles(poseStartAngles);
-    final endInverted = CalculatorRepository.calculateInvertedAngles(poseEndAngles);
-    final Map<int,AngleResult> result;
+    Map<int,AngleResult> result;
     final Map<int, Angle?> destinationAngles;
-    bool closerToEnd = isCloserToEnd(userAngles, poseStartAngles, endAngles: poseEndAngles);
-    final isEndDestinationAngle = status==ActivityStatus.start ||
-        (status==ActivityStatus.outOfRange && closerToEnd);
+
+    bool closerToEnd = isCloserToEnd(userAngles, poseStartAngles, endAngles:poseEndAngles);
+    // final isEndDestinationAngle = (status==ActivityStatus.start) ||
+    //     (status==ActivityStatus.outOfRange && closerToEnd);
+
+    final Map<int,Angle?> startAngles;
+    final Map<int,Angle?> endAngles;
+    final isEndDestinationAngle = status==ActivityStatus.outOfRange && closerToEnd;
 
     if(!isUserSideInversed) {
-      result = calculateAllAnglesResult(userAngles, poseStartAngles, endAngles: poseEndAngles);
-      destinationAngles = isEndDestinationAngle ? poseEndAngles : poseStartAngles;
+      startAngles = poseStartAngles;
+      endAngles = poseEndAngles;
     } else {
-      result = calculateAllAnglesResult(userAngles, startInverted, endAngles: endInverted);
-      destinationAngles = isEndDestinationAngle ? endInverted : startInverted;
+      startAngles = CalculatorRepository.calculateInvertedAngles(poseStartAngles);
+      endAngles = CalculatorRepository.calculateInvertedAngles(poseEndAngles);
     }
+
+    result = calculateAllAnglesResult(userAngles, startAngles, endAngles: endAngles);
+    destinationAngles = isEndDestinationAngle ? endAngles : startAngles;
+
+    result = purifyBodySides(side, isUserSideInversed, userAngles, startAngles,
+        result, endAngles: endAngles);
 
     final errorResults = result.map((key, value) {
       final acc = (value.accuracyPercentage==null) ? null : 0.0;
       return MapEntry(key, AngleResult(value.name, acc, true,
-          ActivityStatus.poseFailed, CorrectionText.invalidBodyDirection()));
+         ActivityStatus.poseFailed, CorrectionText.invalidBodyDirection()));
     });
 
-    if(poseDirection != DirectionType.none && poseDirection != userDirection) {
+    if(poseDirection != DirectionType.none && poseDirection != directionType) {
       return ExerciseFrameResult(errorResults, destinationAngles);
     }
 
@@ -118,21 +127,20 @@ class FitnessExerciseRepository implements BaseExerciseCalculatorRepository {
 
   @override
   Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults,
-      Map<int,bool> mirrors, bool? shouldMirror, bool? isSideRight,
-      Map<int,bool> shouldMirrorResults) {
+      Map<int,bool> mirror, bool? isCurrentSideRight, Map<int,bool> shouldMirrorResults) {
 
-    if (shouldMirror == false || isSideRight == null) return angleResults;
+    if (isCurrentSideRight == null) return angleResults;
 
     Map<int, AngleResult> purifiedAngles = {};
 
 
     angleResults.forEach((index, angleResult) {
 
-      final isCurrentSideAngle = isSideRight ? index%2==0 : index%2!=0;
+      final isCurrentSideAngle = isCurrentSideRight ? index%2==0 : index%2!=0;
       if(isCurrentSideAngle) {
-        final mirrorIndex = isSideRight ? index-1 : index+1;
+        final mirrorIndex = isCurrentSideRight ? index-1 : index+1;
 
-        if(mirrors[index] == true && mirrors[mirrorIndex] == true
+        if(mirror[index] == true && mirror[mirrorIndex] == true
             && angleResult.accuracyPercentage!=null && shouldMirrorResults[mirrorIndex]!
             && angleResults[mirrorIndex]?.accuracyPercentage!=null) {
 

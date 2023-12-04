@@ -24,4 +24,6 @@ class Angle {
     return Angle(json["index"], json["value"]);
   }
 
+  Angle copyWith({double? newValue, double? newPredAcc}) =>
+      Angle(index, newValue ?? value, predAccuracy : newPredAcc ?? predAccuracy);
 }

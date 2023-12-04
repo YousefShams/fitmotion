@@ -10,7 +10,7 @@ import '../shared/enums/activity_direction_enum.dart';
 import '../shared/enums/activity_status_enum.dart';
 import '../shared/enums/activity_type_enum.dart';
 
-class YogaExerciseRepository implements BaseExerciseCalculatorRepository {
+class YogaExerciseRepository extends BaseExerciseCalculatorRepository {
 
   final Map<int, Angle?> poseAngles;
   final DirectionType poseDirection;
@@ -22,18 +22,18 @@ class YogaExerciseRepository implements BaseExerciseCalculatorRepository {
   ExerciseFrameResult getResults(userAngles, directionType,
       ActivityStatus status, bool isUserSideInversed) {
 
-    final ExerciseFrameResult result;
+    ExerciseFrameResult result;
 
-    final invertedAngles = CalculatorRepository.calculateInvertedAngles(poseAngles);
+    final Map<int, Angle?> startAngles = (!isUserSideInversed) ? poseAngles
+        :CalculatorRepository.calculateInvertedAngles(poseAngles);
 
-    if(isUserSideInversed) {
-      final invertedAngleResults = calculateAllAnglesResult(userAngles, invertedAngles);
-      result = ExerciseFrameResult(invertedAngleResults, invertedAngles);
-    }
-    else {
-      final normalAngleResults = calculateAllAnglesResult(userAngles, poseAngles);
-      result = ExerciseFrameResult(normalAngleResults, poseAngles);
-    }
+    final angleResults = calculateAllAnglesResult(userAngles, startAngles);
+    result = ExerciseFrameResult(angleResults, startAngles);
+
+    final purifiedSideResult = purifyBodySides(side, isUserSideInversed,
+        userAngles, startAngles, result.angleResults);
+
+    result = ExerciseFrameResult(purifiedSideResult, result.destinationAngles);
 
     if(poseDirection != directionType) {
       final errorResults = result.angleResults.map(
@@ -48,21 +48,21 @@ class YogaExerciseRepository implements BaseExerciseCalculatorRepository {
 
   @override
   Map<int, AngleResult> purifyResults(Map<int, AngleResult> angleResults,
-      Map<int,bool> isIndexHasMirror, bool? shouldMirror, bool? isSideRight,
+      Map<int,bool> mirror, bool? isCurrentSideRight,
       Map<int,bool> shouldMirrorResults) {
 
-    if (shouldMirror==false || isSideRight==null) return angleResults;
+    if (isCurrentSideRight==null) return angleResults;
 
     Map<int, AngleResult> purifiedAngles = {};
 
     angleResults.forEach((index, angleResult) {
 
-      final isCurrentSideAngle = isSideRight ? index%2==0 : index%2!=0;
+      final isCurrentSideAngle = isCurrentSideRight ? index%2==0 : index%2!=0;
       if(isCurrentSideAngle) {
-        final mirrorIndex = isSideRight ? index-1 : index+1;
+        final mirrorIndex = isCurrentSideRight ? index-1 : index+1;
         final isError= angleResult.isError || angleResults[mirrorIndex]!.isError;
 
-        if(isIndexHasMirror[index]! && isError && shouldMirrorResults[mirrorIndex]!
+        if(mirror[index]! && isError && shouldMirrorResults[mirrorIndex]!
             && angleResult.accuracyPercentage!=null
             && angleResults[mirrorIndex]?.accuracyPercentage!=null)  {
 
@@ -116,12 +116,13 @@ class YogaExerciseRepository implements BaseExerciseCalculatorRepository {
   }
 
   @override
-  Map<int, AngleResult> calculateAllAnglesResult(userAngles, Map<int,Angle?> angles, {endAngles}) {
+  Map<int, AngleResult> calculateAllAnglesResult(userAngles,
+      Map<int,Angle?> startAngles, {endAngles}) {
 
     Map<int, AngleResult> anglesResults = {};
 
-    if (userAngles.length == angles.length) {
-      angles.forEach((index, poseAngle) {
+    if (userAngles.length == startAngles.length) {
+      startAngles.forEach((index, poseAngle) {
         anglesResults[index] = CalculatorRepository.calculatePoseAngleResult(
             userAngles[index], poseAngle, ExerciseConsts.yogaAngleThresholds);
       });

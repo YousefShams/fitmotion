@@ -196,8 +196,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
               mirrorCheckerInfo.addItem(isCurrentSideRight, landmarks,
                   angles, frameResults.angleResults);
 
-              final angleResults = exerciseCalculator.purifyResults(frameResults
-                  .angleResults, isPoseMirrored, exercise.mirror,
+              final angleResults = exerciseCalculator.purifyResults(
+                  frameResults.angleResults, isPoseMirrored,
                   isCurrentSideRight, shouldMirrorResults);
 
 
@@ -326,11 +326,11 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     TtsRepository.stop();
 
     final bodyWeight = userRepo.getCurrentUserFromLocal()!.weight;
+    final frameTime = (frameTimes.isNotEmpty) ? frameTimes.average.toInt() : 200;
 
-    ExerciseVariables.update(secondsElapsed, reportErrors,
-        accuracies, exercise.met, bodyWeight, exercise.calculator.getType(),
-        currentScore, (frameTimes.isNotEmpty) ? frameTimes.average.toInt() : 200,
-        frameTimes.length);
+    ExerciseVariables.update(secondsElapsed, reportErrors, accuracies, exercise.met,
+        bodyWeight, exercise.calculator.getType(), currentScore, frameTime, frameTimes.length
+    );
 
 
     if(!ExerciseVariables.isLastExercise()) {
