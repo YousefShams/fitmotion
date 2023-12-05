@@ -125,7 +125,7 @@ class ExerciseConsts {
 
   static const errorDurationForLandmarkCorrection = 5.0;
 
-  static double get errorDurationForFitnessSpeech => 0.65;
+  static const errorDurationForFitnessSpeech = 0.65;
 
   static const speakEverySeconds = 10;
 

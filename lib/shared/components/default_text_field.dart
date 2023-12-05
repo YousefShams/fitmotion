@@ -36,9 +36,9 @@ class DefaultTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(0,0,0,25),
+      padding: const EdgeInsets.fromLTRB(0,0,0,15),
       child: Container(
-        padding: EdgeInsets.all(padding ? 5 : 0),
+        padding: EdgeInsets.all(padding ? 3 : 0),
         decoration: BoxDecoration(
             color: Colors.grey[200],
             borderRadius: BorderRadius.circular(15),

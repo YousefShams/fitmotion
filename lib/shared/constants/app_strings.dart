@@ -156,6 +156,12 @@ class AppStrings {
     UserGoal.buildingMuscles : "Muscle Building"
   };
 
+  static const goalsSignupStrings = {
+    UserGoal.stayFit : "Stay Fit",
+    UserGoal.fatLoss : "Burn Fats",
+    UserGoal.buildingMuscles : "Build Muscles"
+  };
+
   static final categoriesStrings = {
     ActivityCategory.night: "Bedtime",
     ActivityCategory.morning: "Morning",

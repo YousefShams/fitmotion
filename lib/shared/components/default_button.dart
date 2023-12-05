@@ -6,7 +6,7 @@ import '../styles/app_styles.dart';
 class DefaultButton extends StatelessWidget {
 
   final String text;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final double size ;
   final double elevation;
   final bool expanded;
@@ -28,7 +28,7 @@ class DefaultButton extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),
         ),
-        color: color,
+        color: color ?? AppStyles.primaryColorDarker,
         textColor: Colors.white,
         splashColor: Colors.blue,
         elevation: elevation,

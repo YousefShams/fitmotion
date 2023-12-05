@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -27,7 +29,7 @@ class SignupCubit extends Cubit<SignupState> {
   var formKey = GlobalKey<FormState>();
   final pageController = PageController();
   int currentPage = 0;
-  int maxPageIndex = 1;
+  int maxPageIndex = 3;
 
   // Text-fields controllers
   TextEditingController nameController = TextEditingController();
@@ -37,13 +39,15 @@ class SignupCubit extends Cubit<SignupState> {
 
   //Initial values to the radios and sliders
   String gender = "female";
-  UserGoal goal = UserGoal.buildingMuscles;
+  UserGoal goal = UserGoal.stayFit;
   double age = 25;
   double weight = 75;
   bool autoValidate = false;
   String? imgUrl;
   bool imageLoading = false;
   bool isFormValid = false;
+  final genderController = ScrollController();
+  bool isGenderDragEnd = true;
 
   // EVENTS
   // Event that runs whenever we change the value of gender radio button
@@ -52,6 +56,30 @@ class SignupCubit extends Cubit<SignupState> {
     emit(GenderToggleState());
   }
 
+
+  void initScrollListeners() {
+    genderController.addListener(() { emit(SignUpSuccessState()); });
+  }
+
+  void onGenderDrag(bool isTapDown) {
+    isGenderDragEnd = !isTapDown;
+    if(isGenderDragEnd) {
+      Future.delayed(const Duration(milliseconds: 0), (){
+        genderController.animateTo(genderScrollPercentage.roundToDouble()*genderController.position.maxScrollExtent,
+            duration: const Duration(milliseconds: 100), curve: Curves.linear);
+      });
+    }
+    emit(SignUpSuccessState());
+  }
+
+  double get genderScrollPercentage  {
+    if(!genderController.hasClients) return 0;
+    final minPos = genderController.position.minScrollExtent;
+    final maxPos = genderController.position.maxScrollExtent;
+    final currentPos = genderController.position.pixels;
+    final result = (currentPos-minPos) / (maxPos - minPos);
+    return result;
+  }
 
   void goalToggleEvent (UserGoal value) {
     goal = value;
@@ -145,9 +173,14 @@ class SignupCubit extends Cubit<SignupState> {
     }
 
     else {
-      if(currentPage == 0) isFormValid = formKey.currentState!.validate();
+      if(currentPage == 0) {
+        isFormValid = formKey.currentState!.validate();
+      } else if (currentPage==1) {
+        gender = genderScrollPercentage.round()==0 ? "male" : "female";
+        print(gender);
+      }
       if(isFormValid) {
-        currentPage = currentPage + ((next) ? 1 : -1);
+        currentPage = max(currentPage + ((next) ? 1 : -1), 0);
         pageController.animateToPage(currentPage,
             duration: const Duration(seconds: 1), curve: Curves.easeInOut);
         emit(SignUpSuccessState());
@@ -160,6 +193,7 @@ class SignupCubit extends Cubit<SignupState> {
     nameController.dispose();
     emailController.dispose();
     passwordController.dispose();
+    genderController.dispose();
     return super.close();
   }
 }

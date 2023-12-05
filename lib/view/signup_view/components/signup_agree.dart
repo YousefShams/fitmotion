@@ -13,28 +13,27 @@ class SignupPoliciesAgree extends StatelessWidget {
       minimumSize: MaterialStatePropertyAll(Size(0, 30)),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         padding: MaterialStatePropertyAll(EdgeInsets.zero));
-    return Align(
-      child: Padding(
-        padding: const EdgeInsets.only(top: 8.0, bottom: 20),
-        child: Wrap(
-          spacing: 5,
-          runSpacing: 0,
-          children: [
-            Text("By creating an account you agree to", textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.blueGrey[700],fontSize: 13.5, fontWeight: FontWeight.w500)),
-            TextButton(onPressed: (){
-              Navigator.push(context, PageTransition(
-                  const PolicyScreen(title: termsAndConditionsTitle, text:termsAndConditionsText)));
+    return Padding(
+      padding: const EdgeInsets.only(top: 8.0, bottom: 20),
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 5,
+        runSpacing: 0,
+        children: [
+          Text("By creating an account you agree to", textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.blueGrey[700],fontSize: 13.5, fontWeight: FontWeight.w500)),
+          TextButton(onPressed: (){
+            Navigator.push(context, PageTransition(
+                const PolicyScreen(title: termsAndConditionsTitle, text:termsAndConditionsText)));
+          },
+              style: btnStyle, child: const Text(termsAndConditionsTitle)),
+          const SizedBox(width: 0),
+          TextButton(onPressed: (){
+            Navigator.push(context, PageTransition(
+              const PolicyScreen(title: privacyPolicyTitle, text:privacyPolicyText)));
             },
-                style: btnStyle, child: const Text(termsAndConditionsTitle)),
-            const SizedBox(width: 0),
-            TextButton(onPressed: (){
-              Navigator.push(context, PageTransition(
-                const PolicyScreen(title: privacyPolicyTitle, text:privacyPolicyText)));
-              },
-                style: btnStyle, child: const Text(privacyPolicyTitle))
-          ],
-        ),
+              style: btnStyle, child: const Text(privacyPolicyTitle))
+        ],
       ),
     );
   }

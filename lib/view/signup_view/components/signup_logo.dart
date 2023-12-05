@@ -30,7 +30,7 @@ class _SignupLogoState extends State<SignupLogo> with SingleTickerProviderStateM
   @override
   Widget build(BuildContext context) {
     final animVal = (animation.value >= 0.5) ? 2*(0.5 -(animation.value-0.5)) : 2*animation.value;
-    const size = 195.0;
+    const size = 190.0;
     return Stack(
         alignment: Alignment.bottomCenter,
         children: [

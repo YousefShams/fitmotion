@@ -1,4 +1,6 @@
 
+import 'package:onboarding/shared/enums/user_goals_enum.dart';
+
 class AssetsData {
 
   static const imagesPath = "assets/images/";
@@ -24,7 +26,13 @@ class AssetsData {
 
   //Signup
   static const signupImage = "${imagesPath}signup.png";
-
+  static const signupFemaleImage = "${imagesPath}female_signup.svg";
+  static const signupMaleImage = "${imagesPath}male_signup.svg";
+  static const goalsAssets = {
+    UserGoal.buildingMuscles : "${imagesPath}muscles_goal.svg",
+    UserGoal.fatLoss : "${imagesPath}fat_goal.svg",
+    UserGoal.stayFit : "${imagesPath}general_goal.svg",
+  };
 
   //Login
   static const loginImage = "${imagesPath}login.json";

@@ -1,6 +1,7 @@
 // ignore_for_file: file_names
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:onboarding/shared/enums/user_goals_enum.dart';
 
 
 class AppStyles {
@@ -48,6 +49,12 @@ class AppStyles {
   ...List.generate(20, (i) => Colors.deepOrange),
   ...List.generate(30, (i) => perfectPoseColor),
   ];
+
+  static const goalsColors = {
+    UserGoal.stayFit : AppStyles.primaryColorDarker,
+    UserGoal.buildingMuscles : Colors.blueAccent,
+    UserGoal.fatLoss : Colors.red
+  };
 
   //App Light and Dark Modes
   static lightTheme(context) => ThemeData(
@@ -157,7 +164,7 @@ class AppStyles {
   //Signup
   static signupTitleStyle() {
     return const TextStyle(
-      fontSize: 42,
+      fontSize: 40,
       fontWeight: FontWeight.w700,
       shadows: defaultTextShadows
     );

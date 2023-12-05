@@ -12,7 +12,7 @@ class SignupUploadImageButton extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(0,5,0,5),
       child: Align(
         alignment: Alignment.topLeft,
-        child: DefaultButton(text: "Upload Profile Photo", size: 10, elevation: 0, onPressed: imagePickerEvent),
+        child: DefaultButton(text: "Upload Image", size: 14, onPressed: imagePickerEvent),
       ),
     );
   }

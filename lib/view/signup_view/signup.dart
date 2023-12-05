@@ -2,14 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/shared/components/loading_screen.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
+import 'package:onboarding/view/onboard_view/components/page_indicator.dart';
 import 'package:onboarding/view/signup_view/components/signup_bottom_buttons.dart';
-import 'package:onboarding/view/signup_view/components/signup_goals_radio.dart';
+import 'package:onboarding/view/signup_view/components/signup_goals.dart';
 import 'package:onboarding/view/signup_view/components/signup_password.dart';
 import '../../shared/services/utils.dart';
 import '../../view_model/signup_view_model/signup_cubit.dart';
 import '../../view_model/signup_view_model/signup_states.dart';
 import 'components/signup_age_slider.dart';
-import 'components/signup_gender_radio.dart';
+import 'components/signup_gender.dart';
 import 'components/signup_logo.dart';
 import 'components/signup_text_field.dart';
 import 'components/signup_title.dart';
@@ -23,7 +24,7 @@ class SignupScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => SignupCubit(),
+      create: (_) => SignupCubit()..initScrollListeners(),
       child: BlocConsumer<SignupCubit, SignupState>(
         listener: (context, state) {
           if (state is SignUpErrorState) {
@@ -36,24 +37,31 @@ class SignupScreen extends StatelessWidget {
           final cubit = SignupCubit.get(cubitContext);
           if(state is! SignUpLoadingState) {
             return Scaffold(
+              appBar: AppBar(
+                centerTitle: true,
+                leading: cubit.currentPage==0 ? const SizedBox() : IconButton(onPressed: (){
+                  cubit.onPageChange(false, context);
+                }, icon: const Icon(Icons.arrow_back_ios_rounded)),
+                title: PageIndicator(cubit.pageController,cubit.maxPageIndex+1),
+              ),
                 body: SafeArea(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20,0,20,0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Expanded(
-                          child: PageView(
-                            controller: cubit.pageController,
-                            physics: const NeverScrollableScrollPhysics(),
-                            pageSnapping: false,
-                            children: [
-                              SingleChildScrollView(
-                                child: Form(
-                                  key: cubit.formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        child: PageView(
+                          controller: cubit.pageController,
+                          physics: const NeverScrollableScrollPhysics(),
+                          pageSnapping: false,
+                          children: [
+                            SingleChildScrollView(
+                              child: Form(
+                                key: cubit.formKey,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 20),
                                   child: Column(
                                     children: [
-                                      const SizedBox(height: 30),
+                                      const SizedBox(height: 10),
                                       const SignupLogo(),
                                       const SignupTitle(),
                                       SignupTextField(AppStrings.fullName, cubit),
@@ -63,25 +71,31 @@ class SignupScreen extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              SingleChildScrollView(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    const SizedBox(height: 30),
-                                    SignupGenderRadio(cubit.gender, cubit.genderToggleEvent),
-                                    SignupGoalsRadio(cubit.goal, cubit.goalToggleEvent),
-                                    SignupAgeSlider(cubit.age, cubit.ageChangeEvent),
-                                    SignupWeightSlider(cubit.weight, cubit.weightChangeEvent),
-                                    SignupUploadImageRow(cubit),
-                                  ],
-                                ),
+                            ),
+                            SignupGender(
+                              cubit.gender, cubit.genderToggleEvent,
+                              scrollController: cubit.genderController,
+                              genderOffset: cubit.genderScrollPercentage,
+                              onScrollTap: cubit.onGenderDrag,
+                              isScrollEnd: cubit.isGenderDragEnd,
+                            ),
+                            SignupGoals(cubit.goal, cubit.goalToggleEvent),
+                            SingleChildScrollView(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const SizedBox(height: 30),
+                                  SignupAgeSlider(cubit.age, cubit.ageChangeEvent),
+                                  SignupWeightSlider(cubit.weight, cubit.weightChangeEvent),
+                                  SignupUploadImageRow(cubit),
+                                ],
                               ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
-                        SignupBottomButtons(cubit: cubit, state: state)
-                      ],
-                    ),
+                      ),
+                      SignupBottomButtons(cubit: cubit, state: state)
+                    ],
                   ),
                 )
             );
