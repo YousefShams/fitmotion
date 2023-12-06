@@ -21,7 +21,7 @@ class PlansCubit extends Cubit<PlansState> {
   //EVENTS
   Future getPlans() async {
     emit(PlansLoadingState());
-    monthlyPlans = await _userRepo.getAppMonthlyPlans();
+    monthlyPlans = _userRepo.getAppMonthlyPlans();
     final user = _userRepo.getCurrentUserFromLocal();
 
     if(user!=null) {

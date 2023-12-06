@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:onboarding/shared/components/page_title.dart';
 import '../../../shared/styles/app_styles.dart';
 
-class SignupAgeSlider extends StatelessWidget {
+class SignupHeightSlider extends StatelessWidget {
   final double value;
   final Function changeEvent;
 
-  const SignupAgeSlider(this.value, this.changeEvent, {super.key});
+  const SignupHeightSlider(this.value, this.changeEvent, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +15,7 @@ class SignupAgeSlider extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const PageTitle("Age", topPadding: 0),
+          const PageTitle("Height", topPadding: 0),
           const SizedBox(height: 10),
           SliderTheme(
             data: const SliderThemeData(trackHeight: 10),
@@ -23,10 +23,10 @@ class SignupAgeSlider extends StatelessWidget {
               value: value,
               activeColor: AppStyles.primaryColor,
               thumbColor: Colors.blue,
-              min: 5,
-              max: 100,
-              divisions: 95,
-              label: value.round().toString(),
+              min: 130,
+              max: 230,
+              divisions: 100,
+              label: "${value.round()} cm",
               onChanged: (value) {
                 changeEvent(value);
               },

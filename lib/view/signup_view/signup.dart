@@ -2,14 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/shared/components/loading_screen.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
+import 'package:onboarding/shared/constants/assets_data.dart';
+import 'package:onboarding/shared/constants/general_constants.dart';
 import 'package:onboarding/view/onboard_view/components/page_indicator.dart';
 import 'package:onboarding/view/signup_view/components/signup_bottom_buttons.dart';
 import 'package:onboarding/view/signup_view/components/signup_goals.dart';
+import 'package:onboarding/view/signup_view/components/signup_level.dart';
 import 'package:onboarding/view/signup_view/components/signup_password.dart';
 import '../../shared/services/utils.dart';
 import '../../view_model/signup_view_model/signup_cubit.dart';
 import '../../view_model/signup_view_model/signup_states.dart';
-import 'components/signup_age_slider.dart';
+import 'components/signup_height_slider.dart';
 import 'components/signup_gender.dart';
 import 'components/signup_logo.dart';
 import 'components/signup_text_field.dart';
@@ -80,12 +83,30 @@ class SignupScreen extends StatelessWidget {
                               isScrollEnd: cubit.isGenderDragEnd,
                             ),
                             SignupGoals(cubit.goal, cubit.goalToggleEvent),
+                            SignupQuestion(
+                                currentValue: cubit.initialLevel,
+                                changeEvent: cubit.levelToggleEvent,
+                                questionTitle: "What's your current level?",
+                                answerValues: GeneralConstants.initialLevelValues,
+                                answerTitles: const ["Beginner", "Intermediate", "Advanced"],
+                                answerAssets: const [AssetsData.signupBeginner,
+                                  AssetsData.signupIntermediate,AssetsData.signupAdvanced]
+                            ),
+                            SignupQuestion(
+                                currentValue: cubit.initialActivityLevel,
+                                changeEvent: cubit.activityLevelToggleEvent,
+                                questionTitle: "Describe how much you are active.",
+                                answerValues: GeneralConstants.initialLevelValues,
+                                answerTitles: const ["Lightly Active", "Moderately Active", "Highly Active"],
+                                answerAssets: const [AssetsData.signupLowActivity,
+                                  AssetsData.signupModerateActivity,AssetsData.signupHeavyActivity]
+                            ),
                             SingleChildScrollView(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   const SizedBox(height: 30),
-                                  SignupAgeSlider(cubit.age, cubit.ageChangeEvent),
+                                  SignupHeightSlider(cubit.height, cubit.heightChangeEvent),
                                   SignupWeightSlider(cubit.weight, cubit.weightChangeEvent),
                                   SignupUploadImageRow(cubit),
                                 ],

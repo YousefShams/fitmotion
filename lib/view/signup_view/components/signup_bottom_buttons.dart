@@ -4,6 +4,7 @@ import 'package:onboarding/view/signup_view/components/signup_agree.dart';
 import 'package:onboarding/view_model/signup_view_model/signup_cubit.dart';
 import 'package:onboarding/view_model/signup_view_model/signup_states.dart';
 
+
 class SignupBottomButtons extends StatelessWidget {
   final SignupCubit cubit;
   final SignupState state;
@@ -20,7 +21,8 @@ class SignupBottomButtons extends StatelessWidget {
             duration: const Duration(milliseconds: 600),
             firstCurve: Curves.easeInOut,
             secondCurve: Curves.easeInOut,
-            crossFadeState: cubit.currentPage == cubit.maxPageIndex ? CrossFadeState.showFirst : CrossFadeState.showSecond,
+            crossFadeState: cubit.currentPage == cubit.maxPageIndex
+                ? CrossFadeState.showFirst : CrossFadeState.showSecond,
             firstChild: const SignupPoliciesAgree(),
             secondChild: const SizedBox(width: double.maxFinite),
           ),
@@ -31,7 +33,7 @@ class SignupBottomButtons extends StatelessWidget {
                 ? null : () { cubit.onPageChange(true,context);},
             elevation: 0,
             color: state is ImageUploadLoadingState ? Colors.grey : null,
-            text: cubit.maxPageIndex==cubit.currentPage ? 'Register' : 'Next',
+            text: cubit.maxPageIndex==cubit.currentPage ? 'Prepare My Plans' : 'Next',
           ),
         ],
       ),

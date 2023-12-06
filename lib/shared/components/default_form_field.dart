@@ -19,8 +19,8 @@ class defaultFormField extends StatelessWidget{
           child: Icon(prefix),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(24),
-          borderSide: const BorderSide(color: Colors.blueGrey, width: 1.0),
+          borderRadius: BorderRadius.circular(15),
+          borderSide: BorderSide(color: Colors.blueGrey[400]!, width: 1.0),
         ),
         labelStyle: TextStyle(color: Colors.blueGrey[600]),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(20)),

@@ -80,4 +80,8 @@ class MonthlyPlan implements Plan<List<Activity>> {
   }
 
 
+  MonthlyPlan copyWith(List<List<Activity>> newExercises) {
+    return MonthlyPlan(name, daysCompleted, newExercises,
+        animationPath, id, subtitle, public);
+  }
 }

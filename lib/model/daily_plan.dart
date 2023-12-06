@@ -61,7 +61,10 @@ class DailyPlan implements Plan<Activity> {
   }
 
 
-
+  DailyPlan copyWith(List<Activity> newExercises) {
+    return DailyPlan(name, newExercises, animationPath,
+        id, subtitle, title, public);
+  }
 
 
 

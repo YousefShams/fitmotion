@@ -7,7 +7,7 @@ class AssetsData {
 
   static const noInternetAnimation = "${imagesPath}404.json";
 
-  static const loadingAnimation = "${imagesPath}loading2.json";
+  static const loadingAnimation = "${imagesPath}loading.json";
 
   static const brandingImage = "${imagesPath}branding.png";
 
@@ -28,6 +28,16 @@ class AssetsData {
   static const signupImage = "${imagesPath}signup.png";
   static const signupFemaleImage = "${imagesPath}female_signup.svg";
   static const signupMaleImage = "${imagesPath}male_signup.svg";
+  static const signupBeginner = "${imagesPath}signup_beginner.svg";
+  static const signupIntermediate = "${imagesPath}signup_intermediate.svg";
+  static const signupAdvanced = "${imagesPath}signup_advanced.svg";
+
+  static const signupLowActivity = "${imagesPath}signup_lightly_active.svg";
+  static const signupModerateActivity = "${imagesPath}signup_moderately_active.svg";
+  static const signupHeavyActivity = "${imagesPath}signup_heavily_active.svg";
+
+
+
   static const goalsAssets = {
     UserGoal.buildingMuscles : "${imagesPath}muscles_goal.svg",
     UserGoal.fatLoss : "${imagesPath}fat_goal.svg",

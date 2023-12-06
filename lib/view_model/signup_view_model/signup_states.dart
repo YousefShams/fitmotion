@@ -7,7 +7,7 @@ class GenderToggleState extends SignupState {}
 
 class TypeToggleState extends SignupState {}
 
-class AgeChangeState extends SignupState {}
+class HeightChangeState extends SignupState {}
 
 class WeightChangeState extends SignupState {}
 

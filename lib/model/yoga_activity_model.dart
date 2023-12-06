@@ -67,4 +67,13 @@ class YogaActivity extends Activity {
 
   @override
   double get errorDurationForSpeech => ExerciseConsts.errorDurationForYogaSpeech;
+
+  @override
+  Activity copy() {
+    return YogaActivity(angles, name: name, difficulty: difficulty,
+        time: time, description: description, benefits: benefits,
+        directionType: directionType, imageUrl: imageUrl, met: met,
+        side: side, achievedGoals: achievedGoals, categories: categories,
+        isSideRight: isSideRight);
+  }
 }

@@ -78,6 +78,16 @@ class FitnessActivity extends Activity {
 
   @override
   double get errorDurationForSpeech => ExerciseConsts.errorDurationForFitnessSpeech;
+
+  @override
+  Activity copy() {
+    return FitnessActivity(startAngles: startAngles, endAngles: endAngles,
+        length: length, name: name, difficulty: difficulty,
+        description: description, directionType: directionType,
+        benefits: benefits, imageUrl: imageUrl, met: met, side: side,
+        achievedGoals: achievedGoals, categories: categories,
+        isSideRight: isSideRight);
+  }
   
 
 }

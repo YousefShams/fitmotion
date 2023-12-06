@@ -39,6 +39,7 @@ abstract class Activity {
 
   void setLength(int newLength);
 
+  Activity copy();
 
   Color getDifficultyColor() {
     if(difficulty == 3) return Colors.red;

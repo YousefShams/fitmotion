@@ -13,10 +13,12 @@ class UserModel {
   late String password;
   late String gender;
   String? imgUrl;
-  late int age;
+  late int height;
   late List<WeightData> weights;
   var progressionNum = 0;
   var level = 1;
+  late double initialLevel;
+  late double activityLevel;
   var secondsSpent = 0;
   var calories = 0;
   List<String> previousPosesNames=[];
@@ -34,10 +36,12 @@ class UserModel {
     required this.id,
     required this.password,
     required this.gender,
-    required this.age,
+    required this.height,
     required this.weights,
     required this.imgUrl,
     required this.goal,
+    required this.initialLevel,
+    required this.activityLevel,
     this.progressionNum = 0,
     this.level = 1,
     this.secondsSpent = 0,
@@ -58,7 +62,7 @@ class UserModel {
       'password': password,
       'gender': gender,
       'imgUrl': imgUrl,
-      'age': age,
+      'height': height,
       'weights': weights.map((e) => e.toJson()).toList(),
       "totalScore" : totalScore,
       "accuracy" : accuracy,
@@ -68,7 +72,9 @@ class UserModel {
       "previousPoses" : previousPosesNames,
       "goal" : goal.name,
       "savedMonthlyPlans" : savedMonthlyPlans.map((e) => e.toJson()).toList(),
-      "savedDailyPlans" : savedDailyPlans.map((e) => e.toJson()).toList()
+      "savedDailyPlans" : savedDailyPlans.map((e) => e.toJson()).toList(),
+      "initialLevel" : initialLevel,
+      "activityLevel" : activityLevel,
     };
   }
 
@@ -80,7 +86,7 @@ class UserModel {
     password= json["password"];
     imgUrl = json["imgUrl"];
     gender= json["gender"];
-    age= (json["age"] as num).toInt();
+    height = (json["height"] as num).toInt();
     weights = (json["weights"] as List).map((e) => WeightData.fromJson(
         Map<String,dynamic>.from(e))).toList();
     totalScore = json["totalScore"];
@@ -94,6 +100,8 @@ class UserModel {
     savedDailyPlans = (json['savedDailyPlans'] as List).map(
             (e) => DailyPlan.fromJson(Map<String,dynamic>.from(e))).toList();
     calories = json["calories"];
+    initialLevel = json["initialLevel"];
+    activityLevel = json["activityLevel"];
   }
 
   UserModel copyWith({required newProgressionNum, required List<String> newPreviousPoses,
@@ -101,11 +109,12 @@ class UserModel {
     required newAccuracy, required newCalories, dailyPlans = const[] }) {
 
     return UserModel(
-      name: name, email: email, id: id, password: password, age: age,
+      name: name, email: email, id: id, password: password, height: height,
       gender: gender, weights: weights, imgUrl:  imgUrl, calories: newCalories,
       previousPosesNames: newPreviousPoses, progressionNum: newProgressionNum,
       level: newLevel, secondsSpent: newSecondsSpent, totalScore: newTotalScore,
-      accuracy: newAccuracy, goal: goal,
+      accuracy: newAccuracy, goal: goal, initialLevel: initialLevel,
+      activityLevel:activityLevel
     );
 
   }

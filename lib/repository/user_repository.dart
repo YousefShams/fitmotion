@@ -1,8 +1,11 @@
+import 'dart:math';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:onboarding/data/local/local_api.dart';
 import 'package:onboarding/data/network/remote_api.dart';
 import 'package:onboarding/data/plans/plans_data.dart';
+import 'package:onboarding/model/activity_model.dart';
 import 'package:onboarding/model/community_daily_plan.dart';
 import 'package:onboarding/model/community_monthly_plan.dart';
 import 'package:onboarding/model/community_plan.dart';
@@ -234,12 +237,56 @@ class UserRepository {
 
   }
 
-  Future<List<MonthlyPlan>> getAppMonthlyPlans() async {
-    List<MonthlyPlan> plans = [];
+  List<Activity> adjustExercisesBasedOnUserLevels(double initialLevel,
+      double activityLevel, List<Activity> exercises) {
+
+    exercises.shuffle();
+    List<Activity> newExercises = [];
+    final allExercisesNewLength = max(1, (exercises.length * activityLevel).round());
+    for (Activity exercise in exercises) {
+
+      final exerciseLengthFactor = (initialLevel+activityLevel)/2;
+      final newExerciseLength = max(1, (exercise.length*exerciseLengthFactor).round());
+
+      final newExercise = exercise.copy();
+      newExercise.setLength(newExerciseLength);
+      newExercises.add(newExercise);
+    }
+    return newExercises.sublist(0,allExercisesNewLength);
+  }
+
+  List<MonthlyPlan> getAppMonthlyPlans() {
+    final user = getCurrentUserFromLocal();
     final plansIds = monthlyPlans.keys.toList();
+    List<MonthlyPlan> plans = [];
 
     for(var planId in plansIds) {
-      plans.add(MonthlyPlan.fromJson(monthlyPlans[planId]!));
+      MonthlyPlan plan = MonthlyPlan.fromJson(monthlyPlans[planId]!);
+
+      List<List<Activity>> newPlanExercises = [];
+      for(var dayExercises in plan.exercises) {
+        final newDayExercises = adjustExercisesBasedOnUserLevels(user?.initialLevel
+            ?? 0.7, user?.activityLevel ?? 0.7, dayExercises.toList());
+        newPlanExercises.add(newDayExercises);
+      }
+      final newPlan = plan.copyWith(newPlanExercises);
+      plans.add(newPlan);
+    }
+
+    return plans;
+  }
+
+  List<DailyPlan> getAppDailyPlans() {
+    List<DailyPlan> plans = [];
+    final plansIds = dailyPlans.keys.toList();
+    final user = getCurrentUserFromLocal();
+
+    for(var planId in plansIds) {
+      final plan = DailyPlan.fromJson(dailyPlans[planId]!);
+      final newExercises = adjustExercisesBasedOnUserLevels(
+         user?.initialLevel ?? 0.7, user?.activityLevel ?? 0.7, plan.exercises);
+      final newPlan = plan.copyWith(newExercises);
+      plans.add(newPlan);
     }
 
     return plans;

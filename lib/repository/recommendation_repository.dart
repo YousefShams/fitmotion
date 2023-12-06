@@ -17,9 +17,10 @@ class RecommendationRepository {
 
     final allExercises = _getExercises();
 
-    final goalsExercises = _filterExercisesBasedOnGoal(allExercises,user.goal);
+    final exercises = _filterExercisesBasedOnGoal(allExercises,user.goal);
 
-    final exercises = _filterExercisesBasedOnAge(goalsExercises, user.age);
+    // final exercises = _filterExercisesBasedOnInitialLevel(goalsExercises,
+    //     user.initialLevel, user.activityLevel);
 
     final prevRecommendedExercises = await _getPreviousRecommendedExercises(userRepo);
 
@@ -33,7 +34,8 @@ class RecommendationRepository {
         exercises , user.level, prevRecommendedExercises.map((e) => e.name).toList(),
         numOfCurrentLevelExercises, numOfPerformedLevelExercises);
 
-    double progressionNum= _getProgressionNumber(prevRecommendedExercises,user.age);
+    double progressionNum= _getProgressionNumber(prevRecommendedExercises,
+        user.initialLevel, user.activityLevel);
 
     num progressionNumTemp = progressionNum;
 
@@ -80,15 +82,15 @@ class RecommendationRepository {
     return exercises;
   }
 
-  List<Activity> _filterExercisesBasedOnAge(List<Activity> exercises, int age) {
-    if (age > 15 && age <= 50) {
-      return exercises.toList();
-    } else if ((age > 50 && age <= 70) || (age > 11 && age <= 15)) {
-      return exercises.where((e)=> e.difficulty==0 || e.difficulty==1).toList();
-    } else {
-      return exercises.where((e) => e.difficulty == 0).toList();
-    }
-  }
+  // List<Activity> _filterExercisesBasedOnInitialLevel(List<Activity> exercises, int age) {
+  //   if (age > 15 && age <= 50) {
+  //     return exercises.toList();
+  //   } else if ((age > 50 && age <= 70) || (age > 11 && age <= 15)) {
+  //     return exercises.where((e)=> e.difficulty==0 || e.difficulty==1).toList();
+  //   } else {
+  //     return exercises.where((e) => e.difficulty == 0).toList();
+  //   }
+  // }
 
 
 
@@ -130,18 +132,15 @@ class RecommendationRepository {
     return currLevelPosesNotPerformed.toList();
   }
 
-  double _getProgressionAddFactor(int age) {
-    if (age > 15 && age <= 50) {
-      return 1;
-    } else if ((age > 50 && age <= 70) || (age > 11 && age <= 15)) {
-      return 0.5;
-    } else {
-      return 0.25;
-    }
+
+  double _getProgressionAddFactor(double initialLevel, double activityLevel) {
+    final factor = (initialLevel+activityLevel)/2;
+    return factor * 1.5;
   }
 
-  double _getProgressionNumber(List<Activity> prevRecommendedExercises, int age) {
-    double progressionNum = _getProgressionAddFactor(age);
+  double _getProgressionNumber(List<Activity> prevRecommendedExercises,
+      double initialLevel, double activityLevel) {
+    double progressionNum = _getProgressionAddFactor(initialLevel,activityLevel);
 
     for (var exercise in prevRecommendedExercises) {
       progressionNum += exercise.difficulty;

@@ -1,5 +1,4 @@
 import 'dart:math';
-
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -7,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:onboarding/model/weight_data.dart';
 import 'package:onboarding/repository/encryption_repository.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
+import 'package:onboarding/shared/constants/general_constants.dart';
 import 'package:onboarding/shared/enums/user_goals_enum.dart';
 import 'package:onboarding/shared/services/utils.dart';
 import '../../main.dart';
@@ -29,7 +29,7 @@ class SignupCubit extends Cubit<SignupState> {
   var formKey = GlobalKey<FormState>();
   final pageController = PageController();
   int currentPage = 0;
-  int maxPageIndex = 3;
+  int maxPageIndex = 5;
 
   // Text-fields controllers
   TextEditingController nameController = TextEditingController();
@@ -40,10 +40,12 @@ class SignupCubit extends Cubit<SignupState> {
   //Initial values to the radios and sliders
   String gender = "female";
   UserGoal goal = UserGoal.stayFit;
-  double age = 25;
+  double height = 170;
   double weight = 75;
   bool autoValidate = false;
   String? imgUrl;
+  double initialLevel = GeneralConstants.initialLevelValues.first;
+  double initialActivityLevel = GeneralConstants.initialLevelValues[1];
   bool imageLoading = false;
   bool isFormValid = false;
   final genderController = ScrollController();
@@ -86,10 +88,20 @@ class SignupCubit extends Cubit<SignupState> {
     emit(SignUpSuccessState());
   }
 
+  void levelToggleEvent (Object value) {
+    initialLevel = value as double;
+    emit(SignUpSuccessState());
+  }
+
+  void activityLevelToggleEvent (Object value) {
+    initialActivityLevel = value as double;
+    emit(SignUpSuccessState());
+  }
+
   // Event that runs whenever we change the value of age slider
-  void ageChangeEvent(value) {
-    age = value;
-    emit(AgeChangeState());
+  void heightChangeEvent(value) {
+    height = value;
+    emit(HeightChangeState());
   }
 
   // Event that runs whenever we change the value of weight slider
@@ -139,10 +151,12 @@ class SignupCubit extends Cubit<SignupState> {
         id: emailController.text,
         password: EncryptionRepository.encryptPassword(passwordController.text),
         gender: gender,
-        age: age.toInt(),
+        height: height.toInt(),
         weights: [WeightData(weight.toInt(), DateTime.now())],
         goal : goal,
         imgUrl: imgUrl,
+        initialLevel: initialLevel,
+        activityLevel: initialActivityLevel
       );
 
 
@@ -177,7 +191,6 @@ class SignupCubit extends Cubit<SignupState> {
         isFormValid = formKey.currentState!.validate();
       } else if (currentPage==1) {
         gender = genderScrollPercentage.round()==0 ? "male" : "female";
-        print(gender);
       }
       if(isFormValid) {
         currentPage = max(currentPage + ((next) ? 1 : -1), 0);
