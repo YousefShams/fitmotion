@@ -16,7 +16,7 @@ AppBar FitkitAppBar (context) => AppBar(
 );
 
 // ignore: non_constant_identifier_names
-AppBar FitkitAppBarWithBack (context, {backRoute}) => AppBar(
+AppBar FitkitAppBarWithBack (context, {Color? shadowColor, backRoute}) => AppBar(
   leading: IconButton(
     padding: EdgeInsets.zero,
     icon: const Icon(Icons.arrow_left_rounded, color: Colors.black, size: 47),
@@ -30,6 +30,7 @@ AppBar FitkitAppBarWithBack (context, {backRoute}) => AppBar(
     }
     ),
   elevation: 0,
+  shadowColor: shadowColor,
   title: const BrandingImage(),
   shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.only(

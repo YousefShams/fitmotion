@@ -4,12 +4,12 @@ class ExerciseTracker {
   final int secondsSpent;
   final int calories;
   final int exercisesNumber;
-  DateTime day;
-  String get id => DateTime(day.year, day.month, day.day).millisecondsSinceEpoch.toString();
+  DateTime date;
+  String get id => DateTime(date.year, date.month, date.day).millisecondsSinceEpoch.toString();
 
   ExerciseTracker(this.secondsSpent, this.calories,
-      this.exercisesNumber, this.day) {
-    day = DateTime(day.year, day.month, day.day);
+      this.exercisesNumber, this.date) {
+    date = DateTime(date.year, date.month, date.day);
   }
 
   factory ExerciseTracker.fromJson(Map<String,dynamic> json) {
@@ -32,6 +32,6 @@ class ExerciseTracker {
 
   ExerciseTracker combineTrackers(ExerciseTracker other) {
     return ExerciseTracker(secondsSpent+other.secondsSpent,
-        calories+other.calories, exercisesNumber+other.exercisesNumber, day);
+        calories+other.calories, exercisesNumber+other.exercisesNumber, date);
   }
 }

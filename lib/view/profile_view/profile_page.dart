@@ -7,6 +7,7 @@ import 'package:onboarding/shared/components/animated_opacity_widget.dart';
 import 'package:onboarding/shared/components/loading_screen.dart';
 import 'package:onboarding/view_model/profile_view_model/profile_cubit.dart';
 import 'package:onboarding/view_model/profile_view_model/profile_states.dart';
+import '../../shared/components/app_bar.dart';
 import 'profile_page_components/profile_page_body.dart';
 import 'profile_page_components/upper_profile_page.dart';
 
@@ -26,9 +27,10 @@ class ProfilePage extends StatelessWidget {
           } else {
               return RefreshIndicator(
                 onRefresh: () async { await cubit.getUser(); },
-                child: Scaffold(
-                  body: AnimatedOpacityTransition(
-                      ListView(
+                child: AnimatedOpacityTransition(
+                  Scaffold(
+                      appBar: FitkitAppBar(context),
+                      body : ListView(
                         padding: EdgeInsets.zero,
                         children: [
                           UpperProfilePage(imgPath: cubit.imgUrl),

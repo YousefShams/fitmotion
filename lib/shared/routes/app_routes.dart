@@ -19,6 +19,7 @@ import 'package:onboarding/view/profile_view/profile_pages/progress/progress_pag
 import 'package:onboarding/view/profile_view/profile_pages/settings/settings_page.dart';
 import 'package:onboarding/view/program_exercises_view/program_exercises.dart';
 import 'package:onboarding/view/rest_view/rest.dart';
+import 'package:onboarding/view/set_weekly_goal_view/set_weekly_goal.dart';
 import '../../data/local/local_api.dart';
 import '../../data/network/remote_api.dart';
 import '../../view/home_view/home.dart';
@@ -60,6 +61,7 @@ class AppRoutes {
   static String settingTtsRoute = '/settingTts';
   static String addPlanRoute = '/addPlan';
   static String communityPlansRoute = '/communityPlans';
+  static String setWeeklyGoalRoute = '/setWeeklyGoal';
 
 
 
@@ -68,10 +70,10 @@ class AppRoutes {
 
   static final Map<String,Widget> screens = {
     onBoardRoute : const OnboardScreen(),
-    loginRoute :     const LoginScreen(),
-    signupRoute :   const SignupScreen(),
-    mainRoute :     const MainScreen(),
-    homeRoute :     const HomeScreen(),
+    loginRoute :  const LoginScreen(),
+    signupRoute : const SignupScreen(),
+    mainRoute :   const MainScreen(),
+    homeRoute :   const HomeScreen(),
     workoutYogaRoute :  const WorkoutScreen(0),
     workoutFitnessRoute :  const WorkoutScreen(1),
     exerciseRoute : const ExerciseScreen(),
@@ -91,7 +93,8 @@ class AppRoutes {
     monthlyPlanExercisesListRoute : const MonthlyPlanExercisesScreen(),
     planDayPickerRoute : const PlanDayPickerScreen(),
     addPlanRoute : const AddPlanScreen(),
-    communityPlansRoute : const CommunityPlansScreen()
+    communityPlansRoute : const CommunityPlansScreen(),
+    setWeeklyGoalRoute : const SetWeeklyGoalScreen()
   };
 
   //routes

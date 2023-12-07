@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/shared/components/app_bar.dart';
 import 'package:showcaseview/showcaseview.dart';
 import '../../data/local/local_api.dart';
 import '../../data/network/remote_api.dart';
@@ -30,16 +29,13 @@ class MainScreen extends StatelessWidget {
         listener: (context, state) {},
         builder: (context, state) {
             MainCubit cubit = MainCubit.get(context);
-
             if (state is DatabaseLoadingState) {
               return const LoadingScreen();
             }
-
             else {
               return ShowCaseWidget(
                 builder: Builder(builder: (context) =>
                     Scaffold(
-                      appBar: FitkitAppBar(context),
                       extendBody: true,
                       body: cubit.body,
                       bottomNavigationBar: BottomNavBar(

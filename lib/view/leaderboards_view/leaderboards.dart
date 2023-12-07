@@ -4,6 +4,7 @@ import '../../data/local/local_api.dart';
 import '../../data/network/remote_api.dart';
 import '../../repository/user_repository.dart';
 import '../../shared/components/animated_opacity_widget.dart';
+import '../../shared/components/app_bar.dart';
 import '../../shared/components/loading_screen.dart';
 import '../../view_model/leaderboards_view_model/leaderboards_cubit.dart';
 import '../../view_model/leaderboards_view_model/leaderboards_states.dart';
@@ -31,6 +32,7 @@ class LeaderboardsScreen extends StatelessWidget {
             return const LoadingScreen();
           } else {
             return Scaffold(
+              appBar: FitkitAppBar(context),
               body: AnimatedOpacityTransition(
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

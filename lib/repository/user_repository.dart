@@ -14,6 +14,7 @@ import 'package:onboarding/model/exercise_tracker.dart';
 import 'package:onboarding/model/monthly_plan.dart';
 import 'package:onboarding/model/recommended_poses.dart';
 import 'package:onboarding/model/user_model.dart';
+import 'package:onboarding/shared/constants/general_constants.dart';
 import 'package:onboarding/shared/services/utils.dart';
 import '../model/exercise_chart_model.dart';
 import '../model/plan.dart';
@@ -190,7 +191,16 @@ class UserRepository {
 
     }
 
-  Future<List<ExerciseChartModel>> getExerciseTrackerFromLocal() async {
+  Future<List<ExerciseTracker>> getExerciseTrackerFromLocal() async {
+    final exerciseTrackersJson = Map<String, dynamic>.from(
+        await localApi.getData(
+            defaultValue: {}, databaseName: DBKeys.settingsBoxKey,
+            id: DBKeys.exerciseTrackerKey));
+
+    return exerciseTrackersJson.values.map((t) => ExerciseTracker.fromJson(Map<String, dynamic>.from(t))).toList();
+  }
+
+  Future<List<ExerciseChartModel>> getExerciseChartTrackerFromLocal() async {
     const lastNumOfDays = 7;
 
     final exerciseTrackersJson = Map<String,dynamic>.from(await localApi.getData(
@@ -362,5 +372,16 @@ class UserRepository {
     on FirebaseException {
       rethrow;
     }
+  }
+
+  Future saveWeekGoalNumber(int dayIndex) async {
+    await localApi.saveData(databaseName: DBKeys.settingsBoxKey, value: {
+      DBKeys.weeklyGoalNumberKey : dayIndex+1
+    });
+  }
+
+  int getWeekGoalNumber() {
+    return localApi.getData(databaseName: DBKeys.settingsBoxKey,
+        id:DBKeys.weeklyGoalNumberKey) ?? GeneralConstants.defaultWeekGoalNumber;
   }
 }

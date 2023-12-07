@@ -9,6 +9,7 @@ import 'package:onboarding/view/explore_view/components/explore_button.dart';
 import 'package:onboarding/view/plans_view/components/plan_delete.dart';
 import 'package:onboarding/view_model/plans_view_model/cubit.dart';
 import 'package:onboarding/view_model/plans_view_model/states.dart';
+import '../../shared/components/app_bar.dart';
 import '../../shared/components/loading_screen.dart';
 import '../../shared/components/page_subtitle.dart';
 import '../../shared/styles/app_styles.dart';
@@ -28,6 +29,7 @@ class PlansScreen extends StatelessWidget {
           final cubit = PlansCubit.get(context);
           return (state is PlansLoadingState) ? const LoadingScreen() :
           Scaffold(
+            appBar: FitkitAppBar(context),
             body: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

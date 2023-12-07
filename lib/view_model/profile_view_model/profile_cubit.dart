@@ -121,7 +121,7 @@ class ProfileCubit extends Cubit<ProfileStates> {
   }
 
   Future getChartTrackers() async {
-    trackers = await userRepo.getExerciseTrackerFromLocal();
+    trackers = await userRepo.getExerciseChartTrackerFromLocal();
     final exercisesNumbers = trackers.map((e) => e.exercisesPerDay).toList();
     final caloriesBurnt = trackers.map((e) => e.calsPerDay).toList();
     final minutesSpent = trackers.map((e) => e.minsPerDay).toList();

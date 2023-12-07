@@ -24,7 +24,7 @@ class HomeTitle extends StatelessWidget {
         textBaseline: TextBaseline.alphabetic,
         children: [
           PageTitle("${AppStrings.homeGreeting[Random().nextInt(AppStrings.homeGreeting.length)]},"),
-          const SizedBox(width: 3,),
+          const SizedBox(width: 3),
           Text(Utils.capitalizeText(userName, getFirst: true),
             style: AppStyles.titleStyle(color: AppStyles.primaryColorDarker),)
         ],
@@ -51,11 +51,11 @@ class HomeBigButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    double imageHeight = height * (23.5/100);
+    double imageHeight = height * (22.5/100);
     double screenWidth = MediaQuery.of(context).size.width;
     return MaterialButton(
         onPressed: onPressed,
-        padding: const EdgeInsets.fromLTRB(20,0,20,5),
+        padding: const EdgeInsets.fromLTRB(20,0,20,0),
         splashColor: Colors.transparent,
         highlightColor: Colors.transparent,
         hoverColor: Colors.transparent,
@@ -82,7 +82,7 @@ class HomeBigButton extends StatelessWidget {
                       style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w600,
-                        fontSize: screenWidth * (61/1000),
+                        fontSize: screenWidth * (64/1000),
                       ),
                     ),
                   ],
