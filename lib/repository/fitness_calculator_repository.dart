@@ -1,4 +1,6 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
+import 'dart:math';
+
 import 'package:onboarding/model/correction_text.dart';
 import 'package:onboarding/model/exercise_frame_result.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
@@ -291,5 +293,34 @@ class FitnessExerciseRepository extends BaseExerciseCalculatorRepository {
     }
 
     return endAnglesAccuracy >= startAnglesAccuracy;
+  }
+
+  @override
+  Map<int, double> getAnglesCloseToEndPercentages(Map<int, Angle> userAngles) {
+
+    Map<int,double> results = userAngles.map((key, value) => MapEntry(key, 0));
+
+    poseEndAngles.forEach((index, endAngle) {
+      if(userAngles[index]!=null) {
+        if(endAngle!=null) {
+          final userEndDifference = CalculatorRepository.calculateAngleDifferences(
+              userAngles[index]!.value, endAngle.value);
+
+          final startEndDifference = CalculatorRepository.calculateAngleDifferences(
+              poseStartAngles[index]!.value, endAngle.value);
+
+          final maxError = startEndDifference<13 ? 180 : startEndDifference;
+
+          final percentage = (1-min(userEndDifference/maxError,1)) * 100;
+
+          results[index] = percentage.toDouble();
+        }
+        else {
+          results[index] = 100;
+        }
+      }
+    });
+    return results;
+
   }
 }

@@ -51,7 +51,7 @@ class ExerciseConsts {
   static const camQualities = {1: ResolutionPreset.low,
     2 : ResolutionPreset.high, 3: ResolutionPreset.veryHigh};
 
-  static const landmarkLineSize = 5.0;
+  static const landmarkLineSize = 6.0;
 
   static const partsToDraw = [
     leftHand1, leftHand2, rightHand1, rightHand2,
@@ -108,6 +108,8 @@ class ExerciseConsts {
     25 : "Left knee",
     26 : "Right knee",
   };
+
+  static final angleIndices = angelNames.keys.toList();
 
   static const restTime = 20;
 

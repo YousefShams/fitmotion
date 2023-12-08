@@ -2,9 +2,11 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:onboarding/model/correction_landmark.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
+import 'package:onboarding/shared/enums/activity_type_enum.dart';
 import 'package:onboarding/shared/styles/app_styles.dart';
 import '../model/angle_result_model.dart';
 import '../model/landmark_model.dart';
+import '../view/exercise_view/components/exercise_circle_landmark.dart';
 import '../view/exercise_view/components/exercise_line_landmark.dart';
 
 
@@ -12,20 +14,26 @@ class LandmarksWidgetsRepository {
 
 
 
-  // List<Widget> generateLandmarkCircleWidgets(landmarks, height, width, Map<int,Angle> angles,
-  //     Map<int,AngleResult> results, bool guideVisible) {
-  //
-  //   if(guideVisible) return [];
-  //
-  //   return List.generate(landmarks.length, (i) =>
-  //     ExerciseCircleLandmark(
-  //       landmark: landmarks[i], radius: 0, sWidth: width, sHeight: height,
-  //       //content: angles[i]?.value.round() ?? " ",
-  //       //content: (results[angles[i]?.index]?.status.name[0].toUpperCase() ?? " ")+(angles[i]?.value.round().toString() ?? " "),
-  //       content: results[i]?.accuracyPercentage?.round().toString() ?? " ",
-  //     )
-  //   );
-  // }
+  List<Widget> generateLandmarkCircleWidgets(List<Landmark> landmarks, height, width,
+      Map<int,double> closeToEndPercentages, bool guideVisible,
+      frameDimensions, ActivityType type) {
+
+    if(guideVisible || landmarks.length < 33) return [];
+
+    final uiLandmarks = getUiLandmarks(landmarks ,frameDimensions);
+    final inactiveColor = type==ActivityType.yoga
+        ? Colors.deepOrangeAccent.shade200 : Colors.white.withOpacity(0.9);
+
+    return List.generate(ExerciseConsts.angleIndices.length, (i) =>
+      ExerciseCircleLandmark(
+        landmark: uiLandmarks[ExerciseConsts.angleIndices[i]], radius: 12,
+        sWidth: width, sHeight: height,
+        key: Key(i.toString()),
+        inactiveProgressColor: inactiveColor,
+        percentage: closeToEndPercentages[ExerciseConsts.angleIndices[i]] ?? 0,
+      )
+    );
+  }
 
   List<Landmark> getUiLandmarks(List<Landmark> landmarks ,frameDimensions) {
     List<Landmark> uiLandmarks = [];
@@ -45,7 +53,8 @@ class LandmarksWidgetsRepository {
 
   List<Widget> generateLandmarkLineWidgets(List<Landmark> landmarks,
       List<CorrectionLandmark> correctedLandmarks, height, width,
-      Map<int,AngleResult> anglesResults, bool guideVisible, int factor, frameDimensions) {
+      Map<int,AngleResult> anglesResults, bool guideVisible, int factor,
+      frameDimensions) {
 
     landmarks = getUiLandmarks(landmarks, frameDimensions);
 

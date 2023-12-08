@@ -57,6 +57,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   late Activity exercise;
 
   List<Widget> landmarksLineWidgets = [];
+  List<Widget> landmarksCircleWidgets = [];
 
   List<double> accuracies = [];
   double prevCurrentScore = 0;
@@ -224,13 +225,20 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
               handleScorePointsAnimation();
 
+              final closeToEndPercentages = exerciseCalculator
+                  .getAnglesCloseToEndPercentages(angles);
+
+
+              landmarksCircleWidgets = landmarkUiRepo.generateLandmarkCircleWidgets(
+                  landmarks, screenHeight, screenWidth, closeToEndPercentages,
+                  guideVisible, frameDimensions, exercise.calculator.getType());
+
 
               //list of widgets that is drawn between each two points
               landmarksLineWidgets = landmarkUiRepo.generateLandmarkLineWidgets(
                   landmarks, correctedLandmarks, screenHeight, screenWidth,
                   angleResults, guideVisible, guideScreenFactor, frameDimensions
               );
-
 
               reportErrors = detectorRepo.calculateReportErrors(angleResults,
                   reportErrors, startTime, isSpeech: false);
@@ -252,6 +260,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
                   lastSpeak, inFrame, isNotInLast5, exercise.calculator.getType());
 
               landmarksLineWidgets = [];
+              landmarksCircleWidgets = [];
             }
 
             if(inFrame) {

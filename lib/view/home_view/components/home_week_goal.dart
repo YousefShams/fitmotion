@@ -29,7 +29,7 @@ class HomeWeekGoal extends StatelessWidget {
         padding: EdgeInsets.all(h*23/1000),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
-          color: Colors.grey[300]?.withOpacity(0.5),
+          color: Colors.blueGrey[50]?.withOpacity(0.25),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -39,7 +39,7 @@ class HomeWeekGoal extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Text("WEEK GOAL", style: TextStyle(fontWeight: FontWeight.w700,
-                    fontSize: h*23.1/1000, letterSpacing: -0.35)),
+                    fontSize: h*22.1/1000, letterSpacing: -0.35)),
                 IconButton(onPressed: () { navigateToSetWeekGoal(context); },
                     iconSize: h*19.5/1000,
                     style: const ButtonStyle(
@@ -47,7 +47,7 @@ class HomeWeekGoal extends StatelessWidget {
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap),
                     icon: Icon(Icons.edit_rounded, color: Colors.blueGrey[200])),
                 const Spacer(),
-                Text("${weeklyTrackers.length}/$weekGoalNumber", style: TextStyle(fontSize: h*19/1000,
+                Text("${weeklyTrackers.length}/$weekGoalNumber", style: TextStyle(fontSize: h*17/1000,
                     letterSpacing:1.0,fontWeight: FontWeight.w700, color: AppStyles.primaryColorDarker),)
               ],
             ),
@@ -61,14 +61,14 @@ class HomeWeekGoal extends StatelessWidget {
                   radius: h* 21/1000,
                   backgroundColor: (hasDate)
                       ?  AppStyles.primaryColorDarker
-                      : Colors.blueGrey[100]?.withOpacity(0.20),
+                      : Colors.blueGrey[100]?.withOpacity(0.1),
                   child: (hasDate)
                       ? const Icon(Icons.check_rounded, color: Colors.white)
                       : Text("${date.day}",
                         style: TextStyle(fontWeight: FontWeight.w700,
                         fontSize: h*18.2/1000,
                         color: hasDate ? AppStyles.primaryColorDarker
-                          : Colors.blueGrey[400]
+                          : Colors.blueGrey[300]
                     ),
                   ),
                 );

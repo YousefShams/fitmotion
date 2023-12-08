@@ -1,6 +1,3 @@
-
-
-
 import 'package:flutter/material.dart';
 import 'package:onboarding/shared/styles/app_styles.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';

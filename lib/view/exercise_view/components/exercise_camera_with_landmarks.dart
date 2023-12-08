@@ -16,16 +16,14 @@ class ExerciseCameraWithLandmarks extends StatelessWidget {
     return Align(
       alignment: Alignment.bottomCenter,
       child: ClipRRect(
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(25),
-          topRight: Radius.circular(25),
-        ),
+        borderRadius: const BorderRadius.only(topLeft: Radius.circular(25), topRight: Radius.circular(25),),
         child: AspectRatio(
           aspectRatio: aspectRatio,
           child: Stack(
             children: [
               ExerciseCameraView(cubit.camController, 1/aspectRatio*w, w),
               ...cubit.landmarksLineWidgets,
+              ...cubit.landmarksCircleWidgets,
               Align(
                 alignment: Alignment.topRight,
                 child: Visibility(

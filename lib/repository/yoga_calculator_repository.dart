@@ -1,4 +1,6 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
+import 'dart:math';
+
 import 'package:onboarding/model/correction_text.dart';
 import 'package:onboarding/repository/base_exercise_calculator_repository.dart';
 import 'package:onboarding/repository/calculator_repository.dart';
@@ -144,6 +146,23 @@ class YogaExerciseRepository extends BaseExerciseCalculatorRepository {
   @override
   ActivityType getType() {
     return ActivityType.yoga;
+  }
+
+  @override
+  Map<int, double> getAnglesCloseToEndPercentages(Map<int, Angle> userAngles) {
+
+    Map<int,double> results = userAngles.map((key, value) => MapEntry(key, 0));
+
+    poseAngles.forEach((index, angle) {
+      if(userAngles[index]!=null) {
+        final difference = angle==null ? 0 : CalculatorRepository
+            .calculateAngleDifferences(userAngles[index]!.value, angle.value);
+
+        final double percentage = (1 - min(difference/180,1)) * 100;
+        results[index] = percentage;
+      }
+    });
+    return results;
   }
 
 }

@@ -28,7 +28,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void updateWeekGoal(int newWeekGoal) {
-    print(newWeekGoal);
     setState(() { weekGoalNumber = newWeekGoal; });
   }
 
@@ -38,14 +37,14 @@ class _HomeScreenState extends State<HomeScreen> {
     var cubit = MainCubit.get(context);
     return AnimatedOpacityTransition(
          Scaffold(
-          appBar: AppBar(title: HomeTitle("${cubit.user?.name}", context), titleSpacing: 0),
+          appBar: AppBar(title: HomeTitle("${cubit.user?.name}", context), titleSpacing: 3),
           body: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 HomeWeekGoal(weeklyTrackers: cubit.weeklyTrackers,
-                  weekStartDate: cubit.weekStartDate,
-                    weekGoalNumber: weekGoalNumber, updateWeekGoal: updateWeekGoal,),
+                  weekStartDate: cubit.weekStartDate, weekGoalNumber: weekGoalNumber,
+                  updateWeekGoal: updateWeekGoal),
                 HomeContinue(height: screenHeight, prevPosesLen: cubit.user!.previousPosesNames.length, globalKey: cubit.journeyKey,),
                 HomeTraining(screenHeight, () { cubit.toggleNavBar(1, context); }, globalKey: cubit.trainingKey,),
                 HomePractice(screenHeight, () {  Navigator.push(context, PageTransition(const WorkoutScreen(0))); }, globalKey: cubit.practiceKey,)
