@@ -14,6 +14,7 @@ import 'package:onboarding/model/exercise_tracker.dart';
 import 'package:onboarding/model/monthly_plan.dart';
 import 'package:onboarding/model/recommended_poses.dart';
 import 'package:onboarding/model/user_model.dart';
+import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/constants/general_constants.dart';
 import 'package:onboarding/shared/services/utils.dart';
 import '../model/exercise_chart_model.dart';
@@ -296,10 +297,32 @@ class UserRepository {
       final newExercises = adjustExercisesBasedOnUserLevels(
          user?.initialLevel ?? 0.7, user?.activityLevel ?? 0.7, plan.exercises);
       final newPlan = plan.copyWith(newExercises);
-      plans.add(newPlan);
+      final modifiedPlan = adjustPlanWithSpecialConditions(plan, newPlan);
+      plans.add(modifiedPlan);
     }
 
     return plans;
+  }
+
+  DailyPlan adjustPlanWithSpecialConditions(DailyPlan originalPlan,
+      DailyPlan modifiedPlan) {
+
+    if(originalPlan.name == AppStrings.fatBurner7MinsTitle) {
+      final sortedExercises = originalPlan.exercises.toList()..sort((a,b)=>
+        b.met.compareTo(a.met)
+      );
+
+      List<Activity> newExercises = [];
+      const secondsLength = 7 * 60;
+      for(var exercise in sortedExercises) {
+        final exercisesSecs = newExercises.fold(0, (prev, curr)=> prev+curr.time);
+        if(exercisesSecs > secondsLength
+            || exercisesSecs+exercise.time>secondsLength) break;
+        newExercises.add(exercise);
+      }
+      return originalPlan.copyWith(newExercises.toList());
+    }
+    return modifiedPlan;
   }
 
   Future savePlanDaysCompleted(MonthlyPlan plan) async {

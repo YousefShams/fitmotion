@@ -7,13 +7,16 @@ class PageTitle extends StatelessWidget {
   final String text;
   final double topPadding;
   final Color? color;
-  const PageTitle(this.text,{this.topPadding = 20,Key? key, this.color}) : super(key: key);
+  final TextAlign? align;
+
+  const PageTitle(this.text,{this.topPadding = 20,Key? key,
+    this.color, this.align}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.only(top: topPadding, bottom: 10),
-      child: Text(text, style: AppStyles.titleStyle(color: color)),
+      child: Text(text, textAlign: align, style: AppStyles.titleStyle(color: color)),
     );
   }
 }

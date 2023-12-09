@@ -44,7 +44,6 @@ class _ExploreButtonImageState extends State<PlanButtonImage> {
             padding: const EdgeInsets.all(15),
             decoration: BoxDecoration(
                 color: widget.color,
-                boxShadow: [BoxShadow(color: widget.color.withOpacity(0.7), offset: const Offset(-5, 0), blurRadius: 7)]
             ),
             child: (widget.imgPath.contains("json")) ? AnimatedCrossFade(
               duration: const Duration(seconds: 1),

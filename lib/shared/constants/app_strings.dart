@@ -100,6 +100,8 @@ class AppStrings {
   static const city = "city";
   static const dailyWorkout = "Daily Workouts";
   static const dailyYoga = "Daily Yoga";
+  static const fatBurner7MinsTitle = "7 Minute Fat Burner";
+  static const fatBurner7MinsSubtitle = "Minutes a Day, Progress Every Way";
 
   static const relaxationYoga = "Relaxing Yoga";
   static const balanceYoga = "Balance & Flexibility";

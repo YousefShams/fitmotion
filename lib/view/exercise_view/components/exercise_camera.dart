@@ -21,7 +21,7 @@ class ExerciseCameraView extends StatelessWidget {
           width: width,
           height: height,
           padding: EdgeInsets.zero,
-          color: Colors.black.withOpacity(0.2),
+          color: Colors.black.withOpacity(0.0),
         ),
       ],
     );

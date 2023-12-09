@@ -14,9 +14,10 @@ class SignupBottomButtons extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         children: [
+          const SizedBox(height: 10),
           AnimatedCrossFade(
             duration: const Duration(milliseconds: 600),
             firstCurve: Curves.easeInOut,
@@ -35,6 +36,7 @@ class SignupBottomButtons extends StatelessWidget {
             color: state is ImageUploadLoadingState ? Colors.grey : null,
             text: cubit.maxPageIndex==cubit.currentPage ? 'Prepare My Plans' : 'Next',
           ),
+          const SizedBox(height: 20)
         ],
       ),
     );

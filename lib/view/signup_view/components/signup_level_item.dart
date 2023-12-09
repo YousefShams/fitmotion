@@ -8,9 +8,14 @@ class SignupQuestionAnswerItem extends StatelessWidget {
   final Object currentValue;
   final Function onTap;
   final String asset;
-  const SignupQuestionAnswerItem({Key? key, required this.onTap,
+  final String subtitle;
+
+  const SignupQuestionAnswerItem({
+    Key? key, required this.onTap,
     required this.title, required this.value,
-    required this.currentValue, required this.asset}) : super(key: key);
+    required this.currentValue, required this.asset,
+    required this.subtitle
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -37,17 +42,33 @@ class SignupQuestionAnswerItem extends StatelessWidget {
                     alignment: AlignmentDirectional.centerEnd,
                     height: 40
                 ),
-                const SizedBox(width: 30),
+                const SizedBox(width: 25),
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsetsDirectional.only(end:8.0),
-                    child: Text(
-                        title,
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            fontSize: 18,
-                            overflow: TextOverflow.clip,
-                            fontWeight: FontWeight.w700,
-                            color: currentValue==value ? Colors.white : null)
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                            title,
+                            textScaleFactor: currentValue==value ? 1.1 : 1,
+                            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                fontSize: 18,
+                                overflow: TextOverflow.clip,
+                                fontWeight: FontWeight.w700,
+                                color: currentValue==value ? Colors.white : null)
+                        ),
+                        const SizedBox(height: 3),
+                        AnimatedCrossFade(
+                          crossFadeState: currentValue == value ? CrossFadeState.showFirst: CrossFadeState.showSecond,
+                          duration: const Duration(milliseconds: 250),
+                          secondChild: const SizedBox(width: double.maxFinite),
+                          firstChild: Text(subtitle, style: TextStyle(
+                            color: currentValue==value ? Colors.white : Colors.blueGrey[800],
+                            fontSize: 13
+                          )),
+                        )
+                      ],
                     ),
                   ),
                 ),

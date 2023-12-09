@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../services/audio_service.dart';
 import '../styles/app_styles.dart';
 
@@ -14,9 +13,11 @@ class DefaultButton extends StatelessWidget {
   final Color? color;
   final bool bellSound;
 
-  const DefaultButton({required this.text, required this.onPressed, this.size = 15,
-    this.elevation =0, this.color = AppStyles.primaryColorDarker, this.expanded= false,
-    this.icon, this.bellSound = false, super.key});
+  const DefaultButton({
+    required this.text, required this.onPressed, this.size = 20,
+    this.elevation =0, this.color = AppStyles.primaryColorDarker,
+    this.expanded= false, this.icon, this.bellSound = false, super.key
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -40,15 +41,13 @@ class DefaultButton extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                text,
-                textAlign: TextAlign.center,
+                text, textAlign: TextAlign.center,
                 style: TextStyle(
                     fontSize: size/1.1,
                     fontWeight: FontWeight.w700
                 ),
               ),
               (icon != null) ? const SizedBox(width: 15) : const SizedBox.shrink(),
-
               (icon != null) ? Icon(icon, color: Colors.white,) : const SizedBox.shrink(),
             ],
           ),

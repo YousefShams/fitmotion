@@ -89,6 +89,7 @@ class SignupScreen extends StatelessWidget {
                                 questionTitle: "What's your current level?",
                                 answerValues: GeneralConstants.initialLevelValues,
                                 answerTitles: const ["Beginner", "Intermediate", "Advanced"],
+                                answerSubtitles: const ["3-5 push-ups", "6-9 push-ups", "10 or more push-ups"],
                                 answerAssets: const [AssetsData.signupBeginner,
                                   AssetsData.signupIntermediate,AssetsData.signupAdvanced]
                             ),
@@ -97,7 +98,10 @@ class SignupScreen extends StatelessWidget {
                                 changeEvent: cubit.activityLevelToggleEvent,
                                 questionTitle: "Describe how much you are active.",
                                 answerValues: GeneralConstants.initialLevelValues,
-                                answerTitles: const ["Lightly Active", "Moderately Active", "Highly Active"],
+                                answerTitles: const ["Rarely Active", "Moderately Active", "Highly Active"],
+                                  answerSubtitles: const ["I rarely walk or exercise",
+                                    "I exercise or walk a few times each week",
+                                    "I love working out, and i like to get more exercises"],
                                 answerAssets: const [AssetsData.signupLowActivity,
                                   AssetsData.signupModerateActivity,AssetsData.signupHeavyActivity]
                             ),

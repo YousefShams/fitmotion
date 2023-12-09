@@ -22,7 +22,8 @@ class SignupGender extends StatelessWidget {
     return Scaffold(
       body: Column(
         children: [
-          const PageTitle("What's your gender?"),
+          const PageTitle("What's your gender?", align: TextAlign.center,),
+          const Text("Let us know you better", textAlign: TextAlign.center),
           const SizedBox(height: 40),
           NotificationListener<ScrollNotification>(
             onNotification: (notification) {

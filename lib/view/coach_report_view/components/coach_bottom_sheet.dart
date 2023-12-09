@@ -35,6 +35,7 @@ Future showChartBottomSheet(context, List<Map<String,dynamic>> data) async {
                   xAxisTitle: "Body part",
                   primaryXAxis: CategoryAxis(
                     axisLine: AxisLine(color: Colors.blueGrey[50]!, width: 3),
+                    labelStyle: const TextStyle(fontWeight: FontWeight.w500),
                   ),
                   lines: const [
                     ChartLineData("name", "errorTime", "Body part name",

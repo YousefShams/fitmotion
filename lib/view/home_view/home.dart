@@ -27,8 +27,8 @@ class _HomeScreenState extends State<HomeScreen> {
     cubit.startShowcase(context);
   }
 
-  void updateWeekGoal(int newWeekGoal) {
-    setState(() { weekGoalNumber = newWeekGoal; });
+  void updateWeekGoal(int? newWeekGoal) {
+    if(newWeekGoal!=null) setState(() { weekGoalNumber = newWeekGoal; });
   }
 
   @override
@@ -42,9 +42,12 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                HomeWeekGoal(weeklyTrackers: cubit.weeklyTrackers,
-                  weekStartDate: cubit.weekStartDate, weekGoalNumber: weekGoalNumber,
-                  updateWeekGoal: updateWeekGoal),
+                HomeWeekGoal(
+                  weeklyTrackers: cubit.weeklyTrackers,
+                  weekStartDate: cubit.weekStartDate,
+                  weekGoalNumber: weekGoalNumber,
+                  updateWeekGoal: updateWeekGoal
+                ),
                 HomeContinue(height: screenHeight, prevPosesLen: cubit.user!.previousPosesNames.length, globalKey: cubit.journeyKey,),
                 HomeTraining(screenHeight, () { cubit.toggleNavBar(1, context); }, globalKey: cubit.trainingKey,),
                 HomePractice(screenHeight, () {  Navigator.push(context, PageTransition(const WorkoutScreen(0))); }, globalKey: cubit.practiceKey,)

@@ -47,12 +47,13 @@ class UserLevel extends StatelessWidget{
         child: Row(
             children: [
 
-              const Icon(Icons.leaderboard_rounded,color: AppStyles.primaryColorDarker,size: 26,),
+              const Icon(Icons.leaderboard_rounded,
+                color: AppStyles.primaryColorDarker,size: 24,),
               const SizedBox(width: 10,),
               Text(text,
               style: const TextStyle(
                   decoration: TextDecoration.none,
-                  fontSize: 18.0,
+                  fontSize: 17.0,
                   color: Colors.black,
                   fontWeight: FontWeight.bold
               ),
@@ -116,12 +117,13 @@ class TimeSpent extends StatelessWidget{
           children: [
             Row(
               children: [
-                const Icon(Icons.timer_rounded,color:AppStyles.primaryColorDarker,size: 26,),
+                const Icon(Icons.timer_rounded,
+                  color:AppStyles.primaryColorDarker,size: 24,),
                 const SizedBox(width: 10),
                 Text(text,
                   style: const TextStyle(
                       decoration: TextDecoration.none,
-                      fontSize: 18.0,
+                      fontSize: 17.0,
                       color: Colors.black,
                       fontWeight: FontWeight.bold
                   ),
@@ -135,7 +137,7 @@ class TimeSpent extends StatelessWidget{
                 style: const TextStyle(
                   overflow: TextOverflow.ellipsis,
                   decoration: TextDecoration.none,
-                  fontSize: 16.0,
+                  fontSize: 15.0,
                   color: Colors.black,
                   fontWeight: FontWeight.w500,
                 ),
@@ -191,12 +193,13 @@ class Calories extends StatelessWidget{
             children: [
               Row(
                 children: [
-                  const Icon(FontAwesomeIcons.fire, color: AppStyles.primaryColorDarker,size: 26,),
+                  const Icon(FontAwesomeIcons.fire,
+                    color: AppStyles.primaryColorDarker,size: 24,),
                   const SizedBox(width: 10),
                   Text(text,
                     style: const TextStyle(
                         decoration: TextDecoration.none,
-                        fontSize: 18.0,
+                        fontSize: 17.0,
                         color: Colors.black,
                         fontWeight: FontWeight.bold
                     ),
@@ -212,7 +215,7 @@ class Calories extends StatelessWidget{
                   style: const TextStyle(
                     overflow: TextOverflow.ellipsis,
                     decoration: TextDecoration.none,
-                    fontSize: 16.0,
+                    fontSize: 15.0,
                     color: Colors.black,
                     fontWeight: FontWeight.w500,
                   ),

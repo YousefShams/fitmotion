@@ -1,5 +1,8 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:onboarding/model/monthly_plan.dart';
+import 'package:onboarding/shared/components/default_animation.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
 import '../../../shared/styles/app_styles.dart';
 import 'plan_button_image_container.dart';
@@ -7,7 +10,9 @@ import 'plan_button_text.dart';
 
 class PlanButton extends StatelessWidget {
   final MonthlyPlan monthlyPlan;
-  const PlanButton({Key? key, required this.monthlyPlan}) : super(key: key);
+  final int index;
+  const PlanButton({Key? key, required this.monthlyPlan, 
+    this.index = 0}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -15,33 +20,36 @@ class PlanButton extends StatelessWidget {
     const bgHeight = (buttonHeight-20);
     final bgColor = AppStyles.navBarColor.withOpacity(0.17);
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20,0,20,20),
-      child: GestureDetector(
-        onTap: (){
-          Navigator.pushNamed(context, AppRoutes.planDayPickerRoute,
-            arguments: monthlyPlan);
-        },
-        child: SizedBox(
-          height: buttonHeight,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              PlanButtonContent(
-                  title: monthlyPlan.name,
-                  daysCompleted: monthlyPlan.daysCompleted,
-                  dayRemaining : monthlyPlan.daysRemaining,
-                  completePercentage : monthlyPlan.daysCompletedPercentage,
-                  color: bgColor, height : bgHeight
-              ),
-              PlanButtonImage(
-                  color: AppStyles.navBarColor,
-                  imgPath: monthlyPlan.animationPath,
-                  bgColor: bgColor,
-                  height: buttonHeight,
-                  bgHeight : bgHeight
-              )
-            ],
+    return DefaultAnimationWidget(
+      offsetStartX: (index%2==0 ? 1 : -1) * 40 * (index+1),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20,0,20,20),
+        child: GestureDetector(
+          onTap: (){
+            Navigator.pushNamed(context, AppRoutes.planDayPickerRoute,
+              arguments: monthlyPlan);
+          },
+          child: SizedBox(
+            height: buttonHeight,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                PlanButtonContent(
+                    title: monthlyPlan.name,
+                    daysCompleted: monthlyPlan.daysCompleted,
+                    dayRemaining : monthlyPlan.daysRemaining,
+                    completePercentage : monthlyPlan.daysCompletedPercentage,
+                    color: bgColor, height : bgHeight
+                ),
+                PlanButtonImage(
+                    color: AppStyles.primaryColor.withOpacity(max(0.5, 1-(index*0.2))),
+                    imgPath: monthlyPlan.animationPath,
+                    bgColor: bgColor,
+                    height: buttonHeight,
+                    bgHeight : bgHeight
+                )
+              ],
+            ),
           ),
         ),
       ),

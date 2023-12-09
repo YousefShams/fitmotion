@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:onboarding/shared/components/default_animation.dart';
 import 'package:onboarding/shared/components/page_title.dart';
 import 'package:onboarding/shared/components/wave_shape.dart';
 
@@ -24,7 +25,7 @@ class WavyTitle extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  PageTitle(title),
+                  DefaultAnimationWidget(opacityMs: 700,child: PageTitle(title)),
                   action ?? const SizedBox.shrink()
                 ],
               )

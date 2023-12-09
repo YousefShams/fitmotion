@@ -39,7 +39,8 @@ class CommunityPlansList extends StatelessWidget {
                   onLike: () { onLike(i); },
                   isLiked: getIsLiked(i),
                   child: ExploreButton(
-                      dailyPlan: plans[i].plan as DailyPlan
+                    dailyPlan: plans[i].plan as DailyPlan,
+                    index: i,
                   )
               );
             }

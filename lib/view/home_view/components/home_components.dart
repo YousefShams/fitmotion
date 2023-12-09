@@ -1,6 +1,7 @@
 // ignore_for_file: non_constant_identifier_names
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:onboarding/shared/components/default_animation.dart';
 import 'package:onboarding/shared/components/show_case_widget.dart';
 import 'package:onboarding/shared/constants/assets_data.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
@@ -109,15 +110,19 @@ class HomeContinue extends StatelessWidget {
       globalKey: globalKey,
       title: "Start Your Journey",
       description: AppStrings.homeStartJourneyShowcase,
-      child: HomeBigButton(
-          color: const Color.fromARGB(255, 205, 99, 169),
-          x: -0.8,
-          text: (prevPosesLen == 0) ? AppStrings.homeStartJourney : AppStrings.homeContinueJourney,
-          image: AssetsData.homeContinueImage,
-          textStart: false,
-          height: height,
-          shadow: Colors.pink[600],
-          onPressed: (){Navigator.pushNamed(context, AppRoutes.continueJourneyRoute);}
+      child: DefaultAnimationWidget(
+        offsetStartX: 45 * 2,
+        translationMs: 1000,
+        child: HomeBigButton(
+            color: const Color.fromARGB(255, 205, 99, 169),
+            x: -0.8,
+            text: (prevPosesLen == 0) ? AppStrings.homeStartJourney : AppStrings.homeContinueJourney,
+            image: AssetsData.homeContinueImage,
+            textStart: false,
+            height: height,
+            shadow: Colors.pink[600],
+            onPressed: (){Navigator.pushNamed(context, AppRoutes.continueJourneyRoute);}
+        ),
       ),
     );
   }
@@ -136,15 +141,19 @@ class HomeTraining extends StatelessWidget {
         globalKey: globalKey,
         title: "Training Center",
         description: AppStrings.homeTrainingShowcase,
-        child: HomeBigButton(
-            color: const Color.fromARGB(255, 99, 205, 129),
-            x: 1.0,
-            text: AppStrings.homeTraining,
-            image: AssetsData.homeTrainingImage,
-            textStart: true,
-            height: height,
-            shadow: Colors.green[600],
-            onPressed: changeEvent
+        child: DefaultAnimationWidget(
+          offsetStartX: -45*3,
+          translationMs: 1000,
+          child: HomeBigButton(
+              color: const Color.fromARGB(255, 99, 205, 129),
+              x: 1.0,
+              text: AppStrings.homeTraining,
+              image: AssetsData.homeTrainingImage,
+              textStart: true,
+              height: height,
+              shadow: Colors.green[600],
+              onPressed: changeEvent
+          ),
         )
     );
   }
@@ -163,15 +172,19 @@ class HomePractice extends StatelessWidget {
         globalKey: globalKey,
         title: "Practice Area",
         description: AppStrings.homePracticeShowcase,
-        child: HomeBigButton(
-            color: const Color.fromARGB(255, 97, 157, 200),
-            x: -0.8,
-            text: AppStrings.homePractice,
-            image: AssetsData.homeFitnessImage,
-            textStart: false,
-            height: height,
-            shadow: Colors.blue[800],
-            onPressed: changeEvent
+        child: DefaultAnimationWidget(
+          offsetStartX: 45*4,
+          translationMs: 1000,
+          child: HomeBigButton(
+              color: const Color.fromARGB(255, 97, 157, 200),
+              x: -0.8,
+              text: AppStrings.homePractice,
+              image: AssetsData.homeFitnessImage,
+              textStart: false,
+              height: height,
+              shadow: Colors.blue[800],
+              onPressed: changeEvent
+          ),
         )
     );
   }

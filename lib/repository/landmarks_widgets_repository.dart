@@ -26,7 +26,7 @@ class LandmarksWidgetsRepository {
 
     return List.generate(ExerciseConsts.angleIndices.length, (i) =>
       ExerciseCircleLandmark(
-        landmark: uiLandmarks[ExerciseConsts.angleIndices[i]], radius: 12,
+        landmark: uiLandmarks[ExerciseConsts.angleIndices[i]], radius: 14,
         sWidth: width, sHeight: height,
         key: Key(i.toString()),
         inactiveProgressColor: inactiveColor,

@@ -11,6 +11,7 @@ import 'package:onboarding/repository/status_calculator_repository.dart';
 import 'package:onboarding/repository/success_speech_repository.dart';
 import 'package:onboarding/repository/tts_repository.dart';
 import 'package:onboarding/shared/constants/assets_data.dart';
+import 'package:onboarding/shared/enums/activity_type_enum.dart';
 import 'package:onboarding/shared/routes/app_routes.dart';
 import 'package:onboarding/shared/constants/app_strings.dart';
 import 'package:onboarding/shared/constants/exercise_constants.dart';
@@ -226,7 +227,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
               handleScorePointsAnimation();
 
               final closeToEndPercentages = exerciseCalculator
-                  .getAnglesCloseToEndPercentages(angles);
+                  .getAnglesCloseToEndPercentages(angles,angleResults);
 
 
               landmarksCircleWidgets = landmarkUiRepo.generateLandmarkCircleWidgets(
@@ -403,8 +404,10 @@ class ExerciseCubit extends Cubit<ExerciseState> {
       isExerciseTrackerEmpty = settingsData[DBKeys.exerciseTrackerKey].isEmpty;
     }
     initTimerCounter = settingsData[countdownKey] == null ? initTimerCounter : (settingsData[countdownKey] as int);
-    cameraQuality = ExerciseConsts.camQualities[(settingsData[camQualityKey] == null ?
-    ExerciseConsts.cameraQuality : settingsData[camQualityKey]!)]!;
+    cameraQuality =  exercise.calculator.getType()==ActivityType.yoga
+        ? ExerciseConsts.camQualities[ExerciseConsts.camQualities.keys.max]!
+        : (ExerciseConsts.camQualities[(settingsData[camQualityKey] == null ?
+    ExerciseConsts.cameraQuality : settingsData[camQualityKey]!)]!);
 
     yogaVolume = settingsData[DBKeys.yogaVolumeKey] ?? yogaVolume;
     fitnessVolume = settingsData[DBKeys.fitnessVolumeKey] ?? fitnessVolume;

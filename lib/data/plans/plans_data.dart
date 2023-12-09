@@ -57,11 +57,11 @@ final dailyPlans = {
   },
   "dailyFatBurner" : {
     "id": "dailyFatBurner",
-    "title" : AppStrings.dailyWorkout,
-    "name": AppStrings.exploreFatBurnerTitle,
+    "title" : AppStrings.dailyPrograms,
+    "name": AppStrings.fatBurner7MinsTitle,
     "subtitle" : AppStrings.exploreFatBurnerSubtitle,
     "category": ActivityCategory.fatBurner,
-    "animationPath": AssetsData.squatsImage,
+    "animationPath": AssetsData.jumpingJacksImage,
     "exercises" : [
       {"name": "Jumping Jacks", "length": 10},
       {"name": "Squats", "length": 10},

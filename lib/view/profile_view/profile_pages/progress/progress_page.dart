@@ -5,13 +5,13 @@ import 'package:onboarding/data/local/local_api.dart';
 import 'package:onboarding/data/network/remote_api.dart';
 import 'package:onboarding/repository/user_repository.dart';
 import 'package:onboarding/shared/components/app_bar.dart';
+import 'package:onboarding/shared/components/default_animation.dart';
+import 'package:onboarding/shared/components/wavy_title.dart';
+import 'package:onboarding/view/profile_view/profile_pages/progress/default_progress_container.dart';
 import 'package:onboarding/view/profile_view/profile_pages/progress/exercise_chart.dart';
 import 'package:onboarding/view/profile_view/profile_pages/progress/weight_chart.dart';
 import '../../../../shared/components/loading_screen.dart';
-import '../../../../shared/components/page_title.dart';
 import '../../../../shared/components/progress_data.dart';
-import '../../../../shared/components/wave_shape.dart';
-import '../../../../shared/styles/app_styles.dart';
 import '../../../../view_model/profile_view_model/profile_cubit.dart';
 import '../../../../view_model/profile_view_model/profile_states.dart';
 import 'accuracy.dart';
@@ -30,42 +30,43 @@ class ProgressPage extends StatelessWidget {
           else {
             return Scaffold(
               appBar: FitkitAppBarWithBack(context),
+              backgroundColor: Colors.grey[50],
               body: SingleChildScrollView(
                 child: Column(
                     children: [
-                      WavyConatiner(
-                        child: Container(
-                          width: double.infinity,
-                          color: AppStyles.navBarColor,
-                          height: 115,
-                          padding: const EdgeInsets.only(left: 20, top: 15),
-                          child: const PageTitle("Progress"),
-                        ),
-                      ),
+                      const WavyTitle(title: "Progress"),
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(20,0,20,50),
+                        padding: const EdgeInsets.fromLTRB(0,0,0,25),
                         child: Column(
                           children: [
-                            const SizedBox(height: 40,),
                             UserAccuracy(accuracy: cubit.user.accuracy,),
-                            const SizedBox(height: 70,),
-                            UserLevel(
-                              icon: Icons.leaderboard,
-                              level:cubit.user.level.toDouble(),
-                              text: 'Fit Level',
-                            ),
-                            const SizedBox(height: 30,),
-                            TimeSpent(
-                              icon: Icons.access_time_rounded,
-                              duration: cubit.user.secondsSpent,
-                              text: 'Time Spent',
-                            ),
-                            const SizedBox(height: 30,),
-                            Calories(
-                              icon: Icons.light_mode_outlined,
-                              text: 'Calories Burnt',
-                              secondsSpent: cubit.user.calories,
-                            ),
+                            DefaultAnimationWidget(
+                              offsetStartX: 25,
+                              child: ProgressContainer(
+                                margin : const EdgeInsets.fromLTRB(10, 20, 10, 0),
+                                child: Column(
+                                  children: [
+                                    UserLevel(
+                                      icon: Icons.leaderboard,
+                                      level:cubit.user.level.toDouble(),
+                                      text: 'Fit Level',
+                                    ),
+                                    const SizedBox(height: 30,),
+                                    TimeSpent(
+                                      icon: Icons.access_time_rounded,
+                                      duration: cubit.user.secondsSpent,
+                                      text: 'Time Spent',
+                                    ),
+                                    const SizedBox(height: 30,),
+                                    Calories(
+                                      icon: Icons.light_mode_outlined,
+                                      text: 'Calories Burnt',
+                                      secondsSpent: cubit.user.calories,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            )
                           ],
                         ),
                       ),
@@ -80,7 +81,8 @@ class ProgressPage extends StatelessWidget {
                             : cubit.user.weights.map((e) => e.weight).max.toDouble(),
                         controller: cubit.weightController,
                         onWeightSubmit: cubit.submitNewWeight,
-                      )
+                      ),
+                      const SizedBox(height: 20)
                     ]
                 ),
               )

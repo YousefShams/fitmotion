@@ -60,6 +60,8 @@ class AssetsData {
   static const cupAnimation = "${imagesPath}cup3.json";
 
 
+  //Profile
+  static const accuracyCircle = "${imagesPath}accuracy_circle.json";
 
   //Yoga Poses
   static const chairImage = "${imagesPath}chair0.png";

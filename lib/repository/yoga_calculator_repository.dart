@@ -149,7 +149,8 @@ class YogaExerciseRepository extends BaseExerciseCalculatorRepository {
   }
 
   @override
-  Map<int, double> getAnglesCloseToEndPercentages(Map<int, Angle> userAngles) {
+  Map<int, double> getAnglesCloseToEndPercentages(Map<int, Angle> userAngles,
+      Map<int, AngleResult> angleResults) {
 
     Map<int,double> results = userAngles.map((key, value) => MapEntry(key, 0));
 

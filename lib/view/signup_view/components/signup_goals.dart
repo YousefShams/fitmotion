@@ -15,7 +15,8 @@ class SignupGoals extends StatelessWidget {
         padding: const EdgeInsets.all(20.0),
         child: Column(
           children: [
-            const PageTitle("What goals do you want to achieve?",topPadding: 0,),
+            const PageTitle("What goals do you want to achieve?",
+              align: TextAlign.center,topPadding: 0),
             const SizedBox(height: 40),
             Expanded(
               child: ListView.builder(

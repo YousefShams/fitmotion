@@ -33,9 +33,9 @@ class ExerciseCircleLandmark extends StatelessWidget {
             children: [
               CircularPercentIndicator(
                 radius: radius,
-                progressColor: AppStyles.primaryColorDarker,
+                progressColor: AppStyles.primaryColor,
                 backgroundColor: inactiveProgressColor,
-                lineWidth: 8,
+                lineWidth: 15,
                 circularStrokeCap: CircularStrokeCap.round,
                 percent: percentage/100,
                 center: CircleAvatar(

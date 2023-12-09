@@ -94,7 +94,7 @@ class MainCubit extends Cubit<MainState> {
   }
 
   List<ExerciseTracker> filterThisWeekTrackers(List<ExerciseTracker> trackers) {
-    final weeklyTrackers = trackers.where((tracker)=>tracker.date.isAfter(
+    final weeklyTrackers = trackers.where((tracker)=> !tracker.date.isBefore(
         weekStartDate)).toList();
     weeklyTrackers.sort((a,b)=> a.date.millisecondsSinceEpoch.compareTo(b.date.millisecondsSinceEpoch));
     return weeklyTrackers.toList();

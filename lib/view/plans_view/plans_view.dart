@@ -42,7 +42,8 @@ class PlansScreen extends StatelessWidget {
                     itemCount: cubit.monthlyPlans.length,
                     itemBuilder: (context, index) => PlanButton(
                       monthlyPlan: cubit.monthlyPlans[index],
-                      key: Key("$index")
+                      index: index,
+                      key: Key("$index"),
                     ),
                   ),
                   Visibility(
@@ -61,8 +62,9 @@ class PlansScreen extends StatelessWidget {
                             monthly: true,
                             plan: cubit.savedMonthlyPlans[index],
                             child: PlanButton(
-                                monthlyPlan: cubit.savedMonthlyPlans[index],
-                                key: Key("$index")
+                              monthlyPlan: cubit.savedMonthlyPlans[index],
+                              index: index,
+                              key: Key("$index")
                             ),
                           ),
                         ),
@@ -87,7 +89,8 @@ class PlansScreen extends StatelessWidget {
                             child: ExploreButton(
                               color: AppStyles.navBarColor,
                               dailyPlan: cubit.savedDailyPlans[index],
-                              key: Key("$index")
+                              index: index,
+                              key: Key("$index"),
                             ),
                           ),
                         ),
@@ -101,6 +104,7 @@ class PlansScreen extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: kBottomNavigationBarHeight),
               child: FloatingActionButton(
                 tooltip: AppStrings.makePlan,
+                backgroundColor: AppStyles.primaryColorDark,
                 child: const Icon(
                   Icons.add_rounded, size: 30,
                   color: Colors.black

@@ -8,11 +8,12 @@ class SignupQuestion extends StatelessWidget {
   final String questionTitle;
   final List<Object> answerValues;
   final List<String> answerTitles;
+  final List<String> answerSubtitles;
   final List<String> answerAssets;
   const SignupQuestion({ required this.currentValue, required this.changeEvent,
       super.key, required this.questionTitle,
         required this.answerValues, required this.answerTitles,
-        required this.answerAssets});
+        required this.answerAssets, required this.answerSubtitles});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +22,7 @@ class SignupQuestion extends StatelessWidget {
         padding: const EdgeInsets.all(20.0),
         child: Column(
           children: [
-            PageTitle(questionTitle, topPadding: 0),
+            PageTitle(questionTitle, align: TextAlign.center, topPadding: 0),
             const SizedBox(height: 40),
             Expanded(
               child: ListView.builder(
@@ -30,6 +31,7 @@ class SignupQuestion extends StatelessWidget {
                   value: answerValues[index],
                   title: answerTitles[index],
                   asset: answerAssets[index],
+                  subtitle : answerSubtitles[index],
                   currentValue : currentValue,
                   onTap: changeEvent
                 ),

@@ -296,24 +296,31 @@ class FitnessExerciseRepository extends BaseExerciseCalculatorRepository {
   }
 
   @override
-  Map<int, double> getAnglesCloseToEndPercentages(Map<int, Angle> userAngles) {
+  Map<int, double> getAnglesCloseToEndPercentages(Map<int, Angle> userAngles,
+      Map<int, AngleResult> angleResults) {
 
     Map<int,double> results = userAngles.map((key, value) => MapEntry(key, 0));
 
     poseEndAngles.forEach((index, endAngle) {
       if(userAngles[index]!=null) {
         if(endAngle!=null) {
-          final userEndDifference = CalculatorRepository.calculateAngleDifferences(
-              userAngles[index]!.value, endAngle.value);
+          if(angleResults[index]?.status == ActivityStatus.outOfRange) {
+            results[index] = 0;
+          }
 
-          final startEndDifference = CalculatorRepository.calculateAngleDifferences(
-              poseStartAngles[index]!.value, endAngle.value);
+          else {
+            final userEndDifference = CalculatorRepository.calculateAngleDifferences(
+                userAngles[index]!.value, endAngle.value);
 
-          final maxError = startEndDifference<13 ? 180 : startEndDifference;
+            final startEndDifference = CalculatorRepository.calculateAngleDifferences(
+                poseStartAngles[index]!.value, endAngle.value);
 
-          final percentage = (1-min(userEndDifference/maxError,1)) * 100;
+            final maxError = startEndDifference<13 ? 180 : startEndDifference;
 
-          results[index] = percentage.toDouble();
+            final percentage = (1-min(userEndDifference/maxError,1)) * 100;
+
+            results[index] = percentage.toDouble();
+          }
         }
         else {
           results[index] = 100;

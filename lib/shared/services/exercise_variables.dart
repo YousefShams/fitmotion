@@ -101,7 +101,7 @@ class ExerciseVariables {
   static void updateCalories (double exerciseMET, int seconds, int userWeight,
       ActivityType exerciseType, double score, int visibleTimes, int frameTime) {
     final fitnessSeconds = score/ExerciseConsts.fitnessScoreAddFactor * 5;
-    final userVisibilityFactor = min(1, (visibleTimes/(1000/frameTime))/seconds);
+    final userVisibilityFactor = min(1, (visibleTimes/(1000/frameTime))/max(1,seconds));
     final yogaSeconds = seconds * userVisibilityFactor;
     final calsSeconds = exerciseType==ActivityType.yoga ? yogaSeconds : fitnessSeconds;
     calories +=  exerciseMET * userWeight * (calsSeconds/60/60);

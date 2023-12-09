@@ -45,9 +45,9 @@ class SignupGoalItem extends StatelessWidget {
                 ),
                 Expanded(
                     child: SvgPicture.asset(
-                        AssetsData.goalsAssets[itemGoal]!,
-                        alignment: AlignmentDirectional.centerEnd,
-                        height: 90
+                      AssetsData.goalsAssets[itemGoal]!,
+                      alignment: AlignmentDirectional.centerEnd,
+                      height: 95
                     )
                 )
               ],

@@ -32,11 +32,11 @@ class AppStyles {
   static final exploreColors = [
     const Color(0xFFF5BEA0),
     const Color(0xFF9F7DFD),
+    Colors.pink[400]!.withOpacity(0.87),
     navBarColor,
     Colors.lightBlueAccent,
     Colors.yellow[300]!,
-    Colors.pink[400]!,
-    Colors.redAccent,
+    Colors.deepOrange[400]!.withOpacity(0.95),
     Colors.blue[300]!,
     const Color(0xFFF5A0F1),
     const Color(0xFFA7F5A0),

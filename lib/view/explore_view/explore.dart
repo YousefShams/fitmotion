@@ -32,8 +32,9 @@ class ExploreScreen extends StatelessWidget {
             itemCount: programs.length,
             padding: EdgeInsets.zero,
             itemBuilder: (context, index) => ExploreButton(
-             color: AppStyles.exploreColors[index],
-             dailyPlan: programs[index],
+              color: AppStyles.exploreColors[index],
+              dailyPlan: programs[index],
+              index: index,
             )
           ),
           const PageSubtitle(subtitle: AppStrings.dailyYoga),
@@ -46,6 +47,7 @@ class ExploreScreen extends StatelessWidget {
               return ExploreButton(
                 color: AppStyles.exploreColors[index+programs.length],
                 dailyPlan: yogaPlans[index],
+                index: index,
               );
             },
           ),
@@ -57,8 +59,9 @@ class ExploreScreen extends StatelessWidget {
             itemCount: plans.length,
             itemBuilder: (context, index) {
               return ExploreButton(
-                  color: AppStyles.exploreColors[index+programs.length+yogaPlans.length],
-                  dailyPlan: plans[index],
+                color: AppStyles.exploreColors[index+programs.length+yogaPlans.length],
+                dailyPlan: plans[index],
+                index: index,
               );
             },
           ),
