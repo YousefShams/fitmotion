@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:onboarding/data/base/base_api.dart';
+import 'package:fitmotion/data/base/base_api.dart';
 
 import '../../shared/constants/app_strings.dart';
 

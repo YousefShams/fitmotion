@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/view_model/exercise_view_model/exercise_cubit.dart';
+import 'package:fitmotion/view_model/exercise_view_model/exercise_cubit.dart';
 import 'exercise_camera_with_landmarks.dart';
 
 class ExerciseCameraGuide extends StatelessWidget {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/data/local/local_api.dart';
+import 'package:fitmotion/data/local/local_api.dart';
 import '../../../view_model/rest_view_model/rest_cubit.dart';
 import '../../../view_model/rest_view_model/rest_states.dart';
 

@@ -2,11 +2,11 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/repository/notification_repository.dart';
-import 'package:onboarding/shared/constants/database_keys.dart';
-import 'package:onboarding/shared/constants/exercise_constants.dart';
-import 'package:onboarding/shared/services/audio_service.dart';
-import 'package:onboarding/view_model/settings_view_model/settings_states.dart';
+import 'package:fitmotion/repository/notification_repository.dart';
+import 'package:fitmotion/shared/constants/database_keys.dart';
+import 'package:fitmotion/shared/constants/exercise_constants.dart';
+import 'package:fitmotion/shared/services/audio_service.dart';
+import 'package:fitmotion/view_model/settings_view_model/settings_states.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../data/local/local_api.dart';
 

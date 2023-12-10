@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import 'package:onboarding/shared/components/default_animation.dart';
-import 'package:onboarding/shared/constants/assets_data.dart';
-import 'package:onboarding/shared/styles/app_styles.dart';
-import 'package:onboarding/view/profile_view/profile_pages/progress/default_progress_container.dart';
+import 'package:fitmotion/shared/components/default_animation.dart';
+import 'package:fitmotion/shared/constants/assets_data.dart';
+import 'package:fitmotion/shared/styles/app_styles.dart';
+import 'package:fitmotion/view/profile_view/profile_pages/progress/default_progress_container.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 
 final  gradientColors=List<Color>.from([

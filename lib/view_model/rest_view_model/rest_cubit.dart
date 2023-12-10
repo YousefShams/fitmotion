@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/shared/constants/database_keys.dart';
-import 'package:onboarding/shared/constants/exercise_constants.dart';
-import 'package:onboarding/shared/routes/app_routes.dart';
-import 'package:onboarding/shared/services/exercise_variables.dart';
-import 'package:onboarding/shared/services/utils.dart';
+import 'package:fitmotion/shared/constants/database_keys.dart';
+import 'package:fitmotion/shared/constants/exercise_constants.dart';
+import 'package:fitmotion/shared/routes/app_routes.dart';
+import 'package:fitmotion/shared/services/exercise_variables.dart';
+import 'package:fitmotion/shared/services/utils.dart';
 import '../../data/local/local_api.dart';
 import '../../model/activity_model.dart';
 import '../../repository/tts_repository.dart';

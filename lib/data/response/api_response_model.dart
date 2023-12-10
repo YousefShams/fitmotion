@@ -1,4 +1,4 @@
-import 'package:onboarding/data/response/response_status.dart';
+import 'package:fitmotion/data/response/response_status.dart';
 
 class ApiResponse<T> {
 

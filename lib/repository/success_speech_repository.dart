@@ -1,15 +1,15 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 
 import 'dart:math';
-import 'package:onboarding/model/activity_model.dart';
-import 'package:onboarding/repository/tts_repository.dart';
-import 'package:onboarding/shared/constants/app_strings.dart';
-import 'package:onboarding/shared/constants/assets_data.dart';
-import 'package:onboarding/shared/enums/activity_type_enum.dart';
-import 'package:onboarding/shared/enums/exercise_mode.dart';
-import 'package:onboarding/shared/services/audio_service.dart';
-import 'package:onboarding/shared/services/exercise_variables.dart';
-import 'package:onboarding/shared/services/utils.dart';
+import 'package:fitmotion/model/activity_model.dart';
+import 'package:fitmotion/repository/tts_repository.dart';
+import 'package:fitmotion/shared/constants/app_strings.dart';
+import 'package:fitmotion/shared/constants/assets_data.dart';
+import 'package:fitmotion/shared/enums/activity_type_enum.dart';
+import 'package:fitmotion/shared/enums/exercise_mode.dart';
+import 'package:fitmotion/shared/services/audio_service.dart';
+import 'package:fitmotion/shared/services/exercise_variables.dart';
+import 'package:fitmotion/shared/services/utils.dart';
 import '../shared/constants/exercise_constants.dart';
 
 class SuccessSpeechRepository {

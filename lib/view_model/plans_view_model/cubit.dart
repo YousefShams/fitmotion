@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/model/daily_plan.dart';
+import 'package:fitmotion/model/daily_plan.dart';
 import '../../model/monthly_plan.dart';
 import '../../model/plan.dart';
 import '../../repository/user_repository.dart';

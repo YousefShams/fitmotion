@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import 'package:onboarding/shared/constants/assets_data.dart';
-import 'package:onboarding/shared/services/utils.dart';
+import 'package:fitmotion/shared/constants/assets_data.dart';
+import 'package:fitmotion/shared/services/utils.dart';
 
 import '../../../shared/routes/app_routes.dart';
 import '../../../shared/styles/app_styles.dart';

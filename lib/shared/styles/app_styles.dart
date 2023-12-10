@@ -1,7 +1,7 @@
 // ignore_for_file: file_names
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:onboarding/shared/enums/user_goals_enum.dart';
+import 'package:fitmotion/shared/enums/user_goals_enum.dart';
 
 
 class AppStyles {

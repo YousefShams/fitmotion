@@ -1,10 +1,10 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:flutter/material.dart';
-import 'package:onboarding/data/local/local_api.dart';
-import 'package:onboarding/repository/tts_repository.dart';
-import 'package:onboarding/shared/components/default_button.dart';
-import 'package:onboarding/shared/constants/database_keys.dart';
+import 'package:fitmotion/data/local/local_api.dart';
+import 'package:fitmotion/repository/tts_repository.dart';
+import 'package:fitmotion/shared/components/default_button.dart';
+import 'package:fitmotion/shared/constants/database_keys.dart';
 
 class SettingTtsScreen extends StatefulWidget {
   const SettingTtsScreen({Key? key}) : super(key: key);

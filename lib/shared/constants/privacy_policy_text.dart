@@ -1,6 +1,6 @@
 const privacyPolicyTitle = "Privacy Policy";
 const privacyPolicyText = '''
-This Privacy Policy describes how we collect, use, and share your information when you use FitKit. By using FitKit, you agree to the terms outlined in this policy.
+This Privacy Policy describes how we collect, use, and share your information when you use FitMotion. By using FitMotion, you agree to the terms outlined in this policy.
 
 Information We Collect:
 
@@ -11,7 +11,7 @@ Usage Data:
 We collect information on how you interact with the App, including workout data, progress, and preferences.
 
 Device Information:
-FitKit requires access to certain device permissions and may collect information about your device, including model, operating system, and unique identifiers.
+FitMotion requires access to certain device permissions and may collect information about your device, including model, operating system, and unique identifiers.
 
 Camera Access:
 To enable features like pose detection, the App may request access to your device's camera.
@@ -33,7 +33,7 @@ Secure Storage:
 Your data is stored securely. We implement measures to protect against unauthorized access and data breaches.
 
 Third-Party Services:
-FitKit may use third-party services for analytics, payment processing, or other functionalities. These services adhere to their privacy policies.
+FitMotion may use third-party services for analytics, payment processing, or other functionalities. These services adhere to their privacy policies.
 
 User Controls:
 
@@ -44,13 +44,13 @@ Data Deletion:
 Upon request, we can delete your account and associated data.
 
 Children's Privacy:
-FitKit is not intended for users under the age of 13. We do not knowingly collect personal information from children.
+FitMotion is not intended for users under the age of 13. We do not knowingly collect personal information from children.
 
 Changes to the Privacy Policy:
 We may update this Privacy Policy periodically. The date of the latest revision will be indicated.
 
 Contact Us:
-For questions or concerns about this Privacy Policy, contact us at fitkit.dev@gmail.com .
+For questions or concerns about this Privacy Policy, contact us at FitMotion.dev@gmail.com .
 
-By using FitKit, you consent to the terms outlined in this Privacy Policy.
+By using FitMotion, you consent to the terms outlined in this Privacy Policy.
  ''';

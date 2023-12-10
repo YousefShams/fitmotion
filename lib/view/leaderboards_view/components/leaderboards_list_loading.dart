@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/view_model/leaderboards_view_model/leaderboards_states.dart';
+import 'package:fitmotion/view_model/leaderboards_view_model/leaderboards_states.dart';
 
 class LeaderboardListLoadingIndicator extends StatelessWidget {
   final LeaderboardsState state;

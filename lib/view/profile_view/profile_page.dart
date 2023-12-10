@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/data/local/local_api.dart';
-import 'package:onboarding/data/network/remote_api.dart';
-import 'package:onboarding/repository/user_repository.dart';
-import 'package:onboarding/shared/components/animated_opacity_widget.dart';
-import 'package:onboarding/shared/components/loading_screen.dart';
-import 'package:onboarding/view_model/profile_view_model/profile_cubit.dart';
-import 'package:onboarding/view_model/profile_view_model/profile_states.dart';
+import 'package:fitmotion/data/local/local_api.dart';
+import 'package:fitmotion/data/network/remote_api.dart';
+import 'package:fitmotion/repository/user_repository.dart';
+import 'package:fitmotion/shared/components/animated_opacity_widget.dart';
+import 'package:fitmotion/shared/components/loading_screen.dart';
+import 'package:fitmotion/view_model/profile_view_model/profile_cubit.dart';
+import 'package:fitmotion/view_model/profile_view_model/profile_states.dart';
 import '../../shared/components/app_bar.dart';
 import 'profile_page_components/profile_page_body.dart';
 import 'profile_page_components/upper_profile_page.dart';
@@ -29,7 +29,7 @@ class ProfilePage extends StatelessWidget {
                 onRefresh: () async { await cubit.getUser(); },
                 child: AnimatedOpacityTransition(
                   Scaffold(
-                      appBar: FitkitAppBar(context),
+                      appBar: FitmotionAppBar(context),
                       body : ListView(
                         padding: EdgeInsets.zero,
                         children: [

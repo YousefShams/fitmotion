@@ -1,8 +1,8 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
-import 'package:onboarding/model/activity_model.dart';
+import 'package:fitmotion/model/activity_model.dart';
+import 'package:fitmotion/shared/components/default_snakebar.dart';
 import '../../data/exercises/fitness_data.dart';
 import '../../data/exercises/poses_data.dart';
 import '../../model/angle_model.dart';
@@ -18,16 +18,7 @@ class Utils {
     Color color = Colors.red;
     if(isInfo) { color = Colors.orangeAccent; }
     else if(isSuccess) { color = Colors.green; }
-
-    Fluttertoast.showToast(
-        msg: isError ? formatError(text) : text,
-        toastLength: (long) ? Toast.LENGTH_LONG : Toast.LENGTH_SHORT,
-        gravity: ToastGravity.BOTTOM,
-        timeInSecForIosWeb: 3,
-        backgroundColor: color.withOpacity(0.92),
-        textColor: Colors.white,
-        fontSize: 13.0
-    );
+    showDefaultSnackBar(text, color, long);
   }
 
   static Map<int, Map?> getPoseAngles({

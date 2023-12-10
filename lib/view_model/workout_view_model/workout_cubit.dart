@@ -3,11 +3,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/shared/enums/activity_type_enum.dart';
-import 'package:onboarding/shared/enums/exercise_mode.dart';
-import 'package:onboarding/shared/routes/app_routes.dart';
-import 'package:onboarding/shared/services/utils.dart';
-import 'package:onboarding/view_model/workout_view_model/workout_states.dart';
+import 'package:fitmotion/shared/enums/activity_type_enum.dart';
+import 'package:fitmotion/shared/enums/exercise_mode.dart';
+import 'package:fitmotion/shared/routes/app_routes.dart';
+import 'package:fitmotion/shared/services/utils.dart';
+import 'package:fitmotion/view_model/workout_view_model/workout_states.dart';
 import '../../model/activity_model.dart';
 import '../../shared/services/exercise_variables.dart';
 

@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/components/default_animation.dart';
-import 'package:onboarding/view_model/leaderboards_view_model/leaderboards_states.dart';
+import 'package:fitmotion/shared/components/default_animation.dart';
+import 'package:fitmotion/view_model/leaderboards_view_model/leaderboards_states.dart';
 import '../../../model/user_model.dart';
 import '../../../shared/services/utils.dart';
 

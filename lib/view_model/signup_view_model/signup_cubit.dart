@@ -3,18 +3,18 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/model/weight_data.dart';
-import 'package:onboarding/repository/encryption_repository.dart';
-import 'package:onboarding/shared/constants/app_strings.dart';
-import 'package:onboarding/shared/constants/general_constants.dart';
-import 'package:onboarding/shared/enums/user_goals_enum.dart';
-import 'package:onboarding/shared/services/utils.dart';
+import 'package:fitmotion/model/weight_data.dart';
+import 'package:fitmotion/repository/encryption_repository.dart';
+import 'package:fitmotion/shared/constants/app_strings.dart';
+import 'package:fitmotion/shared/constants/general_constants.dart';
+import 'package:fitmotion/shared/enums/user_goals_enum.dart';
+import 'package:fitmotion/shared/services/utils.dart';
 import '../../main.dart';
 import '../../model/user_model.dart';
 import '../../repository/authentication_repository.dart';
 import 'signup_states.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:onboarding/shared/routes/app_routes.dart';
+import 'package:fitmotion/shared/routes/app_routes.dart';
 import 'dart:io';
 
 
@@ -117,8 +117,9 @@ class SignupCubit extends Cubit<SignupState> {
 
     try {
       XFile? image = await ImagePicker().pickImage(source: ImageSource.gallery, maxHeight: 900);
-      final ref = FirebaseStorage.instance.ref().child(image!.name);
-      debugPrint(image.path);
+      final imgName = emailController.text.isEmpty ? image!.name : emailController.text;
+      final ref = FirebaseStorage.instance.ref().child(imgName);
+      debugPrint(image!.path);
       final upload = ref.putFile(File(image.path));
       final snapshot = await upload.whenComplete((){});
       imgUrl = await snapshot.ref.getDownloadURL();

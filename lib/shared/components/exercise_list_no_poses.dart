@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import 'package:onboarding/shared/components/default_button.dart';
-import 'package:onboarding/shared/constants/assets_data.dart';
-import 'package:onboarding/shared/styles/app_styles.dart';
-import 'package:onboarding/view_model/continue_journey_view_model/continue_journey_cubit.dart';
+import 'package:fitmotion/shared/components/default_button.dart';
+import 'package:fitmotion/shared/constants/assets_data.dart';
+import 'package:fitmotion/shared/styles/app_styles.dart';
+import 'package:fitmotion/view_model/continue_journey_view_model/continue_journey_cubit.dart';
 
 class ExerciseListNoPoses extends StatelessWidget {
   final bool isRecommendedList;

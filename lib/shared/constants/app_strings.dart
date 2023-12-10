@@ -1,8 +1,8 @@
 // ignore_for_file: file_names
 
-import 'package:onboarding/shared/enums/correction_direction_enum.dart';
-import 'package:onboarding/shared/enums/correction_range_enum.dart';
-import 'package:onboarding/shared/enums/correction_type_enum.dart';
+import 'package:fitmotion/shared/enums/correction_direction_enum.dart';
+import 'package:fitmotion/shared/enums/correction_range_enum.dart';
+import 'package:fitmotion/shared/enums/correction_type_enum.dart';
 
 import '../enums/activity_categories_enum.dart';
 import '../enums/user_goals_enum.dart';
@@ -10,14 +10,14 @@ import '../enums/user_goals_enum.dart';
 class AppStrings {
 
   static const onBoardTitles = [
-    "What is Fitkit",
+    "What is FitMotion",
     "Daily Progression",
     "So let's start!"
   ];
 
   static const onBoardCaptions = [
-    "Fitkit is an app that helps humans to track the accuracy of exercise, and counts repetitions or predict the exercise performed",
-    "fitkit uses data from the past training sessions to provide daily suitable exercises and better overall experience.",
+    "FitMotion is an app that helps humans to track the accuracy of exercise, and counts repetitions or predict the exercise performed",
+    "FitMotion uses data from the past training sessions to provide daily suitable exercises and better overall experience.",
     "Let's start your journey, we are hoping you have a wonderful experience here!"
   ];
 
@@ -170,7 +170,8 @@ class AppStrings {
     ActivityCategory.fullBody: "Full-Body",
     ActivityCategory.upperBody: "Upper-Body",
     ActivityCategory.lowerBody: "Lower-Body",
-    ActivityCategory.fatBurner : exploreFatBurnerTitle
+    ActivityCategory.fatBurner : exploreFatBurnerTitle,
+    ActivityCategory.muscleBuilding : "Muscle Building"
   };
 
   static final correctionTypeStrings = {

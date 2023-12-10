@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/styles/app_styles.dart';
+import 'package:fitmotion/shared/styles/app_styles.dart';
 import '../../../model/activity_model.dart';
 import 'add_plan_exercises_list.dart';
 

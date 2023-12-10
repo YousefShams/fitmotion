@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/model/daily_plan.dart';
-import 'package:onboarding/shared/components/default_animation.dart';
-import 'package:onboarding/shared/styles/app_styles.dart';
+import 'package:fitmotion/model/daily_plan.dart';
+import 'package:fitmotion/shared/components/default_animation.dart';
+import 'package:fitmotion/shared/styles/app_styles.dart';
 import '../../../shared/routes/app_routes.dart';
 import 'explore_button_image_container.dart';
 import 'explore_button_text.dart';

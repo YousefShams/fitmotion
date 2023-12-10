@@ -1,7 +1,7 @@
 import 'package:collection/collection.dart';
-import 'package:onboarding/model/activity_model.dart';
-import 'package:onboarding/shared/constants/ai_model_data.dart';
-import 'package:onboarding/shared/services/utils.dart';
+import 'package:fitmotion/model/activity_model.dart';
+import 'package:fitmotion/shared/constants/ai_model_data.dart';
+import 'package:fitmotion/shared/services/utils.dart';
 
 class AiRepository {
 

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/components/page_title.dart';
+import 'package:fitmotion/shared/components/page_title.dart';
 import '../../../shared/styles/app_styles.dart';
 
 class SignupHeightSlider extends StatelessWidget {

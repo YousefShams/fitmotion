@@ -1,7 +1,7 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 import 'package:audioplayers/audioplayers.dart';
-import 'package:onboarding/shared/constants/assets_data.dart';
-import 'package:onboarding/shared/enums/activity_type_enum.dart';
+import 'package:fitmotion/shared/constants/assets_data.dart';
+import 'package:fitmotion/shared/enums/activity_type_enum.dart';
 import 'dart:math';
 
 class AudioService {

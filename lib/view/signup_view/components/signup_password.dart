@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/view/signup_view/components/signup_text_field.dart';
+import 'package:fitmotion/view/signup_view/components/signup_text_field.dart';
 
 import '../../../view_model/signup_view_model/signup_cubit.dart';
 

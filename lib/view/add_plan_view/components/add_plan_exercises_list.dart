@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/enums/activity_type_enum.dart';
+import 'package:fitmotion/shared/enums/activity_type_enum.dart';
 import '../../../model/activity_model.dart';
 import '../../../shared/components/default_media.dart';
 

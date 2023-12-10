@@ -1,7 +1,7 @@
 import 'dart:math';
-import 'package:onboarding/model/angle_result_model.dart';
-import 'package:onboarding/model/mirror_checker_info.dart';
-import 'package:onboarding/shared/constants/exercise_constants.dart';
+import 'package:fitmotion/model/angle_result_model.dart';
+import 'package:fitmotion/model/mirror_checker_info.dart';
+import 'package:fitmotion/shared/constants/exercise_constants.dart';
 import '../model/angle_model.dart';
 import '../model/landmark_model.dart';
 import 'calculator_repository.dart';

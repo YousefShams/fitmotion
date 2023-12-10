@@ -7,7 +7,7 @@ import 'components/login_form.dart';
 import 'components/login_logo.dart';
 import 'components/login_register_row.dart';
 import 'components/login_title.dart';
-import 'package:onboarding/shared/components/loading_screen.dart';
+import 'package:fitmotion/shared/components/loading_screen.dart';
 
 
 class LoginScreen extends StatelessWidget {

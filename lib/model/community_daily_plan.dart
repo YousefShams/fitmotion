@@ -1,4 +1,4 @@
-import 'package:onboarding/model/daily_plan.dart';
+import 'package:fitmotion/model/daily_plan.dart';
 import 'community_plan.dart';
 
 class CommunityDailyPlan implements CommunityPlan {

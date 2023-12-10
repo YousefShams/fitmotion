@@ -1,6 +1,6 @@
-import 'package:onboarding/shared/constants/app_strings.dart';
-import 'package:onboarding/shared/constants/assets_data.dart';
-import 'package:onboarding/shared/enums/activity_categories_enum.dart';
+import 'package:fitmotion/shared/constants/app_strings.dart';
+import 'package:fitmotion/shared/constants/assets_data.dart';
+import 'package:fitmotion/shared/enums/activity_categories_enum.dart';
 
 final dailyPlans = {
   "morning" : {

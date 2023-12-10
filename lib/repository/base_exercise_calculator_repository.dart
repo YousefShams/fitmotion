@@ -1,4 +1,4 @@
-import 'package:onboarding/model/exercise_frame_result.dart';
+import 'package:fitmotion/model/exercise_frame_result.dart';
 import '../model/angle_model.dart';
 import '../model/angle_result_model.dart';
 import '../shared/enums/activity_status_enum.dart';

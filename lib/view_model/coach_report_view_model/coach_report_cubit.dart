@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/shared/constants/app_strings.dart';
-import 'package:onboarding/shared/constants/exercise_constants.dart';
-import 'package:onboarding/shared/enums/user_goals_enum.dart';
-import 'package:onboarding/shared/services/exercise_variables.dart';
+import 'package:fitmotion/shared/constants/app_strings.dart';
+import 'package:fitmotion/shared/constants/exercise_constants.dart';
+import 'package:fitmotion/shared/enums/activity_categories_enum.dart';
+import 'package:fitmotion/shared/services/exercise_variables.dart';
 import 'coach_report_states.dart';
 
 
@@ -65,20 +65,22 @@ class CoachReportCubit extends Cubit<CoachReportState> {
 
   String getBenefitsValue() {
     final poses = ExerciseVariables.getCurrentExercises();
-    List<UserGoal> posesGoals = [];
-    UserGoal mostGoal = UserGoal.stayFit;
-    int goalsCurrentNumber = 0;
+    List<ActivityCategory> posesBenefits = [];
+    ActivityCategory? mostBenefit;
+    int benefitsCurrentNumber = 0;
+    const allBenefits = [ActivityCategory.upperBody,ActivityCategory.lowerBody];
 
-    for (var pose in poses) { posesGoals.addAll(pose.achievedGoals); }
-    for (var goalType in UserGoal.values) {
-      final goalsLength = posesGoals.where((e) => e==goalType).length;
-      if( goalsLength >= goalsCurrentNumber) {
-        mostGoal = goalType;
-        goalsCurrentNumber = goalsLength;
+    for (var pose in poses) { posesBenefits.addAll(pose.categories); }
+    for (var benefitType in allBenefits) {
+      final benefitsLength = posesBenefits.where((e) => e==benefitType).length;
+      if(benefitsLength >= benefitsCurrentNumber) {
+        mostBenefit = benefitType;
+        benefitsCurrentNumber = benefitsLength;
       }
     }
-    return AppStrings.goalsStrings[mostGoal].toString();
+    return AppStrings.categoriesStrings[mostBenefit ?? ActivityCategory.fullBody]!;
   }
+
 
   @override
   Future close() {

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:onboarding/shared/components/show_case_widget.dart';
-import 'package:onboarding/shared/constants/app_strings.dart';
+import 'package:fitmotion/shared/components/show_case_widget.dart';
+import 'package:fitmotion/shared/constants/app_strings.dart';
 import '../../view_model/main_view_model/main_cubit.dart';
 import '../styles/app_styles.dart';
 

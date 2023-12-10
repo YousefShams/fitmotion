@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/model/chart_line_object.dart';
-import 'package:onboarding/model/exercise_chart_model.dart';
-import 'package:onboarding/shared/styles/app_styles.dart';
-import 'package:onboarding/view/profile_view/profile_pages/progress/default_progress_container.dart';
+import 'package:fitmotion/model/chart_line_object.dart';
+import 'package:fitmotion/model/exercise_chart_model.dart';
+import 'package:fitmotion/shared/styles/app_styles.dart';
+import 'package:fitmotion/view/profile_view/profile_pages/progress/default_progress_container.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 import '../../../../shared/components/default_chart.dart';
 

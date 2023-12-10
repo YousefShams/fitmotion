@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/view/workout_view/components/workout_items_list.dart';
-import 'package:onboarding/view/workout_view/components/workout_top.dart';
+import 'package:fitmotion/view/workout_view/components/workout_items_list.dart';
+import 'package:fitmotion/view/workout_view/components/workout_top.dart';
 import '../../../model/activity_model.dart';
 import '../../../view_model/workout_view_model/workout_cubit.dart';
 

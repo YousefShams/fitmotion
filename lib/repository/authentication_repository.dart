@@ -1,6 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:onboarding/model/user_model.dart';
-import 'package:onboarding/repository/user_repository.dart';
+import 'package:fitmotion/model/user_model.dart';
+import 'package:fitmotion/repository/user_repository.dart';
 import '../data/local/local_api.dart';
 import '../data/network/remote_api.dart';
 import '../shared/constants/database_keys.dart';

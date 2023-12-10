@@ -1,5 +1,5 @@
 // import 'package:cloud_firestore/cloud_firestore.dart';
-// import 'package:onboarding/data/network/remote_api.dart';
+// import 'package:fitmotion/data/network/remote_api.dart';
 // import '../model/user_model.dart';
 // import '../shared/constants/database_keys.dart';
 //

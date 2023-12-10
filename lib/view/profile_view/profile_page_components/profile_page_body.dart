@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/constants/privacy_policy_text.dart';
-import 'package:onboarding/shared/routes/app_routes.dart';
+import 'package:fitmotion/shared/constants/privacy_policy_text.dart';
+import 'package:fitmotion/shared/routes/app_routes.dart';
 import '../../../repository/authentication_repository.dart';
 import '../../../shared/components/default_button.dart';
 import '../../../shared/components/page_transition.dart';

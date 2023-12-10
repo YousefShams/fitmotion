@@ -1,11 +1,11 @@
 // ignore_for_file: non_constant_identifier_names
 import 'dart:math';
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/components/default_animation.dart';
-import 'package:onboarding/shared/components/show_case_widget.dart';
-import 'package:onboarding/shared/constants/assets_data.dart';
-import 'package:onboarding/shared/constants/app_strings.dart';
-import 'package:onboarding/shared/styles/app_styles.dart';
+import 'package:fitmotion/shared/components/default_animation.dart';
+import 'package:fitmotion/shared/components/show_case_widget.dart';
+import 'package:fitmotion/shared/constants/assets_data.dart';
+import 'package:fitmotion/shared/constants/app_strings.dart';
+import 'package:fitmotion/shared/styles/app_styles.dart';
 import '../../../shared/components/page_title.dart';
 import '../../../shared/routes/app_routes.dart';
 import '../../../shared/services/utils.dart';

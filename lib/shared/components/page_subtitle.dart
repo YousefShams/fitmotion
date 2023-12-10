@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/components/default_animation.dart';
+import 'package:fitmotion/shared/components/default_animation.dart';
 
 class PageSubtitle extends StatelessWidget {
   final String subtitle;

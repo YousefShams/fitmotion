@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/model/daily_plan.dart';
-import 'package:onboarding/shared/components/exercise_list_screen.dart';
-import 'package:onboarding/view/program_exercises_view/components/program_exercises_bloc.dart';
+import 'package:fitmotion/model/daily_plan.dart';
+import 'package:fitmotion/shared/components/exercise_list_screen.dart';
+import 'package:fitmotion/view/program_exercises_view/components/program_exercises_bloc.dart';
 
 class ProgramExercisesScreen extends StatelessWidget {
   const ProgramExercisesScreen({Key? key}) : super(key: key);

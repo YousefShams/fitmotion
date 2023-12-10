@@ -1,5 +1,5 @@
 // ignore_for_file: non_constant_identifier_names
-import 'package:onboarding/shared/constants/assets_data.dart';
+import 'package:fitmotion/shared/constants/assets_data.dart';
 import '../../shared/enums/activity_categories_enum.dart';
 import '../../shared/constants/exercise_constants.dart';
 import '../../shared/enums/activity_direction_enum.dart';

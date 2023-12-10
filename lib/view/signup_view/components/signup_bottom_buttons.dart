@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/components/default_button.dart';
-import 'package:onboarding/view/signup_view/components/signup_agree.dart';
-import 'package:onboarding/view_model/signup_view_model/signup_cubit.dart';
-import 'package:onboarding/view_model/signup_view_model/signup_states.dart';
+import 'package:fitmotion/shared/components/default_button.dart';
+import 'package:fitmotion/view/signup_view/components/signup_agree.dart';
+import 'package:fitmotion/view_model/signup_view_model/signup_cubit.dart';
+import 'package:fitmotion/view_model/signup_view_model/signup_states.dart';
 
 
 class SignupBottomButtons extends StatelessWidget {

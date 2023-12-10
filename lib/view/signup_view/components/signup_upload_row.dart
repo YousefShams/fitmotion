@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/components/page_title.dart';
-import 'package:onboarding/view/signup_view/components/signup_upload_button.dart';
+import 'package:fitmotion/shared/components/page_title.dart';
+import 'package:fitmotion/view/signup_view/components/signup_upload_button.dart';
 import '../../../shared/constants/assets_data.dart';
 import '../../../view_model/signup_view_model/signup_cubit.dart';
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/components/page_subtitle.dart';
-import 'package:onboarding/shared/constants/app_strings.dart';
+import 'package:fitmotion/shared/components/page_subtitle.dart';
+import 'package:fitmotion/shared/constants/app_strings.dart';
 
 class CommunityPlanTitle extends StatelessWidget {
   final Function(bool)? onTogglePlanType;

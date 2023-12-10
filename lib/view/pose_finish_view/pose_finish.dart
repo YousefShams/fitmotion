@@ -1,16 +1,16 @@
 import 'dart:math';
 import 'package:confetti/confetti.dart';
 import 'package:flutter/material.dart';
-import 'package:onboarding/data/local/local_api.dart';
-import 'package:onboarding/data/network/remote_api.dart';
-import 'package:onboarding/repository/user_repository.dart';
-import 'package:onboarding/shared/components/app_bar.dart';
-import 'package:onboarding/shared/routes/app_routes.dart';
-import 'package:onboarding/view/pose_finish_view/components/pose_finish_accuracy.dart';
-import 'package:onboarding/view/pose_finish_view/components/pose_finish_button.dart';
-import 'package:onboarding/view/pose_finish_view/components/pose_finish_details.dart';
-import 'package:onboarding/view/pose_finish_view/components/pose_finish_top.dart';
-import 'package:onboarding/view_model/pose_finish_view_model/pose_finish_view_model.dart';
+import 'package:fitmotion/data/local/local_api.dart';
+import 'package:fitmotion/data/network/remote_api.dart';
+import 'package:fitmotion/repository/user_repository.dart';
+import 'package:fitmotion/shared/components/app_bar.dart';
+import 'package:fitmotion/shared/routes/app_routes.dart';
+import 'package:fitmotion/view/pose_finish_view/components/pose_finish_accuracy.dart';
+import 'package:fitmotion/view/pose_finish_view/components/pose_finish_button.dart';
+import 'package:fitmotion/view/pose_finish_view/components/pose_finish_details.dart';
+import 'package:fitmotion/view/pose_finish_view/components/pose_finish_top.dart';
+import 'package:fitmotion/view_model/pose_finish_view_model/pose_finish_view_model.dart';
 import '../../repository/calculator_repository.dart';
 import 'components/pose_finish_report_button.dart';
 
@@ -40,7 +40,7 @@ class _PoseFinishScreenState extends State<PoseFinishScreen> {
       alignment: Alignment.topCenter,
       children: [
         Scaffold(
-          appBar: FitkitAppBarWithBack(context),
+          appBar: FitmotionAppBarWithBack(context),
           body: Column(
             children: [
               PoseFinishTop(

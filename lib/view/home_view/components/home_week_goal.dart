@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/main.dart';
-import 'package:onboarding/model/exercise_tracker.dart';
-import 'package:onboarding/shared/components/default_animation.dart';
-import 'package:onboarding/shared/routes/app_routes.dart';
-import 'package:onboarding/shared/styles/app_styles.dart';
+import 'package:fitmotion/main.dart';
+import 'package:fitmotion/model/exercise_tracker.dart';
+import 'package:fitmotion/shared/components/default_animation.dart';
+import 'package:fitmotion/shared/routes/app_routes.dart';
+import 'package:fitmotion/shared/styles/app_styles.dart';
 
 class HomeWeekGoal extends StatelessWidget {
   final DateTime weekStartDate;

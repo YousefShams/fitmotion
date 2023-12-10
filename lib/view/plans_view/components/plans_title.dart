@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/components/wavy_title.dart';
-import 'package:onboarding/shared/constants/app_strings.dart';
-import 'package:onboarding/shared/routes/app_routes.dart';
-import 'package:onboarding/shared/styles/app_styles.dart';
+import 'package:fitmotion/shared/components/wavy_title.dart';
+import 'package:fitmotion/shared/constants/app_strings.dart';
+import 'package:fitmotion/shared/routes/app_routes.dart';
+import 'package:fitmotion/shared/styles/app_styles.dart';
 
 class PlansTitle extends StatelessWidget {
   final Function refresh;

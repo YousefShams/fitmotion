@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/shared/components/loading_screen.dart';
+import 'package:fitmotion/shared/components/loading_screen.dart';
 import '../../data/local/local_api.dart';
 import '../../data/network/remote_api.dart';
 import '../../repository/user_repository.dart';

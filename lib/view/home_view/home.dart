@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/components/animated_opacity_widget.dart';
-import 'package:onboarding/shared/components/page_transition.dart';
-import 'package:onboarding/shared/constants/general_constants.dart';
-import 'package:onboarding/view/home_view/components/home_week_goal.dart';
-import 'package:onboarding/view/workout_view/workout.dart';
-import 'package:onboarding/view_model/main_view_model/main_cubit.dart';
+import 'package:fitmotion/shared/components/animated_opacity_widget.dart';
+import 'package:fitmotion/shared/components/page_transition.dart';
+import 'package:fitmotion/shared/constants/general_constants.dart';
+import 'package:fitmotion/view/home_view/components/home_week_goal.dart';
+import 'package:fitmotion/view/workout_view/workout.dart';
+import 'package:fitmotion/view_model/main_view_model/main_cubit.dart';
 import 'components/home_components.dart';
 
 

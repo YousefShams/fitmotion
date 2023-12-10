@@ -1,9 +1,9 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:onboarding/model/monthly_plan.dart';
-import 'package:onboarding/shared/components/default_animation.dart';
-import 'package:onboarding/shared/routes/app_routes.dart';
+import 'package:fitmotion/model/monthly_plan.dart';
+import 'package:fitmotion/shared/components/default_animation.dart';
+import 'package:fitmotion/shared/routes/app_routes.dart';
 import '../../../shared/styles/app_styles.dart';
 import 'plan_button_image_container.dart';
 import 'plan_button_text.dart';

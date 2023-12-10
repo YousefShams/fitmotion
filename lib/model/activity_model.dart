@@ -1,7 +1,7 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/styles/app_styles.dart';
+import 'package:fitmotion/shared/styles/app_styles.dart';
 import '../repository/base_exercise_calculator_repository.dart';
 import '../shared/enums/activity_categories_enum.dart';
 import '../shared/enums/activity_direction_enum.dart';

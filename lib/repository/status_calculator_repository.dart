@@ -1,7 +1,7 @@
 
 // ignore_for_file: curly_braces_in_flow_control_structures
-import 'package:onboarding/model/exercise_frame_result.dart';
-import 'package:onboarding/repository/calculator_repository.dart';
+import 'package:fitmotion/model/exercise_frame_result.dart';
+import 'package:fitmotion/repository/calculator_repository.dart';
 import '../model/activity_model.dart';
 import '../shared/constants/exercise_constants.dart';
 import '../shared/enums/activity_status_enum.dart';

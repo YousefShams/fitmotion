@@ -1,5 +1,5 @@
 
-import 'package:onboarding/shared/enums/user_goals_enum.dart';
+import 'package:fitmotion/shared/enums/user_goals_enum.dart';
 
 class AssetsData {
 
@@ -9,7 +9,7 @@ class AssetsData {
 
   static const loadingAnimation = "${imagesPath}loading.json";
 
-  static const brandingImage = "${imagesPath}branding.png";
+  static const brandingImage = "${imagesPath}branding.svg";
 
   static const dumbellsImage = "${imagesPath}dumbells.png";
 

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/styles/app_styles.dart';
+import 'package:fitmotion/shared/styles/app_styles.dart';
 
 class SettingSubtitle extends StatelessWidget {
   final String subtitle;

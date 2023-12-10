@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/enums/user_goals_enum.dart';
-import 'package:onboarding/view/signup_view/components/signup_goal_item.dart';
+import 'package:fitmotion/shared/enums/user_goals_enum.dart';
+import 'package:fitmotion/view/signup_view/components/signup_goal_item.dart';
 import '../../../shared/components/page_title.dart';
 
 class SignupGoals extends StatelessWidget {

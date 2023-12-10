@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/view_model/workout_view_model/workout_cubit.dart';
+import 'package:fitmotion/view_model/workout_view_model/workout_cubit.dart';
 import '../../../model/activity_model.dart';
 import '../../../shared/styles/app_styles.dart';
 

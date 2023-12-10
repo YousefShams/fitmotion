@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/routes/app_routes.dart';
+import 'package:fitmotion/shared/routes/app_routes.dart';
 
 import '../../../shared/styles/app_styles.dart';
 

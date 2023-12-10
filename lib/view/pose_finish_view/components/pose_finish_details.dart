@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/view/pose_finish_view/components/pose_finish_info.dart';
+import 'package:fitmotion/view/pose_finish_view/components/pose_finish_info.dart';
 
 class PoseFinishDetails extends StatelessWidget {
   final dynamic exercisesLength;

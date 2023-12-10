@@ -8,15 +8,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:onboarding/main.dart';
-import 'package:onboarding/model/exercise_chart_model.dart';
-import 'package:onboarding/model/user_model.dart';
-import 'package:onboarding/repository/user_repository.dart';
-import 'package:onboarding/shared/constants/app_strings.dart';
-import 'package:onboarding/shared/constants/assets_data.dart';
-import 'package:onboarding/shared/constants/database_keys.dart';
-import 'package:onboarding/shared/services/utils.dart';
-import 'package:onboarding/view_model/profile_view_model/profile_states.dart';
+import 'package:fitmotion/main.dart';
+import 'package:fitmotion/model/exercise_chart_model.dart';
+import 'package:fitmotion/model/user_model.dart';
+import 'package:fitmotion/repository/user_repository.dart';
+import 'package:fitmotion/shared/constants/app_strings.dart';
+import 'package:fitmotion/shared/constants/assets_data.dart';
+import 'package:fitmotion/shared/constants/database_keys.dart';
+import 'package:fitmotion/shared/services/utils.dart';
+import 'package:fitmotion/view_model/profile_view_model/profile_states.dart';
 import '../../shared/services/exercise_variables.dart';
 
 

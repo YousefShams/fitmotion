@@ -1,15 +1,15 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/data/local/local_api.dart';
-import 'package:onboarding/data/network/remote_api.dart';
-import 'package:onboarding/repository/user_repository.dart';
-import 'package:onboarding/shared/components/app_bar.dart';
-import 'package:onboarding/shared/components/default_animation.dart';
-import 'package:onboarding/shared/components/wavy_title.dart';
-import 'package:onboarding/view/profile_view/profile_pages/progress/default_progress_container.dart';
-import 'package:onboarding/view/profile_view/profile_pages/progress/exercise_chart.dart';
-import 'package:onboarding/view/profile_view/profile_pages/progress/weight_chart.dart';
+import 'package:fitmotion/data/local/local_api.dart';
+import 'package:fitmotion/data/network/remote_api.dart';
+import 'package:fitmotion/repository/user_repository.dart';
+import 'package:fitmotion/shared/components/app_bar.dart';
+import 'package:fitmotion/shared/components/default_animation.dart';
+import 'package:fitmotion/shared/components/wavy_title.dart';
+import 'package:fitmotion/view/profile_view/profile_pages/progress/default_progress_container.dart';
+import 'package:fitmotion/view/profile_view/profile_pages/progress/exercise_chart.dart';
+import 'package:fitmotion/view/profile_view/profile_pages/progress/weight_chart.dart';
 import '../../../../shared/components/loading_screen.dart';
 import '../../../../shared/components/progress_data.dart';
 import '../../../../view_model/profile_view_model/profile_cubit.dart';
@@ -29,7 +29,7 @@ class ProgressPage extends StatelessWidget {
           if(state is ProfileLoadingState) { return const LoadingScreen(); }
           else {
             return Scaffold(
-              appBar: FitkitAppBarWithBack(context),
+              appBar: FitmotionAppBarWithBack(context),
               backgroundColor: Colors.grey[50],
               body: SingleChildScrollView(
                 child: Column(
@@ -43,7 +43,7 @@ class ProgressPage extends StatelessWidget {
                             DefaultAnimationWidget(
                               offsetStartX: 25,
                               child: ProgressContainer(
-                                margin : const EdgeInsets.fromLTRB(10, 20, 10, 0),
+                                margin : const EdgeInsets.fromLTRB(10,20,10,0),
                                 child: Column(
                                   children: [
                                     UserLevel(
@@ -51,13 +51,13 @@ class ProgressPage extends StatelessWidget {
                                       level:cubit.user.level.toDouble(),
                                       text: 'Fit Level',
                                     ),
-                                    const SizedBox(height: 30,),
+                                    const SizedBox(height: 30),
                                     TimeSpent(
                                       icon: Icons.access_time_rounded,
                                       duration: cubit.user.secondsSpent,
                                       text: 'Time Spent',
                                     ),
-                                    const SizedBox(height: 30,),
+                                    const SizedBox(height: 30),
                                     Calories(
                                       icon: Icons.light_mode_outlined,
                                       text: 'Calories Burnt',

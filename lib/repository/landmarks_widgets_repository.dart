@@ -1,9 +1,9 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
-import 'package:onboarding/model/correction_landmark.dart';
-import 'package:onboarding/shared/constants/exercise_constants.dart';
-import 'package:onboarding/shared/enums/activity_type_enum.dart';
-import 'package:onboarding/shared/styles/app_styles.dart';
+import 'package:fitmotion/model/correction_landmark.dart';
+import 'package:fitmotion/shared/constants/exercise_constants.dart';
+import 'package:fitmotion/shared/enums/activity_type_enum.dart';
+import 'package:fitmotion/shared/styles/app_styles.dart';
 import '../model/angle_result_model.dart';
 import '../model/landmark_model.dart';
 import '../view/exercise_view/components/exercise_circle_landmark.dart';

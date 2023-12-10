@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/components/app_bar.dart';
+import 'package:fitmotion/shared/components/app_bar.dart';
 import '../../model/activity_model.dart';
 import 'exercise_list_bar.dart';
 import 'exercise_list_button.dart';
@@ -25,7 +25,7 @@ class ExerciseListScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final noPoses = exercises.isEmpty;
     return Scaffold(
-      appBar: FitkitAppBarWithBack(context),
+      appBar: FitmotionAppBarWithBack(context),
       bottomNavigationBar: (!noPoses) ? ExerciseListButton(onPressed: onStartPressed) : null,
       body: Column(
         children: [

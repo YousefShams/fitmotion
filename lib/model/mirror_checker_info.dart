@@ -1,6 +1,6 @@
-import 'package:onboarding/model/angle_model.dart';
-import 'package:onboarding/model/angle_result_model.dart';
-import 'package:onboarding/model/landmark_model.dart';
+import 'package:fitmotion/model/angle_model.dart';
+import 'package:fitmotion/model/angle_result_model.dart';
+import 'package:fitmotion/model/landmark_model.dart';
 
 class MirrorCheckerInfo {
 

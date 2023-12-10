@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/components/default_button.dart';
+import 'package:fitmotion/shared/components/default_button.dart';
 
 class SignupButton extends StatelessWidget {
   final VoidCallback pressedEvent;

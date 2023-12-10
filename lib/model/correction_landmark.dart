@@ -1,5 +1,5 @@
 
-import 'package:onboarding/model/landmark_model.dart';
+import 'package:fitmotion/model/landmark_model.dart';
 
 class CorrectionLandmark {
 

@@ -1,4 +1,4 @@
-import 'package:onboarding/model/correction_text.dart';
+import 'package:fitmotion/model/correction_text.dart';
 
 import '../shared/enums/activity_status_enum.dart';
 

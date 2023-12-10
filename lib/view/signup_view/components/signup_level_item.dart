@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:onboarding/shared/styles/app_styles.dart';
+import 'package:fitmotion/shared/styles/app_styles.dart';
 
 class SignupQuestionAnswerItem extends StatelessWidget {
   final String title;

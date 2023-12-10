@@ -1,13 +1,13 @@
 // ignore_for_file: file_names
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/components/app_bar.dart';
-import 'package:onboarding/shared/constants/general_constants.dart';
-import 'package:onboarding/shared/routes/app_routes.dart';
-import 'package:onboarding/shared/styles/app_styles.dart';
-import 'package:onboarding/view/profile_view/profile_pages/settings/components/setting_title.dart';
-import 'package:onboarding/view/profile_view/profile_pages/settings/components/settings_bloc.dart';
-import 'package:onboarding/view/profile_view/profile_pages/settings/components/settings_item.dart';
-import 'package:onboarding/view/profile_view/profile_pages/settings/components/settings_subtitle.dart';
+import 'package:fitmotion/shared/components/app_bar.dart';
+import 'package:fitmotion/shared/constants/general_constants.dart';
+import 'package:fitmotion/shared/routes/app_routes.dart';
+import 'package:fitmotion/shared/styles/app_styles.dart';
+import 'package:fitmotion/view/profile_view/profile_pages/settings/components/setting_title.dart';
+import 'package:fitmotion/view/profile_view/profile_pages/settings/components/settings_bloc.dart';
+import 'package:fitmotion/view/profile_view/profile_pages/settings/components/settings_item.dart';
+import 'package:fitmotion/view/profile_view/profile_pages/settings/components/settings_subtitle.dart';
 import 'components/setting_save_button.dart';
 import 'components/setting_time_edit.dart';
 
@@ -19,7 +19,7 @@ class SettingsPage extends StatelessWidget {
     return SettingsBloc(
       builder: (cubit) =>
           Scaffold(
-            appBar: FitkitAppBarWithBack(context),
+            appBar: FitmotionAppBarWithBack(context),
             body: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

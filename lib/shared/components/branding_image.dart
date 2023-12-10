@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../constants/assets_data.dart';
 
 class BrandingImage extends StatelessWidget {
@@ -6,6 +7,6 @@ class BrandingImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(AssetsData.brandingImage, height: 33,);
+    return SvgPicture.asset(AssetsData.brandingImage, height: 41);
   }
 }

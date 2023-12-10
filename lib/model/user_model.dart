@@ -1,6 +1,6 @@
-import 'package:onboarding/model/daily_plan.dart';
-import 'package:onboarding/model/plan.dart';
-import 'package:onboarding/model/weight_data.dart';
+import 'package:fitmotion/model/daily_plan.dart';
+import 'package:fitmotion/model/plan.dart';
+import 'package:fitmotion/model/weight_data.dart';
 import '../shared/enums/user_goals_enum.dart';
 import 'monthly_plan.dart';
 

@@ -1,10 +1,10 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 import 'dart:math';
 
-import 'package:onboarding/model/correction_text.dart';
-import 'package:onboarding/model/exercise_frame_result.dart';
-import 'package:onboarding/shared/constants/exercise_constants.dart';
-import 'package:onboarding/shared/enums/correction_type_enum.dart';
+import 'package:fitmotion/model/correction_text.dart';
+import 'package:fitmotion/model/exercise_frame_result.dart';
+import 'package:fitmotion/shared/constants/exercise_constants.dart';
+import 'package:fitmotion/shared/enums/correction_type_enum.dart';
 import '../model/angle_model.dart';
 import '../model/angle_result_model.dart';
 import '../shared/enums/activity_direction_enum.dart';

@@ -1,6 +1,6 @@
-import 'package:onboarding/repository/fitness_calculator_repository.dart';
-import 'package:onboarding/shared/constants/exercise_constants.dart';
-import 'package:onboarding/shared/enums/user_goals_enum.dart';
+import 'package:fitmotion/repository/fitness_calculator_repository.dart';
+import 'package:fitmotion/shared/constants/exercise_constants.dart';
+import 'package:fitmotion/shared/enums/user_goals_enum.dart';
 import '../shared/enums/activity_categories_enum.dart';
 import '../shared/enums/activity_direction_enum.dart';
 import 'activity_model.dart';

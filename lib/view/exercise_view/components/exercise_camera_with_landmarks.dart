@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import 'package:onboarding/shared/constants/assets_data.dart';
-import 'package:onboarding/view_model/exercise_view_model/exercise_cubit.dart';
+import 'package:fitmotion/shared/constants/assets_data.dart';
+import 'package:fitmotion/view_model/exercise_view_model/exercise_cubit.dart';
 import 'exercise_camera.dart';
 
 class ExerciseCameraWithLandmarks extends StatelessWidget {

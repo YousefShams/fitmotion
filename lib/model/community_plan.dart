@@ -1,5 +1,4 @@
-
-import 'package:onboarding/model/plan.dart';
+import 'package:fitmotion/model/plan.dart';
 
 abstract class CommunityPlan {
 

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/components/page_transition.dart';
-import 'package:onboarding/shared/components/policies_screen.dart';
-import 'package:onboarding/shared/constants/privacy_policy_text.dart';
-import 'package:onboarding/shared/constants/terms_and_conditions_text.dart';
+import 'package:fitmotion/shared/components/page_transition.dart';
+import 'package:fitmotion/shared/components/policies_screen.dart';
+import 'package:fitmotion/shared/constants/privacy_policy_text.dart';
+import 'package:fitmotion/shared/constants/terms_and_conditions_text.dart';
 
 class SignupPoliciesAgree extends StatelessWidget {
   const SignupPoliciesAgree({Key? key}) : super(key: key);

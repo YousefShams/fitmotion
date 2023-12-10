@@ -2,7 +2,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/shared/constants/app_strings.dart';
+import 'package:fitmotion/shared/constants/app_strings.dart';
 import '../../model/user_model.dart';
 import '../../repository/user_repository.dart';
 import '../../shared/services/utils.dart';

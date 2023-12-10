@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/components/app_bar.dart';
-import 'package:onboarding/shared/components/wavy_title.dart';
+import 'package:fitmotion/shared/components/app_bar.dart';
+import 'package:fitmotion/shared/components/wavy_title.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 class TutorialPage extends StatefulWidget {
@@ -29,7 +29,7 @@ class _TutorialPageState extends State<TutorialPage> {
         player: YoutubePlayer(controller: controller, onEnded: (_){ controller.seekTo(const Duration(seconds: 0)); },),
         builder: (context , player) =>
             Scaffold(
-              appBar: FitkitAppBarWithBack(context),
+              appBar: FitmotionAppBarWithBack(context),
               body: SingleChildScrollView(
                 child: SafeArea(
                   child: Column(

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:onboarding/model/monthly_plan.dart';
-import 'package:onboarding/view/plan_day_picker_view/components/plan_day_button.dart';
+import 'package:fitmotion/model/monthly_plan.dart';
+import 'package:fitmotion/view/plan_day_picker_view/components/plan_day_button.dart';
 
 class PlanDayContainer extends StatelessWidget {
   final int weekIndex;

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/components/app_bar.dart';
-import 'package:onboarding/shared/components/page_title.dart';
+import 'package:fitmotion/shared/components/app_bar.dart';
+import 'package:fitmotion/shared/components/page_title.dart';
 
 class PolicyScreen extends StatelessWidget {
   final String title;
@@ -12,7 +12,7 @@ class PolicyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: FitkitAppBarWithBack(context),
+      appBar: FitmotionAppBarWithBack(context),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(20.0),

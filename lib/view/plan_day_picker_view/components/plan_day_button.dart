@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/model/monthly_plan.dart';
-import 'package:onboarding/shared/styles/app_styles.dart';
+import 'package:fitmotion/model/monthly_plan.dart';
+import 'package:fitmotion/shared/styles/app_styles.dart';
 
 import '../../../shared/routes/app_routes.dart';
 

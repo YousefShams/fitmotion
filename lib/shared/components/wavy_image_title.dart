@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/components/default_media.dart';
-import 'package:onboarding/shared/components/wave_shape.dart';
+import 'package:fitmotion/shared/components/default_media.dart';
+import 'package:fitmotion/shared/components/wave_shape.dart';
 import '../styles/app_styles.dart';
 
 class WavyImageTitle extends StatelessWidget {

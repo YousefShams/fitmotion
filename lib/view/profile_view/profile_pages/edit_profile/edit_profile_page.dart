@@ -1,11 +1,11 @@
 // ignore_for_file: use_build_context_synchronously
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/data/local/local_api.dart';
-import 'package:onboarding/shared/components/loading_screen.dart';
-import 'package:onboarding/shared/routes/app_routes.dart';
-import 'package:onboarding/view_model/profile_view_model/profile_cubit.dart';
-import 'package:onboarding/view_model/profile_view_model/profile_states.dart';
+import 'package:fitmotion/data/local/local_api.dart';
+import 'package:fitmotion/shared/components/loading_screen.dart';
+import 'package:fitmotion/shared/routes/app_routes.dart';
+import 'package:fitmotion/view_model/profile_view_model/profile_cubit.dart';
+import 'package:fitmotion/view_model/profile_view_model/profile_states.dart';
 import '../../../../data/network/remote_api.dart';
 import '../../../../repository/user_repository.dart';
 import '../../../../shared/components/app_bar.dart';
@@ -33,7 +33,7 @@ class EditProfilePage extends StatelessWidget {
             return WillPopScope(
               onWillPop: () async {Navigator.pushReplacementNamed(context, AppRoutes.mainRoute); return true;},
               child: Scaffold(
-                appBar: FitkitAppBarWithBack(context, backRoute: AppRoutes.mainRoute),
+                appBar: FitmotionAppBarWithBack(context, backRoute: AppRoutes.mainRoute),
                 body: SafeArea(
                     child: ListView(
                       padding: const EdgeInsets.symmetric(horizontal: 32),

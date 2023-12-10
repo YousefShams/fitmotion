@@ -1,7 +1,7 @@
 
-import 'package:onboarding/shared/enums/correction_direction_enum.dart';
-import 'package:onboarding/shared/enums/correction_range_enum.dart';
-import 'package:onboarding/shared/enums/correction_type_enum.dart';
+import 'package:fitmotion/shared/enums/correction_direction_enum.dart';
+import 'package:fitmotion/shared/enums/correction_range_enum.dart';
+import 'package:fitmotion/shared/enums/correction_type_enum.dart';
 
 class CorrectionText {
 

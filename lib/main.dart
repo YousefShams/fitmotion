@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/init/init.dart';
-import 'package:onboarding/shared/routes/app_routes.dart';
-import 'package:onboarding/shared/styles/app_styles.dart';
+import 'package:fitmotion/shared/init/init.dart';
+import 'package:fitmotion/shared/routes/app_routes.dart';
+import 'package:fitmotion/shared/styles/app_styles.dart';
 
 
 void main() async {
@@ -27,7 +27,7 @@ class MyApp extends StatelessWidget {
       darkTheme: AppStyles.darkTheme(context),
       themeMode: ThemeMode.light,
       onGenerateRoute: AppRoutes.onGenerateRoute,
-      onGenerateInitialRoutes: (_) => [ initialRoute ],
+      onGenerateInitialRoutes: (_) => [initialRoute],
     );
   }
 

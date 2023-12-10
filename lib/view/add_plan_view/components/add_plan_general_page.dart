@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/view/add_plan_view/components/add_plan_public_switch.dart';
-import 'package:onboarding/view_model/add_plan_view_model/cubit.dart';
+import 'package:fitmotion/view/add_plan_view/components/add_plan_public_switch.dart';
+import 'package:fitmotion/view_model/add_plan_view_model/cubit.dart';
 import 'add_plan_name field.dart';
-import 'package:onboarding/shared/components/page_subtitle.dart';
-import 'package:onboarding/shared/constants/app_strings.dart';
-import 'package:onboarding/view/add_plan_view/components/add_plan_duration.dart';
+import 'package:fitmotion/shared/components/page_subtitle.dart';
+import 'package:fitmotion/shared/constants/app_strings.dart';
+import 'package:fitmotion/view/add_plan_view/components/add_plan_duration.dart';
 
 
 class AddPlanGeneralPage extends StatelessWidget {

@@ -1,5 +1,5 @@
-import 'package:onboarding/model/community_plan.dart';
-import 'package:onboarding/model/monthly_plan.dart';
+import 'package:fitmotion/model/community_plan.dart';
+import 'package:fitmotion/model/monthly_plan.dart';
 
 class CommunityMonthlyPlan implements CommunityPlan {
 

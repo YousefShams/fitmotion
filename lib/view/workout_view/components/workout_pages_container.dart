@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/view/workout_view/components/workout_fitness.dart';
-import 'package:onboarding/view/workout_view/components/workout_yoga.dart';
+import 'package:fitmotion/view/workout_view/components/workout_fitness.dart';
+import 'package:fitmotion/view/workout_view/components/workout_yoga.dart';
 
 import '../../../model/activity_model.dart';
 

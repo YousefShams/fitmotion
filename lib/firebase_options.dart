@@ -17,7 +17,10 @@ import 'package:flutter/foundation.dart'
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      return web;
+      throw UnsupportedError(
+        'DefaultFirebaseOptions have not been configured for web - '
+        'you can reconfigure this by running the FlutterFire CLI again.',
+      );
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
@@ -46,30 +49,20 @@ class DefaultFirebaseOptions {
     }
   }
 
-  static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyCwjph3eVQaEGs_x32rcUzF9mDKhPe20SY',
-    appId: '1:959514054654:web:1c1e0372a7fb1589333aaf',
-    messagingSenderId: '959514054654',
-    projectId: 'fitkit-1',
-    authDomain: 'fitkit-1.firebaseapp.com',
-    storageBucket: 'fitkit-1.appspot.com',
-  );
-
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAkcs6bmPRHqYeZwiAOE71UbDFaK6yDEPw',
-    appId: '1:959514054654:android:41794f6f4bcce4e9333aaf',
-    messagingSenderId: '959514054654',
-    projectId: 'fitkit-1',
-    storageBucket: 'fitkit-1.appspot.com',
+    apiKey: 'AIzaSyDs7_X0Tvflg7KGQf5NGqrPDRGq67p1Ydc',
+    appId: '1:592658973046:android:76ddabd8786ec5e8e43a57',
+    messagingSenderId: '592658973046',
+    projectId: 'fitmotion-82aad',
+    storageBucket: 'fitmotion-82aad.appspot.com',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCOauYYRGj9MVxCgwlKnp8TSqbasE4W5R4',
-    appId: '1:959514054654:ios:dfc8880c65def8cf333aaf',
-    messagingSenderId: '959514054654',
-    projectId: 'fitkit-1',
-    storageBucket: 'fitkit-1.appspot.com',
-    iosClientId: '959514054654-u19e6ue1lqac7nf3e2gpkb7aq44kevlq.apps.googleusercontent.com',
+    apiKey: 'AIzaSyCPEkIx52LUvNkQBJOn4ZuRC8I5SUcMqOM',
+    appId: '1:592658973046:ios:6fcfaa31e274a4b3e43a57',
+    messagingSenderId: '592658973046',
+    projectId: 'fitmotion-82aad',
+    storageBucket: 'fitmotion-82aad.appspot.com',
     iosBundleId: 'com.example.onboarding',
   );
 }

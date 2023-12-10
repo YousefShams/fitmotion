@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/model/monthly_plan.dart';
-import 'package:onboarding/shared/components/app_bar.dart';
-import 'package:onboarding/view/plan_day_picker_view/components/plan_day_container.dart';
+import 'package:fitmotion/model/monthly_plan.dart';
+import 'package:fitmotion/shared/components/app_bar.dart';
+import 'package:fitmotion/view/plan_day_picker_view/components/plan_day_container.dart';
 import '../../shared/components/wavy_image_title.dart';
 
 class PlanDayPickerScreen extends StatefulWidget {
@@ -30,7 +30,7 @@ class _PlanDayPickerScreenState extends State<PlanDayPickerScreen> {
   @override
   Widget build(BuildContext context) {
     return (monthlyPlan==null) ? const SizedBox.shrink() : Scaffold(
-      appBar: FitkitAppBarWithBack(context),
+      appBar: FitmotionAppBarWithBack(context),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(

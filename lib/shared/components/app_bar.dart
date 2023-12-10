@@ -3,7 +3,7 @@ import 'branding_image.dart';
 
 
 // ignore: non_constant_identifier_names
-AppBar FitkitAppBar (context) => AppBar(
+AppBar FitmotionAppBar (context) => AppBar(
   title: const BrandingImage(),
   shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.only(
@@ -12,11 +12,10 @@ AppBar FitkitAppBar (context) => AppBar(
       )
   ),
   elevation: 0,
-  toolbarHeight: 65,
 );
 
 // ignore: non_constant_identifier_names
-AppBar FitkitAppBarWithBack (context, {Color? shadowColor, backRoute}) => AppBar(
+AppBar FitmotionAppBarWithBack (context, {Color? shadowColor, backRoute}) => AppBar(
   leading: IconButton(
     padding: EdgeInsets.zero,
     icon: const Icon(Icons.arrow_left_rounded, color: Colors.black, size: 47),

@@ -1,11 +1,11 @@
 // ignore_for_file: non_constant_identifier_names
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/repository/user_repository.dart';
-import 'package:onboarding/shared/constants/general_constants.dart';
-import 'package:onboarding/shared/services/audio_service.dart';
-import 'package:onboarding/view/home_view/home.dart';
-import 'package:onboarding/view_model/main_view_model/main_states.dart';
+import 'package:fitmotion/repository/user_repository.dart';
+import 'package:fitmotion/shared/constants/general_constants.dart';
+import 'package:fitmotion/shared/services/audio_service.dart';
+import 'package:fitmotion/view/home_view/home.dart';
+import 'package:fitmotion/view_model/main_view_model/main_states.dart';
 import 'package:showcaseview/showcaseview.dart';
 import '../../data/local/local_api.dart';
 import '../../model/exercise_tracker.dart';

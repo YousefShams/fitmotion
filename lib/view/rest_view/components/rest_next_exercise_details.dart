@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import 'package:onboarding/shared/styles/app_styles.dart';
+import 'package:fitmotion/shared/styles/app_styles.dart';
 import '../../../model/activity_model.dart';
 import '../../../shared/enums/activity_type_enum.dart';
 import '../../../shared/services/utils.dart';

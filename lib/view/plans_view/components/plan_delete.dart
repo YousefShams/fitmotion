@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/model/plan.dart';
-import 'package:onboarding/shared/constants/app_strings.dart';
-import 'package:onboarding/shared/services/utils.dart';
+import 'package:fitmotion/model/plan.dart';
+import 'package:fitmotion/shared/constants/app_strings.dart';
+import 'package:fitmotion/shared/services/utils.dart';
 
 class PlanDelete extends StatelessWidget {
   final Function onDelete;

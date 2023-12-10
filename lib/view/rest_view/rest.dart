@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/view/rest_view/components/rest_bloc.dart';
-import 'package:onboarding/view/rest_view/components/rest_buttons.dart';
-import 'package:onboarding/view/rest_view/components/rest_next_exercise_details.dart';
-import 'package:onboarding/view/rest_view/components/rest_timer.dart';
-import 'package:onboarding/view/rest_view/components/rest_title.dart';
+import 'package:fitmotion/view/rest_view/components/rest_bloc.dart';
+import 'package:fitmotion/view/rest_view/components/rest_buttons.dart';
+import 'package:fitmotion/view/rest_view/components/rest_next_exercise_details.dart';
+import 'package:fitmotion/view/rest_view/components/rest_timer.dart';
+import 'package:fitmotion/view/rest_view/components/rest_title.dart';
 import '../../shared/styles/app_styles.dart';
 
 

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/view/plans_view/components/plan_button_progress.dart';
+import 'package:fitmotion/view/plans_view/components/plan_button_progress.dart';
 
 class PlanButtonContent extends StatelessWidget {
   final String title;

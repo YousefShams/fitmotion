@@ -1,10 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/model/daily_plan.dart';
-import 'package:onboarding/repository/user_repository.dart';
-import 'package:onboarding/shared/enums/exercise_mode.dart';
-import 'package:onboarding/shared/routes/app_routes.dart';
-import 'package:onboarding/view_model/program_exercises_view_model/program_exercises_states.dart';
+import 'package:fitmotion/model/daily_plan.dart';
+import 'package:fitmotion/repository/user_repository.dart';
+import 'package:fitmotion/shared/enums/exercise_mode.dart';
+import 'package:fitmotion/shared/routes/app_routes.dart';
+import 'package:fitmotion/view_model/program_exercises_view_model/program_exercises_states.dart';
 import '../../repository/calculator_repository.dart';
 import '../../shared/services/exercise_variables.dart';
 

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/data/local/local_api.dart';
-import 'package:onboarding/data/network/remote_api.dart';
-import 'package:onboarding/repository/user_repository.dart';
-import 'package:onboarding/shared/constants/app_strings.dart';
-import 'package:onboarding/shared/styles/app_styles.dart';
-import 'package:onboarding/view/explore_view/components/explore_button.dart';
+import 'package:fitmotion/data/local/local_api.dart';
+import 'package:fitmotion/data/network/remote_api.dart';
+import 'package:fitmotion/repository/user_repository.dart';
+import 'package:fitmotion/shared/constants/app_strings.dart';
+import 'package:fitmotion/shared/styles/app_styles.dart';
+import 'package:fitmotion/view/explore_view/components/explore_button.dart';
 import '../../shared/components/app_bar.dart';
 import '../../shared/components/page_subtitle.dart';
 import 'components/explore_title.dart';
@@ -21,7 +21,7 @@ class ExploreScreen extends StatelessWidget {
     final yogaPlans = allPlans.where((e) => e.title == AppStrings.dailyYoga).toList();
 
     return Scaffold(
-      appBar: FitkitAppBar(context),
+      appBar: FitmotionAppBar(context),
       body: ListView(
         children: [
           const ExploreTitle(),

@@ -1,12 +1,12 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 import 'dart:math';
 import 'package:flutter/cupertino.dart';
-import 'package:onboarding/model/user_model.dart';
-import 'package:onboarding/shared/constants/assets_data.dart';
-import 'package:onboarding/shared/constants/database_keys.dart';
-import 'package:onboarding/shared/enums/exercise_mode.dart';
-import 'package:onboarding/shared/services/audio_service.dart';
-import 'package:onboarding/shared/services/exercise_variables.dart';
+import 'package:fitmotion/model/user_model.dart';
+import 'package:fitmotion/shared/constants/assets_data.dart';
+import 'package:fitmotion/shared/constants/database_keys.dart';
+import 'package:fitmotion/shared/enums/exercise_mode.dart';
+import 'package:fitmotion/shared/services/audio_service.dart';
+import 'package:fitmotion/shared/services/exercise_variables.dart';
 import '../../repository/calculator_repository.dart';
 import '../../repository/user_repository.dart';
 import '../../repository/tts_repository.dart';
@@ -116,6 +116,21 @@ class PoseFinishViewModel {
   bool shouldCelebrate() {
     if (accuracy >= 70) return true;
     else return false;
+  }
+
+  int get viewPercentage {
+    if(notInPractice) {
+      return accuracy;
+    }
+    else {
+      if(poses.first.calculator.getType()==ActivityType.fitness) {
+        return (accuracy==0) ? 0 : 100;
+      }
+      else {
+        return accuracy;
+      }
+    }
+
   }
 
   String getValueString() {

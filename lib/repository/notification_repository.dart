@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:onboarding/data/local/local_api.dart';
-import 'package:onboarding/shared/constants/database_keys.dart';
+import 'package:fitmotion/data/local/local_api.dart';
+import 'package:fitmotion/shared/constants/database_keys.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest.dart' as tz_latest;
 

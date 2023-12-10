@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/components/page_title.dart';
-import 'package:onboarding/shared/components/search_bar.dart';
-import 'package:onboarding/shared/constants/app_strings.dart';
-import 'package:onboarding/shared/styles/app_styles.dart';
-import 'package:onboarding/shared/components/wave_shape.dart';
-import 'package:onboarding/view_model/workout_view_model/workout_cubit.dart';
+import 'package:fitmotion/shared/components/page_title.dart';
+import 'package:fitmotion/shared/components/search_bar.dart';
+import 'package:fitmotion/shared/constants/app_strings.dart';
+import 'package:fitmotion/shared/styles/app_styles.dart';
+import 'package:fitmotion/shared/components/wave_shape.dart';
+import 'package:fitmotion/view_model/workout_view_model/workout_cubit.dart';
 
 class WorkoutTitleAndSearch extends StatelessWidget {
   final bool isYoga;

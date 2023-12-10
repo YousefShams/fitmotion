@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/styles/app_styles.dart';
-import 'package:onboarding/view/add_plan_view/components/add_plan_exercises_list.dart';
+import 'package:fitmotion/shared/styles/app_styles.dart';
+import 'package:fitmotion/view/add_plan_view/components/add_plan_exercises_list.dart';
 import '../../../model/activity_model.dart';
 
 class AddPlanExercisesAdded extends StatelessWidget {

@@ -1,10 +1,10 @@
 import 'dart:math';
-import 'package:onboarding/data/exercises/fitness_data.dart';
-import 'package:onboarding/model/fitness_activity_model.dart';
-import 'package:onboarding/model/user_model.dart';
-import 'package:onboarding/repository/user_repository.dart';
-import 'package:onboarding/shared/enums/user_goals_enum.dart';
-import 'package:onboarding/shared/services/utils.dart';
+import 'package:fitmotion/data/exercises/fitness_data.dart';
+import 'package:fitmotion/model/fitness_activity_model.dart';
+import 'package:fitmotion/model/user_model.dart';
+import 'package:fitmotion/repository/user_repository.dart';
+import 'package:fitmotion/shared/enums/user_goals_enum.dart';
+import 'package:fitmotion/shared/services/utils.dart';
 import '../model/activity_model.dart';
 import '../model/yoga_activity_model.dart';
 import '../data/exercises/poses_data.dart';

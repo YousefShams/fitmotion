@@ -1,7 +1,7 @@
 // ignore_for_file: empty_catches
 
 import 'package:flutter_tts/flutter_tts.dart';
-import 'package:onboarding/data/local/local_api.dart';
+import 'package:fitmotion/data/local/local_api.dart';
 
 import '../shared/constants/database_keys.dart';
 

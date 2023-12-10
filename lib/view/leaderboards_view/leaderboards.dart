@@ -32,7 +32,7 @@ class LeaderboardsScreen extends StatelessWidget {
             return const LoadingScreen();
           } else {
             return Scaffold(
-              appBar: FitkitAppBar(context),
+              appBar: FitmotionAppBar(context),
               body: AnimatedOpacityTransition(
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

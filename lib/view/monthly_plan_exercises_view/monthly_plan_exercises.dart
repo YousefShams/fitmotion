@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/model/monthly_plan.dart';
-import 'package:onboarding/shared/constants/app_strings.dart';
-import 'package:onboarding/shared/components/exercise_list_screen.dart';
-import 'package:onboarding/shared/enums/exercise_mode.dart';
-import 'package:onboarding/shared/routes/app_routes.dart';
-import 'package:onboarding/shared/services/exercise_variables.dart';
+import 'package:fitmotion/model/monthly_plan.dart';
+import 'package:fitmotion/shared/constants/app_strings.dart';
+import 'package:fitmotion/shared/components/exercise_list_screen.dart';
+import 'package:fitmotion/shared/enums/exercise_mode.dart';
+import 'package:fitmotion/shared/routes/app_routes.dart';
+import 'package:fitmotion/shared/services/exercise_variables.dart';
 
 class MonthlyPlanExercisesScreen extends StatelessWidget {
   const MonthlyPlanExercisesScreen({Key? key}) : super(key: key);

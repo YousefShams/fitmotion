@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/view/signup_view/components/signup_level_item.dart';
+import 'package:fitmotion/view/signup_view/components/signup_level_item.dart';
 import '../../../shared/components/page_title.dart';
 
 class SignupQuestion extends StatelessWidget {

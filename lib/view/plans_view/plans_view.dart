@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/data/local/local_api.dart';
-import 'package:onboarding/data/network/remote_api.dart';
-import 'package:onboarding/repository/user_repository.dart';
-import 'package:onboarding/shared/constants/app_strings.dart';
-import 'package:onboarding/shared/routes/app_routes.dart';
-import 'package:onboarding/view/explore_view/components/explore_button.dart';
-import 'package:onboarding/view/plans_view/components/plan_delete.dart';
-import 'package:onboarding/view_model/plans_view_model/cubit.dart';
-import 'package:onboarding/view_model/plans_view_model/states.dart';
+import 'package:fitmotion/data/local/local_api.dart';
+import 'package:fitmotion/data/network/remote_api.dart';
+import 'package:fitmotion/repository/user_repository.dart';
+import 'package:fitmotion/shared/constants/app_strings.dart';
+import 'package:fitmotion/shared/routes/app_routes.dart';
+import 'package:fitmotion/view/explore_view/components/explore_button.dart';
+import 'package:fitmotion/view/plans_view/components/plan_delete.dart';
+import 'package:fitmotion/view_model/plans_view_model/cubit.dart';
+import 'package:fitmotion/view_model/plans_view_model/states.dart';
 import '../../shared/components/app_bar.dart';
 import '../../shared/components/loading_screen.dart';
 import '../../shared/components/page_subtitle.dart';
@@ -29,7 +29,7 @@ class PlansScreen extends StatelessWidget {
           final cubit = PlansCubit.get(context);
           return (state is PlansLoadingState) ? const LoadingScreen() :
           Scaffold(
-            appBar: FitkitAppBar(context),
+            appBar: FitmotionAppBar(context),
             body: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

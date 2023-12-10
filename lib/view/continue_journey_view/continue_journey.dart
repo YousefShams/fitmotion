@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/components/exercise_list_screen.dart';
-import 'package:onboarding/shared/constants/app_strings.dart';
+import 'package:fitmotion/shared/components/exercise_list_screen.dart';
+import 'package:fitmotion/shared/constants/app_strings.dart';
 import 'components/continue_journey_bloc.dart';
 
 

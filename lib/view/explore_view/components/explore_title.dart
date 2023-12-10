@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/components/wavy_title.dart';
+import 'package:fitmotion/shared/components/wavy_title.dart';
 
 class ExploreTitle extends StatelessWidget {
   const ExploreTitle({Key? key}) : super(key: key);

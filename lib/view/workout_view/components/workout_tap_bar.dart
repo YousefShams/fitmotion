@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/constants/app_strings.dart';
-import 'package:onboarding/shared/styles/app_styles.dart';
+import 'package:fitmotion/shared/constants/app_strings.dart';
+import 'package:fitmotion/shared/styles/app_styles.dart';
 
 class WorkoutTapBar extends StatelessWidget {
   const WorkoutTapBar({Key? key}) : super(key: key);

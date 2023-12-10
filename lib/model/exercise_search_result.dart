@@ -1,4 +1,4 @@
-import 'package:onboarding/model/activity_model.dart';
+import 'package:fitmotion/model/activity_model.dart';
 
 class ExerciseSearchResult {
 

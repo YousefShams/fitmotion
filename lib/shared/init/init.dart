@@ -1,8 +1,8 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:hive_flutter/adapters.dart';
-import 'package:onboarding/repository/notification_repository.dart';
-import 'package:onboarding/repository/tts_repository.dart';
-import 'package:onboarding/shared/services/audio_service.dart';
+import 'package:fitmotion/repository/notification_repository.dart';
+import 'package:fitmotion/repository/tts_repository.dart';
+import 'package:fitmotion/shared/services/audio_service.dart';
 import '../../data/local/local_api.dart';
 import '../../firebase_options.dart';
 

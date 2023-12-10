@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:lottie/lottie.dart';
-import 'package:onboarding/shared/components/app_bar.dart';
-import 'package:onboarding/shared/components/default_button.dart';
-import 'package:onboarding/shared/components/instructions_guide.dart';
-import 'package:onboarding/shared/components/page_title.dart';
-import 'package:onboarding/shared/styles/app_styles.dart';
-import 'package:onboarding/view/pose_details_view/components/tutorial_page.dart';
+import 'package:fitmotion/shared/components/app_bar.dart';
+import 'package:fitmotion/shared/components/default_button.dart';
+import 'package:fitmotion/shared/components/instructions_guide.dart';
+import 'package:fitmotion/shared/components/page_title.dart';
+import 'package:fitmotion/shared/styles/app_styles.dart';
+import 'package:fitmotion/view/pose_details_view/components/tutorial_page.dart';
 import '../../../shared/components/wave_shape.dart';
 import '../../model/activity_model.dart';
 import '../../shared/routes/app_routes.dart';
@@ -25,7 +25,7 @@ class PoseDetailsScreen extends StatelessWidget {
     final visible = data["visible"];
 
     return Scaffold(
-      appBar: FitkitAppBarWithBack(context),
+      appBar: FitmotionAppBarWithBack(context),
       body: ListView(
         children: [
           Center(

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/styles/app_styles.dart';
+import 'package:fitmotion/shared/styles/app_styles.dart';
 import '../../../shared/enums/activity_type_enum.dart';
 import 'exercise_skip.dart';
 

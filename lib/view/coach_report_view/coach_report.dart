@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:onboarding/shared/components/app_bar.dart';
-import 'package:onboarding/view/coach_report_view/components/coach_bottom_sheet.dart';
-import 'package:onboarding/view/coach_report_view/components/coach_report_analytics_info.dart';
-import 'package:onboarding/view/coach_report_view/components/coach_report_stats.dart';
-import 'package:onboarding/view/coach_report_view/components/coach_report_subtitle.dart';
-import 'package:onboarding/view/coach_report_view/components/coach_report_title.dart';
+import 'package:fitmotion/shared/components/app_bar.dart';
+import 'package:fitmotion/view/coach_report_view/components/coach_bottom_sheet.dart';
+import 'package:fitmotion/view/coach_report_view/components/coach_report_analytics_info.dart';
+import 'package:fitmotion/view/coach_report_view/components/coach_report_stats.dart';
+import 'package:fitmotion/view/coach_report_view/components/coach_report_subtitle.dart';
+import 'package:fitmotion/view/coach_report_view/components/coach_report_title.dart';
 import '../../shared/styles/app_styles.dart';
 import 'components/coach_report_bloc.dart';
 
@@ -18,7 +18,7 @@ class CoachReportScreen extends StatelessWidget {
     return CoachReportBloc(
       builder: (cubit) =>
           Scaffold(
-            appBar: FitkitAppBarWithBack(context),
+            appBar: FitmotionAppBarWithBack(context),
             body: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/constants/app_strings.dart';
+import 'package:fitmotion/shared/constants/app_strings.dart';
 
 class AddPlanPublicSwitch extends StatelessWidget {
   final Function(bool)? onToggle;

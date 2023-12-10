@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:onboarding/model/landmark_model.dart';
+import 'package:fitmotion/model/landmark_model.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import '../../../shared/styles/app_styles.dart';
 

@@ -1,8 +1,8 @@
-import 'package:onboarding/data/local/local_api.dart';
-import 'package:onboarding/model/activity_model.dart';
-import 'package:onboarding/model/plan.dart';
-import 'package:onboarding/shared/constants/database_keys.dart';
-import 'package:onboarding/shared/services/utils.dart';
+import 'package:fitmotion/data/local/local_api.dart';
+import 'package:fitmotion/model/activity_model.dart';
+import 'package:fitmotion/model/plan.dart';
+import 'package:fitmotion/shared/constants/database_keys.dart';
+import 'package:fitmotion/shared/services/utils.dart';
 
 class MonthlyPlan implements Plan<List<Activity>> {
 

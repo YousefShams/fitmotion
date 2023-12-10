@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/model/activity_model.dart';
-import 'package:onboarding/model/recommended_poses.dart';
-import 'package:onboarding/repository/user_repository.dart';
-import 'package:onboarding/shared/enums/exercise_mode.dart';
-import 'package:onboarding/shared/routes/app_routes.dart';
-import 'package:onboarding/shared/constants/database_keys.dart';
-import 'package:onboarding/shared/services/utils.dart';
-import 'package:onboarding/view_model/continue_journey_view_model/continue_journey_states.dart';
+import 'package:fitmotion/model/activity_model.dart';
+import 'package:fitmotion/model/recommended_poses.dart';
+import 'package:fitmotion/repository/user_repository.dart';
+import 'package:fitmotion/shared/enums/exercise_mode.dart';
+import 'package:fitmotion/shared/routes/app_routes.dart';
+import 'package:fitmotion/shared/constants/database_keys.dart';
+import 'package:fitmotion/shared/services/utils.dart';
+import 'package:fitmotion/view_model/continue_journey_view_model/continue_journey_states.dart';
 import '../../repository/calculator_repository.dart';
 import '../../shared/services/exercise_variables.dart';
 

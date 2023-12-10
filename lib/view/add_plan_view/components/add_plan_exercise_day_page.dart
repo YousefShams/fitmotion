@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/view/add_plan_view/components/add_plan_exercises_added.dart';
-import 'package:onboarding/view_model/add_plan_view_model/cubit.dart';
+import 'package:fitmotion/view/add_plan_view/components/add_plan_exercises_added.dart';
+import 'package:fitmotion/view_model/add_plan_view_model/cubit.dart';
 import '../../../shared/components/page_subtitle.dart';
 import '../../../shared/constants/app_strings.dart';
 import 'add_plan_exercise_fields.dart';

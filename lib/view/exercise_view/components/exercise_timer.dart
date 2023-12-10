@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/components/progress_indicator.dart';
+import 'package:fitmotion/shared/components/progress_indicator.dart';
 
 class ExerciseTimer extends StatelessWidget {
   final double max;

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/model/chart_line_object.dart';
+import 'package:fitmotion/model/chart_line_object.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 import '../../../shared/components/default_chart.dart';
 

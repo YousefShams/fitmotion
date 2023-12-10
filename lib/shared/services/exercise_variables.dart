@@ -1,8 +1,8 @@
 import 'dart:math';
 
 import 'package:collection/collection.dart';
-import 'package:onboarding/model/monthly_plan.dart';
-import 'package:onboarding/shared/enums/activity_type_enum.dart';
+import 'package:fitmotion/model/monthly_plan.dart';
+import 'package:fitmotion/shared/enums/activity_type_enum.dart';
 import '../../model/activity_model.dart';
 import '../constants/exercise_constants.dart';
 import '../enums/exercise_mode.dart';

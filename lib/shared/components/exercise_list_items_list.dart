@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/shared/components/default_animation.dart';
-import 'package:onboarding/shared/components/exercise_list_item.dart';
+import 'package:fitmotion/shared/components/default_animation.dart';
+import 'package:fitmotion/shared/components/exercise_list_item.dart';
 import '../../../model/activity_model.dart';
 
 class ExerciseListItemsView extends StatelessWidget {

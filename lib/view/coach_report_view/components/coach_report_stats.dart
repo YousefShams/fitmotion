@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onboarding/view/coach_report_view/components/coach_report_stat.dart';
+import 'package:fitmotion/view/coach_report_view/components/coach_report_stat.dart';
 import '../../../shared/services/utils.dart';
 import 'coach_report_vertical_divider.dart';
 

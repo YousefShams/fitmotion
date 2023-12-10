@@ -1,5 +1,5 @@
 
-import 'package:onboarding/shared/constants/exercise_constants.dart';
+import 'package:fitmotion/shared/constants/exercise_constants.dart';
 
 class Angle {
 

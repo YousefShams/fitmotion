@@ -1,10 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onboarding/model/community_plan.dart';
-import 'package:onboarding/model/daily_plan.dart';
-import 'package:onboarding/model/monthly_plan.dart';
-import 'package:onboarding/model/user_model.dart';
-import 'package:onboarding/shared/constants/app_strings.dart';
-import 'package:onboarding/shared/services/utils.dart';
+import 'package:fitmotion/model/community_plan.dart';
+import 'package:fitmotion/model/daily_plan.dart';
+import 'package:fitmotion/model/monthly_plan.dart';
+import 'package:fitmotion/model/user_model.dart';
+import 'package:fitmotion/shared/constants/app_strings.dart';
+import 'package:fitmotion/shared/services/utils.dart';
 import '../../model/community_daily_plan.dart';
 import '../../model/community_monthly_plan.dart';
 import '../../repository/user_repository.dart';
