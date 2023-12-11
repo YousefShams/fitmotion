@@ -22,7 +22,6 @@ class PoseDetailsScreen extends StatelessWidget {
     final pose = data["pose"] as Activity;
     final visible = data["visible"];
 
-    print(pose.tutorialId);
     return Scaffold(
       appBar: FitmotionAppBarWithBack(context),
       body: ListView(

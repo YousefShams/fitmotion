@@ -7,6 +7,8 @@ class BrandingImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SvgPicture.asset(AssetsData.brandingImage, height: 39);
+    return Transform.scale(
+        scaleY: 1.1,
+        child: SvgPicture.asset(AssetsData.brandingImage, height: 36));
   }
 }

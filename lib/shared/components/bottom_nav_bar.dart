@@ -26,7 +26,7 @@ class BottomNavBar extends StatelessWidget {
       type: BottomNavigationBarType.fixed,
       showUnselectedLabels: false,
       elevation: 20,
-      selectedIconTheme: const IconThemeData(color: AppStyles.primaryColor),
+      selectedIconTheme: const IconThemeData(color: AppStyles.primaryColorDim),
       unselectedIconTheme: IconThemeData(color: Theme.of(context).textTheme.titleLarge?.color),
       onTap: (index){ function(index, mainContext); },
       items:  [

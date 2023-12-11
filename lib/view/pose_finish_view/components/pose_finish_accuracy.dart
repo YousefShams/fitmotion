@@ -18,7 +18,7 @@ class PoseFinishPercentage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final h = MediaQuery.of(context).size.height;
-    final circleRadius = h/10.96;
+    final circleRadius = h/11;
 
     return Stack(
       alignment: Alignment.center,
@@ -28,42 +28,46 @@ class PoseFinishPercentage extends StatelessWidget {
           child: Lottie.asset(AssetsData.accuracyCircle,
               height: circleRadius*2.35, frameRate: FrameRate(60)),
         ),
-        ShaderMask(
-          shaderCallback: (rect) => const LinearGradient(
-            colors: [AppStyles.primaryColor, AppStyles.primaryColorDarker],
-            begin: Alignment.topCenter,
-          ).createShader(rect),
-          child: CircularPercentIndicator(
-            radius: circleRadius,
-            lineWidth: 15,
-            animation: true,
-            animationDuration: 1000,
-            progressColor: Colors.white,
-            startAngle: 270.0,
-            circularStrokeCap: CircularStrokeCap.round,
-            backgroundColor: Colors.black12,
-            percent: min(max(percentage/100, 0.0), 1.0),
-            center: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Text(
-                    valueString, textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 25,
-                      fontWeight: FontWeight.w700,
-                      color: AppStyles.primaryColor,
+        SizedBox(
+          width: circleRadius*2.1,
+          height: circleRadius*2.1,
+          child: ShaderMask(
+            shaderCallback: (rect) => const LinearGradient(
+              colors: [AppStyles.primaryColor, AppStyles.primaryColorDarker],
+              begin: Alignment.topCenter,
+            ).createShader(rect),
+            child: CircularPercentIndicator(
+              radius: circleRadius,
+              lineWidth: 16,
+              animation: true,
+              animationDuration: 2000,
+              progressColor: Colors.white,
+              startAngle: 270.0,
+              circularStrokeCap: CircularStrokeCap.round,
+              backgroundColor: Colors.black12,
+              percent: 1 ,
+              center: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text(
+                      valueString, textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.w700,
+                        color: AppStyles.primaryColor,
+                      )
+                  ),
+                  Text(
+                    title, textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color:Colors.blueGrey[100]!.withOpacity(0.8),
                     )
-                ),
-                Text(
-                  title, textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w500,
-                    color:Colors.blueGrey[100]!.withOpacity(0.8),
                   )
-                )
-              ],
+                ],
+              ),
             ),
           ),
         ),

@@ -163,11 +163,11 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
             final sensorOrientation = isPortrait ? 270 : 0;
 
-            // print("isPortrait $isPortrait");
-            // print("sensorOrientation $sensorOrientation");
-            // print("frameDimensions $frameDimensions");
-            // print("width $width");
-            // print("height $height");
+            print("isPortrait $isPortrait");
+            print("sensorOrientation $sensorOrientation");
+            print("frameDimensions $frameDimensions");
+            print("width $width");
+            print("height $height");
 
             final modelImg = detectorRepo.prepareImageForModel(currentFrame,
                 sensorOrientation);
@@ -384,10 +384,18 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     };
 
     final aspectRatio = frameDimensions["width"]!/ frameDimensions["height"]!;
-    width = isPortrait ? MediaQuery.of(context).size.width
-        : MediaQuery.of(context).size.height*aspectRatio;
-    height = isPortrait ? 1/aspectRatio*width : MediaQuery.of(context).size.height;
 
+    if(init) {
+      width = isPortrait ? MediaQuery.of(context).size.width
+          : MediaQuery.of(context).size.height * aspectRatio;
+      height = isPortrait ? 1/aspectRatio*width : MediaQuery.of(context).size.height;
+
+    }
+    else {
+      final tempWidth = width;
+      width = height;
+      height = tempWidth;
+    }
   }
 
   void handleScorePointsAnimation() {
@@ -400,12 +408,13 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   }
 
 
-  void handleGuideAnimation(bool hasSpoke) {
+  void handleGuideAnimation(bool hasSpokeError) {
     if(!guideVisible) {
-      if(hasSpoke) {
+      if(hasSpokeError) {
         guideVisible = true;
         Future.delayed(Duration(seconds: guideSeconds), (){ guideVisible = false; });
       }
+
     }
   }
 

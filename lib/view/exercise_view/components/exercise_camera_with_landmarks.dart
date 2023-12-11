@@ -15,29 +15,24 @@ class ExerciseCameraWithLandmarks extends StatelessWidget {
   Widget build(BuildContext context) {
     return Align(
       alignment: Alignment.bottomCenter,
-      child: ClipRRect(
-        borderRadius: (sizingFactor>1) ? BorderRadius.circular(24) :
-        const BorderRadius.only(
-          topLeft: Radius.circular(24),
-          topRight: Radius.circular(24)
-        ),
-        child: AspectRatio(
-            aspectRatio: aspectRatio,
-            child: Stack(
-              children: [
-                ExerciseCameraView(cubit.camController,sizingFactor,aspectRatio),
-                ...cubit.landmarksLineWidgets,
-                ...cubit.landmarksCircleWidgets,
-                Align(
-                  alignment: Alignment.topRight,
-                  child: Visibility(
-                      visible: cubit.animationVisible,
-                      child: Lottie.asset(AssetsData.scoreIncreaseImage, width: 200)
-                  ),
-                )
-              ],
-            )
-        ),
+      child: AspectRatio(
+          aspectRatio: aspectRatio,
+          child: Stack(
+            children: [
+              ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: ExerciseCameraView(cubit.camController,sizingFactor, aspectRatio)),
+              ...cubit.landmarksLineWidgets,
+              ...cubit.landmarksCircleWidgets,
+              Align(
+                alignment: Alignment.topRight,
+                child: Visibility(
+                  visible: cubit.animationVisible,
+                  child: Lottie.asset(AssetsData.scoreIncreaseImage,width:200),
+                ),
+              )
+            ],
+          )
       ),
     );
   }

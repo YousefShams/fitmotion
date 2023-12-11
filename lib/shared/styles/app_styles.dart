@@ -8,6 +8,7 @@ class AppStyles {
 
   //Primary Colors
   static const primaryColor = Color.fromARGB(235, 36, 255, 162);
+  static const primaryColorDim = Color.fromARGB(235, 23, 239, 194);
   static const primaryColorDarker = Color.fromARGB(235, 36, 215, 162);
   static const primaryColorDark = Color.fromARGB(235, 46, 225, 172);
 
