@@ -1,3 +1,4 @@
+import 'package:fitmotion/shared/components/wavy_title.dart';
 import 'package:flutter/cupertino.dart';
 
 import '../../../shared/components/page_title.dart';
@@ -10,14 +11,6 @@ class LeaderboardsTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return WavyConatiner(
-      child: Container(
-        width: double.infinity,
-        color: AppStyles.navBarColor,
-        height: 115,
-        padding: const EdgeInsets.only(left: 20, top: 15),
-        child: const PageTitle("Leaderboards"),
-      ),
-    );
+    return const WavyTitle(title: 'Leaderboards');
   }
 }

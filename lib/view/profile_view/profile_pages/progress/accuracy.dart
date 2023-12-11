@@ -6,15 +6,13 @@ import 'package:fitmotion/shared/styles/app_styles.dart';
 import 'package:fitmotion/view/profile_view/profile_pages/progress/default_progress_container.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 
-final  gradientColors=List<Color>.from([
-  Colors.purple[500],
-  Colors.deepPurple.shade400,
-  Colors.deepPurple.shade300,
-  Colors.greenAccent
-
-
-
+List<Color> get gradientColors => List<Color>.from([
+  Colors.blue.shade500,
+  Colors.blue.shade700,
+  AppStyles.primaryColorDark,
+  AppStyles.primaryColorDarker
 ]);
+
 class UserAccuracy extends StatelessWidget {
   final int accuracy;
   const UserAccuracy({Key? key, required this.accuracy}) : super(key: key);
@@ -27,8 +25,7 @@ class UserAccuracy extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          Lottie.asset(AssetsData.accuracyCircle,
-              width: 210, frameRate: FrameRate(60)),
+          Lottie.asset(AssetsData.accuracyCircle, width: 210, frameRate: FrameRate(60)),
           // Positioned.fill(
           //   child: ClipRect(
           //     child: BackdropFilter(
@@ -43,7 +40,7 @@ class UserAccuracy extends StatelessWidget {
             child: ShaderMask(
               shaderCallback: (rect)=>LinearGradient(
                 colors: gradientColors,
-                begin: Alignment.topCenter,
+                begin: Alignment.topRight,
               ).createShader(rect),
               child: CircularPercentIndicator(
                 radius: 80,

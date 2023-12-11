@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 import 'package:fitmotion/data/local/local_api.dart';
@@ -101,8 +102,12 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   bool get isNotInLast5 => !(timesRemaining<=5 && timesRemaining!=exercise.length);
   List<int> frameTimes = [];
 
+  bool isPortrait = true;
+  late double height;
+  late double width;
+
   //EVENTS
-  void processCameraFrames(exercisePose, context, screenHeight, screenWidth) async {
+  void processCameraFrames(exercisePose, context) async {
 
     exercise = exercisePose;
     status = exercise.calculator.getInitialStatus();
@@ -113,21 +118,18 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
 
     try {
+
       //returns a list of different current mobile cameras
       List<CameraDescription> cameras = await availableCameras();
 
       //initializing a camera controller with camera 1 (front camera)
-      camController = CameraController(cameras[1], cameraQuality, enableAudio: false);
+      camController = CameraController(cameras[1], cameraQuality,
+          enableAudio: false);
 
       camController?.initialize().then((value) async {
         isCamInit = true;
 
-        //data that will help in the preprocessing of the image for model
-        frameDimensions = {"width" : camController?.value.previewSize!.height,
-          "height" : camController?.value.previewSize!.width};
-
-        final sensorOrientation = camController?.description.sensorOrientation;
-        screenHeight = screenWidth * (frameDimensions["height"]!/ frameDimensions["width"]!);
+        await rotateCamera(context,init:true);
 
         emit(ExerciseCameraInitializedState());
 
@@ -159,12 +161,20 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
             final startTime = DateTime.now();
 
+            final sensorOrientation = isPortrait ? 270 : 0;
 
-            final modelImg = detectorRepo.prepareImageForModel(currentFrame,sensorOrientation);
+            // print("isPortrait $isPortrait");
+            // print("sensorOrientation $sensorOrientation");
+            // print("frameDimensions $frameDimensions");
+            // print("width $width");
+            // print("height $height");
 
+            final modelImg = detectorRepo.prepareImageForModel(currentFrame,
+                sensorOrientation);
 
             //extracting landmarks point from the input frame (image)
-            final landmarks = await detectorRepo.extractLandmarks(model,frameDimensions,modelImg);
+            final landmarks = await detectorRepo.extractLandmarks(model,
+                frameDimensions, modelImg);
 
 
             final inFrame = detectorRepo.areAllLandmarksInFrame(landmarks);
@@ -174,6 +184,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
                 exercise.side, landmarks);
 
             final shouldMirrorResults = mirrorCheckerRepo.shouldMirror(mirrorCheckerInfo);
+
 
             if(userOrientationMatch && inFrame)  {
 
@@ -231,14 +242,14 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
 
               landmarksCircleWidgets = landmarkUiRepo.generateLandmarkCircleWidgets(
-                  landmarks, screenHeight, screenWidth, closeToEndPercentages,
+                  landmarks, height, width, closeToEndPercentages,
                   guideVisible, frameDimensions, exercise.calculator.getType());
 
 
               //list of widgets that is drawn between each two points
               landmarksLineWidgets = landmarkUiRepo.generateLandmarkLineWidgets(
-                  landmarks, correctedLandmarks, screenHeight, screenWidth,
-                  angleResults, guideVisible, guideScreenFactor, frameDimensions
+                  landmarks, correctedLandmarks, height, width, angleResults,
+                  guideVisible, guideScreenFactor, frameDimensions
               );
 
               reportErrors = detectorRepo.calculateReportErrors(angleResults,
@@ -338,7 +349,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     await closeStream();
     await Wakelock.disable();
     await TtsRepository.stop();
-
+    await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+    await Future.delayed(const Duration(milliseconds: 100));
     final bodyWeight = userRepo.getCurrentUserFromLocal()!.weight;
     final frameTime = (frameTimes.isNotEmpty) ? frameTimes.average.toInt() : 200;
 
@@ -358,6 +370,25 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
   }
 
+  Future rotateCamera(context,{bool init = false}) async {
+    isPortrait = init ? isPortrait : !isPortrait;
+    final orientation = isPortrait ? DeviceOrientation.portraitUp :DeviceOrientation.landscapeLeft;
+    if(!init) {
+      await SystemChrome.setPreferredOrientations([orientation]);
+      await Future.delayed(const Duration(milliseconds: 200));
+    }
+    //data that will help in the preprocessing of the image for model
+    frameDimensions = {
+      (isPortrait ? "width" : "height"):  camController?.value.previewSize!.height,
+      (isPortrait ? "height" : "width"): camController?.value.previewSize!.width
+    };
+
+    final aspectRatio = frameDimensions["width"]!/ frameDimensions["height"]!;
+    width = isPortrait ? MediaQuery.of(context).size.width
+        : MediaQuery.of(context).size.height*aspectRatio;
+    height = isPortrait ? 1/aspectRatio*width : MediaQuery.of(context).size.height;
+
+  }
 
   void handleScorePointsAnimation() {
     if(!animationVisible) {
@@ -403,6 +434,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     else {
       isExerciseTrackerEmpty = settingsData[DBKeys.exerciseTrackerKey].isEmpty;
     }
+
     initTimerCounter = settingsData[countdownKey] == null ? initTimerCounter : (settingsData[countdownKey] as int);
     cameraQuality =  exercise.calculator.getType()==ActivityType.yoga
         ? ExerciseConsts.camQualities[ExerciseConsts.camQualities.keys.max]!
@@ -428,6 +460,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
       camController = null;
       await oldController.dispose();
     }
+    await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
     await model.close();
     await audioService.stopWorkoutMusic();
     initTimer?.cancel();

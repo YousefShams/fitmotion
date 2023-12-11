@@ -1,0 +1,31 @@
+import 'dart:ui';
+import 'package:flutter/material.dart';
+import '../../../shared/constants/assets_data.dart';
+
+
+class ExerciseBackground extends StatelessWidget {
+
+  const ExerciseBackground({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.topLeft,
+      child: Container(
+        decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(24),
+            image: DecorationImage(
+              image: Image.asset(AssetsData.dumbellsImage).image,
+              repeat: ImageRepeat.repeat,
+              opacity: 0.65
+            )
+        ),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaY: 2, sigmaX: 2),
+          child: Container(color: Colors.black.withOpacity(0.0)),
+        ),
+      ),
+    );
+  }
+}

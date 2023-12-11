@@ -13,7 +13,7 @@ class AddPlanExercisesSuggestions extends StatelessWidget {
   Widget build(BuildContext context) {
     return AddPlanExercisesList(
       exercises: searchedExercises,
-      color: Colors.grey,
+      color: Colors.grey[400]!,
       buttonColor: AppStyles.primaryColorDark,
       onButtonPressed: onAddExercise,
       icon: Icons.check_rounded,

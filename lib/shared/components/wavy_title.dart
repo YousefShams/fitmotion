@@ -25,7 +25,12 @@ class WavyTitle extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  DefaultAnimationWidget(opacityMs: 700,child: PageTitle(title)),
+                  DefaultAnimationWidget(
+                    offsetStartX: -30,
+                    translationMs: 800,
+                    opacityMs: 800,
+                    child: PageTitle(title)
+                  ),
                   action ?? const SizedBox.shrink()
                 ],
               )

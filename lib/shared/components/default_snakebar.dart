@@ -13,7 +13,7 @@ void showDefaultSnackBar(String text, Color color, bool long) {
          content: Container(
            decoration: BoxDecoration(borderRadius: borderRadius),
            child: Text(text, style: Theme.of(navigatorKey.currentState!.context).textTheme.titleMedium
-               ?.copyWith(color: Colors.white), textAlign: TextAlign.center),
+               ?.copyWith(color: Colors.white, fontSize: 13.5), textAlign: TextAlign.center),
          )
        )
    );

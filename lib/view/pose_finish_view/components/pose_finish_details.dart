@@ -10,13 +10,16 @@ class PoseFinishDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(child: PoseFinishInfo(title: "Exercises", value: exercisesLength)),
-        const SizedBox(width: 20),
-        Expanded(child: PoseFinishInfo(title: timeTitle, value: time,reverse: true)),
+    return Padding(
+      padding: EdgeInsets.only(top: MediaQuery.of(context).size.height/22),
+      child: Row(
+        children: [
+          Expanded(child: PoseFinishInfo(title: "Exercises", value: exercisesLength)),
+          const SizedBox(width: 20),
+          Expanded(child: PoseFinishInfo(title: timeTitle, value: time,reverse: true)),
 
-      ],
+        ],
+      ),
     );
   }
 }

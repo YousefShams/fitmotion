@@ -7,6 +7,6 @@ class BrandingImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SvgPicture.asset(AssetsData.brandingImage, height: 41);
+    return SvgPicture.asset(AssetsData.brandingImage, height: 39);
   }
 }

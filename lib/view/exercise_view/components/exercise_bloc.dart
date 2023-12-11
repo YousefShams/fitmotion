@@ -24,16 +24,12 @@ class ExerciseBloc extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
-    final height = MediaQuery.of(context).size.height;
-    final width = MediaQuery.of(context).size.width;
-
     return BlocProvider(
       create: (context) => ExerciseCubit(CalculatorRepository(), DetectorRepository(),
           LandmarksWidgetsRepository(), StatusCalculatorRepository(),
           ErrorSpeechRepository(), SuccessSpeechRepository(), MirrorCheckerRepository(),
         UserRepository(LocalApi(), RemoteApi())
-      )..processCameraFrames(pose, context, height,width),
+      )..processCameraFrames(pose, context),
 
       child: BlocConsumer<ExerciseCubit, ExerciseState>(
         listener: (context, state) {},

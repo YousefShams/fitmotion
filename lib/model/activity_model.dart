@@ -7,7 +7,6 @@ import '../shared/enums/activity_categories_enum.dart';
 import '../shared/enums/activity_direction_enum.dart';
 import '../shared/enums/user_goals_enum.dart';
 
-
 abstract class Activity {
 
   final String name;

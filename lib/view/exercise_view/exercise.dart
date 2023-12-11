@@ -1,10 +1,11 @@
 // ignore_for_file: use_build_context_synchronously
+import 'package:fitmotion/view/exercise_view/components/exercise_top.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fitmotion/view/exercise_view/components/exercise_bloc.dart';
 import 'package:fitmotion/view/exercise_view/components/exercise_camera_with_landmarks.dart';
 import 'package:fitmotion/view/exercise_view/components/exercise_timer.dart';
-import 'package:fitmotion/view/exercise_view/components/exercise_top.dart';
+import 'package:fitmotion/view/exercise_view/components/exercise_background.dart';
 import 'package:fitmotion/view_model/exercise_view_model/exercise_cubit.dart';
 import '../../model/activity_model.dart';
 import 'components/exercise_animation_guide.dart';
@@ -33,16 +34,19 @@ class _ExerciseScreenState extends State<ExerciseScreen> with WidgetsBindingObse
         cubit = cubit;
         return Stack(
           children: [
-            ExerciseTop(currentScore: cubit.currentScore, currentLength: cubit.currExerciseCounter,
-                imgUrl: pose.imageUrl, poseLength: cubit.exercise.length.toDouble()),
+            const ExerciseBackground(),
             ExerciseCameraWithLandmarks(aspectRatio: aspectRatio, cubit: cubit),
-            ExerciseSkip(onSkip: () { cubit.onExerciseFinish(context); }),
+            ExerciseSkip(onSkip: () { cubit.onExerciseFinish(context); },
+              onRotate: () { cubit.rotateCamera(context); }),
             // ExerciseDetails(poseName: pose.name, poseTime: pose.length, poseType: pose.getType(),
             //     inRecommended: cubit.inRecommended, onSkip: (){cubit.onExerciseFinish(context);},),
-            ExerciseTimer(max: cubit.initTimerSecs.toDouble(), value: cubit.initTimerCounter.toDouble(),
-              visible: !cubit.isInitTimerDone, countdownTime: cubit.initTimerSecs),
             ExerciseAnimationGuide(visible: cubit.guideVisible, imgPath: pose.imageUrl),
-            ExerciseCameraGuide(visible: cubit.guideVisible,  aspectRatio: aspectRatio, cubit: cubit)
+            ExerciseCameraGuide(visible: cubit.guideVisible,
+                aspectRatio: aspectRatio, cubit: cubit),
+            ExerciseTop(currentScore: cubit.currentScore, currentLength: cubit.currExerciseCounter,
+                imgUrl: pose.imageUrl, poseLength: cubit.exercise.length.toDouble()),
+            ExerciseTimer(max: cubit.initTimerSecs.toDouble(), value: cubit.initTimerCounter.toDouble(),
+                visible: !cubit.isInitTimerDone, countdownTime: cubit.initTimerSecs),
           ],
         );
       },

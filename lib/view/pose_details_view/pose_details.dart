@@ -17,13 +17,12 @@ class PoseDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     final Map difficultyDisplay = {1 : "easy", 2:"medium", 3: "hard"};
-
     final Map data = ModalRoute.of(context)!.settings.arguments as Map;
     final pose = data["pose"] as Activity;
     final visible = data["visible"];
 
+    print(pose.tutorialId);
     return Scaffold(
       appBar: FitmotionAppBarWithBack(context),
       body: ListView(

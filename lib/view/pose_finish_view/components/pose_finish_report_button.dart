@@ -15,7 +15,7 @@ class PoseFinishReportButton extends StatelessWidget {
         child: DefaultButton(
           text: "Report", onPressed: onPressed,
           size: 20,
-          color: AppStyles.primaryColor,
+          color: AppStyles.primaryColorDark,
         ),
       ),
     );

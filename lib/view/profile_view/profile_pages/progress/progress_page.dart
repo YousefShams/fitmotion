@@ -39,7 +39,7 @@ class ProgressPage extends StatelessWidget {
                         padding: const EdgeInsets.fromLTRB(0,0,0,25),
                         child: Column(
                           children: [
-                            UserAccuracy(accuracy: cubit.user.accuracy,),
+                            UserAccuracy(accuracy: cubit.user.accuracy),
                             DefaultAnimationWidget(
                               offsetStartX: 25,
                               child: ProgressContainer(

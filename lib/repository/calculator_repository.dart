@@ -286,7 +286,10 @@ class CalculatorRepository {
     const linePoints = ExerciseConsts.directionLine;
     if (max(linePoints.first, linePoints.last) < landmarks.length) {
       final direction= calculateDirection(linePoints, landmarks);
+
       final horizontal = isDirectionHorizontal(direction);
+
+      if(horizontal==null) return poseDirectionType;
       return (horizontal) ? DirectionType.horizontal : DirectionType.vertical;
     }
     else {
@@ -294,12 +297,22 @@ class CalculatorRepository {
     }
   }
 
-  static bool isDirectionHorizontal(double direction) {
-    const factor = 30;
-    if(direction <= factor && direction >= 0) return true;
-    else if(direction <= 360 && direction >= 360-factor) return true;
-    else if(direction <= 180+factor && direction >= 180-factor) return true;
-    return false;
+  static bool? isDirectionHorizontal(double direction) {
+    const factor = 32.5;
+    final normDirection = (direction>180) ? 360-direction : direction;
+    final diff = calculateAngleDifferences(normDirection, 180);
+    if(diff<=factor || diff>= 180-factor) {
+      return true;
+    }
+    else if(diff > factor && diff < 90-factor) {
+      return null;
+    }
+    else if(diff > factor+90 && diff < 180-factor){
+      return null;
+    }
+    else {
+      return false;
+    }
   }
 
   int updateTimesPerformed(currentScore, exerciseCounter, type, inExerciseList) {

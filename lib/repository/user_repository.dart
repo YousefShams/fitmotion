@@ -1,5 +1,4 @@
 import 'dart:math';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:fitmotion/data/local/local_api.dart';
@@ -253,7 +252,7 @@ class UserRepository {
 
     exercises.shuffle();
     List<Activity> newExercises = [];
-    final allExercisesNewLength = max(1, (exercises.length * activityLevel).round());
+    final allExercisesNewLength = max(1, (exercises.length * max(0.5, activityLevel)).round());
     for (Activity exercise in exercises) {
 
       final exerciseLengthFactor = (initialLevel+activityLevel)/2;

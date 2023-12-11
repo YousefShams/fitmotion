@@ -86,7 +86,7 @@ class FitnessActivity extends Activity {
         description: description, directionType: directionType,
         benefits: benefits, imageUrl: imageUrl, met: met, side: side,
         achievedGoals: achievedGoals, categories: categories,
-        isSideRight: isSideRight);
+        isSideRight: isSideRight, tutorialId: tutorialId, mirror: mirror);
   }
   
 

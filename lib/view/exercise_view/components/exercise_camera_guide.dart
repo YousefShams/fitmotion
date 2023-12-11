@@ -6,7 +6,9 @@ class ExerciseCameraGuide extends StatelessWidget {
   final bool visible;
   final double aspectRatio;
   final ExerciseCubit cubit;
-  const ExerciseCameraGuide({Key? key, required this.aspectRatio, required this.cubit, required this.visible}) : super(key: key);
+
+  const ExerciseCameraGuide({Key? key, required this.aspectRatio,
+    required this.cubit, required this.visible}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -24,10 +26,11 @@ class ExerciseCameraGuide extends StatelessWidget {
           margin: const EdgeInsets.all(20),
           alignment: Alignment.bottomRight,
           width: w/cubit.guideScreenFactor,
-          height: 1/aspectRatio*(w/cubit.guideScreenFactor),
+          height: (1/aspectRatio*(w/cubit.guideScreenFactor)),
           child: AspectRatio(
             aspectRatio: aspectRatio,
-            child: ExerciseCameraWithLandmarks(aspectRatio: aspectRatio, cubit: cubit, sizingFactor: cubit.guideScreenFactor.toDouble()),
+            child: ExerciseCameraWithLandmarks(aspectRatio: aspectRatio,
+                cubit: cubit, sizingFactor: cubit.guideScreenFactor.toDouble()),
           ),
         ),
         secondChild: const SizedBox.shrink(),

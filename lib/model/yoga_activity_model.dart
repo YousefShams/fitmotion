@@ -74,6 +74,6 @@ class YogaActivity extends Activity {
         time: time, description: description, benefits: benefits,
         directionType: directionType, imageUrl: imageUrl, met: met,
         side: side, achievedGoals: achievedGoals, categories: categories,
-        isSideRight: isSideRight);
+        isSideRight: isSideRight, tutorialId: tutorialId, mirror: mirror);
   }
 }

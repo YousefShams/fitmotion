@@ -58,20 +58,21 @@ class UserLevel extends StatelessWidget{
                   fontWeight: FontWeight.bold
               ),
               ),
-              const Spacer(),
+              const Spacer(flex: 3),
               Expanded(
-                   flex:5,
+                   flex: 7,
                    child: 
                    ClipRRect(
                       borderRadius: BorderRadius.circular(15),
                        child:  LinearProgressIndicator(
                          value:level/3 ,
                          color: getLevelColor(),
-                         backgroundColor: AppStyles.primaryColorDark.withOpacity(0.15),
-                         minHeight: 8
+                         backgroundColor: AppStyles.primaryColorDarker.withOpacity(0.25),
+                         minHeight: 10
                        )
                    )
               ),
+              const SizedBox(width: 5)
             ],
           ),
       ),
@@ -125,7 +126,7 @@ class TimeSpent extends StatelessWidget{
                       decoration: TextDecoration.none,
                       fontSize: 17.0,
                       color: Colors.black,
-                      fontWeight: FontWeight.bold
+                      fontWeight: FontWeight.bold,
                   ),
                 ),
               ],
@@ -140,6 +141,7 @@ class TimeSpent extends StatelessWidget{
                   fontSize: 15.0,
                   color: Colors.black,
                   fontWeight: FontWeight.w500,
+                  letterSpacing: -1
                 ),
               ),
             ),
@@ -218,6 +220,7 @@ class Calories extends StatelessWidget{
                     fontSize: 15.0,
                     color: Colors.black,
                     fontWeight: FontWeight.w500,
+                    letterSpacing: -1
                   ),
                 ),
               ),

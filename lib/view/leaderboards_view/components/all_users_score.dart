@@ -4,6 +4,7 @@ import 'package:fitmotion/shared/components/default_animation.dart';
 import 'package:fitmotion/view_model/leaderboards_view_model/leaderboards_states.dart';
 import '../../../model/user_model.dart';
 import '../../../shared/services/utils.dart';
+import '../../../shared/styles/app_styles.dart';
 
 class LeaderboardsAllUsersScore extends StatelessWidget {
   final List<UserModel> users;
@@ -31,7 +32,7 @@ class LeaderboardsAllUsersScore extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 3),
                 decoration: BoxDecoration(
-                  //color: user.id==currentUser?.id ? AppStyles.navBarColor.withOpacity(0.2) : null,
+                  color: user.id==currentUser?.id ? AppStyles.navBarColor.withOpacity(0.2) : null,
                   borderRadius: BorderRadius.circular(24)
                 ),
                 child: Row(

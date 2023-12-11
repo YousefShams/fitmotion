@@ -21,33 +21,21 @@ class ExerciseCircleLandmark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Positioned(
-      top: (landmark.y * sHeight)-10,
-      right: sWidth - (landmark.x * sWidth)-10,
-      child: SizedBox(
-        width: radius*2,
-        height: radius*2,
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: Stack(
-            alignment: Alignment.topCenter,
-            children: [
-              CircularPercentIndicator(
-                radius: radius,
-                progressColor: AppStyles.primaryColor,
-                backgroundColor: inactiveProgressColor,
-                lineWidth: 15,
-                circularStrokeCap: CircularStrokeCap.round,
-                percent: percentage/100,
-                center: CircleAvatar(
-                  radius: radius*0.63,
-                  backgroundColor: Colors.white.withOpacity(0.9),
-                  child: FittedBox(
-                    child: Text("${min(percentage,99).floor()}", textAlign: TextAlign.center,
-                      style: const TextStyle(fontWeight: FontWeight.w700),),
-                  ),
-                ),
-              )
-            ],
+      top: (landmark.y * sHeight) - 10,
+      right: sWidth - (landmark.x * sWidth) - 10,
+      child: CircularPercentIndicator(
+        radius: radius,
+        progressColor: AppStyles.primaryColor,
+        backgroundColor: inactiveProgressColor,
+        lineWidth: 15,
+        circularStrokeCap: CircularStrokeCap.round,
+        percent: percentage/100,
+        center: CircleAvatar(
+          radius: radius*0.63,
+          backgroundColor: Colors.white.withOpacity(0.9),
+          child: FittedBox(
+            child: Text("${min(percentage,99).floor()}", textAlign: TextAlign.center,
+              style: const TextStyle(fontWeight: FontWeight.w700),),
           ),
         ),
       ),

@@ -66,7 +66,7 @@ class DetectorRepository {
       pose.landmarks.forEach((_, landmark) {
         landmarks.add(
             Landmark(
-              frameDimensions["width"] -landmark.x ,
+              frameDimensions["width"] - landmark.x,
               landmark.y,
               landmark.z, landmark.type.name, landmark.type.index,
               landmark.likelihood*100
@@ -75,6 +75,7 @@ class DetectorRepository {
       });
       break;
     }
+    //landmarks.forEach((l) { print("${l.type}: (${l.x}, ${l.y})"); });
     return landmarks.toList();
   }
 

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fitmotion/shared/styles/app_styles.dart';
 import '../../../shared/enums/activity_type_enum.dart';
-import 'exercise_skip.dart';
 
 class ExerciseDetails extends StatelessWidget {
   final String poseName;
@@ -43,7 +42,6 @@ class ExerciseDetails extends StatelessWidget {
                 const SizedBox(height: 12),
                 Text("$poseTime ${getLengthTypeText()}", style: timeStyle),
                 const SizedBox(height: 12),
-                ExerciseSkip(onSkip: onSkip),
               ],
             ),
           ),

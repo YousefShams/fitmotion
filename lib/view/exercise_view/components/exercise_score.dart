@@ -26,10 +26,10 @@ class ExerciseScore extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       child: Container(
-        width: MediaQuery.of(context).size.width/2.5,
+        width: 155,
         height: 60,
         margin: const EdgeInsets.only(left: 16),
-        padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 15),
+        padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 20),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(15),
           boxShadow: AppStyles.boxShadow(),

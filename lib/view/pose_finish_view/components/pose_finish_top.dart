@@ -21,7 +21,8 @@ class PoseFinishTop extends StatelessWidget {
       decoration: const BoxDecoration(
         color: Color(0xFF252525),
         borderRadius: BorderRadius.only(bottomLeft: radius, bottomRight: radius),
-        boxShadow: [BoxShadow(color: AppStyles.primaryColor, blurRadius: 20, offset: Offset(0, 7))],
+        boxShadow: [BoxShadow(color: AppStyles.primaryColor, blurRadius: 20,
+            offset: Offset(0, 7))],
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,

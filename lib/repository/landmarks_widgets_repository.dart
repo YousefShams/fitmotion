@@ -40,10 +40,10 @@ class LandmarksWidgetsRepository {
     for (var landmark in landmarks) {
       uiLandmarks.add(
           Landmark(
-              landmark.x / frameDimensions["width"] ,
-              landmark.y/ frameDimensions["height"],
-              landmark.z, landmark.type, landmark.index,
-              landmark.accuracy
+            landmark.x / frameDimensions["width"],
+            landmark.y / frameDimensions["height"],
+            landmark.z, landmark.type, landmark.index,
+            landmark.accuracy
           )
       );
     }
