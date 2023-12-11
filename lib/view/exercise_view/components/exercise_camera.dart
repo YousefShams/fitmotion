@@ -12,13 +12,13 @@ class ExerciseCameraView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isPortrait = MediaQuery.of(context).orientation==Orientation.portrait;
-    var width = isPortrait ? MediaQuery.of(context).size.width / sizingFactor
-        : MediaQuery.of(context).size.height*aspectRatio/sizingFactor;
+    var width = isPortrait ? MediaQuery.of(context).size.width
+        : MediaQuery.of(context).size.height*aspectRatio;
     var height = isPortrait ? 1/aspectRatio*width : MediaQuery.of(context).size.height;
 
     return SizedBox(
-      height: height,
-      width: width,
+      height: height/sizingFactor,
+      width: width/sizingFactor,
       child: CameraPreview(cameraController!)
     );
   }

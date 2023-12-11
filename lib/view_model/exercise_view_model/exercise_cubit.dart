@@ -163,11 +163,11 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
             final sensorOrientation = isPortrait ? 270 : 0;
 
-            print("isPortrait $isPortrait");
-            print("sensorOrientation $sensorOrientation");
-            print("frameDimensions $frameDimensions");
-            print("width $width");
-            print("height $height");
+            // print("isPortrait $isPortrait");
+            // print("sensorOrientation $sensorOrientation");
+            // print("frameDimensions $frameDimensions");
+            // print("width $width");
+            // print("height $height");
 
             final modelImg = detectorRepo.prepareImageForModel(currentFrame,
                 sensorOrientation);

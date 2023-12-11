@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:fitmotion/shared/constants/assets_data.dart';
 import 'package:flutter/material.dart';
 import 'package:fitmotion/shared/styles/app_styles.dart';

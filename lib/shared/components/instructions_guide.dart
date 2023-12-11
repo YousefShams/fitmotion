@@ -18,7 +18,7 @@ class InstructionsGuide extends StatelessWidget {
             Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  const Text("Helpful Notes", style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),),
+                  const Text("Helpful Guidelines", style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),),
                   const Spacer(),
                   IconButton(onPressed: (){Navigator.pop(context);},
                       iconSize:40 , icon: const Icon(Icons.arrow_drop_down_rounded)
@@ -26,15 +26,13 @@ class InstructionsGuide extends StatelessWidget {
                 ]
             ),
             const SizedBox(height: 20),
-            const Text("For a better and more accurate detection and tracking of your body, you need to keep these instructions in mind:\n\n", style: style,),
-            const Text("1) Place the phone in portrait mode.\n",style: style,),
-            const Text("2) Place yourself in a spot with good lightening (not so bright and not dim).\n",style: style,),
-            const Text("3) Avoid wearing over-sized and baggy clothes.\n", style: style,),
-            const Text("4) It's highly recommended to place yourself in a spot where there aren't so many objects and colors in the background.\n",style: style,),
-            const Text("5) The color of your body and clothes should be easily distinguishable (different) from the background"
-                " (for example: dark colored clothes and light or white background, this combination is good as these colors are different, purple clothes and blue background is bad as these colors aren't easily distinguishable).\n",style: style,),
-            const Text("6) Be as close as possible to the camera, while your whole body is visible within the camera frame.\n", style: style),
-            const Text("7) Perform fitness exercises slowly for better results.\n", style: style),
+            const Text("For optimal detection and tracking of your body, follow these 6 guidelines:\n\n", style: style,),
+            const Text("1) Choose an environment with good lightening, avoiding overly bright or dim lighting.\n",style: style,),
+            const Text("2) Avoid wearing over-sized and baggy clothes.\n", style: style,),
+            const Text("3) It's strongly recommended to place yourself in a spot with a background that has minimal objects and colors.\n",style: style,),
+            const Text("4) It's highly recommended to ensure a clear contrast in colors between your body/clothing and the background; for instance, dark clothes on a light background work well.\n",style: style,),
+            const Text("5) Position yourself as close as possible to the camera, ensuring your entire body is visible within the camera frame. Adjust screen orientation as needed for exercises using the button next to 'Done' button.\n", style: style),
+            const Text("6) Perform fitness exercises slowly for better results.\n", style: style),
           ],
         ),
       ),
