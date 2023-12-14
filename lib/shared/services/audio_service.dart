@@ -43,7 +43,8 @@ class AudioService {
     final yogaAudios = [AssetsData.yogaAudio,AssetsData.yoga2Audio];
 
     final fitnessAudios = [AssetsData.fitnessAudio,AssetsData.fitness2Audio,
-      AssetsData.fitness3Audio,AssetsData.fitness4Audio];
+      AssetsData.fitness3Audio,AssetsData.fitness4Audio, AssetsData.fitness5Audio,
+      AssetsData.fitness6Audio, AssetsData.fitness7Audio, AssetsData.fitness8Audio];
 
     List<String> audios = [];
     final double volume;

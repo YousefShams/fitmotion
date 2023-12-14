@@ -4,7 +4,6 @@ import 'package:fitmotion/view/workout_view/components/workout_image.dart';
 import 'package:fitmotion/view/workout_view/components/workout_item_conatiner.dart';
 import 'package:fitmotion/view/workout_view/components/workout_title.dart';
 import '../../../model/activity_model.dart';
-import '../../../view_model/workout_view_model/workout_cubit.dart';
 
 
 class WorkoutItem extends StatelessWidget {
@@ -21,8 +20,8 @@ class WorkoutItem extends StatelessWidget {
         title: WorkoutItemTitle(pose.name),
         image:  WorkoutItemImage(pose.imageUrl, index: index),
         details: WorkoutItemDetails(
-          cals: "${pose.met.ceil()}",
-          difficulty: WorkoutCubit.get(context).difficultyDisplay[pose.difficulty]),
+          pose : pose
+        ),
         pose: pose,
         width: screenWidth*0.7,
         height: screenWidth,

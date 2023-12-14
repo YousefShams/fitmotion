@@ -32,10 +32,12 @@ class SignupCubit extends Cubit<SignupState> {
   int maxPageIndex = 5;
 
   // Text-fields controllers
-  TextEditingController nameController = TextEditingController();
-  TextEditingController emailController = TextEditingController();
-  TextEditingController passwordController = TextEditingController();
-
+  final nameController = TextEditingController();
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
+  final nameFocusNode = FocusNode();
+  final emailFocusNode = FocusNode();
+  final passwordFocusNode = FocusNode();
 
   //Initial values to the radios and sliders
   String gender = "female";

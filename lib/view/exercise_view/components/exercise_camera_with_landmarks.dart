@@ -13,6 +13,11 @@ class ExerciseCameraWithLandmarks extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isPortrait = MediaQuery.of(context).orientation==Orientation.portrait;
+    var width = isPortrait ? MediaQuery.of(context).size.width
+        : MediaQuery.of(context).size.height*aspectRatio;
+    var height = isPortrait ? 1/aspectRatio*width : MediaQuery.of(context).size.height;
+
     return Align(
       alignment: Alignment.bottomCenter,
       child: AspectRatio(
@@ -20,10 +25,24 @@ class ExerciseCameraWithLandmarks extends StatelessWidget {
           child: Stack(
             children: [
               ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
-                  child: ExerciseCameraView(cubit.camController,sizingFactor, aspectRatio)),
+                  borderRadius: BorderRadius.circular(14),
+                  child: ExerciseCameraView(cubit.camController,
+                      sizingFactor, height, width)
+              ),
               ...cubit.landmarksLineWidgets,
               ...cubit.landmarksCircleWidgets,
+              Visibility(
+                visible: cubit.isDoneSuccess,
+                child: Container(
+                  alignment: Alignment.topCenter,
+                  decoration: BoxDecoration(
+                    color: Colors.black.withOpacity(0.9),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Lottie.asset(AssetsData.success, height: height,
+                      frameRate: FrameRate(60), repeat: false),
+                ),
+              ),
               Align(
                 alignment: Alignment.topRight,
                 child: Visibility(

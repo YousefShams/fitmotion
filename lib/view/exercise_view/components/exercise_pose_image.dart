@@ -8,12 +8,13 @@ class ExercisePoseImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const size = 85.0;
     return Material(
       color: Colors.transparent,
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 20),
-        padding: const EdgeInsets.all(10),
-        width: 70, height: 70,
+        padding: const EdgeInsets.all(5),
+        width: size, height: size,
         decoration: BoxDecoration(
             shape: BoxShape.circle,
             boxShadow: AppStyles.boxShadow(),

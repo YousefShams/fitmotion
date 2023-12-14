@@ -150,14 +150,16 @@ class YogaExerciseRepository extends BaseExerciseCalculatorRepository {
 
   @override
   Map<int, double> getAnglesCloseToEndPercentages(Map<int, Angle> userAngles,
-      Map<int, AngleResult> angleResults) {
+      Map<int, AngleResult> angleResults, bool isUserInversed) {
 
     Map<int,double> results = userAngles.map((key, value) => MapEntry(key, 0));
 
     poseAngles.forEach((index, angle) {
       if(userAngles[index]!=null) {
-        final difference = angle==null ? 0 : CalculatorRepository
-            .calculateAngleDifferences(userAngles[index]!.value, angle.value);
+        final inversedAngle = (angle!=null) ? CalculatorRepository.calculateInvertedAngle(angle): null;
+        final angleValue = isUserInversed ? inversedAngle?.value : angle?.value;
+        final difference = angleValue==null ? 0 : CalculatorRepository
+            .calculateAngleDifferences(userAngles[index]!.value, angleValue);
 
         final double percentage = (1 - min(difference/180,1)) * 100;
         results[index] = percentage;

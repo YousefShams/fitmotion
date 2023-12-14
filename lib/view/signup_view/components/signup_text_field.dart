@@ -24,7 +24,10 @@ class SignupTextField extends StatelessWidget {
     final IconData icon;
     final bool obscure;
     final TextEditingController controller;
+    final FocusNode focusNode;
     final RegExp pattern;
+    final FocusNode? nextFocusNode;
+    TextInputAction? action;
 
     switch(type.toLowerCase()) {
       case "email": {
@@ -34,6 +37,8 @@ class SignupTextField extends StatelessWidget {
         obscure = false;
         pattern = RegExp(r"([a-zA-z]+(\w|_)*@[a-z]+(\.)[a-z]{3,})");
         controller = cubit.emailController;
+        focusNode = cubit.emailFocusNode;
+        nextFocusNode = cubit.passwordFocusNode;
       }
       break;
 
@@ -44,6 +49,9 @@ class SignupTextField extends StatelessWidget {
         obscure = true;
         pattern = RegExp(r"[A-Z](\w){5,}");
         controller = cubit.passwordController;
+        focusNode = cubit.passwordFocusNode;
+        nextFocusNode = null;
+        action = TextInputAction.done;
       }
       break;
 
@@ -54,6 +62,8 @@ class SignupTextField extends StatelessWidget {
         pattern = RegExp(r"[a-zA-Z]+(\s[a-zA-Z]+)+");
         obscure = false;
         controller = cubit.nameController;
+        focusNode = cubit.nameFocusNode;
+        nextFocusNode = cubit.emailFocusNode;
       }
       break;
 
@@ -64,18 +74,23 @@ class SignupTextField extends StatelessWidget {
         obscure = false;
         pattern = RegExp(r"\w+(\s\w+)+");
         controller = TextEditingController();
+        focusNode = FocusNode();
+        nextFocusNode = null;
       }
     }
 
     return DefaultTextField(
+      action: action,
       keyboardType: kt,
       hint: placeholder,
       icon: icon,
       obscure: obscure,
       controller: controller,
       pattern : pattern,
+      focusNode: focusNode,
       errorMessage: errorMessage(placeholder),
       autoValidate: cubit.autoValidate,
+      nextFocusNode: nextFocusNode,
     );
   }
 }

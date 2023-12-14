@@ -1,3 +1,4 @@
+import 'package:fitmotion/shared/styles/app_styles.dart';
 import 'package:flutter/material.dart';
 
 class WorkoutItemTitle extends StatelessWidget {
@@ -16,7 +17,7 @@ class WorkoutItemTitle extends StatelessWidget {
             fontSize: 24+ MediaQuery.of(context).viewInsets.bottom,
             fontWeight: FontWeight.w700,
             color: Colors.blueGrey[900],
-            shadows: const [Shadow(color: Color.fromARGB(255, 22, 233, 143), offset: Offset(1, 2))]
+            shadows: const [Shadow(color: AppStyles.workoutTitleColor, offset: Offset(1, 2))]
           )),
     );
   }

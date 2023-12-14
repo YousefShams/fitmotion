@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:fitmotion/model/activity_model.dart';
 import 'package:fitmotion/shared/components/default_snakebar.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import '../../data/exercises/fitness_data.dart';
 import '../../data/exercises/poses_data.dart';
 import '../../model/angle_model.dart';
@@ -14,11 +15,19 @@ import '../enums/activity_type_enum.dart';
 class Utils {
 
 
-  static void showToastMessage(text,{isError = true, isInfo = false, isSuccess=false, long = true}) {
+  static void showToastMessage(text,{toast = false, isError = true, isInfo = false, isSuccess=false, long = true}) {
     Color color = Colors.red;
     if(isInfo) { color = Colors.orangeAccent; }
     else if(isSuccess) { color = Colors.green; }
-    showDefaultSnackBar(text, color, long);
+    if(!toast) showDefaultSnackBar(text, color, long);
+    else {
+      Fluttertoast.showToast(
+        msg: text,
+        backgroundColor: color,
+        fontSize: 16,
+        toastLength: long ? Toast.LENGTH_LONG : Toast.LENGTH_SHORT
+      );
+    }
   }
 
   static Map<int, Map?> getPoseAngles({

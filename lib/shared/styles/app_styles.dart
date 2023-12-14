@@ -11,7 +11,7 @@ class AppStyles {
   static const primaryColorDim = Color.fromARGB(235, 23, 239, 194);
   static const primaryColorDarker = Color.fromARGB(235, 36, 215, 162);
   static const primaryColorDark = Color.fromARGB(235, 46, 225, 172);
-
+  static const workoutTitleColor = Color.fromARGB(255, 22, 233, 143);
   //Colors
   static const appBarShadowColor = Color.fromARGB(50, 0, 255, 150);
   static const navBarColor =  Color.fromARGB(255, 129, 253, 200);
@@ -30,14 +30,17 @@ class AppStyles {
   static const double landmarkLineWidth = 9;
   static const double landmarkCircleSize = 10;
 
-  static final exploreColors = [
+  static List<Color> get exploreColors => [
     const Color(0xFFF5BEA0),
     const Color(0xFF9F7DFD),
-    Colors.pink[400]!.withOpacity(0.87),
+    Colors.redAccent,
     navBarColor,
     Colors.lightBlueAccent,
     Colors.yellow[300]!,
     Colors.deepOrange[400]!.withOpacity(0.95),
+    Colors.blueAccent,
+    Colors.red[400]!,
+    Colors.pink[300]!,
     Colors.blue[300]!,
     const Color(0xFFF5A0F1),
     const Color(0xFFA7F5A0),

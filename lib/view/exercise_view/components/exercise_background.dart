@@ -13,16 +13,16 @@ class ExerciseBackground extends StatelessWidget {
       alignment: Alignment.topLeft,
       child: Container(
         decoration: BoxDecoration(
-            color: Colors.white,
+            color: const Color.fromRGBO(10, 13, 20, 1),
             borderRadius: BorderRadius.circular(24),
             image: DecorationImage(
               image: Image.asset(AssetsData.dumbellsImage).image,
               repeat: ImageRepeat.repeat,
-              opacity: 0.65
+              opacity: 0.5
             )
         ),
         child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaY: 2, sigmaX: 2),
+          filter: ImageFilter.blur(sigmaY: 11, sigmaX: 14),
           child: Container(color: Colors.black.withOpacity(0.0)),
         ),
       ),

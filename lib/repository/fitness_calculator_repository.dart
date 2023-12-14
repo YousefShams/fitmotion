@@ -297,7 +297,7 @@ class FitnessExerciseRepository extends BaseExerciseCalculatorRepository {
 
   @override
   Map<int, double> getAnglesCloseToEndPercentages(Map<int, Angle> userAngles,
-      Map<int, AngleResult> angleResults) {
+      Map<int, AngleResult> angleResults, bool isUserInversed) {
 
     Map<int,double> results = userAngles.map((key, value) => MapEntry(key, 0));
 
@@ -309,17 +309,19 @@ class FitnessExerciseRepository extends BaseExerciseCalculatorRepository {
           }
 
           else {
+            final endValue = isUserInversed ? CalculatorRepository.calculateInvertedAngle(endAngle).value : endAngle.value;
             final userEndDifference = CalculatorRepository.calculateAngleDifferences(
-                userAngles[index]!.value, endAngle.value);
+                userAngles[index]!.value, endValue);
 
+            final startValue = isUserInversed ? CalculatorRepository.calculateInvertedAngle(poseStartAngles[index]!).value : poseStartAngles[index]!.value;
             final startEndDifference = CalculatorRepository.calculateAngleDifferences(
-                poseStartAngles[index]!.value, endAngle.value);
+                startValue, endAngle.value);
 
             final maxError = startEndDifference<13 ? 180 : startEndDifference;
 
             final percentage = (1-min(userEndDifference/maxError,1)) * 100;
 
-            results[index] = percentage.toDouble();
+            results[index] = isUserInversed ? 100.0 - percentage : percentage.toDouble();
           }
         }
         else {

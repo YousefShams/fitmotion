@@ -151,7 +151,6 @@ class DetectorRepository {
       Map<int,int> anglesErrorTimes, List<Landmark> landmarks, Activity exercise,
       Map<int,Angle?> poseAngles) {
 
-    //return [];
     List<CorrectionLandmark> correctedLandmarks = [];
 
     //1- Getting most wrong angle index

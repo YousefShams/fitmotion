@@ -16,6 +16,7 @@ class DefaultTextField extends StatelessWidget {
   final bool padding;
   final List<TextInputFormatter> inputFormatter;
   final FocusNode? focusNode;
+  final FocusNode? nextFocusNode;
   final TextInputAction? action;
 
   const DefaultTextField ( {
@@ -30,7 +31,7 @@ class DefaultTextField extends StatelessWidget {
     this.obscure = false,
     this.padding = true,
     this.inputFormatter = const[],
-    Key? key, this.focusNode, this.action
+    Key? key, this.focusNode, this.action, this.nextFocusNode
   }) : super(key: key);
 
   @override
@@ -58,13 +59,15 @@ class DefaultTextField extends StatelessWidget {
           inputFormatters: inputFormatter,
           obscureText: obscure,
           onChanged: onChanged,
+          onEditingComplete: (nextFocusNode==null) ? null
+              : () { FocusScope.of(context).requestFocus(nextFocusNode); },
           decoration: InputDecoration(
             hintText: hint,
             labelStyle: TextStyle(
               color: Colors.grey[600],
               fontSize: 13
             ),
-            prefixIcon: Icon(icon),
+            prefixIcon: Icon(icon, color: AppStyles.primaryColorDarker),
             border: const OutlineInputBorder(
                 borderSide: BorderSide.none
             ),

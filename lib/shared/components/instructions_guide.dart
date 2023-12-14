@@ -18,7 +18,8 @@ class InstructionsGuide extends StatelessWidget {
             Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  const Text("Helpful Guidelines", style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),),
+                  const Text("Helpful Guidelines", style: TextStyle(fontSize: 20,
+                      fontWeight: FontWeight.w700)),
                   const Spacer(),
                   IconButton(onPressed: (){Navigator.pop(context);},
                       iconSize:40 , icon: const Icon(Icons.arrow_drop_down_rounded)

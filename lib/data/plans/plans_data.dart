@@ -82,6 +82,81 @@ final dailyPlans = {
       {"name": "Downdog", "length": 15},
     ]
   },
+  "core" : {
+    "id": "core",
+    "title" : AppStrings.dailyWorkout,
+    "name": AppStrings.exploreCoreTitle,
+    "subtitle" : AppStrings.exploreCoreSubtitle,
+    "category": ActivityCategory.upperBody,
+    "animationPath": AssetsData.plankDowndogImage,
+    "exercises" : [
+      {"name": "Push-ups", "length": 15},
+      {"name": "Bridge", "length": 30},
+      {"name": "Plank", "length": 45},
+      {"name": "Side Plank", "length": 30},
+      {"name": "Boat", "length": 20},
+      {"name": "Downdog", "length": 30},
+      {"name": "Goddess", "length": 20},
+      {"name": "Half Moon", "length": 20},
+      {"name": "Mountain", "length": 30},
+      {"name": "Revolved Triangle", "length": 20},
+      {"name": "Star", "length": 20},
+      {"name": "Right High Stepping", "length": 15},
+      {"name": "Left High Stepping", "length": 15},
+      {"name": "Plank Downdog", "length": 30},
+      {"name": "Cobra", "length": 20},
+      {"name": "Warrior I", "length": 20},
+      {"name": "Warrior II", "length": 20},
+      {"name": "Warrior III", "length": 20}
+    ]
+
+  },
+  "abs" : {
+    "id": "abs",
+    "title" : AppStrings.dailyWorkout,
+    "name": AppStrings.exploreAbsTitle,
+    "subtitle" : AppStrings.exploreAbsSubtitle,
+    "category": ActivityCategory.upperBody,
+    "animationPath": AssetsData.reverseCrunchesImage,
+    "exercises" : [
+      {'name' : 'Abs Crunches', 'length' : 20},
+      {'name' : 'Reverse Crunches', 'length' : 20},
+      {'name' : 'V Crunches', 'length' : 20},
+      {'name' : 'Boat', 'length' : 45},
+      {'name' : 'Plank', 'length' : 60},
+      {'name' : 'Push-ups', 'length' : 15},
+      {'name' : 'Leg Raises', 'length' : 20},
+      {'name' : 'Bridge', 'length' : 45},
+      {'name' : 'Plank Downdog', 'length' : 12},
+      {'name' : 'Downdog', 'length' : 45},
+      {'name' : 'Cobra', 'length' : 45},
+    ]
+  },
+  "leg" : {
+    "id": "leg",
+    "title" : AppStrings.dailyWorkout,
+    "name": AppStrings.exploreLegTitle,
+    "subtitle" : AppStrings.exploreLegSubtitle,
+    "category": ActivityCategory.lowerBody,
+    "animationPath": AssetsData.legKickbackImage,
+    "exercises" : [
+      {"name": "Right High Stepping", "length": 15},
+      {"name": "Left High Stepping", "length": 15},
+      {"name": "Right Leg Kickback", "length": 15},
+      {"name": "Left Leg Kickback", "length": 15},
+      {"name": "Side Hip Abduction", "length": 20},
+      {"name": "Squats", "length": 20},
+      {"name": "Right Lunges", "length": 20},
+      {"name": "Left Lunges", "length": 20},
+      {"name": "Warrior I", "length": 20},
+      {"name": "Warrior II", "length": 20},
+      {"name": "Warrior III", "length": 20},
+      {"name": "Chair", "length": 30},
+      {"name": "Goddess", "length": 30},
+      {"name": "Star", "length": 20},
+    ]
+
+  },
   "dailyUpperBody" : {
     "id": "dailyUpperBody",
     "title" : AppStrings.dailyWorkout,
@@ -258,7 +333,6 @@ final dailyPlans = {
     ]
   },
 };
-
 final monthlyPlans = {
   "fullBody": {
     "name": AppStrings.exploreFullBodyTitle,

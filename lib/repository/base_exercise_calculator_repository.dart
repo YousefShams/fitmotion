@@ -55,5 +55,5 @@ abstract class BaseExerciseCalculatorRepository {
   ActivityStatus getInitialStatus();
 
   Map<int,double> getAnglesCloseToEndPercentages(Map<int,Angle> userAngles,
-      Map<int, AngleResult> angleResults);
+      Map<int, AngleResult> angleResults, bool isUserInversed);
 }

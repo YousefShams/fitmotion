@@ -6,7 +6,7 @@ void showDefaultSnackBar(String text, Color color, bool long) {
    final borderRadius = BorderRadius.circular(15);
    ScaffoldMessenger.of(navigatorKey.currentState!.context).showSnackBar(
        SnackBar(
-         duration: Duration(milliseconds: long ? 5000 : 1000),
+         duration: Duration(milliseconds: long ? 4000 : 2000),
          behavior: SnackBarBehavior.floating,
          backgroundColor: color,
          shape: RoundedRectangleBorder(borderRadius: borderRadius),

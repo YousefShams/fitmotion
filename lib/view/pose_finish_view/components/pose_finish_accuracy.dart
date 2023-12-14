@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:fitmotion/shared/constants/assets_data.dart';
 import 'package:flutter/material.dart';
 import 'package:fitmotion/shared/styles/app_styles.dart';
@@ -43,7 +45,7 @@ class PoseFinishPercentage extends StatelessWidget {
               startAngle: 270.0,
               circularStrokeCap: CircularStrokeCap.round,
               backgroundColor: Colors.black12,
-              percent: 1 ,
+              percent: min(100, percentage)/100,
               center: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,

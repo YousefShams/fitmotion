@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:collection/collection.dart';
+import 'package:fitmotion/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -42,6 +43,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   final LandmarksWidgetsRepository landmarkUiRepo;
   final MirrorCheckerRepository mirrorCheckerRepo;
   final UserRepository userRepo;
+
   ExerciseCubit(this.calculatorRepo, this.detectorRepo, this.landmarkUiRepo,
       this.statusRepo, this.errorDisplayRepo, this.successSpeechRepo,
       this.mirrorCheckerRepo, this.userRepo) : super(ExerciseCameraLoadingState());
@@ -102,6 +104,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   bool get isNotInLast5 => !(timesRemaining<=5 && timesRemaining!=exercise.length);
   List<int> frameTimes = [];
 
+  int inFrameErrors = 0;
+  bool isDoneSuccess = false;
   bool isPortrait = true;
   late double height;
   late double width;
@@ -223,7 +227,6 @@ class ExerciseCubit extends Cubit<ExerciseState> {
               coachErrors = detectorRepo.calculateReportErrors(angleResults,
                   coachErrors, startTime, isSpeech: true);
 
-
               status = statusRepo.updateStatus(frameResults, exercise, status, coachErrors);
 
               final correctedLandmarks = detectorRepo.getCorrectedLandmarkForMostError(
@@ -238,12 +241,12 @@ class ExerciseCubit extends Cubit<ExerciseState> {
               handleScorePointsAnimation();
 
               final closeToEndPercentages = exerciseCalculator
-                  .getAnglesCloseToEndPercentages(angles,angleResults);
+                  .getAnglesCloseToEndPercentages(angles,angleResults, isUserInversed);
 
 
               landmarksCircleWidgets = landmarkUiRepo.generateLandmarkCircleWidgets(
-                  landmarks, height, width, closeToEndPercentages,
-                  guideVisible, frameDimensions, exercise.calculator.getType());
+                  landmarks, height, width, closeToEndPercentages, guideVisible,
+                  frameDimensions, exercise.calculator.getType());
 
 
               //list of widgets that is drawn between each two points
@@ -265,25 +268,31 @@ class ExerciseCubit extends Cubit<ExerciseState> {
               lastSpeak = await successSpeechRepo.speakCheers(lastSpeak,
                   prevCurrentScore, currentScore, isNotInLast5,
                   exercise, timesRemaining);
+
             }
 
             else {
-              lastSpeak = await errorDisplayRepo.speakVisibilityError(exercise.side,
-                  lastSpeak, inFrame, isNotInLast5, exercise.calculator.getType());
-
               landmarksLineWidgets = [];
               landmarksCircleWidgets = [];
             }
 
+            final visibilityError = await errorDisplayRepo.speakVisibilityError(exercise.side,
+                lastSpeak, inFrame, userOrientationMatch, isNotInLast5,
+                exercise.calculator.getType(), inFrameErrors);
+
+            lastSpeak = visibilityError.lastSpeak;
+            inFrameErrors = visibilityError.inFrameErrors;
+
             if(inFrame) {
               frameTimes.add(DateTime.now().difference(startTime).inMilliseconds);
+              inFrameErrors = 0;
             }
 
             isDetecting = false;
             emit(ExerciseCameraSuccessState());
 
             if(timesRemaining <= 0) {
-              await onExerciseFinish(context);
+              await onExerciseFinish(context, exerciseLengthDone: true);
             }
           }
         });
@@ -340,7 +349,17 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   }
 
 
-  Future onExerciseFinish(context) async {
+  Future onExerciseFinish(context, {bool exerciseLengthDone = false}) async {
+
+    if(exerciseLengthDone) {
+      final isSuccess = calculatorRepo.isSuccessfulExercise(accuracies,
+          currExerciseCounter, exercise.length, exercise.calculator.getType());
+      isDoneSuccess = isSuccess;
+      emit(ExerciseCameraSuccessState());
+      await closeStream();
+      await successSpeechRepo.speakAtExerciseDone(isSuccess);
+    }
+
 
     emit(ExerciseCameraLoadingState());
 
@@ -361,11 +380,11 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
     if(!ExerciseVariables.isLastExercise()) {
       final nextPose = ExerciseVariables.getNextExercise();
-      Navigator.pushReplacementNamed(context, AppRoutes.restRoute, arguments: nextPose);
+      navigatorKey.currentState?.pushReplacementNamed(AppRoutes.restRoute, arguments: nextPose);
     }
 
     else {
-      Navigator.pushReplacementNamed(context, AppRoutes.poseFinishRoute);
+      navigatorKey.currentState?.pushReplacementNamed(AppRoutes.poseFinishRoute);
     }
 
   }

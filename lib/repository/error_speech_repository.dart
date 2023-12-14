@@ -1,9 +1,11 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 import 'package:fitmotion/model/correction_text.dart';
+import 'package:fitmotion/model/visibility_error.dart';
 import 'package:fitmotion/repository/calculator_repository.dart';
 import 'package:fitmotion/repository/tts_repository.dart';
 import 'package:fitmotion/shared/constants/app_strings.dart';
 import 'package:fitmotion/shared/enums/activity_type_enum.dart';
+import 'package:fitmotion/shared/services/utils.dart';
 import '../model/angle_result_model.dart';
 import '../shared/constants/exercise_constants.dart';
 
@@ -46,8 +48,11 @@ class ErrorSpeechRepository {
   }
 
 
-  Future<DateTime> speakVisibilityError(bool side, lastSpeak,
-      bool inFrame, bool notInLast5, ActivityType type) async {
+  Future<VisibilityError> speakVisibilityError(bool side, lastSpeak, bool inFrame,
+      bool isOrientationMatch, bool notInLast5, ActivityType type, int inFrameErrorTimes) async {
+
+    DateTime newLastSpeak = lastSpeak;
+    int newInFrameErrors = inFrameErrorTimes;
 
     if(DateTime.now().difference(lastSpeak).inSeconds >
         ExerciseConsts.speakEverySeconds && (notInLast5||type==ActivityType.fitness)) {
@@ -55,18 +60,23 @@ class ErrorSpeechRepository {
 
       if(!inFrame) {
         text = "Please position yourself so your whole body is visible to the camera";
-        await TtsRepository.speak(text);
+        if(inFrameErrorTimes < 3) {
+          await TtsRepository.speak(text);
+          newInFrameErrors++;
+        } else {
+          Utils.showToastMessage(text, toast: true, long: true);
+        }
+        newLastSpeak = DateTime.now();
       }
 
-      else {
+      else if(!isOrientationMatch) {
         text = side ? "the side of your body" : "your body";
         await TtsRepository.speak("Please rotate yourself, so $text is facing the camera");
+        newLastSpeak = DateTime.now();
       }
-
-      return DateTime.now();
     }
 
-    return lastSpeak;
+    return VisibilityError(newInFrameErrors, newLastSpeak);
   }
 
   String _formatCorrectionText(CorrectionText correctionText, String angleName, int? mirrorIndex) {

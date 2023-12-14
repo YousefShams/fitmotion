@@ -42,8 +42,21 @@ abstract class Activity {
 
   Color getDifficultyColor() {
     if(difficulty == 3) return Colors.red;
-    else if(difficulty ==2) return Colors.deepOrangeAccent;
+    else if(difficulty ==2) return Colors.orange;
     else return AppStyles.primaryColor;
+  }
+
+  String getMainCategory() {
+    final isLower = categories.contains(ActivityCategory.lowerBody);
+    final isUpper = categories.contains(ActivityCategory.upperBody);
+    if(isLower && isUpper) {
+      return "Full body";
+    } else if(isUpper) {
+      return "Upper body";
+    } else if(isLower) {
+      return "Lower body";
+    }
+    return "Full body";
   }
 
   double get errorDurationForSpeech;

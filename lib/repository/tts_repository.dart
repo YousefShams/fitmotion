@@ -10,12 +10,10 @@ class TtsRepository{
   static final FlutterTts _ttsObject = FlutterTts();
 
   static Future<void> speak(String text) async {
-      try {
-        await _ttsObject.speak(text);
-      }
-      catch(e) {
-
-      }
+     try {
+       await _ttsObject.speak(text);
+     }
+     catch(e) {}
   }
 
   static Future<void> stop() async {

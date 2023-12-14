@@ -1,5 +1,4 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
-
 import 'dart:math';
 import 'package:fitmotion/model/activity_model.dart';
 import 'package:fitmotion/repository/tts_repository.dart';
@@ -66,6 +65,13 @@ class SuccessSpeechRepository {
     return lastSpeak;
   }
 
+  Future speakAtExerciseDone(bool isSuccess) async {
+    final successString = AppStrings.endCheeringStrings[Random().nextInt(AppStrings.endCheeringStrings.length)];
+    const failureString = "try harder next time";
+    final text = isSuccess ? successString : failureString;
+    await TtsRepository.speak(text);
+    await Future.delayed(const Duration(seconds: 5g));
+  }
 
   bool canSpeak(lastSpeak) {
     return DateTime.now().difference(lastSpeak).inSeconds >

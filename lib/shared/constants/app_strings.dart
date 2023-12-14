@@ -91,6 +91,16 @@ class AppStrings {
   static const exploreFatBurnerTitle = "Fat Burner";
   static const exploreFatBurnerSubtitle = "Burn fats as fast as possible";
 
+  static const exploreAbsTitle = "Abs Extreme";
+  static const exploreAbsSubtitle = "ultimate abs intensity routine";
+
+  static const exploreCoreTitle = "Core Challenger";
+  static const exploreCoreSubtitle = "our core routine for strength & balance";
+  static const exploreLegTitle = "Leg Focus";
+  static const exploreLegSubtitle = "strengthen and tone your legs in minutes";
+
+
+
   static const exploreRecommendedTitle = "For you";
   static const exploreRecommendedSubtitle = "workouts for you based on history";
   static const dailyExercises = "Daily Exercises";
@@ -128,7 +138,7 @@ class AppStrings {
   static const oneDayPlan= "1 Day Plan";
   static const fourWeekPlan= "4 Week Plan";
   static const planNameError= "plan name can't be empty";
-  static const planExercisesError= "please enter some exercises";
+  static const planExercisesError= "you need to add at least 2 exercises";
   static const next= "Next";
   static const done= "Done";
   static const planExerciseDurationError = "Please enter the duration of the exercise before proceeding";
@@ -150,6 +160,11 @@ class AppStrings {
   static const cheeringStrings = [
     "Good work", "Keep up", "You are doing a great job", "Impressive",
     "You rock",  "Awesome"
+  ];
+  static const endCheeringStrings = [
+    "Great job! Keep up the awesome work.", "You crushed it! Stay consistent!",
+    "Incredible effort! Keep shining", "Well done! Your commitment shows",
+    "Amazing! You're getting stronger daily.", "You did it! Consistency is key."
   ];
 
   static const goalsStrings = {

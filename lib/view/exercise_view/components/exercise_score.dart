@@ -1,5 +1,7 @@
+import 'package:fitmotion/shared/constants/assets_data.dart';
 import 'package:flutter/material.dart';
 import 'package:fitmotion/shared/styles/app_styles.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class ExerciseScore extends StatelessWidget {
   final double score;
@@ -20,32 +22,33 @@ class ExerciseScore extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const style = TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Colors.white);
-    const styleScore = TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppStyles.primaryColor);
+    const color = Color(0xFFFF9737);
+    const colorLighter = Color(0xFFFFD960);
+    const styleScore = TextStyle(fontSize: 22, fontWeight: FontWeight.w600,
+        color: colorLighter);
 
     return Material(
       color: Colors.transparent,
       child: Container(
-        width: 155,
-        height: 60,
+        width: 140,
+        height: 62,
         margin: const EdgeInsets.only(left: 16),
-        padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 20),
+        padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 15),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(15),
-          boxShadow: AppStyles.boxShadow(),
-          border: Border.all(color: AppStyles.primaryColor, width: 2),
+          boxShadow: AppStyles.boxShadow(color: color),
+          border: Border.all(color: colorLighter, width: 2),
           color: Colors.black.withOpacity(0.5)
         ),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            const Expanded(flex: 7, child: FittedBox(
-                alignment: AlignmentDirectional.centerEnd,
-                child: Text("Score", style: style)
-            )),
-            const SizedBox(width: 10),
-            Expanded(flex: 5, child: FittedBox(alignment: AlignmentDirectional.center,
-                child: Text(getScoreText(), style: styleScore))),
+            Expanded(child: SvgPicture.asset(AssetsData.score, alignment: Alignment.centerLeft)),
+            Padding(
+              padding: const EdgeInsets.only(left: 10.0),
+              child: Text(getScoreText(), textAlign: TextAlign.start,
+                  style: styleScore),
+            ),
           ],
         ),
       ),

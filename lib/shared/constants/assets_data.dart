@@ -137,7 +137,8 @@ class AssetsData {
 
   //Exercise
   static const scoreIncreaseImage = "${imagesPath}score_increase.json";
-
+  static const score = "${imagesPath}score.svg";
+  static const success = "${imagesPath}success.json";
 
   //Explore
   static const morningExercises = "${imagesPath}morning_exercises.json";
@@ -188,6 +189,10 @@ class AssetsData {
   static const fitness2Audio = "audio/workout2.mp3";
   static const fitness3Audio = "audio/workout3.mp3";
   static const fitness4Audio = "audio/workout4.mp3";
+  static const fitness5Audio = "audio/synthwave.mp3";
+  static const fitness6Audio = "audio/synthwave2.mp3";
+  static const fitness7Audio = "audio/retro.mp3";
+  static const fitness8Audio = "audio/workout5.mp3";
 
 
 

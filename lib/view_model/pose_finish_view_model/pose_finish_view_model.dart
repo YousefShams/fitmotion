@@ -1,5 +1,6 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 import 'dart:math';
+import 'package:fitmotion/shared/constants/general_constants.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:fitmotion/model/user_model.dart';
 import 'package:fitmotion/shared/constants/assets_data.dart';
@@ -114,7 +115,7 @@ class PoseFinishViewModel {
   }
 
   bool shouldCelebrate() {
-    if (accuracy >= 70) return true;
+    if (accuracy >= GeneralConstants.celebrationAccuracy) return true;
     else return false;
   }
 

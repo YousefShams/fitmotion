@@ -29,7 +29,7 @@ class WorkoutCubit extends Cubit<WorkoutState> {
   final fitnessSearchController = TextEditingController();
 
 
-  final Map difficultyDisplay = {1 : "easy", 2:"medium", 3: "hard"};
+  final Map difficultyDisplay = {1: "Easy", 2: "Medium", 3: "Hard"};
 
   bool isFitnessPoseFound = true;
   bool isYogaPoseFound = true;

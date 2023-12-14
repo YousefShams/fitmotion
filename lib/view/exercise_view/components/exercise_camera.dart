@@ -4,22 +4,24 @@ import 'package:flutter/material.dart';
 class ExerciseCameraView extends StatelessWidget {
   final CameraController? cameraController;
   final double sizingFactor;
-  final double aspectRatio;
+  final double height;
+  final double width;
   const ExerciseCameraView(this.cameraController, this.sizingFactor,
-      this.aspectRatio, {Key? key}) : super(key: key);
+      this.height, this.width, {Key? key}) : super(key: key);
 
 
   @override
   Widget build(BuildContext context) {
-    final isPortrait = MediaQuery.of(context).orientation==Orientation.portrait;
-    var width = isPortrait ? MediaQuery.of(context).size.width
-        : MediaQuery.of(context).size.height*aspectRatio;
-    var height = isPortrait ? 1/aspectRatio*width : MediaQuery.of(context).size.height;
 
-    return SizedBox(
+    return Container(
       height: height/sizingFactor,
       width: width/sizingFactor,
-      child: CameraPreview(cameraController!)
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(width: 5, color: Colors.grey[500]!.withOpacity(0.25))
+      ),
+      child: ClipRRect(borderRadius: BorderRadius.circular(9),
+          child: CameraPreview(cameraController!))
     );
   }
 }

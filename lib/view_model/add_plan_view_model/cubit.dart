@@ -65,7 +65,7 @@ class AddPlanCubit extends Cubit<AddPlanState> {
       await savePlan(context);
     }
     else {
-      if(daysExercises[currentPage-1].isNotEmpty) {
+      if(daysExercises[currentPage-1].length < 2) {
         goToNextDay();
       } else {
         Utils.showToastMessage(AppStrings.planExercisesError);

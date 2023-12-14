@@ -1,4 +1,5 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
+import 'package:collection/collection.dart';
 import 'package:fitmotion/model/activity_model.dart';
 import 'package:fitmotion/model/angle_result_model.dart';
 import 'package:fitmotion/model/correction_text.dart';
@@ -8,6 +9,7 @@ import 'package:fitmotion/shared/enums/correction_range_enum.dart';
 import 'dart:math';
 import 'dart:core';
 import '../model/angle_model.dart';
+import '../shared/constants/general_constants.dart';
 import '../shared/enums/activity_direction_enum.dart';
 import '../shared/enums/activity_status_enum.dart';
 import '../shared/enums/activity_type_enum.dart';
@@ -356,6 +358,18 @@ class CalculatorRepository {
     return distance;
   }
 
+  bool isSuccessfulExercise(List<double> accuracies, int currentCounter,
+      int counterLength, ActivityType type) {
+    bool success = false;
+    if(type == ActivityType.yoga) {
+      final accuracy = accuracies.isNotEmpty ? accuracies.average : 0;
+      success = accuracy >= GeneralConstants.celebrationAccuracy;
+    }
+    else {
+      success = currentCounter >= counterLength;
+    }
+    return success;
+  }
 }
 
 
