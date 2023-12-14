@@ -24,7 +24,7 @@ class ExerciseScore extends StatelessWidget {
   Widget build(BuildContext context) {
     const color = Color(0xFFFF9737);
     const colorLighter = Color(0xFFFFD960);
-    const styleScore = TextStyle(fontSize: 22, fontWeight: FontWeight.w600,
+    const styleScore = TextStyle(fontSize: 22, fontWeight: FontWeight.w700,
         color: colorLighter);
 
     return Material(

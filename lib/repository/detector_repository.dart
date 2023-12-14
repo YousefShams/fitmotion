@@ -1,6 +1,7 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 import 'dart:math';
 import 'package:camera/camera.dart';
+import 'package:fitmotion/shared/enums/activity_direction_enum.dart';
 import 'package:flutter/services.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 import 'package:fitmotion/model/activity_model.dart';
@@ -149,7 +150,7 @@ class DetectorRepository {
 
   List<CorrectionLandmark> getCorrectedLandmarkForMostError(
       Map<int,int> anglesErrorTimes, List<Landmark> landmarks, Activity exercise,
-      Map<int,Angle?> poseAngles) {
+      Map<int,Angle?> poseAngles, DirectionType userDirection) {
 
     List<CorrectionLandmark> correctedLandmarks = [];
 
@@ -157,7 +158,8 @@ class DetectorRepository {
     final mostErrorIndex= CalculatorRepository.getHighestErrorIndex(
         anglesErrorTimes, ExerciseConsts.errorDurationForLandmarkCorrection);
 
-    if(anglesErrorTimes[mostErrorIndex]!/1000 < exercise.errorDurationForSpeech){
+    if(anglesErrorTimes[mostErrorIndex]!/1000 < exercise.errorDurationForSpeech
+      || userDirection != exercise.directionType){
       return [];
     }
 

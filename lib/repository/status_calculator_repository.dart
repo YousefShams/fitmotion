@@ -40,7 +40,6 @@ class StatusCalculatorRepository {
       else if(inEnd && !inStart) newStatus= ActivityStatus.end;
       else newStatus= ActivityStatus.start;
 
-
       if(currentStatus == ActivityStatus.start && newStatus == ActivityStatus.end)
         return ActivityStatus.end; // to start
 
@@ -48,11 +47,19 @@ class StatusCalculatorRepository {
         return ActivityStatus.start; // to end
 
       else if(currentStatus == ActivityStatus.end && newStatus == ActivityStatus.inRange)
-        return ActivityStatus.inRange; // to start
+        return ActivityStatus.inRangeEnd; // to start
+
+      else if(currentStatus == ActivityStatus.inRangeStart  && newStatus == ActivityStatus.inRange)
+        return ActivityStatus.inRangeStart;
+
+      else if(currentStatus == ActivityStatus.inRangeEnd  && newStatus == ActivityStatus.inRange)
+        return ActivityStatus.inRangeEnd;
+
+      else if(currentStatus == ActivityStatus.inRangeStart && newStatus == ActivityStatus.end)
+        return ActivityStatus.end;
 
       else if(currentStatus == ActivityStatus.start && newStatus == ActivityStatus.inRange)
-        return ActivityStatus.start; //to end
-
+        return ActivityStatus.inRangeStart; //to end
 
       else
         return ActivityStatus.outOfRange; // to start

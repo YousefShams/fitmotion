@@ -12,16 +12,22 @@ class ExerciseCameraView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
-    return Container(
-      height: height/sizingFactor,
-      width: width/sizingFactor,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(width: 5, color: Colors.grey[500]!.withOpacity(0.25))
+    final borderSide = BorderSide(width: 5, color: Colors.grey[500]!.withOpacity(0.25));
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(14),
+      child: Container(
+        height: height/sizingFactor,
+        width: width/sizingFactor,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(14),
+          border: Border(top: borderSide, left: borderSide, right: borderSide,
+              bottom: borderSide)
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(9),
+          child: CameraPreview(cameraController!)
+        )
       ),
-      child: ClipRRect(borderRadius: BorderRadius.circular(9),
-          child: CameraPreview(cameraController!))
     );
   }
 }

@@ -66,11 +66,12 @@ class SuccessSpeechRepository {
   }
 
   Future speakAtExerciseDone(bool isSuccess) async {
-    final successString = AppStrings.endCheeringStrings[Random().nextInt(AppStrings.endCheeringStrings.length)];
-    const failureString = "try harder next time";
+    final randomEndCheerIndex = Random().nextInt(AppStrings.endCheeringStrings.length);
+    final successString = AppStrings.endCheeringStrings[randomEndCheerIndex];
+    const failureString = AppStrings.endFailureString;
     final text = isSuccess ? successString : failureString;
     await TtsRepository.speak(text);
-    await Future.delayed(const Duration(seconds: 5g));
+    await Future.delayed(const Duration(seconds: 5));
   }
 
   bool canSpeak(lastSpeak) {

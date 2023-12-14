@@ -303,13 +303,11 @@ class CalculatorRepository {
     const factor = 32.5;
     final normDirection = (direction>180) ? 360-direction : direction;
     final diff = calculateAngleDifferences(normDirection, 180);
+
     if(diff<=factor || diff>= 180-factor) {
       return true;
     }
-    else if(diff > factor && diff < 90-factor) {
-      return null;
-    }
-    else if(diff > factor+90 && diff < 180-factor){
+    else if((diff > factor && diff < 90-factor)||(diff > factor+90 && diff < 180-factor)) {
       return null;
     }
     else {

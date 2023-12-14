@@ -1,3 +1,4 @@
+import 'package:fitmotion/view/exercise_view/components/exercise_end_success.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:fitmotion/shared/constants/assets_data.dart';
@@ -24,24 +25,11 @@ class ExerciseCameraWithLandmarks extends StatelessWidget {
           aspectRatio: aspectRatio,
           child: Stack(
             children: [
-              ClipRRect(
-                  borderRadius: BorderRadius.circular(14),
-                  child: ExerciseCameraView(cubit.camController,
-                      sizingFactor, height, width)
-              ),
+              ExerciseCameraView(cubit.camController, sizingFactor, height, width),
               ...cubit.landmarksLineWidgets,
               ...cubit.landmarksCircleWidgets,
               Visibility(
-                visible: cubit.isDoneSuccess,
-                child: Container(
-                  alignment: Alignment.topCenter,
-                  decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.9),
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Lottie.asset(AssetsData.success, height: height,
-                      frameRate: FrameRate(60), repeat: false),
-                ),
+                visible: cubit.isDoneSuccess, child: ExerciseEndSuccess(height: height),
               ),
               Align(
                 alignment: Alignment.topRight,

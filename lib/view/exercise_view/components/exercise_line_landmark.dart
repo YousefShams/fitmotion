@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:fitmotion/shared/constants/exercise_constants.dart';
 
@@ -12,11 +14,11 @@ class ExerciseLineLandmark extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       child: CustomPaint(
-          painter: Line(
-            landmark1: Offset( x1 * width, y1 * height ),
-            landmark2: Offset( x2 * width, y2 * height ),
-            color: color
-          )
+        painter: Line(
+          landmark1: Offset( x1 * width, y1 * height ),
+          landmark2: Offset( x2 * width, y2 * height ),
+          color: color
+        )
       ),
     );
   }

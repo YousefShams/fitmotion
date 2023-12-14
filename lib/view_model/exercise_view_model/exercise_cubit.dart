@@ -66,7 +66,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   List<double> accuracies = [];
   double prevCurrentScore = 0;
   double currentScore = 0;
-  late ActivityStatus status;
+  late ActivityStatus currStatus;
+  ActivityStatus? prevDifferentStatus;
   final inExerciseList = ExerciseVariables.isInExerciseList();
 
   Map<int,int> coachErrors = ExerciseConsts.angelNames.map((key, value)=> MapEntry(key, 0));
@@ -114,7 +115,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   void processCameraFrames(exercisePose, context) async {
 
     exercise = exercisePose;
-    status = exercise.calculator.getInitialStatus();
+    currStatus = exercise.calculator.getInitialStatus();
     final isPoseMirrored = exercise.calculator.isMirrored();
     final exerciseCalculator = exercise.calculator;
     await Wakelock.enable();
@@ -141,7 +142,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
         // Showing the instructions to the user if it's the first time
         if(isExerciseTrackerEmpty) {
           await showModalBottomSheet(context: context,
-              builder: (context)=>const InstructionsGuide(), shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20)))
+            builder: (context) => const InstructionsGuide(), shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20)))
           );
         }
 
@@ -167,19 +168,12 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
             final sensorOrientation = isPortrait ? 270 : 0;
 
-            // print("isPortrait $isPortrait");
-            // print("sensorOrientation $sensorOrientation");
-            // print("frameDimensions $frameDimensions");
-            // print("width $width");
-            // print("height $height");
-
             final modelImg = detectorRepo.prepareImageForModel(currentFrame,
                 sensorOrientation);
 
             //extracting landmarks point from the input frame (image)
             final landmarks = await detectorRepo.extractLandmarks(model,
                 frameDimensions, modelImg);
-
 
             final inFrame = detectorRepo.areAllLandmarksInFrame(landmarks);
 
@@ -200,12 +194,12 @@ class ExerciseCubit extends Cubit<ExerciseState> {
                   landmarks, exercise.directionType);
 
 
-              final isUserInversed = detectorRepo.detectIsUserSideInversed(landmarks,
-                  exercise.isSideRight);
+              final isUserInversed = detectorRepo.detectIsUserSideInversed(
+                  landmarks, exercise.isSideRight);
 
               //comparing the calculated angles with the real pose angles
               final frameResults = exerciseCalculator.getResults(angles,
-                  directionType, status, isUserInversed);
+                  directionType, currStatus, isUserInversed);
 
 
               final isCurrentSideRight = detectorRepo.isUserCurrentSideRight(
@@ -225,17 +219,24 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
 
               coachErrors = detectorRepo.calculateReportErrors(angleResults,
-                  coachErrors, startTime, isSpeech: true);
+                coachErrors, startTime, isSpeech: true);
 
-              status = statusRepo.updateStatus(frameResults, exercise, status, coachErrors);
+
+              final newStatus = statusRepo.updateStatus(frameResults, exercise,
+                  currStatus, coachErrors);
+
+              if(newStatus != currStatus) prevDifferentStatus = currStatus;
+
+              currStatus = newStatus;
 
               final correctedLandmarks = detectorRepo.getCorrectedLandmarkForMostError(
-                  coachErrors, landmarks, exercise, frameResults.destinationAngles);
+                  coachErrors, landmarks, exercise,
+                  frameResults.destinationAngles, directionType);
 
               prevCurrentScore = currentScore;
 
               currentScore += exerciseCalculator.calculateCurrentScore(
-                  angleResults, startTime, status);
+                  angleResults, startTime, currStatus);
 
 
               handleScorePointsAnimation();

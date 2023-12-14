@@ -162,10 +162,12 @@ class AppStrings {
     "You rock",  "Awesome"
   ];
   static const endCheeringStrings = [
-    "Great job! Keep up the awesome work.", "You crushed it! Stay consistent!",
+    "Great job! Keep up the awesome work.", "You crushed it! good job!",
     "Incredible effort! Keep shining", "Well done! Your commitment shows",
-    "Amazing! You're getting stronger daily.", "You did it! Consistency is key."
+    "Amazing! You're keep improving daily.", "You did it! Consistency is key."
   ];
+
+  static const endFailureString = "try harder next time";
 
   static const goalsStrings = {
     UserGoal.stayFit : "General Fitness",
