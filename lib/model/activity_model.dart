@@ -1,10 +1,8 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
-
 import 'package:flutter/material.dart';
 import 'package:fitmotion/shared/styles/app_styles.dart';
 import '../repository/base_exercise_calculator_repository.dart';
 import '../shared/enums/activity_categories_enum.dart';
-import '../shared/enums/activity_direction_enum.dart';
 import '../shared/enums/user_goals_enum.dart';
 
 abstract class Activity {
@@ -20,7 +18,6 @@ abstract class Activity {
   int length;
   final String type;
   final BaseExerciseCalculatorRepository calculator;
-  final DirectionType directionType;
   final List<ActivityCategory> categories;
   final List<UserGoal> achievedGoals;
   final List<double> directionVal;
@@ -29,7 +26,7 @@ abstract class Activity {
   final bool? isSideRight;
 
   Activity({required this.calculator, required this.name, required this.difficulty, required this.description,
-    required this.benefits, required this.imageUrl, required this.met, required this.directionType,
+    required this.benefits, required this.imageUrl, required this.met,
     required this.time, required this.achievedGoals, required this.length, required this.type,
     required this.side, required this.categories, required this.directionVal,
     this.mirror, this.tutorialId, this.isSideRight});

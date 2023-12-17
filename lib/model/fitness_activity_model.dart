@@ -2,7 +2,6 @@ import 'package:fitmotion/repository/fitness_calculator_repository.dart';
 import 'package:fitmotion/shared/constants/exercise_constants.dart';
 import 'package:fitmotion/shared/enums/user_goals_enum.dart';
 import '../shared/enums/activity_categories_enum.dart';
-import '../shared/enums/activity_direction_enum.dart';
 import 'activity_model.dart';
 import 'angle_model.dart';
 
@@ -16,8 +15,7 @@ class FitnessActivity extends Activity {
   FitnessActivity({required this.startAngles, required this.endAngles,
     required int length,
     required String name, required int difficulty, required String description,
-    required DirectionType directionType, required String benefits,
-    required String imageUrl, required double met, required bool side,
+    required String benefits, required String imageUrl, required double met, required bool side,
     required List<UserGoal> achievedGoals, required List<ActivityCategory> categories,
     required bool? isSideRight, required List<double> directionVal,
     bool? mirror, String? tutorialId})
@@ -25,10 +23,10 @@ class FitnessActivity extends Activity {
       : super(name : name, difficulty: difficulty, benefits: benefits, side: side,
       description: description, imageUrl: imageUrl, type: "fitness", length: length,
       met: met, time: ExerciseConsts.secondsPerFitnessMove*length,
-      directionType: directionType, achievedGoals : achievedGoals,
+       achievedGoals : achievedGoals,
       categories : categories, directionVal: directionVal, mirror: mirror,
       tutorialId: tutorialId, calculator: FitnessExerciseRepository(startAngles,
-          endAngles, directionType, side, directionVal),
+          endAngles, side, directionVal),
       isSideRight: isSideRight
     );
 
@@ -47,7 +45,6 @@ class FitnessActivity extends Activity {
       "side": side,
       "tutorialId": tutorialId,
       "mirror": mirror,
-      "directionType" : directionType,
       "startAngles": startAngles.map((index, angle) => MapEntry(index, (angle==null) ? null : angle.toDatabase())),
       "endAngles": endAngles.map((index, angle) => MapEntry(index, (angle==null) ? null : angle.toDatabase())),
       "achievedGoals" : achievedGoals.map((e) => e.name).toList(),
@@ -63,7 +60,7 @@ class FitnessActivity extends Activity {
       endAngles : Map<int,Angle?>.from(
           json["endAngles"].map((index, angle) => MapEntry(index, (angle==null) ? null : Angle.fromDatabase(angle)))
       ),
-      length : json["length"], side: json["side"], directionType: json["directionType"],
+      length : json["length"], side: json["side"],
       name: json["name"], difficulty:json["difficulty"], description: json["description"],
       benefits: json["benefits"], imageUrl: json["imageUrl"], met: json["met"],
       categories: json["categories"], mirror: json["mirror"],
@@ -87,7 +84,7 @@ class FitnessActivity extends Activity {
   Activity copy() {
     return FitnessActivity(startAngles: startAngles, endAngles: endAngles,
         length: length, name: name, difficulty: difficulty,
-        description: description, directionType: directionType,
+        description: description,
         benefits: benefits, imageUrl: imageUrl, met: met, side: side,
         achievedGoals: achievedGoals, categories: categories,
         isSideRight: isSideRight, tutorialId: tutorialId, mirror: mirror,

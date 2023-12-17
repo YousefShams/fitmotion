@@ -22,87 +22,81 @@ class EditProfileImage extends StatelessWidget {
 
     return Center(
       child: Stack(
+        alignment: Alignment.bottomRight,
         children: [
-          ProfileImage(imgUrl: imgUrl, imgFile: imgPickedFile,),
-          Positioned(
-              bottom: 0,
-              right: 0,
-              child: Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: AppStyles.primaryColorDarker,
-
-
-                  borderRadius: BorderRadius.circular(30),
-                ),
-                
-                
-                child: IconButton(
-                  onPressed: ()
-                  {
-                    showModalBottomSheet(context: context,shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (BuildContext context)
-                    {
-
-                      return Container(
-                        color: Colors.transparent,
-                        child: Container(
-                          decoration: BoxDecoration(color: Theme.of(context).canvasColor,
-                            borderRadius: const BorderRadius.only(
-                              topLeft:  Radius.circular(30),
-                              topRight: Radius.circular(30),
-                            ),
-                          ),
-                          height: 200,
-                          child:Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            crossAxisAlignment: CrossAxisAlignment.center,
+          Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: AppStyles.primaryColorDim, width: 5)
+              ),
+              child: ProfileImage(imgUrl: imgUrl, imgFile: imgPickedFile,)),
+          Container(
+            width: 40, height: 40,
+            decoration: BoxDecoration(
+              color: AppStyles.primaryColorDarker,
+              borderRadius: BorderRadius.circular(30),
+            ),
+            child: IconButton(
+              onPressed: () {
+                showModalBottomSheet(context: context,shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (BuildContext context) {
+                  return Container(
+                    color: Colors.transparent,
+                    child: Container(
+                      decoration: BoxDecoration(color: Theme.of(context).canvasColor,
+                        borderRadius: const BorderRadius.only(
+                          topLeft:  Radius.circular(30),
+                          topRight: Radius.circular(30),
+                        ),
+                      ),
+                      height: 200,
+                      child:Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          //SizedBox(width: width,),
+                          Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              //SizedBox(width: width,),
-                              Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  GestureDetector(
-                                      onTap:(){ },
-                                      child: IconButtonWidget(onPressed: (){
-                                        Navigator.pop(context);
-                                        onPressedCamera();
-                                      }, icon: Icons.camera_alt,size: 30)),
-                                  SizedBox(height: height,),
-                                  const Text('Camera',
-                                    style: TextStyle(
-                                      fontSize: 15,),
-                                  ),
-                                ],
-                              ),
-                              Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  IconButtonWidget(onPressed: (){
+                              GestureDetector(
+                                  onTap:(){ },
+                                  child: IconButtonWidget(onPressed: (){
                                     Navigator.pop(context);
-                                    onPressedGallery();
-                                  },
-                                  icon: Icons.photo),
-                                  SizedBox(height: height,),
-                                  const Text('Gallery',
-                                    style: TextStyle(
-                                      fontSize: 15,
-
-                                    ),
-                                  ),
-                                ],
+                                    onPressedCamera();
+                                  }, icon: Icons.camera_alt,size: 30)),
+                              SizedBox(height: height,),
+                              const Text('Camera',
+                                style: TextStyle(
+                                  fontSize: 15,),
                               ),
-                              //SizedBox(width: width,),
                             ],
                           ),
-                        ),
-                      );
-                    });
-                  },
-                  iconSize: 25,
-                  icon: const Icon(Icons.camera_alt),
-                  color: Colors.white,),
-              )
+                          Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              IconButtonWidget(onPressed: (){
+                                Navigator.pop(context);
+                                onPressedGallery();
+                              },
+                                  icon: Icons.photo),
+                              SizedBox(height: height,),
+                              const Text('Gallery',
+                                style: TextStyle(
+                                  fontSize: 15,
+
+                                ),
+                              ),
+                            ],
+                          ),
+                          //SizedBox(width: width,),
+                        ],
+                      ),
+                    ),
+                  );
+                });
+              },
+              iconSize: 25,
+              icon: const Icon(Icons.camera_alt),
+              color: Colors.white,),
           )
         ],
       ),

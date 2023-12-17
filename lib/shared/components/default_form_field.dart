@@ -20,11 +20,11 @@ class defaultFormField extends StatelessWidget{
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(15),
-          borderSide: BorderSide(color: Colors.blueGrey[400]!, width: 1.0),
+          borderSide: BorderSide(color: Colors.blueGrey[100]!, width: 2.0),
         ),
-        labelStyle: TextStyle(color: Colors.blueGrey[600]),
+        labelStyle: TextStyle(color: Colors.blueGrey[400]),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(20)),
-        prefixIconColor: Colors.blueGrey,
+        prefixIconColor: Colors.blueGrey.shade400,
       ),
     );
 }

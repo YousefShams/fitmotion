@@ -38,8 +38,10 @@ class ExerciseCircleLandmark extends StatelessWidget {
             radius: radius*0.63,
             backgroundColor: Colors.white.withOpacity(0.9),
             child: FittedBox(
-              child: Text("${min(percentage,99).floor()}", textAlign: TextAlign.center,
-                style: const TextStyle(fontWeight: FontWeight.w700),),
+              child: Text(
+                "${min(percentage,99).floor()}", textAlign: TextAlign.center,
+                style: const TextStyle(fontWeight: FontWeight.w700)
+              ),
             ),
           ),
         ),

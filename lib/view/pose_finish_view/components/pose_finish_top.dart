@@ -11,8 +11,8 @@ class PoseFinishTop extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const radius = Radius.circular(50);
-    final h = MediaQuery.of(context).size.height * 0.30;
+    const radius = Radius.circular(40);
+    final h = MediaQuery.of(context).size.height * 0.28;
     return Container(
       alignment: Alignment.center,
       width: double.infinity,

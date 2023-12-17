@@ -3,7 +3,6 @@ import 'package:fitmotion/shared/constants/assets_data.dart';
 import 'package:fitmotion/shared/constants/exercise_constants.dart';
 import 'package:fitmotion/shared/enums/user_goals_enum.dart';
 import '../../shared/enums/activity_categories_enum.dart';
-import '../../shared/enums/activity_direction_enum.dart';
 import '../../shared/services/utils.dart';
 
 
@@ -21,7 +20,6 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "achievedGoals" : <UserGoal>[ UserGoal.buildingMuscles, UserGoal.fatLoss, UserGoal.stayFit ],
     "side" : true,
     "length" : ExerciseConsts.fitnessExerciseMoves,
-    "directionType" : DirectionType.horizontal,
     "tutorialId": "R08gYyypGto",
     "startAngles" : Utils.getPoseAngles(lShoulder: 65.0, rShoulder: 65.0, lElbow: 180.0, rElbow: 180.0,
       lWaist: 180.0, rWaist: 180.0, lKnee: 180.0, rKnee: 180.0),
@@ -42,7 +40,7 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "achievedGoals" : <UserGoal> [UserGoal.fatLoss, UserGoal.stayFit],
     "side" : true,
     "length" : ExerciseConsts.fitnessExerciseMoves,
-    "directionType" : DirectionType.none,
+    
     "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
         lWaist: 180.0, rWaist: 180, lKnee: 180.0, rKnee: 180),
     "endAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
@@ -62,7 +60,7 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "achievedGoals" : <UserGoal> [UserGoal.fatLoss, UserGoal.stayFit],
     "side" : true,
     "length" : ExerciseConsts.fitnessExerciseMoves,
-    "directionType" : DirectionType.none,
+    
     "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
         lWaist: 180.0, rWaist: 180, lKnee: 180.0, rKnee: 180),
     "endAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
@@ -82,7 +80,7 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "achievedGoals" : <UserGoal> [UserGoal.stayFit, UserGoal.buildingMuscles],
     "side" : true,
     "length" : ExerciseConsts.fitnessExerciseMoves,
-    "directionType" : DirectionType.horizontal,
+    
     "tutorialId": "D4gxkgZQkAg",
     "startAngles" : Utils.getPoseAngles(lShoulder: 82, rShoulder: 83, lElbow: 185, rElbow: 185,
         lWaist: 265.0, rWaist: 265.0, lKnee: 95.0, rKnee: 95.0),
@@ -103,7 +101,7 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "achievedGoals" : <UserGoal> [UserGoal.stayFit, UserGoal.buildingMuscles],
     "side" : true,
     "length" : ExerciseConsts.fitnessExerciseMoves,
-    "directionType" : DirectionType.horizontal,
+    
     "tutorialId": "D4gxkgZQkAg",
     "startAngles" : Utils.getPoseAngles(lShoulder: 82, rShoulder: 83, lElbow: 185, rElbow: 185,
         lWaist: 265.0, rWaist: 265.0, lKnee: 95.0, rKnee: 95.0),
@@ -124,7 +122,7 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "achievedGoals" : <UserGoal>[ UserGoal.buildingMuscles, UserGoal.fatLoss, UserGoal.stayFit ],
     "side" : false,
     "length" : ExerciseConsts.fitnessExerciseMoves,
-    "directionType" : DirectionType.horizontal,
+    
     "tutorialId": "VlwBJE1WtOQ",
     "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
         lWaist: 185.0, rWaist: 185.0, lKnee: 180.0, rKnee: 180.0),
@@ -145,7 +143,7 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "achievedGoals" : <UserGoal> [UserGoal.stayFit, UserGoal.buildingMuscles],
     "side" : true,
     "length" : ExerciseConsts.fitnessExerciseMoves,
-    "directionType" : DirectionType.none,
+    
     "tutorialId": "9qo48CYN06w",
     "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
         lWaist: 237.0, rWaist: 237.0, lKnee: 65.0, rKnee: 65.0),
@@ -166,7 +164,7 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "achievedGoals" : <UserGoal> [UserGoal.stayFit, UserGoal.buildingMuscles],
     "side" : true,
     "length" : ExerciseConsts.fitnessExerciseMoves,
-    "directionType" : DirectionType.horizontal,
+    
     "tutorialId": "RUNrHkbP4Pc",
     "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
         lWaist: 150.0, rWaist: 150.0, lKnee: 265.0, rKnee: 265.0),
@@ -187,7 +185,7 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "achievedGoals" : <UserGoal> [UserGoal.stayFit, UserGoal.buildingMuscles],
     "side" : true,
     "length" : ExerciseConsts.fitnessExerciseMoves,
-    "directionType" : DirectionType.none,
+    
     "tutorialId": "1J8mVmtyYpk",
     "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
         lWaist: 185.0, rWaist: 185.0, lKnee: 185.0, rKnee: 185.0),
@@ -208,7 +206,7 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "achievedGoals" : <UserGoal> [UserGoal.stayFit, UserGoal.buildingMuscles],
     "side" : true,
     "length" : ExerciseConsts.fitnessExerciseMoves,
-    "directionType" : DirectionType.none,
+    
     "tutorialId": "1J8mVmtyYpk",
     "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
         lWaist: 185.0, rWaist: 185.0, lKnee: 185.0, rKnee: 185.0),
@@ -229,7 +227,7 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "achievedGoals" : <UserGoal> [UserGoal.stayFit],
     "side" : true,
     "length" : ExerciseConsts.fitnessExerciseMoves,
-    "directionType" : DirectionType.none,
+    
     "startAngles" : Utils.getPoseAngles(lShoulder: 295.0, rShoulder: 295.0, lElbow: 180.0, rElbow: 180.0,
         lWaist: 180.0, rWaist: 180.0, lKnee: 180.0, rKnee: 180.0),
     "endAngles" : Utils.getPoseAngles(lShoulder: 295.0, rShoulder: 295.0, lElbow: 180.0, rElbow: 180.0,
@@ -250,7 +248,7 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "side" : true,
     "mirror": false,
     "length" : ExerciseConsts.fitnessExerciseMoves,
-    "directionType" : DirectionType.none,
+    
     "tutorialId": "42bFodPahBU",
     "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
         lWaist: 175.0, rWaist: 175.0, lKnee: 180.0, rKnee: 180.0),
@@ -271,7 +269,7 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "achievedGoals" : <UserGoal> [UserGoal.stayFit, UserGoal.buildingMuscles],
     "side" : true,
     "length" : ExerciseConsts.fitnessExerciseMoves,
-    "directionType" : DirectionType.horizontal,
+    
     "tutorialId": "UwRfRN5fYRg",
     "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
         lWaist: 250.0, rWaist: 250.0, lKnee: null, rKnee: null),
@@ -292,7 +290,7 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "achievedGoals" : <UserGoal> [UserGoal.stayFit, UserGoal.fatLoss],
     "side" : false,
     "length" : ExerciseConsts.fitnessExerciseMoves,
-    "directionType" : DirectionType.none,
+    
     "tutorialId": "2W4ZNSwoW_4",
     "startAngles" : Utils.getPoseAngles(lShoulder: 25.0, rShoulder: 340.0, lElbow: null, rElbow: null,
       lWaist: 185.0, rWaist: 175.0, lKnee: null, rKnee: null),
@@ -313,7 +311,7 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "achievedGoals" : <UserGoal> [UserGoal.stayFit, UserGoal.buildingMuscles],
     "side" : true,
     "length" : ExerciseConsts.fitnessExerciseMoves,
-    "directionType" : DirectionType.none,
+    
     "tutorialId": "geNkbcZ6qDo",
     "startAngles" : Utils.getPoseAngles(lShoulder: 305.0, rShoulder: 305.0, lElbow: 225.0, rElbow: 225.0,
         lWaist: 275.0, rWaist: 275.0, lKnee: 100.0, rKnee: 100.0),
@@ -334,7 +332,7 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "achievedGoals" : <UserGoal> [UserGoal.stayFit, UserGoal.buildingMuscles],
     "side" : true,
     "length" : ExerciseConsts.fitnessExerciseMoves,
-    "directionType" : DirectionType.horizontal,
+    
     "tutorialId": "dGKbTKLnym4",
     "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
       lWaist: 180.0, rWaist: 180.0, lKnee: 180.0, rKnee: 180.0),
@@ -355,7 +353,7 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "achievedGoals" : <UserGoal> [UserGoal.stayFit, UserGoal.buildingMuscles],
     "side" : true,
     "length" : ExerciseConsts.fitnessExerciseMoves,
-    "directionType" : DirectionType.none,
+    
     "tutorialId": "AkHgaJiwtFE",
     "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
       lWaist: 200.0, rWaist: 200.0, lKnee: 175.0, rKnee: 175.0,),
@@ -376,7 +374,7 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "achievedGoals" : <UserGoal> [UserGoal.stayFit, UserGoal.buildingMuscles, UserGoal.fatLoss],
     "side" : true,
     "length" : ExerciseConsts.fitnessExerciseMoves,
-    "directionType" : DirectionType.none,
+    
     "tutorialId": "d_B55dng_bs",
     "startAngles" : Utils.getPoseAngles(lShoulder: 80.0, rShoulder: 80.0, lElbow: 180.0, rElbow: 180.0,
         lWaist: 180.0, rWaist: 180.0, lKnee: 180.0, rKnee: 180.0),

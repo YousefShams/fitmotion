@@ -117,7 +117,7 @@ class DetectorRepository {
       lastFramesBodyWidthRatio.clear();
 
       final bool isUserSide;
-      print(ratioAverage);
+
       if(ratioAverage > 0.65){
         isUserSide = false;
       } else if(ratioAverage < 0.45) {

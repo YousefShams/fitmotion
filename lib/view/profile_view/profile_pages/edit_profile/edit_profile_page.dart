@@ -48,14 +48,15 @@ class EditProfilePage extends StatelessWidget {
                         const SizedBox(height: 24,),
                         defaultFormField(
                           controller: cubit.controller,
-                          type: TextInputType.text, label: 'Full Name', prefix: Icons.person,
+                          type: TextInputType.text, label: 'Full Name',
+                          prefix: Icons.person,
                         ),
-                        const SizedBox(height: 75,),
+                        const SizedBox(height: 75),
                       ],
                     )
                 ),
                 bottomNavigationBar: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 30, horizontal: 20),
+                  padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
                   child: DefaultButton2(
                     onPressed: () async {
                       await cubit.onSave();

@@ -1,6 +1,5 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 import 'dart:math';
-
 import 'package:fitmotion/model/correction_text.dart';
 import 'package:fitmotion/repository/base_exercise_calculator_repository.dart';
 import 'package:fitmotion/repository/calculator_repository.dart';
@@ -8,18 +7,16 @@ import '../model/angle_model.dart';
 import '../model/angle_result_model.dart';
 import '../model/exercise_frame_result.dart';
 import '../shared/constants/exercise_constants.dart';
-import '../shared/enums/activity_direction_enum.dart';
 import '../shared/enums/activity_status_enum.dart';
 import '../shared/enums/activity_type_enum.dart';
 
 class YogaExerciseRepository extends BaseExerciseCalculatorRepository {
 
   final Map<int, Angle?> poseAngles;
-  final DirectionType poseDirection;
   final bool side;
   final List<double> directionVal;
 
-  YogaExerciseRepository(this.poseAngles, this.poseDirection, this.side, this.directionVal);
+  YogaExerciseRepository(this.poseAngles, this.side, this.directionVal);
 
   @override
   ExerciseFrameResult getResults(userAngles, bool isCorrectDirection,

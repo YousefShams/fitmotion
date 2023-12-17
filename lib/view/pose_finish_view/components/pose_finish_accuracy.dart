@@ -18,7 +18,7 @@ class PoseFinishPercentage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final h = MediaQuery.of(context).size.height;
-    final circleRadius = h/11;
+    final circleRadius = h/10.0;
 
     return Stack(
       alignment: Alignment.center,
@@ -53,7 +53,7 @@ class PoseFinishPercentage extends StatelessWidget {
                   Text(
                       valueString, textAlign: TextAlign.center,
                       style: const TextStyle(
-                        fontSize: 24,
+                        fontSize: 22,
                         fontWeight: FontWeight.w700,
                         color: AppStyles.primaryColor,
                       )
@@ -61,7 +61,7 @@ class PoseFinishPercentage extends StatelessWidget {
                   Text(
                     title, textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 14,
+                      fontSize: 15.25,
                       fontWeight: FontWeight.w600,
                       color:Colors.blueGrey[100]!.withOpacity(0.8),
                     )

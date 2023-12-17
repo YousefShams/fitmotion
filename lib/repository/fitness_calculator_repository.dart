@@ -1,13 +1,11 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 import 'dart:math';
-
 import 'package:fitmotion/model/correction_text.dart';
 import 'package:fitmotion/model/exercise_frame_result.dart';
 import 'package:fitmotion/shared/constants/exercise_constants.dart';
 import 'package:fitmotion/shared/enums/correction_type_enum.dart';
 import '../model/angle_model.dart';
 import '../model/angle_result_model.dart';
-import '../shared/enums/activity_direction_enum.dart';
 import '../shared/enums/activity_status_enum.dart';
 import '../shared/enums/activity_type_enum.dart';
 import 'base_exercise_calculator_repository.dart';
@@ -18,12 +16,11 @@ class FitnessExerciseRepository extends BaseExerciseCalculatorRepository {
   
   final Map<int, Angle?> poseStartAngles;
   final Map<int, Angle?> poseEndAngles;
-  final DirectionType poseDirection;
   final bool side;
   final List<double> directionVal;
 
   FitnessExerciseRepository(this.poseStartAngles, this.poseEndAngles,
-      this.poseDirection, this.side, this.directionVal);
+      this.side, this.directionVal);
 
   @override
   Map<int, AngleResult> calculateAllAnglesResult(userAngles, Map<int,Angle?> startAngles, {endAngles}) {

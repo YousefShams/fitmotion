@@ -187,11 +187,12 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
             if(userOrientationMatch && inFrame)  {
 
+              final isUserInversed = detectorRepo.detectIsUserSideInversed(
+                  landmarks, exercise.isSideRight);
+
               //calculating the angles from the landmarks by using an equation
               final angles = detectorRepo.calculateAnglesFromLandmarks(landmarks);
 
-              final isUserInversed = detectorRepo.detectIsUserSideInversed(
-                  landmarks, exercise.isSideRight);
 
               final destinationDir = exerciseCalculator.getDestinationDirection(
                   angles, currStatus);
@@ -208,8 +209,10 @@ class ExerciseCubit extends Cubit<ExerciseState> {
               final isCurrentSideRight = detectorRepo.isUserCurrentSideRight(
                   isUserInversed, exercise.isSideRight);
 
+
               mirrorCheckerInfo.addItem(isCurrentSideRight, landmarks,
                   angles, frameResults.angleResults);
+
 
               final angleResults = exerciseCalculator.purifyResults(
                   frameResults.angleResults, isPoseMirrored,
@@ -272,6 +275,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
                   isPoseMirrored, isNotInLast5);
 
               handleLastSpeakError(hasSpoke);
+
               handleGuideAnimation(hasSpoke, isCorrectDirection);
 
               lastSpeak = await successSpeechRepo.speakCheers(lastSpeak,
@@ -285,9 +289,9 @@ class ExerciseCubit extends Cubit<ExerciseState> {
               landmarksCircleWidgets = [];
             }
 
-            final visibilityError = await errorDisplayRepo.speakVisibilityError(exercise.side,
-                lastSpeak, inFrame, userOrientationMatch, isNotInLast5,
-                exercise.calculator.getType(), inFrameErrors);
+            final visibilityError = await errorDisplayRepo.speakVisibilityError(
+                exercise.side, lastSpeak, inFrame, userOrientationMatch,
+                isNotInLast5, exercise.calculator.getType(), inFrameErrors);
 
             lastSpeak = visibilityError.lastSpeak;
             inFrameErrors = visibilityError.inFrameErrors;
