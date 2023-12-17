@@ -23,6 +23,7 @@ abstract class Activity {
   final DirectionType directionType;
   final List<ActivityCategory> categories;
   final List<UserGoal> achievedGoals;
+  final List<double> directionVal;
   final String? tutorialId;
   final bool? mirror;
   final bool? isSideRight;
@@ -30,8 +31,8 @@ abstract class Activity {
   Activity({required this.calculator, required this.name, required this.difficulty, required this.description,
     required this.benefits, required this.imageUrl, required this.met, required this.directionType,
     required this.time, required this.achievedGoals, required this.length, required this.type,
-    required this.side, required this.categories, this.mirror, this.tutorialId,
-    this.isSideRight});
+    required this.side, required this.categories, required this.directionVal,
+    this.mirror, this.tutorialId, this.isSideRight});
 
 
   Map toDatabase ();
@@ -41,8 +42,8 @@ abstract class Activity {
   Activity copy();
 
   Color getDifficultyColor() {
-    if(difficulty == 3) return Colors.red;
-    else if(difficulty ==2) return Colors.orange;
+    if(difficulty == 3) return Colors.redAccent;
+    else if(difficulty ==2) return Colors.orange[400]!;
     else return AppStyles.primaryColor;
   }
 

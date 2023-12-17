@@ -19,14 +19,16 @@ class FitnessActivity extends Activity {
     required DirectionType directionType, required String benefits,
     required String imageUrl, required double met, required bool side,
     required List<UserGoal> achievedGoals, required List<ActivityCategory> categories,
-    required bool? isSideRight, bool? mirror, String? tutorialId})
+    required bool? isSideRight, required List<double> directionVal,
+    bool? mirror, String? tutorialId})
 
       : super(name : name, difficulty: difficulty, benefits: benefits, side: side,
       description: description, imageUrl: imageUrl, type: "fitness", length: length,
       met: met, time: ExerciseConsts.secondsPerFitnessMove*length,
       directionType: directionType, achievedGoals : achievedGoals,
-      categories : categories, mirror: mirror, tutorialId: tutorialId,
-      calculator: FitnessExerciseRepository(startAngles, endAngles, directionType, side),
+      categories : categories, directionVal: directionVal, mirror: mirror,
+      tutorialId: tutorialId, calculator: FitnessExerciseRepository(startAngles,
+          endAngles, directionType, side, directionVal),
       isSideRight: isSideRight
     );
 
@@ -49,7 +51,8 @@ class FitnessActivity extends Activity {
       "startAngles": startAngles.map((index, angle) => MapEntry(index, (angle==null) ? null : angle.toDatabase())),
       "endAngles": endAngles.map((index, angle) => MapEntry(index, (angle==null) ? null : angle.toDatabase())),
       "achievedGoals" : achievedGoals.map((e) => e.name).toList(),
-      "isSideRight" : isSideRight
+      "isSideRight" : isSideRight,
+      "directionVal" : directionVal,
     };
   }
 
@@ -65,7 +68,8 @@ class FitnessActivity extends Activity {
       benefits: json["benefits"], imageUrl: json["imageUrl"], met: json["met"],
       categories: json["categories"], mirror: json["mirror"],
       tutorialId : json["tutorialId"], achievedGoals: json["achievedGoals"],
-      isSideRight: json["isSideRight"]
+      isSideRight: json["isSideRight"],
+      directionVal: (json["directionVal"] as List).map((e) => (e as num).toDouble()).toList()
 
     );
   }
@@ -86,7 +90,9 @@ class FitnessActivity extends Activity {
         description: description, directionType: directionType,
         benefits: benefits, imageUrl: imageUrl, met: met, side: side,
         achievedGoals: achievedGoals, categories: categories,
-        isSideRight: isSideRight, tutorialId: tutorialId, mirror: mirror);
+        isSideRight: isSideRight, tutorialId: tutorialId, mirror: mirror,
+        directionVal: directionVal
+    );
   }
   
 

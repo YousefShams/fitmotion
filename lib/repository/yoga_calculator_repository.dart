@@ -17,11 +17,12 @@ class YogaExerciseRepository extends BaseExerciseCalculatorRepository {
   final Map<int, Angle?> poseAngles;
   final DirectionType poseDirection;
   final bool side;
+  final List<double> directionVal;
 
-  YogaExerciseRepository(this.poseAngles, this.poseDirection, this.side);
+  YogaExerciseRepository(this.poseAngles, this.poseDirection, this.side, this.directionVal);
 
   @override
-  ExerciseFrameResult getResults(userAngles, directionType,
+  ExerciseFrameResult getResults(userAngles, bool isCorrectDirection,
       ActivityStatus status, bool isUserSideInversed) {
 
     ExerciseFrameResult result;
@@ -37,10 +38,10 @@ class YogaExerciseRepository extends BaseExerciseCalculatorRepository {
 
     result = ExerciseFrameResult(purifiedSideResult, result.destinationAngles);
 
-    if(poseDirection != directionType) {
+    if(!isCorrectDirection) {
       final errorResults = result.angleResults.map(
         (key, value) => MapEntry(key, AngleResult(value.name, 0, true,
-            ActivityStatus.poseFailed, CorrectionText.invalidBodyDirection())
+          ActivityStatus.poseFailed, CorrectionText.invalidBodyDirection())
         )
       );
       return ExerciseFrameResult(errorResults, poseAngles);
@@ -166,6 +167,11 @@ class YogaExerciseRepository extends BaseExerciseCalculatorRepository {
       }
     });
     return results;
+  }
+
+  @override
+  double getDestinationDirection(Map<int, Angle> userAngles, ActivityStatus status) {
+    return directionVal.first;
   }
 
 }

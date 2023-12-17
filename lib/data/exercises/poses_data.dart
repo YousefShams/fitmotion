@@ -24,6 +24,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "tutorialId": "0-N8ty8OMts",
     "angles" : Utils.getPoseAngles(lShoulder: 305.0, rShoulder: 305.0, lElbow: 162.0, rElbow: 162.0,
       lWaist: 75.0, rWaist: 75.0, lKnee: 185.0, rKnee: 185.0,),
+    "directionVal" : [65],
     "isSideRight" : false,
   }, //Boat
 
@@ -43,6 +44,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "tutorialId": "Pb9Xx7o__os",
     "angles" : Utils.getPoseAngles(lShoulder: 175.0, rShoulder: 175.0, lElbow: 180.0, rElbow: 180.0,
         lWaist: 265.0, rWaist: 265.0, lKnee: 105.0, rKnee: 105.0),
+    "directionVal" : [60],
     "isSideRight" : true,
   }, //Chair
 
@@ -62,6 +64,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "tutorialId": "z21McHHOpAg",
     "angles" : Utils.getPoseAngles(lShoulder: 35.0, rShoulder: 35.0, lElbow: 200.0, rElbow: 200.0,
         lWaist: 130.0, rWaist: 130.0, lKnee: 170.0, rKnee: 170.0),
+    "directionVal" : [95],
     "isSideRight" : true,
   },
 
@@ -81,6 +84,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "tutorialId": "ahBd-oI76Zs",
     "angles" : Utils.getPoseAngles(lShoulder: 175.0, rShoulder: 175.0, lElbow: 185.0, rElbow: 185.0,
         lWaist: 258.0, rWaist: 258.0, lKnee: 185.0, rKnee: 185.0),
+    "directionVal" : [330],
     "isSideRight" : true,
   },
 
@@ -100,6 +104,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "tutorialId": "AhX3PujoRgo",
     "angles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
         lWaist: 251.0, rWaist: 107.0, lKnee: 120.0, rKnee: 243.0,),
+    "directionVal" : [95],
     "isSideRight" : null,
   },
 
@@ -120,6 +125,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "angles" : Utils.getPoseAngles(lShoulder: 87.0, rShoulder: 247.0, lElbow: 180.0, rElbow: 180.0,
         lWaist: 184.0, rWaist: 75.0, lKnee: 180.0, rKnee: 180.0,
     ),
+    "directionVal" : [213],
     "isSideRight" : null,
   },
 
@@ -139,6 +145,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "tutorialId": "t59Gvnumsk0",
     "angles" : Utils.getPoseAngles(lShoulder: 15.0, rShoulder: 337.0, lElbow: 179.0, rElbow: 183.0,
         lWaist: 187.0, rWaist: 164.0, lKnee: 179.0, rKnee: 181.0),
+    "directionVal" : [95],
     "isSideRight" : null,
   },
 
@@ -158,6 +165,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "tutorialId": "OxTE4Fu-Kmw",
     "angles" : Utils.getPoseAngles(lShoulder: 290.0, rShoulder: 290.0, lElbow: 180.0, rElbow: 180.0,
         lWaist: 180.0, rWaist: 180.0, lKnee: 180.0, rKnee: 180.0),
+    "directionVal" : [162],
     "isSideRight" : false,
   },
 
@@ -177,6 +185,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "tutorialId": "Tbz3FVAjVtI",
     "angles" : Utils.getPoseAngles(lShoulder: 105.0, rShoulder: 259.0, lElbow: 190.0, rElbow: 185.0,
         lWaist: 85.0, rWaist: 130.0, lKnee: 183.0, rKnee: 168.0),
+    "directionVal" : [170],
     "isSideRight" : null,
   },
 
@@ -193,9 +202,10 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "categories": <ActivityCategory>[ActivityCategory.night,ActivityCategory.fullBody,ActivityCategory.upperBody],
     "time" : ExerciseConsts.yogaExerciseTime,
     "directionType" : DirectionType.none,
-    "angles" : Utils.getPoseAngles(lShoulder: 85.0, rShoulder: 240.0, lElbow: 175.0, rElbow: 185.0,
+    "angles" : Utils.getPoseAngles(lShoulder: 240.0, rShoulder: 85.0, lElbow: 175.0, rElbow: 185.0,
         lWaist: 185.0, rWaist: 185.0, lKnee: 180.0, rKnee: 180.0,
     ),
+    "directionVal" : [22],
     "isSideRight" : null,
   },
 
@@ -215,6 +225,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "tutorialId": "sxymAjTuUx0",
     "angles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
         lWaist: 185.0, rWaist: 130.0, lKnee: 175.0, rKnee: 335.0),
+    "directionVal" : [95],
     "isSideRight" : null,
   },
 
@@ -235,6 +246,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "angles" : Utils.getPoseAngles(lShoulder: 180.0, rShoulder: 180.0, lElbow: 175.0, rElbow: 175.0,
       rWaist: 115.0, lWaist: 235.0, rKnee: 250.0, lKnee: 185.0,
     ),
+    "directionVal" : [95],
     "isSideRight" : false,
   },
 
@@ -254,6 +266,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "tutorialId": "YSjBJDkA6zg",
     "angles" : Utils.getPoseAngles(lShoulder: 95.0, rShoulder: 245.0, lElbow: 180.0, rElbow: 180.0,
         lWaist: 227.0, rWaist: 108.0, lKnee: 181.0, rKnee: 227.0),
+    "directionVal" : [95],
     "isSideRight" : false,
   },
 
@@ -273,6 +286,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "tutorialId": "ySy_k5R3lHg",
     "angles" : Utils.getPoseAngles(lShoulder: 200.0, rShoulder: 185.0, lElbow: 175.0, rElbow: 175.0,
         lWaist: 99.0, rWaist: 185.0, lKnee: 180.0, rKnee: 180.0),
+    "directionVal" : [180],
     "isSideRight" : false,
   },
 
@@ -291,7 +305,8 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "directionType" : DirectionType.none,
     "tutorialId": "59eY20RgaxI",
     "angles" : Utils.getPoseAngles(lShoulder: 90.0, rShoulder: 270.0, lElbow: 181.0, rElbow: 180.0,
-      lWaist: 214.0, rWaist: 148.0, lKnee: 178.0, rKnee: 180.0),
+      lWaist: 225.0, rWaist: 140.0, lKnee: 178.0, rKnee: 180.0),
+    "directionVal" : [95],
     "isSideRight" : null,
   },
 ];

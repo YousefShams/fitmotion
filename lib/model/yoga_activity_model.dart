@@ -15,13 +15,13 @@ class YogaActivity extends Activity {
     required DirectionType directionType, required String imageUrl,
     required double met, required bool side, required List<UserGoal> achievedGoals,
     required List<ActivityCategory> categories, required bool? isSideRight,
-    bool? mirror, String? tutorialId,})
+    required List<double> directionVal, bool? mirror, String? tutorialId,})
 
       : super(name : name, difficulty: difficulty, benefits: benefits,
       length: time, description: description, imageUrl: imageUrl,  directionType: directionType,
-      met : met, time: time, side : side, categories : categories ,
+      met : met, time: time, side : side, categories : categories , directionVal: directionVal,
       achievedGoals : achievedGoals, type: "yoga", mirror: mirror,
-      calculator: YogaExerciseRepository(angles, directionType, side),
+      calculator: YogaExerciseRepository(angles, directionType, side,directionVal),
       tutorialId:tutorialId, isSideRight: isSideRight
     );
 
@@ -42,7 +42,8 @@ class YogaActivity extends Activity {
       "mirror": mirror,
       "angles": angles.map((index, angle) => MapEntry(index, (angle==null) ? null : angle.toDatabase())),
       "achievedGoals" : achievedGoals.map((e) => e.name).toList(),
-      "isSideRight" : isSideRight
+      "isSideRight" : isSideRight,
+      "directionVal" : directionVal,
     };
   }
 
@@ -55,7 +56,9 @@ class YogaActivity extends Activity {
       categories: json["categories"], mirror: json["mirror"],
       tutorialId : json["tutorialId"],
       achievedGoals: json["achievedGoals"],
-      isSideRight: json["isSideRight"]
+      isSideRight: json["isSideRight"],
+      directionVal: (json["directionVal"] as List).map((e) => (e as num).toDouble()).toList()
+
     );
   }
 
@@ -71,9 +74,11 @@ class YogaActivity extends Activity {
   @override
   Activity copy() {
     return YogaActivity(angles, name: name, difficulty: difficulty,
-        time: time, description: description, benefits: benefits,
-        directionType: directionType, imageUrl: imageUrl, met: met,
-        side: side, achievedGoals: achievedGoals, categories: categories,
-        isSideRight: isSideRight, tutorialId: tutorialId, mirror: mirror);
+      time: time, description: description, benefits: benefits,
+      directionType: directionType, imageUrl: imageUrl, met: met,
+      side: side, achievedGoals: achievedGoals, categories: categories,
+      isSideRight: isSideRight, tutorialId: tutorialId, mirror: mirror,
+      directionVal: directionVal
+    );
   }
 }

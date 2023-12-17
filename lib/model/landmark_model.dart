@@ -13,4 +13,7 @@ class Landmark {
   Landmark copy() {
     return Landmark(x, y, z, type, index, accuracy);
   }
+  Landmark copyWith(double newX, double newY) {
+    return Landmark(newX, newY, z, type, index, accuracy);
+  }
 }

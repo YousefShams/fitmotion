@@ -13,6 +13,8 @@ import '../shared/constants/exercise_constants.dart';
 
 class ErrorSpeechRepository {
 
+  DateTime lastMessage = DateTime(2000);
+
   Future<bool> speakExerciseErrors(Map<int, int> anglesErrorTimes, DateTime lastSpeak,
       Map<int, AngleResult> angleResults, ActivityType exerciseType,
       Map<int,bool> mirrors, bool isNotInLast5) async {
@@ -63,10 +65,13 @@ class ErrorSpeechRepository {
         if(inFrameErrorTimes < 3) {
           await TtsRepository.speak(text);
           newInFrameErrors++;
+          newLastSpeak = DateTime.now();
         } else {
-          Utils.showToastMessage(text, toast: true, long: true);
+          if(DateTime.now().difference(lastMessage).inSeconds>ExerciseConsts.speakEverySeconds){
+            Utils.showToastMessage(text, toast: true, long: true);
+            lastMessage = DateTime.now();
+          }
         }
-        newLastSpeak = DateTime.now();
       }
 
       else if(!isOrientationMatch) {

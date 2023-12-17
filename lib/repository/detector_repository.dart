@@ -1,7 +1,6 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 import 'dart:math';
 import 'package:camera/camera.dart';
-import 'package:fitmotion/shared/enums/activity_direction_enum.dart';
 import 'package:flutter/services.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 import 'package:fitmotion/model/activity_model.dart';
@@ -118,6 +117,7 @@ class DetectorRepository {
       lastFramesBodyWidthRatio.clear();
 
       final bool isUserSide;
+      print(ratioAverage);
       if(ratioAverage > 0.65){
         isUserSide = false;
       } else if(ratioAverage < 0.45) {
@@ -149,8 +149,8 @@ class DetectorRepository {
 
 
   List<CorrectionLandmark> getCorrectedLandmarkForMostError(
-      Map<int,int> anglesErrorTimes, List<Landmark> landmarks, Activity exercise,
-      Map<int,Angle?> poseAngles, DirectionType userDirection) {
+      Map<int,int> anglesErrorTimes, List<Landmark> landmarks,
+      Activity exercise, Map<int,Angle?> poseAngles, bool isDirectionCorrect) {
 
     List<CorrectionLandmark> correctedLandmarks = [];
 
@@ -159,7 +159,7 @@ class DetectorRepository {
         anglesErrorTimes, ExerciseConsts.errorDurationForLandmarkCorrection);
 
     if(anglesErrorTimes[mostErrorIndex]!/1000 < exercise.errorDurationForSpeech
-      || userDirection != exercise.directionType){
+      || !isDirectionCorrect){
       return [];
     }
 
@@ -210,19 +210,109 @@ class DetectorRepository {
           if(!isError) break;
         } while(isError);
 
-        currentCorrections.add(CorrectionLandmark(result));
+        currentCorrections.add(CorrectionLandmark(result, null));
       }
       correctedLandmarks.addAll(currentCorrections);
     }
     return correctedLandmarks;
   }
 
+  double getCorrectRotationAngle(List<Landmark> landmarks,
+      List<CorrectionLandmark> correctionLandmarks, double poseDirection,
+      bool isUserInverted, ActivityType type) {
+
+    final isRightPartError = correctionLandmarks.any((l) =>l.prevIndex==ExerciseConsts.rightHip);
+    final isLeftPartError = correctionLandmarks.any((l) =>l.prevIndex==ExerciseConsts.leftHip);
+    if(!isRightPartError || !isLeftPartError) return 0;
+
+    final bodyPoints = isRightPartError ? ExerciseConsts.rightBodyPart : ExerciseConsts.leftBodyPart;
+    final bodyLandmark1 = landmarks.firstWhere((l) => l.index==bodyPoints.first);
+    final bodyLandmark2 = correctionLandmarks.firstWhere((l) => l.prevIndex==bodyPoints.last);
+    final bodyDirection = CalculatorRepository.calculateDirectionWithHorizontal(
+        bodyLandmark1, bodyLandmark2.landmark);
+    //print(bodyDirection);
+    final invertedPoseDir = CalculatorRepository.calculateDirectionMirror(poseDirection);
+    final originalDirection = isUserInverted ? invertedPoseDir : poseDirection;
+    //print(originalDirection);
+    final rotationAngle = CalculatorRepository.calculateAngleDifferences(
+        originalDirection, bodyDirection);
+    final angle = isUserInverted ? CalculatorRepository
+        .calculateInvertedAngleValue(rotationAngle) : rotationAngle;
+    return angle;
+  }
+
+
+
+  // List<CorrectionLandmark> getCorrectRotatedLandmarks(List<Landmark> landmarks,
+  //     List<CorrectionLandmark> correctionLandmarks, double poseDirection,
+  //     bool isUserInverted, ActivityType type, Map<int,Angle?> poseAngles) {
+  //
+  //   return correctionLandmarks;
+  //   if(type==ActivityType.yoga) return correctionLandmarks;
+  //
+  //   final isRightPartError = correctionLandmarks.any((l) =>l.prevIndex==ExerciseConsts.rightHip);
+  //   final isLeftPartError = correctionLandmarks.any((l) =>l.prevIndex==ExerciseConsts.leftHip);
+  //   // correctionLandmarks.forEach((element) { print(element.prevIndex); print(element.currentIndex); });
+  //   // print("is body error : ${isRightPartError || isLeftPartError}");
+  //   if(!isRightPartError && !isLeftPartError) return correctionLandmarks;
+  //
+  //   final correctedLandmarks = correctionLandmarks.map((e) => e.landmark).toList();
+  //   final bodyPoints = isRightPartError ? ExerciseConsts.rightBodyPart : ExerciseConsts.leftBodyPart;
+  //   final bodyLandmark1 = landmarks.firstWhere((l) => l.index==bodyPoints.first);
+  //   final bodyLandmark2 = correctionLandmarks.firstWhere((l) => l.prevIndex==bodyPoints.last);
+  //   final bodyDirection = CalculatorRepository.calculateDirectionWithHorizontal(
+  //       bodyLandmark1, bodyLandmark2.landmark);
+  //   //print(bodyDirection);
+  //   final invertedPoseDir = CalculatorRepository.calculateDirectionMirror(poseDirection);
+  //   final originalDirection = isUserInverted ? invertedPoseDir : poseDirection;
+  //   //print(originalDirection);
+  //   final rotationAngle = CalculatorRepository.calculateAngleDifferences(originalDirection, bodyDirection);
+  //   final angle = isUserInverted ? CalculatorRepository.calculateInvertedAngleValue(rotationAngle) : rotationAngle;
+  //
+  //   final centerX = (landmarks[ExerciseConsts.rightHip].x + landmarks[ExerciseConsts.leftHip].x)/2;
+  //   final centerY = (landmarks[ExerciseConsts.rightHip].y + landmarks[ExerciseConsts.leftHip].y)/2;
+  //
+  //   List<CorrectionLandmark> correctlyRotatedLandmarks = [];
+  //
+  //   for(var part in ExerciseConsts.bodyPartsToRotate) {
+  //
+  //     //if(part1CorrectedLandmarks.isEmpty || part2CorrectedLandmarks.isEmpty) break;
+  //
+  //     final landmark = correctedLandmarks.firstWhereOrNull((l) => l.index==part.last);
+  //     if(landmark!=null) {
+  //       double x2 = landmark.x;
+  //       double y2 = landmark.y;
+  //
+  //
+  //       final anglesRadians = 100*pi/180;
+  //       final translatedX = x2 - centerX;
+  //       final translatedY = y2 - centerY;
+  //       final xPrime = translatedX * cos(anglesRadians) - translatedY * sin(anglesRadians);
+  //       final yPrime = translatedX * sin(anglesRadians) + translatedY * cos(anglesRadians);
+  //       final newX2 = xPrime + centerX;
+  //       final newY2 = yPrime + centerY;
+  //
+  //       // Translate the shape back to its original position
+  //       // rotatedShape = rotatedShape.map((point) =>
+  //       //     Point(point.x + center.x, point.y + center.y)).toList();
+  //
+  //
+  //       final newLandmark = landmark.copyWith(newX2, newY2);
+  //       //final newLandmarks = rotatedPartLandmarks.isNotEmpty ? [newLandmark2]: [newLandmark1,newLandmark2];
+  //       final prevIndex = ((part.last-part.first).abs() != 2) ? part.first : null;
+  //       correctlyRotatedLandmarks.add(CorrectionLandmark(newLandmark, null));
+  //     }
+  //   }
+  //   correctlyRotatedLandmarks.forEach((element) {print(element.toString()); });
+  //   return correctlyRotatedLandmarks;
+  // }
+
+
   bool detectIsUserSideInversed(List<Landmark> landmarks, bool? isPoseRight) {
     if(isPoseRight==null) return false;
     final leftHipCameraDistance = landmarks[ExerciseConsts.leftHip].z;
     final rightHipCameraDistance = landmarks[ExerciseConsts.rightHip].z;
     final isUserRight = rightHipCameraDistance <= leftHipCameraDistance;
-    //print("IS USER INVERSED : ${isPoseRight != isUserRight}");
     return isPoseRight != isUserRight;
   }
 

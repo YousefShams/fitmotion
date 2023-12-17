@@ -36,16 +36,16 @@ class ExerciseConsts {
   static const hips = [leftHip, rightHip]; //hip part
 
   static const shoulders = [11, 12]; //shoulder part
-  static const leftPart = [11, 23]; //part from left shoulder to the left hip
-  static const rightPart = [12, 24]; //part from right shoulder to the right hip
+  static const leftBodyPart = [11, 23]; //part from left shoulder to the left hip
+  static const rightBodyPart = [12, 24]; //part from right shoulder to the right hip
 
 
   static const yogaScoreMultiplier = 10;
   static const fitnessScoreAddFactor = 100;
 
-  static const yogaAccuracyThreshold = 83; //accuracy of angles should be more than 80%
+  static const yogaAccuracyThreshold = 81; //accuracy of angles should be more than 80%
   static const fitnessAccuracyThreshold = 75;
-  static const purifyAngleThreshold = 20;
+  static const allowedBodyDirectionDistance = 40;
 
   static const cameraQuality = 1;
   static const camQualities = {1: ResolutionPreset.low,
@@ -56,8 +56,10 @@ class ExerciseConsts {
   static const partsToDraw = [
     leftHand1, leftHand2, rightHand1, rightHand2,
     leftLeg1, leftLeg2, rightLeg1, rightLeg2, hips,
-    shoulders, leftPart, rightPart,
+    shoulders, leftBodyPart, rightBodyPart,
   ];
+
+
 
 
 

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:fitmotion/view/exercise_view/components/exercise_end_success.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
@@ -26,7 +28,16 @@ class ExerciseCameraWithLandmarks extends StatelessWidget {
           child: Stack(
             children: [
               ExerciseCameraView(cubit.camController, sizingFactor, height, width),
-              ...cubit.landmarksLineWidgets,
+              Transform.scale(
+                scale: 1-min(1, cubit.landmarkCorrectRotationAngle/40)*0.3,
+                child: Transform.rotate(
+                  angle: cubit.landmarkCorrectRotationAngle*pi/180,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: cubit.landmarksLineWidgets,
+                  ),
+                ),
+              ),
               ...cubit.landmarksCircleWidgets,
               Visibility(
                 visible: cubit.isDoneSuccess, child: ExerciseEndSuccess(height: height),

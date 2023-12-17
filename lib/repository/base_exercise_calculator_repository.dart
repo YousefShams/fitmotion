@@ -8,7 +8,7 @@ import 'calculator_repository.dart';
 
 abstract class BaseExerciseCalculatorRepository {
 
-  ExerciseFrameResult getResults(Map<int, Angle> userAngles, directionType,
+  ExerciseFrameResult getResults(Map<int, Angle> userAngles, bool isCorrectDirection,
       ActivityStatus status, bool isUserSideInversed);
 
   Map<int, AngleResult> calculateAllAnglesResult(userAngles,
@@ -56,4 +56,6 @@ abstract class BaseExerciseCalculatorRepository {
 
   Map<int,double> getAnglesCloseToEndPercentages(Map<int,Angle> userAngles,
       Map<int, AngleResult> angleResults, bool isUserInversed);
+
+  double getDestinationDirection(Map<int,Angle> userAngles, ActivityStatus status);
 }

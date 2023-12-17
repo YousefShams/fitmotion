@@ -10,14 +10,12 @@ import 'dart:math';
 import 'dart:core';
 import '../model/angle_model.dart';
 import '../shared/constants/general_constants.dart';
-import '../shared/enums/activity_direction_enum.dart';
 import '../shared/enums/activity_status_enum.dart';
 import '../shared/enums/activity_type_enum.dart';
 import '../shared/enums/correction_direction_enum.dart';
 import '../shared/enums/correction_type_enum.dart';
 
-//Repositories are only made for clean code purposes
-//Here we have the functions that we use in the exercise screen
+
 
 class CalculatorRepository {
 
@@ -112,6 +110,11 @@ class CalculatorRepository {
     }
   }
 
+  static double calculateDirectionMirror(double direction) {
+    final diff = 180 - direction;
+    return (diff.isNegative) ? 360-diff : diff;
+  }
+
   static double calculateAngleDifferences(double first, double second) {
     double phi = ((first-second) % 360).abs();
     double error = phi > 180 ? 360 - phi : phi;
@@ -166,8 +169,12 @@ class CalculatorRepository {
   }
 
   static Angle calculateInvertedAngle(Angle poseAngle) {
-    Angle result = Angle(poseAngle.index,(poseAngle.value - 360).abs());
-    return result;
+    final value = calculateInvertedAngleValue(poseAngle.value);
+    return Angle(poseAngle.index,value);
+  }
+
+  static double calculateInvertedAngleValue(double angle) {
+    return (angle - 360).abs();
   }
 
   static List<int> getAnglePoints(Angle angle) {
@@ -273,29 +280,39 @@ class CalculatorRepository {
     return totalSeconds;
   }
 
-  static double calculateDirection(List<int> points, List<Landmark> landmarks) {
+
+  static double calculateDirectionWithHorizontal(Landmark first, Landmark second) {
     //Direction calculation
-    final xDifference = landmarks[points[1]].x - landmarks[points[0]].x;
-    final yDifference = landmarks[points[1]].y - landmarks[points[0]].y;
+    final xDifference = second.x - first.x;
+    final yDifference = second.y - first.y;
     double direction = (atan2(yDifference, xDifference)) * 180.0/pi;
     if(direction.isNegative) direction = 360 + direction;
+    //print("direction: $direction");
     return direction;
   }
 
-  DirectionType calculateDirectionType(List<Landmark> landmarks, poseDirectionType) {
-    if(poseDirectionType == DirectionType.none) return DirectionType.none;
+  bool calculateCorrectDirection(List<Landmark> landmarks,
+      List<double> directionVal, bool isUserInversed, double poseDirection) {
 
     const linePoints = ExerciseConsts.directionLine;
     if (max(linePoints.first, linePoints.last) < landmarks.length) {
-      final direction= calculateDirection(linePoints, landmarks);
 
-      final horizontal = isDirectionHorizontal(direction);
+      const bodyPoints = ExerciseConsts.rightBodyPart;
+      final bodyDirection = CalculatorRepository.calculateDirectionWithHorizontal(
+          landmarks[bodyPoints.first], landmarks[bodyPoints.last]);
 
-      if(horizontal==null) return poseDirectionType;
-      return (horizontal) ? DirectionType.horizontal : DirectionType.vertical;
+      final invertedPoseDir = CalculatorRepository.calculateDirectionMirror(poseDirection);
+      final originalDirection = isUserInversed ? invertedPoseDir : poseDirection;
+
+      final rotationAngle = CalculatorRepository.calculateAngleDifferences(
+          originalDirection, bodyDirection);
+      final angle = isUserInversed ? CalculatorRepository
+          .calculateInvertedAngleValue(rotationAngle) : rotationAngle;
+      final normAngle = angle > 180 ? 360-angle : angle;
+      return normAngle < ExerciseConsts.allowedBodyDirectionDistance;
     }
     else {
-      return poseDirectionType;
+      return true;
     }
   }
 

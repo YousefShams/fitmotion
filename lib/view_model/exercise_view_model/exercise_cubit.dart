@@ -108,6 +108,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   int inFrameErrors = 0;
   bool isDoneSuccess = false;
   bool isPortrait = true;
+  double landmarkCorrectRotationAngle = 0;
   late double height;
   late double width;
 
@@ -189,17 +190,19 @@ class ExerciseCubit extends Cubit<ExerciseState> {
               //calculating the angles from the landmarks by using an equation
               final angles = detectorRepo.calculateAnglesFromLandmarks(landmarks);
 
-
-              final directionType = calculatorRepo.calculateDirectionType(
-                  landmarks, exercise.directionType);
-
-
               final isUserInversed = detectorRepo.detectIsUserSideInversed(
                   landmarks, exercise.isSideRight);
 
+              final destinationDir = exerciseCalculator.getDestinationDirection(
+                  angles, currStatus);
+
+
+              final isCorrectDirection = calculatorRepo.calculateCorrectDirection(
+                  landmarks, exercise.directionVal, isUserInversed, destinationDir);
+
               //comparing the calculated angles with the real pose angles
               final frameResults = exerciseCalculator.getResults(angles,
-                  directionType, currStatus, isUserInversed);
+                  isCorrectDirection, currStatus, isUserInversed);
 
 
               final isCurrentSideRight = detectorRepo.isUserCurrentSideRight(
@@ -231,9 +234,15 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
               final correctedLandmarks = detectorRepo.getCorrectedLandmarkForMostError(
                   coachErrors, landmarks, exercise,
-                  frameResults.destinationAngles, directionType);
+                  frameResults.destinationAngles, isCorrectDirection);
+
+
+              landmarkCorrectRotationAngle = detectorRepo.getCorrectRotationAngle(
+                  landmarks, correctedLandmarks, destinationDir,
+                  isUserInversed, exercise.calculator.getType());
 
               prevCurrentScore = currentScore;
+
 
               currentScore += exerciseCalculator.calculateCurrentScore(
                   angleResults, startTime, currStatus);
@@ -253,8 +262,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
               //list of widgets that is drawn between each two points
               landmarksLineWidgets = landmarkUiRepo.generateLandmarkLineWidgets(
                   landmarks, correctedLandmarks, height, width, angleResults,
-                  guideVisible, guideScreenFactor, frameDimensions
-              );
+                  guideVisible, guideScreenFactor, frameDimensions);
 
               reportErrors = detectorRepo.calculateReportErrors(angleResults,
                   reportErrors, startTime, isSpeech: false);
@@ -264,7 +272,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
                   isPoseMirrored, isNotInLast5);
 
               handleLastSpeakError(hasSpoke);
-              handleGuideAnimation(hasSpoke);
+              handleGuideAnimation(hasSpoke, isCorrectDirection);
 
               lastSpeak = await successSpeechRepo.speakCheers(lastSpeak,
                   prevCurrentScore, currentScore, isNotInLast5,
@@ -428,9 +436,9 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   }
 
 
-  void handleGuideAnimation(bool hasSpokeError) {
+  void handleGuideAnimation(bool hasSpokeError, bool isDirectionCorrect) {
     if(!guideVisible) {
-      if(hasSpokeError) {
+      if(hasSpokeError || !isDirectionCorrect) {
         guideVisible = true;
         Future.delayed(Duration(seconds: guideSeconds), (){ guideVisible = false; });
       }
