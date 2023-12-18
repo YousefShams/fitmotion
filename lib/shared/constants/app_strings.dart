@@ -113,6 +113,9 @@ class AppStrings {
   static const fatBurner7MinsTitle = "7 Minute Fat Burner";
   static const fatBurner7MinsSubtitle = "Minutes a Day, Progress Every Way";
 
+  static const agilityArenaTitle = "Agility Arena";
+  static const agilityArenaSubtitle = "Quick Steps, Fit Body: Agility Essentials";
+
   static const relaxationYoga = "Relaxing Yoga";
   static const balanceYoga = "Balance & Flexibility";
   static const strengthYoga = "Strength & Focus";
@@ -120,7 +123,7 @@ class AppStrings {
 
   static const relaxationYogaDescription = "Relaxing Yoga Flow for Stress Relief";
   static const balanceYogaDescription = "Harmony in Motion, Strengthening Core Balance";
-  static const strengthYogaDescription = "Empower Body, Sharpen Mind with Yoga";
+  static const strengthYogaDescription = "Empower your Body with Yoga";
   static const fatBurningYogaDescription = "our daily fat-burning yoga routine";
 
   static const monthlyPlans = "4 Week Plans";

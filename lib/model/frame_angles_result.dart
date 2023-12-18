@@ -1,10 +1,10 @@
 import 'angle_model.dart';
 import 'angle_result_model.dart';
 
-class ExerciseFrameResult {
+class FrameAnglesResult {
 
   final Map<int, AngleResult> angleResults;
   final Map<int,Angle?> destinationAngles;
 
-  const ExerciseFrameResult(this.angleResults, this.destinationAngles);
+  const FrameAnglesResult(this.angleResults, this.destinationAngles);
 }

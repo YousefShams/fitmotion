@@ -321,6 +321,9 @@ class UserRepository {
       }
       return originalPlan.copyWith(newExercises.toList());
     }
+    else if(originalPlan.name == AppStrings.agilityArenaTitle) {
+      return originalPlan;
+    }
     return modifiedPlan;
   }
 

@@ -1,7 +1,7 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 import 'package:flutter/material.dart';
 import 'package:fitmotion/shared/styles/app_styles.dart';
-import '../repository/base_exercise_calculator_repository.dart';
+import '../repository/base_calculator_repository.dart';
 import '../shared/enums/activity_categories_enum.dart';
 import '../shared/enums/user_goals_enum.dart';
 
@@ -17,7 +17,7 @@ abstract class Activity {
   final bool side;
   int length;
   final String type;
-  final BaseExerciseCalculatorRepository calculator;
+  final BaseCalculatorRepository calculator;
   final List<ActivityCategory> categories;
   final List<UserGoal> achievedGoals;
   final List<double> directionVal;

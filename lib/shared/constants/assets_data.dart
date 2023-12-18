@@ -128,7 +128,9 @@ class AssetsData {
 
   static const plankDowndogImage = "${imagesPath}plank_downdog.json";
 
+  static const agilityDrillAnimation = "${imagesPath}agility.json";
 
+  static const agilityDrillImage = "${imagesPath}agility.svg";
 
 
   //Continue Journey

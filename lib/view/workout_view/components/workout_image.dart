@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lottie/lottie.dart';
 
 class WorkoutItemImage extends StatefulWidget {
@@ -19,7 +20,12 @@ class _WorkoutItemImageState extends State<WorkoutItemImage> {
     return Expanded(
       child: Padding(
         padding: const EdgeInsets.only(bottom: 10.0),
-        child: (!widget.path.contains("json")) ? Image.asset(widget.path, isAntiAlias: true,) :
+        child: (!widget.path.contains("json")) ? (
+            (widget.path.contains("svg")
+                ? SvgPicture.asset(widget.path)
+                : Image.asset(widget.path, isAntiAlias: true,)
+            )
+        ) :
         FutureBuilder<LottieComposition>(
           future: _composition,
           builder: (context, snapshot) {

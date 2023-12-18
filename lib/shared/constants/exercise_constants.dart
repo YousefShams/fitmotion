@@ -98,8 +98,6 @@ class ExerciseConsts {
     26: fitnessAccuracyThreshold,
   };
 
-
-
   static const angelNames = {
     11 : "Left shoulder",
     12 : "Right shoulder",
@@ -113,15 +111,17 @@ class ExerciseConsts {
 
   static final angleIndices = angelNames.keys.toList();
 
+  static final handIndices = [15,16];
+
   static const restTime = 20;
 
   static const countdownTime = 5;
 
   static const maxNumOfExercises = 25;
 
-  static const yogaExerciseTime = 30;
+  static const yogaExerciseTime = 6;
 
-  static const fitnessExerciseMoves = 5;
+  static const fitnessExerciseMoves = 1;
 
   static const secondsPerFitnessMove = 4;
 
@@ -133,4 +133,11 @@ class ExerciseConsts {
 
   static const speakEverySeconds = 10;
 
+  static const gameLandmarkRadius = 27.0;
+
+  static const gameLandmarkDimensionLength = gameLandmarkRadius*2.5;
+
+  static const agilityHandRadius = 20.0;
+
+  static const exerciseButtonHeight = 40.0;
 }

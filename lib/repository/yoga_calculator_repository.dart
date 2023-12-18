@@ -5,7 +5,7 @@ import 'package:fitmotion/repository/base_exercise_calculator_repository.dart';
 import 'package:fitmotion/repository/calculator_repository.dart';
 import '../model/angle_model.dart';
 import '../model/angle_result_model.dart';
-import '../model/exercise_frame_result.dart';
+import '../model/frame_angles_result.dart';
 import '../shared/constants/exercise_constants.dart';
 import '../shared/enums/activity_status_enum.dart';
 import '../shared/enums/activity_type_enum.dart';
@@ -19,21 +19,21 @@ class YogaExerciseRepository extends BaseExerciseCalculatorRepository {
   YogaExerciseRepository(this.poseAngles, this.side, this.directionVal);
 
   @override
-  ExerciseFrameResult getResults(userAngles, bool isCorrectDirection,
+  FrameAnglesResult getFrameResults(userAngles, bool isCorrectDirection,
       ActivityStatus status, bool isUserSideInversed) {
 
-    ExerciseFrameResult result;
+    FrameAnglesResult result;
 
     final Map<int, Angle?> startAngles = (!isUserSideInversed) ? poseAngles
         :CalculatorRepository.calculateInvertedAngles(poseAngles);
 
     final angleResults = calculateAllAnglesResult(userAngles, startAngles);
-    result = ExerciseFrameResult(angleResults, startAngles);
+    result = FrameAnglesResult(angleResults, startAngles);
 
     final purifiedSideResult = purifyBodySides(side, isUserSideInversed,
         userAngles, startAngles, result.angleResults);
 
-    result = ExerciseFrameResult(purifiedSideResult, result.destinationAngles);
+    result = FrameAnglesResult(purifiedSideResult, result.destinationAngles);
 
     if(!isCorrectDirection) {
       final errorResults = result.angleResults.map(
@@ -41,7 +41,7 @@ class YogaExerciseRepository extends BaseExerciseCalculatorRepository {
           ActivityStatus.poseFailed, CorrectionText.invalidBodyDirection())
         )
       );
-      return ExerciseFrameResult(errorResults, poseAngles);
+      return FrameAnglesResult(errorResults, poseAngles);
     }
     return result;
   }
@@ -90,22 +90,23 @@ class YogaExerciseRepository extends BaseExerciseCalculatorRepository {
   }
 
   @override
-  double calculateCurrentScore(Map<int, AngleResult> angleResults,
-      DateTime frameStartTime, currStatus) {
+  double calculateCurrentScore(double currentScore,
+      Map<int, AngleResult> angleResults, DateTime frameStartTime, currStatus) {
 
     final resultsKeys = angleResults.keys.toList();
+    double addFactor = 0;
 
     for(final key in resultsKeys) {
-      if(angleResults[key]!.isError) return 0;
+      if(angleResults[key]!.isError) return currentScore;
     }
 
     final poseAccuracy = CalculatorRepository.calculateAccuracyPercentage(angleResults) ?? 0;
 
     final frameTime = DateTime.now().difference(frameStartTime).inMilliseconds;
     //print("${(1000/frameTime).round()} FPS");
-    final double score = poseAccuracy/20.0 * frameTime/1000.0 *
+    addFactor = poseAccuracy/20.0 * frameTime/1000.0 *
         ExerciseConsts.yogaScoreMultiplier;
-    return score;
+    return addFactor + currentScore;
 
   }
 

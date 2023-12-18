@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:fitmotion/view/exercise_view/components/exercise_end_success.dart';
+import 'package:fitmotion/view/exercise_view/components/exercise_game_hit_landmark.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:fitmotion/shared/constants/assets_data.dart';
@@ -37,6 +38,13 @@ class ExerciseCameraWithLandmarks extends StatelessWidget {
                     children: cubit.landmarksLineWidgets,
                   ),
                 ),
+              ),
+              ...List.generate(cubit.landmarksGameHitLandmarksOffsets.length,
+                  (index) => ExerciseGameHitLandmark(
+                      sWidth: cubit.width,
+                      sHeight: cubit.height,
+                      offset: cubit.landmarksGameHitLandmarksOffsets[index]
+                  )
               ),
               ...cubit.landmarksCircleWidgets,
               Visibility(

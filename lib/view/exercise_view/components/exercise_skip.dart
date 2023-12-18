@@ -1,3 +1,4 @@
+import 'package:fitmotion/shared/constants/exercise_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:fitmotion/shared/styles/app_styles.dart';
 
@@ -21,11 +22,13 @@ class ExerciseSkip extends StatelessWidget {
                 splashColor: AppStyles.primaryColor.withOpacity(0.5),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
                 color: Colors.white,
-                child: const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 7, horizontal: 20),
-                  child: Text(
+                child: Container(
+                  alignment: Alignment.center,
+                  height: ExerciseConsts.exerciseButtonHeight,
+                  padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 20),
+                  child: const Text(
                     "Done", textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700,
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700,
                         color: AppStyles.primaryColorDarker),
                   ),
                 ),
@@ -35,8 +38,10 @@ class ExerciseSkip extends StatelessWidget {
             GestureDetector(
               onTap: onRotate,
               child: const CircleAvatar(
+                radius: ExerciseConsts.exerciseButtonHeight/2,
                 backgroundColor: Colors.white,
-                child: Icon(Icons.screen_rotation_rounded, color: AppStyles.primaryColorDarker),
+                child: Icon(Icons.screen_rotation_rounded,
+                    color: AppStyles.primaryColorDarker, size: 25,),
               ),
             )
           ],

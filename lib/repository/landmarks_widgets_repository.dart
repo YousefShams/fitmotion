@@ -1,4 +1,5 @@
 import 'package:collection/collection.dart';
+import 'package:fitmotion/view/exercise_view/components/exercise_hand_landmark.dart';
 import 'package:flutter/material.dart';
 import 'package:fitmotion/model/correction_landmark.dart';
 import 'package:fitmotion/shared/constants/exercise_constants.dart';
@@ -105,6 +106,23 @@ class LandmarksWidgetsRepository {
 
     return lines.toList();
   }
+
+  List<Widget> generateHandCircleWidgets(List<Landmark> landmarks, height, width,
+      frameDimensions) {
+
+    if(landmarks.length < 33) return [];
+
+    final uiLandmarks = getUiLandmarks(landmarks ,frameDimensions);
+
+    return List.generate(ExerciseConsts.handIndices.length, (i) =>
+        ExerciseHandLandmark(
+          landmark: uiLandmarks[ExerciseConsts.handIndices[i]],
+          sWidth: width, sHeight: height,
+          key: Key(i.toString()),
+        )
+    );
+  }
+
 
   Color _getLandmarkLineColor(List<int> part,  Map<int,AngleResult> anglesResults) {
     if(part[1]==12 || part[1]==23 ||part[1]==24) {

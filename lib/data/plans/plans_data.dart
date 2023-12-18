@@ -55,6 +55,25 @@ final dailyPlans = {
       {'name' : 'Leg Raises', 'length' : 5},
     ]
   },
+  "agilityArena" : {
+    "id": "agilityArena",
+    "title" : AppStrings.dailyPrograms,
+    "name": AppStrings.agilityArenaTitle,
+    "subtitle" : AppStrings.agilityArenaSubtitle,
+    "category": ActivityCategory.fullBody,
+    "animationPath": AssetsData.agilityDrillAnimation,
+    "exercises" : [
+      {"name": "Agility Drill", "length": 20},
+      {"name": "Jumping Jacks", "length": 10},
+      {"name": "Right Leg Kickback", "length": 10},
+      {"name": "Agility Drill", "length": 20},
+      {"name": "Left Leg Kickback", "length": 10},
+      {"name": "Squats", "length": 10},
+      {"name": "Jumping Jacks", "length": 10},
+      {"name": "Tree", "length": 30},
+      {"name": "Agility Drill", "length": 25},
+    ]
+  },
   "dailyFatBurner" : {
     "id": "dailyFatBurner",
     "title" : AppStrings.dailyPrograms,
@@ -82,6 +101,7 @@ final dailyPlans = {
       {"name": "Downdog", "length": 15},
     ]
   },
+
   "core" : {
     "id": "core",
     "title" : AppStrings.dailyWorkout,

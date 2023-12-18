@@ -73,11 +73,12 @@ class CoachReportCubit extends Cubit<CoachReportState> {
     for (var pose in poses) { posesBenefits.addAll(pose.categories); }
     for (var benefitType in allBenefits) {
       final benefitsLength = posesBenefits.where((e) => e==benefitType).length;
-      if(benefitsLength >= benefitsCurrentNumber) {
+      if(benefitsLength > benefitsCurrentNumber) {
         mostBenefit = benefitType;
         benefitsCurrentNumber = benefitsLength;
       }
     }
+    if(benefitsCurrentNumber==0) mostBenefit = ActivityCategory.fullBody;
     return AppStrings.categoriesStrings[mostBenefit ?? ActivityCategory.fullBody]!;
   }
 

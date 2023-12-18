@@ -1,6 +1,7 @@
 // ignore_for_file: non_constant_identifier_names
 import 'package:fitmotion/shared/constants/assets_data.dart';
 import 'package:fitmotion/shared/constants/exercise_constants.dart';
+import 'package:fitmotion/shared/enums/fitness_type.dart';
 import 'package:fitmotion/shared/enums/user_goals_enum.dart';
 import '../../shared/enums/activity_categories_enum.dart';
 import '../../shared/services/utils.dart';
@@ -27,6 +28,26 @@ List<Map<String,dynamic>> FitnessExercisesData = [
         lWaist: 180.0, rWaist: 180.0, lKnee: 180.0, rKnee: 180.0),
     "isSideRight" : true,
     "directionVal" : [25,5],
+  },
+
+  {
+    "name"      : "Agility Drill",
+    "imageUrl" : AssetsData.agilityDrillAnimation,
+    "description": "In agility drill, you need to be quick. This is not just a game of physical speed, but also mental alertness.\n\nA series of balls will appear on the screen and you have to smash them as fast as possible.",
+    "benefits": "Enhances reaction time and coordination by swiftly smashing appearing balls on the screen. It's a dynamic and fun workout that boosts both physical and cognitive abilities, contributing to stress reduction and cardiovascular health.",
+    "difficulty": 1,
+    "met" : 6.0,
+    "categories": <ActivityCategory>[ActivityCategory.fullBody],
+    "achievedGoals" : <UserGoal> [UserGoal.stayFit, UserGoal.buildingMuscles, UserGoal.fatLoss],
+    "side" : false,
+    "length" : 5,
+    "isSideRight" : null,
+    "directionVal" : [95, 95],
+    "fitnessType" : FitnessType.agility.name,
+    "startAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
+        lWaist: null, rWaist: null, lKnee: null, rKnee: null),
+    "endAngles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
+        lWaist: null, rWaist: null, lKnee: null, rKnee: null),
   },
 
   {
@@ -383,5 +404,6 @@ List<Map<String,dynamic>> FitnessExercisesData = [
     "isSideRight" : true,
     "directionVal" : [25,330],
  },
+
 
 ];

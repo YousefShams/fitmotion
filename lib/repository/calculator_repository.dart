@@ -292,10 +292,10 @@ class CalculatorRepository {
   }
 
   bool calculateCorrectDirection(List<Landmark> landmarks,
-      List<double> directionVal, bool isUserInversed, double poseDirection) {
+      List<double>? directionVal, bool isUserInversed, double poseDirection) {
 
     const linePoints = ExerciseConsts.directionLine;
-    if (max(linePoints.first, linePoints.last) < landmarks.length) {
+    if (max(linePoints.first, linePoints.last) < landmarks.length && directionVal!=null) {
 
       const bodyPoints = ExerciseConsts.rightBodyPart;
       final bodyDirection = CalculatorRepository.calculateDirectionWithHorizontal(

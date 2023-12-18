@@ -62,6 +62,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
   List<Widget> landmarksLineWidgets = [];
   List<Widget> landmarksCircleWidgets = [];
+  List<Offset> landmarksGameHitLandmarksOffsets = [];
 
   List<double> accuracies = [];
   double prevCurrentScore = 0;
@@ -99,7 +100,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   double fitnessVolume = AudioService.defaultVolume;
 
   bool isExerciseTrackerEmpty = true;
-  final mirrorCheckerInfo = MirrorCheckerInfo();
+  var mirrorCheckerInfo = MirrorCheckerInfo();
 
   int get timesRemaining => exercise.length - currExerciseCounter;
   bool get isNotInLast5 => !(timesRemaining<=5 && timesRemaining!=exercise.length);
@@ -118,7 +119,6 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     exercise = exercisePose;
     currStatus = exercise.calculator.getInitialStatus();
     final isPoseMirrored = exercise.calculator.isMirrored();
-    final exerciseCalculator = exercise.calculator;
     await Wakelock.enable();
     await getDataFromLocal();
 
@@ -187,100 +187,40 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
             if(userOrientationMatch && inFrame)  {
 
-              final isUserInversed = detectorRepo.detectIsUserSideInversed(
-                  landmarks, exercise.isSideRight);
+              final exerciseResults = await exercise.calculator.calculateExerciseResults(
+                  exercise, landmarks, currStatus, isPoseMirrored, shouldMirrorResults,
+                  accuracies, currentScore, prevCurrentScore, coachErrors,
+                  reportErrors, startTime, statusRepo, prevDifferentStatus,
+                  width, height, landmarkUiRepo, guideVisible, frameDimensions,
+                  guideScreenFactor, isNotInLast5, lastSpeak, errorDisplayRepo,
+                  detectorRepo, calculatorRepo, mirrorCheckerInfo,
+                  landmarksGameHitLandmarksOffsets
+              );
 
-              //calculating the angles from the landmarks by using an equation
-              final angles = detectorRepo.calculateAnglesFromLandmarks(landmarks);
+              mirrorCheckerInfo = exerciseResults.mirrorCheckerInfo;
+              accuracies = exerciseResults.accuracies.toList();
+              currentScore = exerciseResults.currentScore;
+              prevCurrentScore = exerciseResults.prevCurrentScore;
+              currStatus = exerciseResults.currStatus;
+              landmarkCorrectRotationAngle = exerciseResults.landmarkCorrectRotationAngle;
+              prevDifferentStatus = exerciseResults.prevDifferentStatus;
+              coachErrors = exerciseResults.coachErrors;
+              reportErrors = exerciseResults.reportErrors;
+              landmarksLineWidgets = exerciseResults.landmarksLineWidgets;
+              landmarksCircleWidgets = exerciseResults.landmarksCircleWidgets;
+              landmarksGameHitLandmarksOffsets = exerciseResults.landmarksGameHitLandmarksOffsets.toList();
 
-
-              final destinationDir = exerciseCalculator.getDestinationDirection(
-                  angles, currStatus);
-
-
-              final isCorrectDirection = calculatorRepo.calculateCorrectDirection(
-                  landmarks, exercise.directionVal, isUserInversed, destinationDir);
-
-              //comparing the calculated angles with the real pose angles
-              final frameResults = exerciseCalculator.getResults(angles,
-                  isCorrectDirection, currStatus, isUserInversed);
-
-
-              final isCurrentSideRight = detectorRepo.isUserCurrentSideRight(
-                  isUserInversed, exercise.isSideRight);
-
-
-              mirrorCheckerInfo.addItem(isCurrentSideRight, landmarks,
-                  angles, frameResults.angleResults);
-
-
-              final angleResults = exerciseCalculator.purifyResults(
-                  frameResults.angleResults, isPoseMirrored,
-                  isCurrentSideRight, shouldMirrorResults);
-
-
-              accuracies = CalculatorRepository.calculateAccuracyList(
-                  angleResults, currentScore, exercise.calculator.getType(),
-                  exercise.length, accuracies.toList());
-
-
-              coachErrors = detectorRepo.calculateReportErrors(angleResults,
-                coachErrors, startTime, isSpeech: true);
-
-
-              final newStatus = statusRepo.updateStatus(frameResults, exercise,
-                  currStatus, coachErrors);
-
-              if(newStatus != currStatus) prevDifferentStatus = currStatus;
-
-              currStatus = newStatus;
-
-              final correctedLandmarks = detectorRepo.getCorrectedLandmarkForMostError(
-                  coachErrors, landmarks, exercise,
-                  frameResults.destinationAngles, isCorrectDirection);
-
-
-              landmarkCorrectRotationAngle = detectorRepo.getCorrectRotationAngle(
-                  landmarks, correctedLandmarks, destinationDir,
-                  isUserInversed, exercise.calculator.getType());
-
-              prevCurrentScore = currentScore;
-
-
-              currentScore += exerciseCalculator.calculateCurrentScore(
-                  angleResults, startTime, currStatus);
-
+              final hasSpoke = exerciseResults.hasSpoke;
+              final isCorrectDirection = exerciseResults.isCorrectDirection;
 
               handleScorePointsAnimation();
-
-              final closeToEndPercentages = exerciseCalculator
-                  .getAnglesCloseToEndPercentages(angles,angleResults, isUserInversed);
-
-
-              landmarksCircleWidgets = landmarkUiRepo.generateLandmarkCircleWidgets(
-                  landmarks, height, width, closeToEndPercentages, guideVisible,
-                  frameDimensions, exercise.calculator.getType());
-
-
-              //list of widgets that is drawn between each two points
-              landmarksLineWidgets = landmarkUiRepo.generateLandmarkLineWidgets(
-                  landmarks, correctedLandmarks, height, width, angleResults,
-                  guideVisible, guideScreenFactor, frameDimensions);
-
-              reportErrors = detectorRepo.calculateReportErrors(angleResults,
-                  reportErrors, startTime, isSpeech: false);
-
-              final hasSpoke = await errorDisplayRepo.speakExerciseErrors(
-                  coachErrors, lastSpeak, angleResults, exercise.calculator.getType(),
-                  isPoseMirrored, isNotInLast5);
 
               handleLastSpeakError(hasSpoke);
 
               handleGuideAnimation(hasSpoke, isCorrectDirection);
 
               lastSpeak = await successSpeechRepo.speakCheers(lastSpeak,
-                  prevCurrentScore, currentScore, isNotInLast5,
-                  exercise, timesRemaining);
+                  prevCurrentScore, currentScore, isNotInLast5, exercise, timesRemaining);
 
             }
 
@@ -351,10 +291,13 @@ class ExerciseCubit extends Cubit<ExerciseState> {
         if(timesRemaining > 0) {
           secondsElapsed++;
           prevExerciseCounter = currExerciseCounter;
+
           currExerciseCounter = calculatorRepo.updateTimesPerformed(currentScore,
               currExerciseCounter, exercise.calculator.getType(), inExerciseList);
+
           lastSpeak = await successSpeechRepo.speakLast5Count(prevExerciseCounter,
               currExerciseCounter, exercise.length, lastSpeak);
+
           emit(ExerciseExerciseCounterState());
         }
       }

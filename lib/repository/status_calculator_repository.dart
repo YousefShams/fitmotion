@@ -1,6 +1,6 @@
 
 // ignore_for_file: curly_braces_in_flow_control_structures
-import 'package:fitmotion/model/exercise_frame_result.dart';
+import 'package:fitmotion/model/frame_angles_result.dart';
 import 'package:fitmotion/repository/calculator_repository.dart';
 import '../model/activity_model.dart';
 import '../shared/constants/exercise_constants.dart';
@@ -9,7 +9,7 @@ import '../shared/enums/activity_type_enum.dart';
 
 class StatusCalculatorRepository {
 
-  ActivityStatus updateStatus(ExerciseFrameResult frameResults, Activity pose,
+  ActivityStatus updateStatus(FrameAnglesResult frameResults, Activity pose,
       ActivityStatus currentStatus, Map<int,int> speechErrors) {
 
     if(pose.calculator.getType() == ActivityType.yoga) {

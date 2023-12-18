@@ -1,7 +1,7 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 import 'dart:math';
 import 'package:fitmotion/model/correction_text.dart';
-import 'package:fitmotion/model/exercise_frame_result.dart';
+import 'package:fitmotion/model/frame_angles_result.dart';
 import 'package:fitmotion/shared/constants/exercise_constants.dart';
 import 'package:fitmotion/shared/enums/correction_type_enum.dart';
 import '../model/angle_model.dart';
@@ -49,7 +49,7 @@ class FitnessExerciseRepository extends BaseExerciseCalculatorRepository {
   }
 
   @override
-  ExerciseFrameResult getResults(Map<int,Angle> userAngles, bool isCorrectDirection,
+  FrameAnglesResult getFrameResults(Map<int,Angle> userAngles, bool isCorrectDirection,
       ActivityStatus status, bool isUserSideInversed) {
 
     Map<int,AngleResult> result;
@@ -81,10 +81,10 @@ class FitnessExerciseRepository extends BaseExerciseCalculatorRepository {
     });
 
     if(!isCorrectDirection) {
-      return ExerciseFrameResult(errorResults, destinationAngles);
+      return FrameAnglesResult(errorResults, destinationAngles);
     }
 
-    return ExerciseFrameResult(result, destinationAngles);
+    return FrameAnglesResult(result, destinationAngles);
   }
 
 
@@ -164,9 +164,12 @@ class FitnessExerciseRepository extends BaseExerciseCalculatorRepository {
   }
 
   @override
-  double calculateCurrentScore(Map<int, AngleResult> angleResults, DateTime frameStartTime, currStatus) {
-    if(currStatus == ActivityStatus.end) return ExerciseConsts.fitnessScoreAddFactor.toDouble();
-    return 0;
+  double calculateCurrentScore(double currentScore,
+      Map<int, AngleResult> angleResults, DateTime frameStartTime, currStatus) {
+    final double addFactor;
+    if(currStatus == ActivityStatus.end) addFactor = ExerciseConsts.fitnessScoreAddFactor.toDouble();
+    else { addFactor = 0; }
+    return addFactor + currentScore;
   }
 
   @override

@@ -1,3 +1,4 @@
+import 'package:fitmotion/view/plans_view/components/plan_discover.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fitmotion/data/local/local_api.dart';
@@ -39,6 +40,7 @@ class PlansScreen extends StatelessWidget {
                   ListView.builder(
                     physics: const NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
+                    padding: EdgeInsets.zero,
                     itemCount: cubit.monthlyPlans.length,
                     itemBuilder: (context, index) => PlanButton(
                       monthlyPlan: cubit.monthlyPlans[index],
@@ -97,6 +99,8 @@ class PlansScreen extends StatelessWidget {
                       ],
                     ),
                   ),
+                  const PlanDiscover(),
+                  const SizedBox(height: 70)
                 ],
               ),
             ),

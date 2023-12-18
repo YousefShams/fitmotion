@@ -170,10 +170,11 @@ class RecommendationRepository {
 
     while(progressionNum>0 && recommendedPoses.length <= ExerciseConsts.maxNumOfExercises) {
 
-      final pose = exercises[ Random().nextInt(exercises.length) ];
+      final pose = exercises[Random().nextInt(exercises.length)];
       if (pose.difficulty <= level) {
-        recommendedPoses.add(pose);
-        progressionNum-= pose.difficulty;
+        final recommendedPose = pose..setLength(pose.length*5);
+        recommendedPoses.add(recommendedPose);
+        progressionNum-= recommendedPose.difficulty;
       }
     }
     return recommendedPoses.toList();

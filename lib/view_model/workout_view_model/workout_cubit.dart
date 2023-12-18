@@ -80,7 +80,7 @@ class WorkoutCubit extends Cubit<WorkoutState> {
     emit(WorkoutSearchState());
   }
 
-  void onPosePressed(context, pose) {
+  void onPosePressed(context, Activity pose) {
     ExerciseVariables.setExerciseMode(ExerciseMode.practice);
     ExerciseVariables.setExercises([pose]);
     Navigator.pushNamed(context, AppRoutes.poseDetailsRoute,

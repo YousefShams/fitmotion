@@ -25,45 +25,46 @@ class ExploreScreen extends StatelessWidget {
       body: ListView(
         children: [
           const ExploreTitle(),
-          const PageSubtitle(subtitle: AppStrings.dailyPrograms),
-          ListView.builder(
-            physics: const NeverScrollableScrollPhysics(),
-            shrinkWrap: true,
-            itemCount: programs.length,
-            padding: EdgeInsets.zero,
-            itemBuilder: (context, index) => ExploreButton(
-              color: AppStyles.exploreColors[index],
-              dailyPlan: programs[index],
-              index: index,
-            )
+          ExpansionTile(
+            tilePadding: const EdgeInsetsDirectional.only(end: 20),
+            childrenPadding: EdgeInsets.zero,
+            shape: Border.all(width: 0, color: Theme.of(context).scaffoldBackgroundColor),
+            initiallyExpanded: true,
+            title: const PageSubtitle(subtitle: AppStrings.dailyPrograms),
+            children: List.generate(programs.length, (index) =>
+                ExploreButton(
+                  color: AppStyles.exploreColors[index],
+                  dailyPlan: programs[index],
+                  index: index,
+                )
+            )),
+          ExpansionTile(
+              tilePadding: const EdgeInsetsDirectional.only(end: 20),
+              childrenPadding: EdgeInsets.zero,
+              shape: Border.all(width: 0, color: Theme.of(context).scaffoldBackgroundColor),
+              initiallyExpanded: true,
+              title: const PageSubtitle(subtitle: AppStrings.dailyYoga),
+              children: List.generate(yogaPlans.length, (index) =>
+                  ExploreButton(
+                    color: AppStyles.exploreColors[index+programs.length],
+                    dailyPlan: yogaPlans[index],
+                    index: index,
+                  )
+              )
           ),
-          const PageSubtitle(subtitle: AppStrings.dailyYoga),
-          ListView.builder(
-            padding: EdgeInsets.zero,
-            physics: const NeverScrollableScrollPhysics(),
-            shrinkWrap: true,
-            itemCount: yogaPlans.length,
-            itemBuilder: (context, index) {
-              return ExploreButton(
-                color: AppStyles.exploreColors[index+programs.length],
-                dailyPlan: yogaPlans[index],
-                index: index,
-              );
-            },
-          ),
-          const PageSubtitle(subtitle: AppStrings.dailyWorkout),
-          ListView.builder(
-            padding: EdgeInsets.zero,
-            physics: const NeverScrollableScrollPhysics(),
-            shrinkWrap: true,
-            itemCount: plans.length,
-            itemBuilder: (context, index) {
-              return ExploreButton(
-                color: AppStyles.exploreColors[index+programs.length+yogaPlans.length],
-                dailyPlan: plans[index],
-                index: index,
-              );
-            },
+          ExpansionTile(
+              tilePadding: const EdgeInsetsDirectional.only(end: 20),
+              childrenPadding: EdgeInsets.zero,
+              shape: Border.all(width: 0, color: Theme.of(context).scaffoldBackgroundColor),
+              initiallyExpanded: true,
+              title: const PageSubtitle(subtitle: AppStrings.dailyWorkout),
+              children: List.generate(plans.length, (index) =>
+                  ExploreButton(
+                    color: AppStyles.exploreColors[index+programs.length+yogaPlans.length],
+                    dailyPlan: plans[index],
+                    index: index,
+                  )
+              )
           ),
           const SizedBox(height: 10)
         ]

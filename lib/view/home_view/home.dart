@@ -43,10 +43,8 @@ class _HomeScreenState extends State<HomeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 HomeWeekGoal(
-                  weeklyTrackers: cubit.weeklyTrackers,
-                  weekStartDate: cubit.weekStartDate,
-                  weekGoalNumber: weekGoalNumber,
-                  updateWeekGoal: updateWeekGoal
+                  weeklyTrackers: cubit.weeklyTrackers, weekStartDate: cubit.weekStartDate,
+                  weekGoalNumber: weekGoalNumber, updateWeekGoal: updateWeekGoal
                 ),
                 HomeContinue(height: screenHeight, prevPosesLen: cubit.user!.previousPosesNames.length, globalKey: cubit.journeyKey,),
                 HomeTraining(screenHeight, () { cubit.toggleNavBar(1, context); }, globalKey: cubit.trainingKey,),

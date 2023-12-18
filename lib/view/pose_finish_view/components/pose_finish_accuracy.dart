@@ -53,7 +53,7 @@ class PoseFinishPercentage extends StatelessWidget {
                   Text(
                       valueString, textAlign: TextAlign.center,
                       style: const TextStyle(
-                        fontSize: 22,
+                        fontSize: 30,
                         fontWeight: FontWeight.w700,
                         color: AppStyles.primaryColor,
                       )
@@ -61,7 +61,7 @@ class PoseFinishPercentage extends StatelessWidget {
                   Text(
                     title, textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 15.25,
+                      fontSize: 15.0,
                       fontWeight: FontWeight.w600,
                       color:Colors.blueGrey[100]!.withOpacity(0.8),
                     )
