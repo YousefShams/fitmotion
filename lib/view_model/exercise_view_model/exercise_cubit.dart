@@ -55,7 +55,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   //VARIABLES
   CameraController? camController;
   late Map<String, double?> frameDimensions;
-  late final PoseDetector model = PoseDetector(options: PoseDetectorOptions(model: PoseDetectionModel.accurate));
+  late final PoseDetector model;
 
 
   bool isDetecting = false;
@@ -120,6 +120,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     exercise = exercisePose;
     currStatus = exercise.calculator.getInitialStatus();
     final isPoseMirrored = exercise.calculator.isMirrored();
+    model = PoseDetector(options: PoseDetectorOptions(model: exercise.calculator.getModelType()));
     await Wakelock.enable();
     await getDataFromLocal();
 
@@ -136,7 +137,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
       camController?.initialize().then((value) async {
         isCamInit = true;
 
-        await rotateCamera(context,init:true);
+        await rotateCamera(context, init:true);
 
         emit(ExerciseCameraInitializedState());
 

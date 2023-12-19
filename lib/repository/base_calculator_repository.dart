@@ -1,5 +1,6 @@
 import 'package:fitmotion/model/agility_game_object.dart';
 import 'package:fitmotion/repository/status_calculator_repository.dart';
+import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 import '../model/activity_model.dart';
 import '../model/exercise_results.dart';
 import '../model/landmark_model.dart';
@@ -16,6 +17,7 @@ abstract class BaseCalculatorRepository {
 
   ActivityType getType();
 
+  PoseDetectionModel getModelType();
 
   ActivityStatus getInitialStatus();
 

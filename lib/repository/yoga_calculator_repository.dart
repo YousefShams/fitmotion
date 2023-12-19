@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:fitmotion/model/correction_text.dart';
 import 'package:fitmotion/repository/base_exercise_calculator_repository.dart';
 import 'package:fitmotion/repository/calculator_repository.dart';
+import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 import '../model/angle_model.dart';
 import '../model/angle_result_model.dart';
 import '../model/frame_angles_result.dart';
@@ -172,4 +173,6 @@ class YogaExerciseRepository extends BaseExerciseCalculatorRepository {
     return directionVal.first;
   }
 
+  @override
+  PoseDetectionModel getModelType() => PoseDetectionModel.accurate;
 }

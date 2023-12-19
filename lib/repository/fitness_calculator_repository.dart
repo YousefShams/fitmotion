@@ -4,6 +4,7 @@ import 'package:fitmotion/model/correction_text.dart';
 import 'package:fitmotion/model/frame_angles_result.dart';
 import 'package:fitmotion/shared/constants/exercise_constants.dart';
 import 'package:fitmotion/shared/enums/correction_type_enum.dart';
+import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 import '../model/angle_model.dart';
 import '../model/angle_result_model.dart';
 import '../shared/enums/activity_status_enum.dart';
@@ -342,4 +343,7 @@ class FitnessExerciseRepository extends BaseExerciseCalculatorRepository {
     final isEndDestinationAngle = status==ActivityStatus.outOfRange && closerToEnd;
     return isEndDestinationAngle ? directionVal.last : directionVal.first;
   }
+
+  @override
+  PoseDetectionModel getModelType() => PoseDetectionModel.accurate;
 }

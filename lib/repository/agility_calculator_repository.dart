@@ -5,6 +5,7 @@ import 'package:fitmotion/repository/status_calculator_repository.dart';
 import 'package:fitmotion/shared/constants/exercise_constants.dart';
 import 'package:fitmotion/shared/enums/activity_type_enum.dart';
 import 'package:flutter/material.dart';
+import 'package:google_mlkit_pose_detection/src/pose_detector.dart';
 import '../model/activity_model.dart';
 import '../model/exercise_results.dart';
 import '../model/landmark_model.dart';
@@ -152,4 +153,7 @@ class AgilityCalculatorRepository implements BaseCalculatorRepository{
   Map<int, bool> isMirrored() {
     return ExerciseConsts.angleIndices.asMap().map((i, value) => MapEntry(i, false));
   }
+
+  @override
+  PoseDetectionModel getModelType() => PoseDetectionModel.base;
 }
