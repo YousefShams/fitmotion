@@ -1,5 +1,4 @@
-import 'dart:ui';
-
+import 'package:fitmotion/model/agility_game_object.dart';
 import 'package:fitmotion/repository/status_calculator_repository.dart';
 import '../model/activity_model.dart';
 import '../model/exercise_results.dart';
@@ -29,6 +28,6 @@ abstract class BaseCalculatorRepository {
     bool guideVisible, Map<String, double?> frameDimensions, int guideScreenFactor,
     bool isNotInLast5, DateTime lastSpeak, ErrorSpeechRepository errorSpeechRepo,
     DetectorRepository detectorRepo, CalculatorRepository calculatorRepo,
-    MirrorCheckerInfo mirrorCheckerInfo, List<Offset> landmarksGameHitLandmarksOffsets
+    MirrorCheckerInfo mirrorCheckerInfo, List<AgilityGameObject> landmarksGameHitLandmarksOffsets
   );
 }

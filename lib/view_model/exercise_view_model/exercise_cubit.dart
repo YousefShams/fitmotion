@@ -20,6 +20,7 @@ import 'package:fitmotion/shared/constants/exercise_constants.dart';
 import 'package:fitmotion/shared/services/audio_service.dart';
 import 'package:fitmotion/shared/services/utils.dart';
 import '../../model/activity_model.dart';
+import '../../model/agility_game_object.dart';
 import '../../repository/detector_repository.dart';
 import '../../repository/landmarks_widgets_repository.dart';
 import '../../repository/mirror_checker_repository.dart';
@@ -62,7 +63,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
   List<Widget> landmarksLineWidgets = [];
   List<Widget> landmarksCircleWidgets = [];
-  List<Offset> landmarksGameHitLandmarksOffsets = [];
+  List<AgilityGameObject> landmarksGameHitObjects = [];
 
   List<double> accuracies = [];
   double prevCurrentScore = 0;
@@ -194,7 +195,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
                   width, height, landmarkUiRepo, guideVisible, frameDimensions,
                   guideScreenFactor, isNotInLast5, lastSpeak, errorDisplayRepo,
                   detectorRepo, calculatorRepo, mirrorCheckerInfo,
-                  landmarksGameHitLandmarksOffsets
+                  landmarksGameHitObjects
               );
 
               mirrorCheckerInfo = exerciseResults.mirrorCheckerInfo;
@@ -208,7 +209,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
               reportErrors = exerciseResults.reportErrors;
               landmarksLineWidgets = exerciseResults.landmarksLineWidgets;
               landmarksCircleWidgets = exerciseResults.landmarksCircleWidgets;
-              landmarksGameHitLandmarksOffsets = exerciseResults.landmarksGameHitLandmarksOffsets.toList();
+              landmarksGameHitObjects = exerciseResults.landmarksGameHitLandmarksOffsets.toList();
 
               final hasSpoke = exerciseResults.hasSpoke;
               final isCorrectDirection = exerciseResults.isCorrectDirection;

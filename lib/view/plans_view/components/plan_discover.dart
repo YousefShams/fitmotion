@@ -40,9 +40,13 @@ class PlanDiscover extends StatelessWidget {
                     ],
                   ),
                 ),
-                  Expanded(flex:2,child: Transform.scale(
-                      scale: 1.3,
-                      child: SvgPicture.asset(AssetsData.agilityDrillImage, height: 95)))
+                  Expanded(
+                      flex:2,
+                      child: Transform.scale(
+                          scale: 1.3,
+                          child: SvgPicture.asset(AssetsData.agilityDrillImage, height: 95)
+                      )
+                  )
               ],
             ),
           ],

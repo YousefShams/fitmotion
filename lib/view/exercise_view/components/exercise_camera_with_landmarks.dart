@@ -39,11 +39,11 @@ class ExerciseCameraWithLandmarks extends StatelessWidget {
                   ),
                 ),
               ),
-              ...List.generate(cubit.landmarksGameHitLandmarksOffsets.length,
+              ...List.generate(cubit.landmarksGameHitObjects.length,
                   (index) => ExerciseGameHitLandmark(
                       sWidth: cubit.width,
                       sHeight: cubit.height,
-                      offset: cubit.landmarksGameHitLandmarksOffsets[index]
+                      gameObject: cubit.landmarksGameHitObjects[index]
                   )
               ),
               ...cubit.landmarksCircleWidgets,

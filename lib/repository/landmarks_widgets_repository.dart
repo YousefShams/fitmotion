@@ -1,5 +1,5 @@
 import 'package:collection/collection.dart';
-import 'package:fitmotion/view/exercise_view/components/exercise_hand_landmark.dart';
+import 'package:fitmotion/view/exercise_view/components/exercise_agility_part_landmark.dart';
 import 'package:flutter/material.dart';
 import 'package:fitmotion/model/correction_landmark.dart';
 import 'package:fitmotion/shared/constants/exercise_constants.dart';
@@ -114,9 +114,9 @@ class LandmarksWidgetsRepository {
 
     final uiLandmarks = getUiLandmarks(landmarks ,frameDimensions);
 
-    return List.generate(ExerciseConsts.handIndices.length, (i) =>
-        ExerciseHandLandmark(
-          landmark: uiLandmarks[ExerciseConsts.handIndices[i]],
+    return List.generate(ExerciseConsts.agilityPartsIndices.length, (i) =>
+        ExerciseAgilityPartLandmark(
+          landmark: uiLandmarks[ExerciseConsts.agilityPartsIndices[i]],
           sWidth: width, sHeight: height,
           key: Key(i.toString()),
         )

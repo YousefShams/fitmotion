@@ -3,6 +3,8 @@ import 'package:fitmotion/model/mirror_checker_info.dart';
 import 'package:fitmotion/shared/enums/activity_status_enum.dart';
 import 'package:flutter/widgets.dart';
 
+import 'agility_game_object.dart';
+
 class ExerciseResults {
   final MirrorCheckerInfo mirrorCheckerInfo;
   final List<double> accuracies;
@@ -17,7 +19,7 @@ class ExerciseResults {
   final bool isCorrectDirection;
   final List<Widget> landmarksCircleWidgets;
   final List<Widget> landmarksLineWidgets;
-  final List<Offset> landmarksGameHitLandmarksOffsets;
+  final List<AgilityGameObject> landmarksGameHitLandmarksOffsets;
 
   const ExerciseResults(
       this.mirrorCheckerInfo,

@@ -33,10 +33,10 @@ List<Map<String,dynamic>> FitnessExercisesData = [
   {
     "name"      : "Agility Drill",
     "imageUrl" : AssetsData.agilityDrillAnimation,
-    "description": "In agility drill, you need to be quick. This is not just a game of physical speed, but also mental alertness.\n\nA series of balls will appear on the screen and you have to smash them as fast as possible.",
+    "description": "In agility drill, you need to be quick. This is not just a game of physical speed, but also mental alertness.\n\nA series of balls will appear on the screen and you have to smash them as fast as possible with your hand or legs.",
     "benefits": "Enhances reaction time and coordination by swiftly smashing appearing balls on the screen. It's a dynamic and fun workout that boosts both physical and cognitive abilities, contributing to stress reduction and cardiovascular health.",
     "difficulty": 1,
-    "met" : 6.0,
+    "met" : 3.0,
     "categories": <ActivityCategory>[ActivityCategory.fullBody],
     "achievedGoals" : <UserGoal> [UserGoal.stayFit, UserGoal.buildingMuscles, UserGoal.fatLoss],
     "side" : false,

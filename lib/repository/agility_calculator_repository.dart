@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:fitmotion/model/agility_game_object.dart';
 import 'package:fitmotion/repository/base_calculator_repository.dart';
 import 'package:fitmotion/repository/status_calculator_repository.dart';
 import 'package:fitmotion/shared/constants/exercise_constants.dart';
@@ -16,59 +17,71 @@ import 'landmarks_widgets_repository.dart';
 
 class AgilityCalculatorRepository implements BaseCalculatorRepository{
 
-  List<int> calculateHitObjectsIndices(List<Landmark> landmarks,
-      List<Offset> gameObjectsOffsets, double width, double height) {
-    final handLandmarks = landmarks.where((l) => ExerciseConsts.handIndices.contains(l.index)).toList();
-    List<int> hitGameObjectsIndices = [];
-    for(var handLandmarkNorm in handLandmarks) {
-      int gameObjectIndex = 0;
+  List<String> calculateHitObjectsIndices(List<Landmark> landmarks,
+      List<AgilityGameObject> gameObjects, double width, double height) {
+    final agilityLandmarks = landmarks.where((l) =>
+        ExerciseConsts.agilityPartsIndices.contains(l.index)).toList();
+
+    List<String> hitGameObjectsIds = [];
+    for(var agilityPartLandmarkNorm in agilityLandmarks) {
       const gameObjectRadius = ExerciseConsts.gameLandmarkRadius;
-      final handLandmark = handLandmarkNorm.copyWith(handLandmarkNorm.x*width,
-          handLandmarkNorm.y*height);
+      final agilityLandmark = agilityPartLandmarkNorm.copyWith(
+          agilityPartLandmarkNorm.x*width, agilityPartLandmarkNorm.y*height);
 
-      for(var gameObjectOffset in gameObjectsOffsets) {
+      for(var gameObject in gameObjects) {
 
-        final gameObjectLandmark = Landmark((gameObjectOffset.dx*width)+gameObjectRadius,
-            (gameObjectOffset.dy*height)+gameObjectRadius, 0, "", -1, -1);
+        final gameObjectLandmark = Landmark((gameObject.offset.dx*width)+gameObjectRadius,
+            (gameObject.offset.dy*height)+gameObjectRadius, 0, "", -1, -1);
 
         final distance = CalculatorRepository.calculateDistanceBetweenTwoLandmarks(
-            handLandmark, gameObjectLandmark);
+            agilityLandmark, gameObjectLandmark);
 
-        final isTouching = distance < (gameObjectRadius*2);
-        if(isTouching) { hitGameObjectsIndices.add(gameObjectIndex); }
-        gameObjectIndex++;
+        final isTouching = distance < (gameObjectRadius+ExerciseConsts.agilityPartRadius);
+        if(isTouching) { hitGameObjectsIds.add(gameObject.id); }
       }
     }
-    return hitGameObjectsIndices.toList();
+    return hitGameObjectsIds.toList();
   }
 
-  double calculateCurrentScore(bool isHit, double currentScore) {
-    if(isHit) return currentScore+ExerciseConsts.fitnessScoreAddFactor;
-    return currentScore;
+  List<AgilityGameObject> getNonTimeOutObjects(List<AgilityGameObject> gameObjects){
+    return gameObjects.where((object) => object.secondsRemaining>0).toList();
   }
 
-  List<double> calculateAccuracy(List<double> accuracies, bool isHit,
+  double calculateCurrentScore(int numOfHitObjects, double currentScore) {
+    return currentScore+(ExerciseConsts.fitnessScoreAddFactor*numOfHitObjects);
+  }
+
+  List<double> calculateAccuracy(List<double> accuracies, int numOfHitObjects,
       double currentScore, int exerciseLength) {
-    if(isHit) return [currentScore/ExerciseConsts.fitnessScoreAddFactor/exerciseLength*100];
+    if(numOfHitObjects!=0) {
+      return [currentScore / ExerciseConsts.fitnessScoreAddFactor / exerciseLength * 100];
+    }
     return accuracies.toList();
   }
 
-  List<Offset> calculateGameObjectOffset(bool isHit, List<Offset> gameObjectsOffsets,
-      List<int> hitGameObjectsIndices, double width, double height) {
+  List<AgilityGameObject> calculateGameObjectOffsets(
+      List<AgilityGameObject> existingGameObjectsOffsets,
+      List<String> hitGameObjectsIds, double width, double height, double accuracy) {
 
-    List<Offset> newGameObjectsOffsets = gameObjectsOffsets.toList();
-    gameObjectsOffsets.asMap().forEach((index, value) {
-      if(hitGameObjectsIndices.contains(index)) newGameObjectsOffsets.removeAt(index);
-    });
+    List<AgilityGameObject> newGameObjectsOffsets = existingGameObjectsOffsets.toList();
+
+    for (var gameObject in existingGameObjectsOffsets) {
+      if(hitGameObjectsIds.contains(gameObject.id)) newGameObjectsOffsets.removeWhere((obj)=> obj.id==gameObject.id);
+    }
 
     final rand = Random();
     const radius = ExerciseConsts.gameLandmarkDimensionLength;
     const buttonsHeight = ExerciseConsts.exerciseButtonHeight;
-    final randomX = (rand.nextInt((width-radius).toInt()))/width;
-    final randomY = (rand.nextInt((height-radius-buttonsHeight).toInt()))/height;
 
-    if(isHit || (!isHit && gameObjectsOffsets.isEmpty)) {
-      newGameObjectsOffsets.add(Offset(randomX,randomY));
+
+    if(existingGameObjectsOffsets.isEmpty) {
+      final gameObjectGenNum = rand.nextInt(2)+1;
+      for(int i = 0; i<gameObjectGenNum ; i++) {
+        final randomX = (rand.nextInt((width-radius).toInt()))/width;
+        final randomY = (rand.nextInt((height-radius-buttonsHeight).toInt()))/height;
+        newGameObjectsOffsets.add(AgilityGameObject(Offset(randomX,randomY)));
+        if(accuracy<25) break;
+      }
     }
     return newGameObjectsOffsets.toList();
   }
@@ -84,24 +97,27 @@ class AgilityCalculatorRepository implements BaseCalculatorRepository{
     bool guideVisible, Map<String, double?> frameDimensions, int guideScreenFactor,
     bool isNotInLast5, DateTime lastSpeak, ErrorSpeechRepository errorSpeechRepo,
     DetectorRepository detectorRepo, CalculatorRepository calculatorRepo,
-    MirrorCheckerInfo mirrorCheckerInfo, List<Offset> gameObjectsOffsets
+    MirrorCheckerInfo mirrorCheckerInfo, List<AgilityGameObject> existingGameObjects
   ) {
+
+    final gameObjects = getNonTimeOutObjects(existingGameObjects);
 
     final uiLandmarks = landmarkUiRepo.getUiLandmarks(landmarks, frameDimensions);
 
-    final hitGameObjectsIndices = calculateHitObjectsIndices(uiLandmarks,
-        gameObjectsOffsets, width, height);
+    final hitGameObjectsIds = calculateHitObjectsIndices(uiLandmarks,
+        gameObjects, width, height);
 
-    final isHit = hitGameObjectsIndices.isNotEmpty;
+    final numOfHitObjects = hitGameObjectsIds.length;
 
 
     final newPrevCurrentScore = currentScore;
 
 
-    final newCurrentScore = calculateCurrentScore(isHit, currentScore);
+    final newCurrentScore = calculateCurrentScore(numOfHitObjects, currentScore);
 
 
-    final newAccuracies = calculateAccuracy(accuracies, isHit, currentScore,exercise.length);
+    final newAccuracies = calculateAccuracy(accuracies, numOfHitObjects,
+        newCurrentScore,exercise.length);
 
 
     final landmarksCircleWidgets = landmarkUiRepo.generateHandCircleWidgets(
@@ -110,8 +126,8 @@ class AgilityCalculatorRepository implements BaseCalculatorRepository{
     final landmarksLineWidgets = <Widget>[];
 
 
-    final landmarksGameHitOffsets = calculateGameObjectOffset(isHit,
-        gameObjectsOffsets, hitGameObjectsIndices, width, height);
+    final landmarksGameHitOffsets = calculateGameObjectOffsets(gameObjects,
+        hitGameObjectsIds, width, height, accuracies.isEmpty ? 0 : accuracies.first);
 
     return Future.value(
       ExerciseResults(mirrorCheckerInfo, newAccuracies, coachErrors,

@@ -7,7 +7,7 @@ import 'package:fitmotion/repository/detector_repository.dart';
 import 'package:fitmotion/repository/error_speech_repository.dart';
 import 'package:fitmotion/repository/landmarks_widgets_repository.dart';
 import 'package:fitmotion/repository/status_calculator_repository.dart';
-import 'package:flutter/widgets.dart';
+import '../model/agility_game_object.dart';
 import '../model/angle_model.dart';
 import '../model/angle_result_model.dart';
 import '../model/landmark_model.dart';
@@ -82,7 +82,7 @@ abstract class BaseExerciseCalculatorRepository implements BaseCalculatorReposit
       bool guideVisible, Map<String, double?> frameDimensions, int guideScreenFactor,
       bool isNotInLast5, DateTime lastSpeak, ErrorSpeechRepository errorSpeechRepo,
       DetectorRepository detectorRepo, CalculatorRepository calculatorRepo,
-      MirrorCheckerInfo mirrorCheckerInfo, List<Offset> landmarksGameHitLandmarksOffsets) async {
+      MirrorCheckerInfo mirrorCheckerInfo, List<AgilityGameObject> landmarksGameHitLandmarksOffsets) async {
 
     final exerciseCalculator = exercise.calculator as BaseExerciseCalculatorRepository;
     final isUserInversed = detectorRepo.detectIsUserSideInversed(
@@ -170,12 +170,12 @@ abstract class BaseExerciseCalculatorRepository implements BaseCalculatorReposit
         coachErrors, lastSpeak, angleResults, exerciseCalculator.getType(),
         isPoseMirrored, isNotInLast5);
 
-    final landmarksGameHitOffsets = <Offset>[];
+    final agilityGameObjects = <AgilityGameObject>[];
 
     return ExerciseResults(mirrorCheckerInfo, accuracies, coachErrors,
         reportErrors, prevDifferentStatus, currStatus,
         landmarkCorrectRotationAngle, prevCurrentScore, currentScore,
         hasSpoke, isCorrectDirection, landmarksCircleWidgets,
-        landmarksLineWidgets, landmarksGameHitOffsets);
+        landmarksLineWidgets, agilityGameObjects);
   }
 }

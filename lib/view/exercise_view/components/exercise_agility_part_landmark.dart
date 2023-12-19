@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:fitmotion/model/landmark_model.dart';
 
 
-class ExerciseHandLandmark extends StatelessWidget {
+class ExerciseAgilityPartLandmark extends StatelessWidget {
   final Landmark landmark;
   final double sWidth;
   final double sHeight;
-  const ExerciseHandLandmark({super.key, required this.sWidth,
+  const ExerciseAgilityPartLandmark({super.key, required this.sWidth,
     required this.sHeight, required this.landmark});
 
 
@@ -17,8 +17,8 @@ class ExerciseHandLandmark extends StatelessWidget {
       top: (landmark.y * sHeight) - 10,
       right: sWidth - (landmark.x * sWidth) - 10,
       child: Container(
-        width: ExerciseConsts.agilityHandRadius*2,
-        height: ExerciseConsts.agilityHandRadius*2,
+        width: ExerciseConsts.agilityPartRadius*2,
+        height: ExerciseConsts.agilityPartRadius*2,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: Colors.orange,

@@ -111,7 +111,7 @@ class ExerciseConsts {
 
   static final angleIndices = angelNames.keys.toList();
 
-  static final handIndices = [15,16];
+  static final agilityPartsIndices = [15,16,27,28];
 
   static const restTime = 20;
 
@@ -133,11 +133,13 @@ class ExerciseConsts {
 
   static const speakEverySeconds = 10;
 
-  static const gameLandmarkRadius = 27.0;
+  static const gameLandmarkRadius = 35.0;
 
   static const gameLandmarkDimensionLength = gameLandmarkRadius*2.5;
 
-  static const agilityHandRadius = 20.0;
+  static const agilityPartRadius = 20.0;
 
   static const exerciseButtonHeight = 40.0;
+
+  static const agilityObjectTimeOutSecs = 5;
 }
