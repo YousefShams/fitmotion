@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:lottie/lottie.dart';
 
 class ExerciseAnimationGuide extends StatelessWidget {
@@ -24,7 +25,10 @@ class ExerciseAnimationGuide extends StatelessWidget {
           padding: const EdgeInsets.all(20),
           child: imgPath.contains("json") ?
               Lottie.asset(imgPath, width: double.infinity) :
-              Image.asset(imgPath, width: double.infinity),
+              ((imgPath.contains('svg'))
+                  ? SvgPicture.asset(imgPath, width: double.infinity)
+                  : Image.asset(imgPath, width: double.infinity)
+              ),
         ),
       ),
       secondChild: SizedBox(

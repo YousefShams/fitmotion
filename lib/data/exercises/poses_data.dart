@@ -13,7 +13,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "imageUrl" : AssetsData.boatImage,
     "description": "From a seated position the feet are lifted up so that the thighs are angled about 45-50 degrees relative to the earth. The legs are straight. The tailbone is lengthened into the earth and the pubis pulls toward the navel. The shoulder blades are spread across the back and the hands reach straight forward making the arms are parallel to the earth. The chin is tipped slightly toward the sternum so that the base of the skull lifts lightly away from the back of the neck. Gaze is forward.",
     "benefits": "Strengthens the abdomen, hip flexos, and spine. Stimulates the kidneys, thyroid and prostate glands, and intestines. Helps relieve stress. Improves digestion.",
-    "difficulty": 2,
+    "difficulty": 3,
     "side": true,
     "met" : 2.0,
     "achievedGoals" : <UserGoal> [UserGoal.stayFit, UserGoal.buildingMuscles, UserGoal.fatLoss],
@@ -25,6 +25,43 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "directionVal" : [65],
     "isSideRight" : false,
   }, //Boat
+
+  {
+    "name"      : "Camel",
+    "imageUrl" : AssetsData.camelImage,
+    "description": "In a kneeling position, maintain hip-width knees and thighs perpendicular to the ground. Engage inner thighs and buttocks, tuck the tailbone, and press shins and tops of feet into the earth. Keep an open ribcage, extended arms with palms against feet, and choose a gaze direction based on flexibility, avoiding neck strain.",
+    "benefits": "stretches the front of the body, including ankles, thighs, groins, abdomen, chest, and throat. It targets deep hip flexors, strengthens back muscles, enhances posture, and stimulates abdominal and neck organs.",
+    "difficulty": 2,
+    "side": true,
+    "met" : 2.5,
+    "achievedGoals" : <UserGoal> [UserGoal.stayFit],
+    "categories": <ActivityCategory>[ActivityCategory.upperBody],
+    "time" : ExerciseConsts.yogaExerciseTime,
+    "tutorialId": "_NNnowkcIqU",
+    "angles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
+      lWaist: 250.0, rWaist: 250.0, lKnee: 260.0, rKnee: 260.0,),
+    "directionVal" : [45],
+    "isSideRight" : false,
+  }, //Camel
+
+
+  {
+    "name"      : "Cat Pose",
+    "imageUrl" : AssetsData.catImage,
+    "description": "From a kneeling position, create a box with knees and arms, maintaining a neutral spine and neck. Square hips and shoulders to the earth, distribute weight evenly on palms and top of knees. Shift some weight to palms, align wrists, elbows, and shoulders, arch the spine into a strong Cobra position, with the gaze directed between the arms toward the belly.",
+    "benefits": "Relieves the spine and neck. Energizes the body.",
+    "difficulty": 1,
+    "side": true,
+    "met" : 2.0,
+    "achievedGoals" : <UserGoal> [UserGoal.stayFit],
+    "categories": <ActivityCategory>[ActivityCategory.fullBody, ActivityCategory.upperBody, ActivityCategory.lowerBody],
+    "time" : ExerciseConsts.yogaExerciseTime,
+    "tutorialId": "LGLIyrfTiUc",
+    "angles" : Utils.getPoseAngles(lShoulder: 283.0, rShoulder: 283.0, lElbow: 177.0, rElbow: 177.0,
+      lWaist: 105.0, rWaist: 105.0, lKnee: 280.0, rKnee: 280.0,),
+    "directionVal" : [170],
+    "isSideRight" : false,
+  }, //Cat
 
 
   {
@@ -110,7 +147,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
   {
     "name" : "Half Moon",
     "imageUrl" : AssetsData.halfMoonImage,
-    "description":"From a standing position the right leg is straight while the left leg is extended back parallel to the earth (or a little above parallel) and the right hand is on the earth (beyond the little-toe side of the foot, about 12 inches) while the left hand is extended up toward the sky. The shoulder blades are squeezed together and the fingers move outward in opposing directions. The weight of the body is supported mostly by the standing leg while the bottom hand has very little weight on it but is used intelligently to regulate balance. The upper torso is rotated open to the sky. Both hips are externally rotated. Energy is extended actively through the flexed toes to keep the raised leg strong. The inner ankle of the standing foot is lifted strongly upward, as if drawing energy from the earth. The sacrum and scapulae are firmly pressed against the back torso and lengthen the coccyx toward the raised foot. The gaze is either up or down, depending on the condition of the neck. If injured the gaze is down.",
+    "description": "Stand with the right leg straight, left leg extended back, right hand on the earth, and left hand reaching up. Maintain balance with little weight on the bottom hand, engage hips in external rotation, and lift inner ankle of the standing foot. Rotate the upper torso open, press sacrum and scapulae against the back torso, and extend energy through flexed toes. Choose gaze direction based on neck condition, looking either up or down if injured.",
     "benefits": "Improves posture. Strengthens thighs, knees, and ankles. Firms abdomen and buttocks. Relieves sciatica. Reduces flat feet.",
     "difficulty": 3,
     "side": false,
@@ -287,6 +324,23 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "isSideRight" : false,
   },
 
+  {
+    "name" : "Wall Sits",
+    "imageUrl" : AssetsData.wallSitsImage,
+    "description": "Lower your torso until legs form a 90-degree angle, keeping back, glutes, and head against the wall. Engage core and glutes, with arms at your side or extended forward for balance. Maintain this position for the desired time, focusing on core engagement.",
+    "benefits": "Wall sits strengthen the lower body muscles, including the quadriceps, hamstrings, and glutes. They improve endurance and stability in the legs while promoting isometric strength. Wall sits also engage the core muscles, contributing to overall lower body strength and stability",
+    "difficulty": 2,
+    "met" : 2.5,
+    "categories": <ActivityCategory>[ActivityCategory.lowerBody],
+    "achievedGoals" : <UserGoal>[UserGoal.buildingMuscles, UserGoal.fatLoss, UserGoal.stayFit],
+    "side" : true,
+    "time" : ExerciseConsts.yogaExerciseTime,
+    "tutorialId": "Yp3ZwACK9v4",
+    "angles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
+        lWaist: 250.0, rWaist: 250.0, lKnee: 105, rKnee: 105),
+    "isSideRight" : true,
+    "directionVal" : [94],
+  },
 
   {
     "name" : "Star",

@@ -1,4 +1,7 @@
+import 'package:fitmotion/shared/constants/assets_data.dart';
+import 'package:fitmotion/shared/enums/activity_type_enum.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:lottie/lottie.dart';
 import 'package:fitmotion/shared/components/app_bar.dart';
@@ -44,7 +47,8 @@ class PoseDetailsScreen extends StatelessWidget {
                   children: [
                     Center(
                       child: Lottie.asset(
-                        'assets/images/pose_bubble.json', animate: true ,height: 250,
+                        AssetsData.bubbleAnimation,
+                        animate: true ,height: 250,
                         frameRate: FrameRate(45)
                       ),
                     ),
@@ -52,7 +56,9 @@ class PoseDetailsScreen extends StatelessWidget {
                         (!pose.imageUrl.contains("json")) ?
                         Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 20),
-                            child: Image.asset(pose.imageUrl , height: 250)
+                            child: (pose.imageUrl.contains('svg')) 
+                                ? SvgPicture.asset(pose.imageUrl, height: 250) 
+                                : Image.asset(pose.imageUrl , height: 250)
                         ) :
                         Lottie.asset(pose.imageUrl , height: 250, frameRate: FrameRate(60))
                     ),

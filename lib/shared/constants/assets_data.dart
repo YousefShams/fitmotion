@@ -13,6 +13,8 @@ class AssetsData {
 
   static const dumbellsImage = "${imagesPath}dumbells.png";
 
+  static const bubbleAnimation = '${imagesPath}pose_bubble.json';
+
   static const starsImage = "${imagesPath}stars.json";
 
   static const silverMedalImage = "${imagesPath}silver_medal.json";
@@ -67,6 +69,10 @@ class AssetsData {
   static const chairImage = "${imagesPath}chair0.png";
 
   static const boatImage = "${imagesPath}boat1.png";
+
+  static const catImage = "${imagesPath}cat0.png";
+
+  static const camelImage = "${imagesPath}camel1.png";
 
   static const cobraImage = "${imagesPath}cobra1.png";
 
@@ -127,6 +133,20 @@ class AssetsData {
   static const vCrunchImage = "${imagesPath}v_crunch.json";
 
   static const plankDowndogImage = "${imagesPath}plank_downdog.json";
+
+  static const frogPressImage = "${imagesPath}frog_press.json";
+
+  static const squatKicksImage = "${imagesPath}squat_kicks.json";
+
+  static const donkeyKicksImage = "${imagesPath}donkey_kicks.json";
+
+  static const kneePushupsImage = "${imagesPath}knee_pushups.json";
+
+  static const legsInOutImage = "${imagesPath}legs_in_out.json";
+
+  static const oneLegPushupsImage = "${imagesPath}one_leg_push_ups.json";
+
+  static const wallSitsImage = "${imagesPath}wall_sits.png";
 
   static const agilityDrillAnimation = "${imagesPath}agility.json";
 

@@ -71,7 +71,7 @@ class FitnessActivity extends Activity {
       endAngles : endAngles,
       length : json["length"], side: side,
       name: json["name"], difficulty:json["difficulty"], description: json["description"],
-      benefits: json["benefits"], imageUrl: json["imageUrl"], met: json["met"],
+      benefits: json["benefits"], imageUrl: json["imageUrl"], met: (json["met"] as num).toDouble(),
       categories: json["categories"], mirror: json["mirror"],
       tutorialId : json["tutorialId"], achievedGoals: json["achievedGoals"],
       isSideRight: json["isSideRight"],

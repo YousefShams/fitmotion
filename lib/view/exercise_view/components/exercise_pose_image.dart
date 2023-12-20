@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lottie/lottie.dart';
 import 'package:fitmotion/shared/styles/app_styles.dart';
 
@@ -21,7 +22,11 @@ class ExercisePoseImage extends StatelessWidget {
             border: Border.all(color: AppStyles.primaryColor, width: 2),
             color: Colors.black.withOpacity(0.5)
         ),
-        child: (!imgPath.contains("json")) ? Image.asset(imgPath, fit: BoxFit.contain) :
+        child: (!imgPath.contains("json")) ? (
+            imgPath.contains('svg')
+            ? SvgPicture.asset(imgPath, fit: BoxFit.contain)
+            : Image.asset(imgPath, fit: BoxFit.contain)
+        ) :
         Lottie.asset(imgPath, fit: BoxFit.contain),
       ),
     );

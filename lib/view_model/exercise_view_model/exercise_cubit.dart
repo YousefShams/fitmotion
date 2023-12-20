@@ -149,7 +149,6 @@ class ExerciseCubit extends Cubit<ExerciseState> {
           );
         }
 
-
         //starting waiting timer before exercise
         startInitialTimer();
 

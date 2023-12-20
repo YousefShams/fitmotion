@@ -31,7 +31,7 @@ class CalculatorRepository {
 
     if(angle < 0) angle += 360;
 
-    //print("Angle ${landmarks[points[1]].type}: $angle");
+    print("Angle ${landmarks[points[1]].type}: $angle");
 
     double accuracy = min(landmarks[ points[0] ].accuracy,
         min(landmarks[ points[1] ].accuracy,landmarks[ points[2] ].accuracy));
@@ -300,6 +300,8 @@ class CalculatorRepository {
       const bodyPoints = ExerciseConsts.rightBodyPart;
       final bodyDirection = CalculatorRepository.calculateDirectionWithHorizontal(
           landmarks[bodyPoints.first], landmarks[bodyPoints.last]);
+
+      print("Body direction : $bodyDirection");
 
       final invertedPoseDir = CalculatorRepository.calculateDirectionMirror(poseDirection);
       final originalDirection = isUserInversed ? invertedPoseDir : poseDirection;

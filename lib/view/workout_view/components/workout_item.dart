@@ -18,7 +18,7 @@ class WorkoutItem extends StatelessWidget {
     return SingleChildScrollView(
       child: WorkoutItemContainer(
         title: WorkoutItemTitle(pose.name),
-        image:  WorkoutItemImage(pose.imageUrl, index: index),
+        image:  WorkoutItemImage(pose.imageUrl, type: pose.calculator.getType(), index: index),
         details: WorkoutItemDetails(
           pose : pose
         ),

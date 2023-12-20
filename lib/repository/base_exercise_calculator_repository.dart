@@ -96,6 +96,7 @@ abstract class BaseExerciseCalculatorRepository implements BaseCalculatorReposit
         angles, currStatus);
 
 
+
     final isCorrectDirection = calculatorRepo.calculateCorrectDirection(
         landmarks, exercise.directionVal, isUserInversed, destinationDir);
 
