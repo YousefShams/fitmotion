@@ -36,8 +36,8 @@ class _ExerciseScreenState extends State<ExerciseScreen> with WidgetsBindingObse
           children: [
             const ExerciseBackground(),
             ExerciseCameraWithLandmarks(aspectRatio: aspectRatio, cubit: cubit),
-            ExerciseSkip(onSkip: () { cubit.onExerciseFinish(context); },
-              onRotate: () { cubit.rotateCamera(context); }),
+            ExerciseButtons(onSkip: () { cubit.onExerciseFinish(context); },
+              onRotate: () { cubit.rotateCamera(context); }, onMusicNext: cubit.skipCurrentMusic,),
             // ExerciseDetails(poseName: pose.name, poseTime: pose.length, poseType: pose.getType(),
             //     inRecommended: cubit.inRecommended, onSkip: (){cubit.onExerciseFinish(context);},),
             ExerciseAnimationGuide(visible: cubit.guideVisible, imgPath: pose.imageUrl),

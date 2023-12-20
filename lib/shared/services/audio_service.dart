@@ -39,28 +39,35 @@ class AudioService {
     welcome = true;
   }
 
-  Future playWorkoutMusic(ActivityType exerciseType, double yogaVolume, double fitnessVolume) async {
-    final yogaAudios = [AssetsData.yogaAudio,AssetsData.yoga2Audio];
-
-    final fitnessAudios = [AssetsData.fitnessAudio,AssetsData.fitness2Audio,
-      AssetsData.fitness3Audio,AssetsData.fitness4Audio, AssetsData.fitness5Audio,
-      AssetsData.fitness6Audio, AssetsData.fitness7Audio, AssetsData.fitness8Audio];
-
-    List<String> audios = [];
-    final double volume;
+  String getRandomWorkoutMusic(ActivityType exerciseType, List<String> skippedMusic) {
+    List<String> audioPlaylist = [];
 
     if(exerciseType == ActivityType.yoga) {
-      audios.addAll(yogaAudios);
-      volume = yogaVolume;
+      audioPlaylist.addAll(AssetsData.yogaAudios);
     } else {
-      audios.addAll(fitnessAudios);
-      volume = fitnessVolume;
+      audioPlaylist.addAll(AssetsData.fitnessAudios);
     }
 
-    final randomIndex = Random(DateTime.now().millisecondsSinceEpoch).nextInt(audios.length);
+    if(skippedMusic.length <= audioPlaylist.length-1) {
+      audioPlaylist.removeWhere((audio) => skippedMusic.contains(audio));
+    } else {
+      final start = skippedMusic.length - (audioPlaylist.length/2).round();
+      audioPlaylist.removeWhere((audio) =>
+          skippedMusic.sublist(start,skippedMusic.length).contains(audio));
+    }
+
+    final randomIndex = Random(DateTime.now().millisecondsSinceEpoch).nextInt(audioPlaylist.length);
+    return audioPlaylist[randomIndex];
+  }
+
+  Future playWorkoutMusic(ActivityType exerciseType,
+      double yogaVolume, double fitnessVolume, String musicTrack) async {
+
+    final volume = exerciseType == ActivityType.yoga ? yogaVolume : fitnessVolume;
+    await workoutPlayer.stop();
     await workoutPlayer.setReleaseMode(ReleaseMode.loop);
     await workoutPlayer.setVolume(volume);
-    await workoutPlayer.play(AssetSource(audios[randomIndex]));
+    await workoutPlayer.play(AssetSource(musicTrack));
   }
 
   Future stopWorkoutMusic() async {

@@ -39,7 +39,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "time" : ExerciseConsts.yogaExerciseTime,
     "tutorialId": "_NNnowkcIqU",
     "angles" : Utils.getPoseAngles(lShoulder: null, rShoulder: null, lElbow: null, rElbow: null,
-      lWaist: 250.0, rWaist: 250.0, lKnee: 260.0, rKnee: 260.0,),
+      lWaist: 250.0, rWaist: 250.0, lKnee: 260.0, rKnee: 260.0),
     "directionVal" : [45],
     "isSideRight" : false,
   }, //Camel
@@ -99,7 +99,7 @@ List<Map<String,dynamic>> YogaExercisesData = [
     "tutorialId": "z21McHHOpAg",
     "angles" : Utils.getPoseAngles(lShoulder: 35.0, rShoulder: 35.0, lElbow: 200.0, rElbow: 200.0,
         lWaist: 130.0, rWaist: 130.0, lKnee: 170.0, rKnee: 170.0),
-    "directionVal" : [95],
+    "directionVal" : [110],
     "isSideRight" : true,
   },
 

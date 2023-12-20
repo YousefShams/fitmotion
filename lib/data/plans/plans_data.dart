@@ -18,6 +18,7 @@ final dailyPlans = {
       {"name": "Mountain", "length": 30},
       {"name": "Warrior I", "length": 30},
       {"name": "Star", "length": 30},
+      {"name": "High Stepping", "length": 10},
       {"name": "Right High Stepping", "length": 5},
       {"name": "Left High Stepping", "length": 5},
       {"name": "Right Leg Kickback", "length": 5},
@@ -26,10 +27,12 @@ final dailyPlans = {
       {"name": "Bridge", "length": 5},
       {"name": "Abs Crunches", "length": 5},
       {"name": "Upward Dog", "length": 5},
-      {"name": "Squat Kicks", "length": 15}, {"name": "Squats", "length": 5},
+      {"name": "Squat Kicks", "length": 15},
+      {"name": "Squats", "length": 5},
       {"name": "Reverse Crunches", "length": 5},
       {"name": "Jumping Jacks", "length": 5},
-      {"name": "Frog Press", "length": 10}, {"name": "Leg Raises", "length": 5},
+      {"name": "Frog Press", "length": 10},
+      {"name": "Leg Raises", "length": 5},
     ]
   },
   "bedtime" : {
@@ -84,9 +87,8 @@ final dailyPlans = {
     "animationPath": AssetsData.jumpingJacksImage,
     "exercises" : [
       {"name": "Jumping Jacks", "length": 10},
-      {"name": "Squat Kicks", "length": 15}, {"name": "Squats", "length": 10},
+      {"name": "Squats", "length": 10},
       {"name": "Push-ups", "length": 8},
-      {"name": "Squat Kicks", "length": 15},
       {"name": "Right Leg Kickback", "length": 10},
       {"name": "Left Leg Kickback", "length": 10},
       {"name": "Jumping Jacks", "length": 10},
@@ -94,12 +96,14 @@ final dailyPlans = {
       {"name": "Squat Kicks", "length": 15},
       {"name": "Abs Crunches", "length": 12},
       {"name": "Right Lunges", "length": 10},
+      {"name": "High Stepping", "length": 10},
       {"name": "Left Lunges", "length": 10},
       {"name": "Upward Dog", "length": 10},
       {"name": "Reverse Crunches", "length": 12},
       {"name": "Triceps Dips", "length": 8},
-      {"name": "Frog Press", "length": 10}, {"name": "Leg Raises", "length": 12},
-      {"name": "Squat Kicks", "length": 15},
+      {"name": "Frog Press", "length": 10},
+      {"name": "Leg Raises", "length": 12},
+      {"name": "Squat Kicks", "length": 10},
       {"name": "Push-ups", "length": 5},
       {"name": "Plank", "length": 20},
       {"name": "Downdog", "length": 15},
@@ -125,7 +129,7 @@ final dailyPlans = {
       {"name": "Mountain", "length": 30},
       {"name": "Revolved Triangle", "length": 20},
       {"name": "Star", "length": 20},
-      {"name": "Right High Stepping", "length": 15},
+      {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 15},
       {"name": "Left High Stepping", "length": 15},
       {"name": "Plank Downdog", "length": 30},
       {"name": "Cobra", "length": 20},
@@ -164,7 +168,7 @@ final dailyPlans = {
     "category": ActivityCategory.lowerBody,
     "animationPath": AssetsData.legKickbackImage,
     "exercises" : [
-      {"name": "Right High Stepping", "length": 15},
+      {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 15},
       {"name": "Left High Stepping", "length": 15},
       {"name": "Squat Kicks", "length": 15},
       {"name": "Right Leg Kickback", "length": 15},
@@ -373,7 +377,8 @@ final monthlyPlans = {
     "exercises": [
       [
         {"name": "Jumping Jacks", "length": 7},
-        {"name": "Squat Kicks", "length": 15}, {"name": "Squats", "length": 15},
+        {"name": "Squat Kicks", "length": 15},
+        {"name": "Squats", "length": 15},
         {"name": "Push-ups", "length": 12},
         {"name": "Plank", "length": 30},
         {"name": "Right Leg Kickback", "length": 12},
@@ -940,7 +945,7 @@ final monthlyPlans = {
         {"name": "Triceps Dips", "length": 15},
         {"name": "Reverse Crunches", "length": 20},
         {"name": "Jumping Jacks", "length": 7},
-        {"name": "Right High Stepping", "length": 15},
+        {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 15},
         {"name": "Left High Stepping", "length": 15},
         {"name": "Plank Downdog", "length": 30},
         {"name": "Boat", "length": 15},
@@ -984,7 +989,7 @@ final monthlyPlans = {
         {"name": "Triceps Dips", "length": 15},
         {"name": "Reverse Crunches", "length": 20},
         {"name": "Jumping Jacks", "length": 7},
-        {"name": "Right High Stepping", "length": 15},
+        {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 15},
         {"name": "Left High Stepping", "length": 15},
         {"name": "Plank Downdog", "length": 30},
         {"name": "Boat", "length": 15},
@@ -1028,7 +1033,7 @@ final monthlyPlans = {
         {"name": "Triceps Dips", "length": 15},
         {"name": "Reverse Crunches", "length": 20},
         {"name": "Jumping Jacks", "length": 7},
-        {"name": "Right High Stepping", "length": 15},
+        {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 15},
         {"name": "Left High Stepping", "length": 15},
         {"name": "Plank Downdog", "length": 30},
         {"name": "Boat", "length": 15},
@@ -1072,7 +1077,7 @@ final monthlyPlans = {
         {"name": "Triceps Dips", "length": 15},
         {"name": "Reverse Crunches", "length": 20},
         {"name": "Jumping Jacks", "length": 7},
-        {"name": "Right High Stepping", "length": 15},
+        {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 15},
         {"name": "Left High Stepping", "length": 15},
         {"name": "Plank Downdog", "length": 30},
         {"name": "Boat", "length": 15},
@@ -1116,7 +1121,7 @@ final monthlyPlans = {
         {"name": "Triceps Dips", "length": 15},
         {"name": "Reverse Crunches", "length": 20},
         {"name": "Jumping Jacks", "length": 7},
-        {"name": "Right High Stepping", "length": 15},
+        {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 15},
         {"name": "Left High Stepping", "length": 15},
         {"name": "Plank Downdog", "length": 30},
         {"name": "Boat", "length": 15},
@@ -1160,7 +1165,7 @@ final monthlyPlans = {
         {"name": "Triceps Dips", "length": 15},
         {"name": "Reverse Crunches", "length": 20},
         {"name": "Jumping Jacks", "length": 7},
-        {"name": "Right High Stepping", "length": 15},
+        {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 15},
         {"name": "Left High Stepping", "length": 15},
         {"name": "Plank Downdog", "length": 30},
         {"name": "Boat", "length": 15},
@@ -1204,7 +1209,7 @@ final monthlyPlans = {
         {"name": "Triceps Dips", "length": 15},
         {"name": "Reverse Crunches", "length": 20},
         {"name": "Jumping Jacks", "length": 7},
-        {"name": "Right High Stepping", "length": 15},
+        {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 15},
         {"name": "Left High Stepping", "length": 15},
         {"name": "Plank Downdog", "length": 30},
         {"name": "Boat", "length": 15},
@@ -1254,10 +1259,12 @@ final monthlyPlans = {
 
 // Day 2
       [
-        {"name": "Frog Press", "length": 10}, {"name": "Leg Raises", "length": 7},
+        {"name": "Frog Press", "length": 10},
+        {"name": "Leg Raises", "length": 7},
         {"name": "Left Leg Kickback", "length": 7},
         {"name": "Boat", "length": 10},
         {"name": "Chair", "length": 10},
+        {"name": "High Stepping", "length": 10},
         {"name": "Right High Stepping", "length": 10},
         {"name": "Downdog", "length": 15},
         {"name": "Mountain", "length": 10},
@@ -1293,7 +1300,7 @@ final monthlyPlans = {
         {"name": "Left Leg Kickback", "length": 10},
         {"name": "Boat", "length": 12},
         {"name": "Chair", "length": 12},
-        {"name": "Right High Stepping", "length": 12},
+        {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 12},
         {"name": "Downdog", "length": 20},
         {"name": "Mountain", "length": 12},
         {"name": "Goddess", "length": 12},
@@ -1326,7 +1333,7 @@ final monthlyPlans = {
         {"name": "Left Leg Kickback", "length": 12},
         {"name": "Boat", "length": 15},
         {"name": "Chair", "length": 15},
-        {"name": "Right High Stepping", "length": 15},
+        {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 15},
         {"name": "Downdog", "length": 22},
         {"name": "Mountain", "length": 15},
         {"name": "Goddess", "length": 15},
@@ -1359,7 +1366,7 @@ final monthlyPlans = {
         {"name": "Left Leg Kickback", "length": 15},
         {"name": "Boat", "length": 20},
         {"name": "Chair", "length": 20},
-        {"name": "Right High Stepping", "length": 20},
+        {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 20},
         {"name": "Downdog", "length": 30},
         {"name": "Mountain", "length": 20},
         {"name": "Goddess", "length": 20},
@@ -1392,7 +1399,7 @@ final monthlyPlans = {
         {"name": "Left Leg Kickback", "length": 15},
         {"name": "Boat", "length": 25},
         {"name": "Chair", "length": 25},
-        {"name": "Right High Stepping", "length": 25},
+        {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 25},
         {"name": "Downdog", "length": 40},
         {"name": "Mountain", "length": 25},
         {"name": "Goddess", "length": 25},
@@ -1425,7 +1432,7 @@ final monthlyPlans = {
         {"name": "Left Leg Kickback", "length": 11},
         {"name": "Boat", "length": 22},
         {"name": "Chair", "length": 22},
-        {"name": "Right High Stepping", "length": 22},
+        {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 22},
         {"name": "Downdog", "length": 33},
         {"name": "Mountain", "length": 22},
         {"name": "Goddess", "length": 22},
@@ -1493,7 +1500,7 @@ final monthlyPlans = {
         {"name": "Push-ups", "length": 15},
         {"name": "Left Lunges", "length": 20},
         {"name": "Upward Dog", "length": 23},
-        {"name": "Right High Stepping", "length": 20},
+        {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 20},
         {"name": "Frog Press", "length": 10}, {"name": "Leg Raises", "length": 15},
         {"name": "Side Plank", "length": 25},
         {"name": "Downdog", "length": 28},
@@ -1541,7 +1548,7 @@ final monthlyPlans = {
         {"name": "Push-ups", "length": 18},
         {"name": "Left Lunges", "length": 12},
         {"name": "Upward Dog", "length": 25},
-        {"name": "Right High Stepping", "length": 12},
+        {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 12},
         {"name": "Frog Press", "length": 10},
         {"name": "Leg Raises", "length": 14},
         {"name": "Side Plank", "length": 28},
@@ -1572,7 +1579,7 @@ final monthlyPlans = {
       // Day 1
       [
         {"name": "Push-ups", "length": 15},
-        {"name": "Right High Stepping", "length": 20},
+        {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 20},
         {"name": "Left High Stepping", "length": 20},
         {"name": "Right Leg Kickback", "length": 15},
         {"name": "Left Leg Kickback", "length": 15},
@@ -1610,7 +1617,7 @@ final monthlyPlans = {
 
       // Day 4
       [
-        {"name": "Right High Stepping", "length": 25},
+        {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 25},
         {"name": "Left High Stepping", "length": 25},
         {"name": "Right Leg Kickback", "length": 20},
         {"name": "Left Leg Kickback", "length": 20},
@@ -1648,7 +1655,7 @@ final monthlyPlans = {
 
 // Day 7
       [
-        {"name": "Right High Stepping", "length": 30},
+        {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 30},
         {"name": "Left High Stepping", "length": 30},
         {"name": "Right Leg Kickback", "length": 25},
         {"name": "Left Leg Kickback", "length": 25},
@@ -1684,7 +1691,7 @@ final monthlyPlans = {
 
 // Day 10
       [
-        {"name": "Right High Stepping", "length": 35},
+        {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 35},
         {"name": "Left High Stepping", "length": 35},
         {"name": "Right Leg Kickback", "length": 30},
         {"name": "Left Leg Kickback", "length": 30},
@@ -1695,7 +1702,7 @@ final monthlyPlans = {
       ],
       [
         {"name": "Push-ups", "length": 15},
-        {"name": "Right High Stepping", "length": 20},
+        {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 20},
         {"name": "Left High Stepping", "length": 20},
         {"name": "Right Leg Kickback", "length": 15},
         {"name": "Left Leg Kickback", "length": 15},
@@ -1733,7 +1740,7 @@ final monthlyPlans = {
 
       // Day 4
       [
-        {"name": "Right High Stepping", "length": 25},
+        {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 25},
         {"name": "Left High Stepping", "length": 25},
         {"name": "Right Leg Kickback", "length": 20},
         {"name": "Left Leg Kickback", "length": 20},
@@ -1771,7 +1778,7 @@ final monthlyPlans = {
 
 // Day 7
       [
-        {"name": "Right High Stepping", "length": 30},
+        {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 30},
         {"name": "Left High Stepping", "length": 30},
         {"name": "Right Leg Kickback", "length": 25},
         {"name": "Left Leg Kickback", "length": 25},
@@ -1807,7 +1814,7 @@ final monthlyPlans = {
 
 // Day 10
       [
-        {"name": "Right High Stepping", "length": 35},
+        {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 35},
         {"name": "Left High Stepping", "length": 35},
         {"name": "Right Leg Kickback", "length": 30},
         {"name": "Left Leg Kickback", "length": 30},
@@ -1843,7 +1850,7 @@ final monthlyPlans = {
 
 // Day 13
       [
-        {"name": "Right High Stepping", "length": 40},
+        {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 40},
         {"name": "Left High Stepping", "length": 40},
         {"name": "Right Leg Kickback", "length": 35},
         {"name": "Left Leg Kickback", "length": 35},
@@ -1890,7 +1897,7 @@ final monthlyPlans = {
 
       // Day 4
       [
-        {"name": "Right High Stepping", "length": 25},
+        {"name": "High Stepping", "length": 10}, {"name": "Right High Stepping", "length": 25},
         {"name": "Left High Stepping", "length": 25},
         {"name": "Right Leg Kickback", "length": 20},
         {"name": "Left Leg Kickback", "length": 20},

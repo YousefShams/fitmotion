@@ -319,13 +319,14 @@ class FitnessExerciseRepository extends BaseExerciseCalculatorRepository {
 
             final startValue = isUserInversed ? CalculatorRepository.calculateInvertedAngle(poseStartAngles[index]!).value : poseStartAngles[index]!.value;
             final startEndDifference = CalculatorRepository.calculateAngleDifferences(
-                startValue, endAngle.value);
+                startValue, endValue);
+
 
             final maxError = startEndDifference<13 ? 180 : startEndDifference;
 
             final percentage = (1-min(userEndDifference/maxError,1)) * 100;
 
-            results[index] = isUserInversed ? 100.0 - percentage : percentage.toDouble();
+            results[index] = percentage.toDouble();
           }
         }
         else {

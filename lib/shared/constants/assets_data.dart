@@ -102,7 +102,9 @@ class AssetsData {
 
   static const squatsImage = "${imagesPath}squats.json";
 
-  static const highSteppingImage = "${imagesPath}high_stepping.json";
+  static const highSteppingImage = "${imagesPath}all_high_stepping.json";
+
+  static const onePartHighSteppingImage = "${imagesPath}high_stepping.json";
 
   static const legExerciseImage = "${imagesPath}leg_exercise.json";
 
@@ -217,6 +219,10 @@ class AssetsData {
   static const fitness8Audio = "audio/workout5.mp3";
 
 
+  static const yogaAudios = [AssetsData.yogaAudio,AssetsData.yoga2Audio];
+  static const fitnessAudios = [AssetsData.fitnessAudio,AssetsData.fitness2Audio,
+    AssetsData.fitness3Audio,AssetsData.fitness4Audio, AssetsData.fitness5Audio,
+    AssetsData.fitness6Audio, AssetsData.fitness7Audio, AssetsData.fitness8Audio];
 
 
 

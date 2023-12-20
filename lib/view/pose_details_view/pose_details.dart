@@ -1,5 +1,4 @@
 import 'package:fitmotion/shared/constants/assets_data.dart';
-import 'package:fitmotion/shared/enums/activity_type_enum.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';

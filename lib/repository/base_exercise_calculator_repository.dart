@@ -88,6 +88,7 @@ abstract class BaseExerciseCalculatorRepository implements BaseCalculatorReposit
     final isUserInversed = detectorRepo.detectIsUserSideInversed(
         landmarks, exercise.isSideRight);
 
+
     //calculating the angles from the landmarks by using an equation
     final angles = detectorRepo.calculateAnglesFromLandmarks(landmarks);
 
@@ -130,7 +131,7 @@ abstract class BaseExerciseCalculatorRepository implements BaseCalculatorReposit
     final newStatus = statusRepo.updateStatus(frameResults, exercise,
         currStatus, coachErrors);
 
-    prevDifferentStatus = (newStatus != currStatus)?currStatus:prevDifferentStatus;
+    prevDifferentStatus = (newStatus!=currStatus) ? currStatus : prevDifferentStatus;
 
     currStatus = newStatus;
 
@@ -173,10 +174,12 @@ abstract class BaseExerciseCalculatorRepository implements BaseCalculatorReposit
 
     final agilityGameObjects = <AgilityGameObject>[];
 
-    return ExerciseResults(mirrorCheckerInfo, accuracies, coachErrors,
-        reportErrors, prevDifferentStatus, currStatus,
-        landmarkCorrectRotationAngle, prevCurrentScore, currentScore,
-        hasSpoke, isCorrectDirection, landmarksCircleWidgets,
-        landmarksLineWidgets, agilityGameObjects);
+    return ExerciseResults(
+      mirrorCheckerInfo, accuracies, coachErrors,
+      reportErrors, prevDifferentStatus, currStatus,
+      landmarkCorrectRotationAngle, prevCurrentScore, currentScore,
+      hasSpoke, isCorrectDirection, landmarksCircleWidgets,
+      landmarksLineWidgets, agilityGameObjects
+    );
   }
 }

@@ -107,6 +107,8 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   bool get isNotInLast5 => !(timesRemaining<=5 && timesRemaining!=exercise.length);
   List<int> frameTimes = [];
 
+  List<String> skippedMusic = [];
+  String? currentMusicTrack;
   int inFrameErrors = 0;
   bool isDoneSuccess = false;
   bool isPortrait = true;
@@ -277,7 +279,10 @@ class ExerciseCubit extends Cubit<ExerciseState> {
         timer.cancel();
         audioService.play(AssetsData.whistleAudio, volume: 0.3);
         TtsRepository.speak(AppStrings.start);
-        audioService.playWorkoutMusic(exercise.calculator.getType(), yogaVolume, fitnessVolume);
+        final musicTrack = audioService.getRandomWorkoutMusic(exercise.calculator.getType(), skippedMusic);
+        currentMusicTrack = musicTrack;
+        audioService.playWorkoutMusic(exercise.calculator.getType(),
+            yogaVolume, fitnessVolume, musicTrack);
       }
       initTimerCounter--;
       emit(ExerciseCounterState());
@@ -428,6 +433,15 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
     yogaVolume = settingsData[DBKeys.yogaVolumeKey] ?? yogaVolume;
     fitnessVolume = settingsData[DBKeys.fitnessVolumeKey] ?? fitnessVolume;
+  }
+
+  Future skipCurrentMusic() async {
+    final type = exercise.calculator.getType();
+    if(currentMusicTrack!=null) skippedMusic.add(currentMusicTrack!);
+    print(skippedMusic);
+    final newTrack = audioService.getRandomWorkoutMusic(type, skippedMusic);
+    currentMusicTrack = newTrack;
+    audioService.playWorkoutMusic(type, yogaVolume, fitnessVolume, newTrack);
   }
 
   Future closeStream() async {

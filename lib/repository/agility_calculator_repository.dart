@@ -5,7 +5,7 @@ import 'package:fitmotion/repository/status_calculator_repository.dart';
 import 'package:fitmotion/shared/constants/exercise_constants.dart';
 import 'package:fitmotion/shared/enums/activity_type_enum.dart';
 import 'package:flutter/material.dart';
-import 'package:google_mlkit_pose_detection/src/pose_detector.dart';
+import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 import '../model/activity_model.dart';
 import '../model/exercise_results.dart';
 import '../model/landmark_model.dart';

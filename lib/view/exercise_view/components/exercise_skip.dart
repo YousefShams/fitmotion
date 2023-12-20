@@ -1,11 +1,14 @@
 import 'package:fitmotion/shared/constants/exercise_constants.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fitmotion/shared/styles/app_styles.dart';
 
-class ExerciseSkip extends StatelessWidget {
+class ExerciseButtons extends StatelessWidget {
   final VoidCallback onSkip;
   final VoidCallback onRotate;
-  const ExerciseSkip({Key? key, required this.onSkip, required this.onRotate}) : super(key: key);
+  final VoidCallback onMusicNext;
+  const ExerciseButtons({Key? key, required this.onSkip, required this.onRotate,
+    required this.onMusicNext}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -15,6 +18,30 @@ class ExerciseSkip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Row(
           children: [
+            GestureDetector(
+              onTap: onMusicNext,
+              child: const CircleAvatar(
+                radius: ExerciseConsts.exerciseButtonHeight/2,
+                backgroundColor: Colors.white,
+                child: Stack(
+                  children: [
+                    Align(
+                      alignment: Alignment(-0.4, -0.4),
+                      child: Icon(CupertinoIcons.music_note_2, size: 23,
+                      color: AppStyles.primaryColorDark,),
+                    ),
+                    Align(
+                      alignment: Alignment(0.7, 0.65),
+                      child: Icon(Icons.skip_next_rounded , size: 18,
+                        color: AppStyles.primaryColorDarker,
+                      ),
+                    ),
+
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(width: 20),
             Expanded(
               child: MaterialButton(
                 onPressed: onSkip,
@@ -40,7 +67,7 @@ class ExerciseSkip extends StatelessWidget {
               child: const CircleAvatar(
                 radius: ExerciseConsts.exerciseButtonHeight/2,
                 backgroundColor: Colors.white,
-                child: Icon(Icons.screen_rotation_rounded,
+                child: Icon(Icons.screen_rotation_alt_rounded,
                     color: AppStyles.primaryColorDarker, size: 25,),
               ),
             )
