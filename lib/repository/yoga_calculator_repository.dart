@@ -1,5 +1,4 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
-import 'dart:math';
 import 'package:fitmotion/model/correction_text.dart';
 import 'package:fitmotion/repository/base_exercise_calculator_repository.dart';
 import 'package:fitmotion/repository/calculator_repository.dart';
@@ -151,21 +150,9 @@ class YogaExerciseRepository extends BaseExerciseCalculatorRepository {
   @override
   Map<int, double> getAnglesCloseToEndPercentages(Map<int, Angle> userAngles,
       Map<int, AngleResult> angleResults, bool isUserInversed) {
-
-    Map<int,double> results = userAngles.map((key, value) => MapEntry(key, 0));
-
-    poseAngles.forEach((index, angle) {
-      if(userAngles[index]!=null) {
-        final inversedAngle = (angle!=null) ? CalculatorRepository.calculateInvertedAngle(angle): null;
-        final angleValue = isUserInversed ? inversedAngle?.value : angle?.value;
-        final difference = angleValue==null ? 0 : CalculatorRepository
-            .calculateAngleDifferences(userAngles[index]!.value, angleValue);
-
-        final double percentage = (1 - min(difference/180,1)) * 100;
-        results[index] = percentage;
-      }
-    });
-    return results;
+    return userAngles.map((index, value) => MapEntry(
+        index, angleResults[index]?.accuracyPercentage??100
+    ));
   }
 
   @override

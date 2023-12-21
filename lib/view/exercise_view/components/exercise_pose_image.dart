@@ -14,7 +14,7 @@ class ExercisePoseImage extends StatelessWidget {
       color: Colors.transparent,
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 20),
-        padding: const EdgeInsets.all(5),
+        padding: const EdgeInsets.all(7),
         width: size, height: size,
         decoration: BoxDecoration(
             shape: BoxShape.circle,

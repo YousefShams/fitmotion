@@ -46,16 +46,16 @@ class YogaActivity extends Activity {
   }
 
   factory YogaActivity.fromDatabase(json) {
+    final side = json["side"];
     return YogaActivity(
       Map<int,Angle?>.from(json["angles"].map((index, angle) => MapEntry(index, (angle==null) ? null : Angle.fromDatabase(angle)))),
       name: json["name"], difficulty:json["difficulty"], description: json["description"],
       benefits: json["benefits"], imageUrl: json["imageUrl"], met : json["met"],
-      time: json["time"],
-        side: json["side"],
+      time: json["time"], side: side,
       categories: json["categories"], mirror: json["mirror"],
       tutorialId : json["tutorialId"],
       achievedGoals: json["achievedGoals"],
-      isSideRight: json["isSideRight"],
+      isSideRight: side ? json["isSideRight"] : null,
       directionVal: (json["directionVal"] as List).map((e) => (e as num).toDouble()).toList()
 
     );

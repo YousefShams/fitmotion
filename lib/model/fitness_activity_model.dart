@@ -74,7 +74,7 @@ class FitnessActivity extends Activity {
       benefits: json["benefits"], imageUrl: json["imageUrl"], met: (json["met"] as num).toDouble(),
       categories: json["categories"], mirror: json["mirror"],
       tutorialId : json["tutorialId"], achievedGoals: json["achievedGoals"],
-      isSideRight: json["isSideRight"],
+      isSideRight: side ? json["isSideRight"] : null,
       directionVal: directionVal, fitnessType: fitnessType,
       fitnessCalculator: fitnessType==null ? FitnessExerciseRepository(startAngles,
           endAngles, side, directionVal) : AgilityCalculatorRepository(),

@@ -36,7 +36,6 @@ class ExerciseButtons extends StatelessWidget {
                         color: AppStyles.primaryColorDarker,
                       ),
                     ),
-
                   ],
                 ),
               ),
@@ -53,8 +52,8 @@ class ExerciseButtons extends StatelessWidget {
                   alignment: Alignment.center,
                   height: ExerciseConsts.exerciseButtonHeight,
                   padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 20),
-                  child: const Text(
-                    "Done", textAlign: TextAlign.center,
+                  child: const Text("Done",
+                    textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700,
                         color: AppStyles.primaryColorDarker),
                   ),

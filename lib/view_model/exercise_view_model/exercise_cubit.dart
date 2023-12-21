@@ -213,6 +213,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
               landmarksCircleWidgets = exerciseResults.landmarksCircleWidgets;
               landmarksGameHitObjects = exerciseResults.landmarksGameHitLandmarksOffsets.toList();
 
+
               final hasSpoke = exerciseResults.hasSpoke;
               final isCorrectDirection = exerciseResults.isCorrectDirection;
 
@@ -438,7 +439,6 @@ class ExerciseCubit extends Cubit<ExerciseState> {
   Future skipCurrentMusic() async {
     final type = exercise.calculator.getType();
     if(currentMusicTrack!=null) skippedMusic.add(currentMusicTrack!);
-    print(skippedMusic);
     final newTrack = audioService.getRandomWorkoutMusic(type, skippedMusic);
     currentMusicTrack = newTrack;
     audioService.playWorkoutMusic(type, yogaVolume, fitnessVolume, newTrack);

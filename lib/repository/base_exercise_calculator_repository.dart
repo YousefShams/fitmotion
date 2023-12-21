@@ -85,6 +85,7 @@ abstract class BaseExerciseCalculatorRepository implements BaseCalculatorReposit
       MirrorCheckerInfo mirrorCheckerInfo, List<AgilityGameObject> landmarksGameHitLandmarksOffsets) async {
 
     final exerciseCalculator = exercise.calculator as BaseExerciseCalculatorRepository;
+
     final isUserInversed = detectorRepo.detectIsUserSideInversed(
         landmarks, exercise.isSideRight);
 
@@ -136,8 +137,7 @@ abstract class BaseExerciseCalculatorRepository implements BaseCalculatorReposit
     currStatus = newStatus;
 
     final correctedLandmarks = detectorRepo.getCorrectedLandmarkForMostError(
-        coachErrors, landmarks, exercise,
-        frameResults.destinationAngles, isCorrectDirection);
+        coachErrors, landmarks, exercise, frameResults.destinationAngles, isCorrectDirection);
 
 
     final landmarkCorrectRotationAngle = detectorRepo.getCorrectRotationAngle(

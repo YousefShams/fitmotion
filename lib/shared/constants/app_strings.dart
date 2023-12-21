@@ -201,12 +201,12 @@ class AppStrings {
 
   static final correctionRangeStrings = {
     CorrectionRange.fullyWide : "fully wide or straight",
-    CorrectionRange.closeFullWide : "close to be fully wide or straight",
-    CorrectionRange.partiallyWide : "partially wide or straight",
+    CorrectionRange.closeFullWide : "very close to be fully wide",
+    CorrectionRange.partiallyWide : "partially wide",
     CorrectionRange.closeNinety : "close to 90 degrees",
     CorrectionRange.ninetyDegrees : "exactly 90 degrees",
     CorrectionRange.partiallyTight : "partially tight",
-    CorrectionRange.closeFullTight : "close to be tight",
+    CorrectionRange.closeFullTight : "close to be fully tight or closed",
     CorrectionRange.fullyTight : "fully tight or closed",
   };
 

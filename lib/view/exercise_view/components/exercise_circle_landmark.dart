@@ -26,7 +26,7 @@ class ExerciseCircleLandmark extends StatelessWidget {
       top: (landmark.y * sHeight) - 10,
       right: sWidth - (landmark.x * sWidth) - 10,
       child: Transform.scale(
-        scale: 1+(min(100-percentage,threshold)/threshold*1.0),
+        scale: 1+(min(100-percentage,threshold)/threshold*0.75),
         child: CircularPercentIndicator(
           radius: radius,
           progressColor: AppStyles.primaryColor,
