@@ -3,6 +3,8 @@ import 'dart:io';
 import 'dart:math';
 import 'package:collection/collection.dart';
 import 'package:firebase_storage/firebase_storage.dart';
+import 'package:fitmotion/shared/enums/activity_type_enum.dart';
+import 'package:fitmotion/shared/services/audio_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -48,7 +50,8 @@ class ProfileCubit extends Cubit<ProfileStates> {
     emit(ProfileLoadingState());
     final imgSource = (fromGallery) ? ImageSource.gallery : ImageSource.camera;
     try {
-      pickedImage = await ImagePicker().pickImage(source: imgSource, maxHeight: 900);
+      pickedImage = await ImagePicker().pickImage(source: imgSource,
+          imageQuality: 40, maxHeight: 450);
       if(pickedImage!= null) {
         pickedImageFile = File(pickedImage!.path);
       }

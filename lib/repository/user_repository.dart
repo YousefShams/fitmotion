@@ -117,12 +117,14 @@ class UserRepository {
     audioDirectory.createSync();
 
     final result = await ref.listAll();
+    int i = 0;
     for(var item in result.items) {
       final String fileName = item.name;
       final String filePath = '${audioDirectory.path}/$fileName';
       final File localFile = File(filePath);
       await item.writeToFile(localFile);
-      updateLoadingUI();
+      i++;
+      updateLoadingUI(i/result.items.length);
       debugPrint('File downloaded to: $filePath');
     }
   }

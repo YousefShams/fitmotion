@@ -55,34 +55,36 @@ class SignupCubit extends Cubit<SignupState> {
   bool isFormValid = false;
   final genderController = ScrollController();
   bool isGenderDragEnd = true;
+  bool audioDownloaded = false;
+  double musicDownloadedPercentage = 0;
 
   // EVENTS
-  // Event that runs whenever we change the value of gender radio button
 
   // Event that runs whenever we press Signup button
   Future signUp(context) async{
 
-    if(isFormValid) {
+    await downloadMusic();
+
+    if(isFormValid && audioDownloaded) {
 
       emit(SignUpLoadingState());
 
       final authRepo = AuthRepository();
 
       UserModel user = UserModel(
-          name: nameController.text,
-          email: emailController.text,
-          id: emailController.text,
-          password: EncryptionRepository.encryptPassword(passwordController.text),
-          gender: gender,
-          height: height.toInt(),
-          weights: [WeightData(weight.toInt(), DateTime.now())],
-          goal : goal,
-          imgUrl: imgUrl,
-          initialLevel: initialLevel,
-          activityLevel: initialActivityLevel
+        name: nameController.text,
+        email: emailController.text,
+        id: emailController.text,
+        password: EncryptionRepository.encryptPassword(passwordController.text),
+        gender: gender,
+        height: height.toInt(),
+        weights: [WeightData(weight.toInt(), DateTime.now())],
+        goal : goal,
+        imgUrl: imgUrl,
+        initialLevel: initialLevel,
+        activityLevel: initialActivityLevel
       );
 
-      await downloadMusic();
 
       try {
         await authRepo.signUpUser(user, passwordController.text);
@@ -100,7 +102,7 @@ class SignupCubit extends Cubit<SignupState> {
 
     else {
       autoValidate = true;
-      emit(ValidationErrorState());
+      if(!isFormValid) emit(ValidationErrorState());
     }
   }
 
@@ -166,7 +168,8 @@ class SignupCubit extends Cubit<SignupState> {
     emit(ImageUploadLoadingState());
 
     try {
-      XFile? image = await ImagePicker().pickImage(source: ImageSource.gallery, maxHeight: 900);
+      XFile? image = await ImagePicker().pickImage(source: ImageSource.gallery,
+          imageQuality: 40, maxHeight: 450);
       final imgName = emailController.text.isEmpty ? image!.name : emailController.text;
       final ref = FirebaseStorage.instance.ref().child("${DBKeys.storageImagesPath}/$imgName");
       final upload = ref.putFile(File(image!.path));
@@ -183,23 +186,31 @@ class SignupCubit extends Cubit<SignupState> {
     }
   }
 
+  void updateMusicDownloadedPercentageNumber(double percentage) {
+    musicDownloadedPercentage = percentage;
+    emit(SignupMusicLoadingState());
+  }
+
   Future downloadMusic() async {
     try {
-      emit(SignUpLoadingState());
+      emit(SignupMusicLoadingState());
       final hasAudio = await _userRepo.hasMusicFiles();
       if(!hasAudio) {
         final isConnected = await Utils.isConnected();
         if(isConnected) {
-          await _userRepo.downloadMusicFiles((){}).timeout(const Duration(minutes: 4),
-              onTimeout: (){ throw Exception("");});
-        }
-        else {
+          await _userRepo.downloadMusicFiles(updateMusicDownloadedPercentageNumber)
+              .timeout(const Duration(minutes: 4), onTimeout: (){ throw Exception("");});
+          audioDownloaded = true;
+        } else {
+          audioDownloaded = false;
           throw Exception("");
         }
       }
       emit(SignUpSuccessState());
     }
     catch(e) {
+      audioDownloaded = false;
+      currentPage = 0;
       emit(SignUpErrorState(AppStrings.connectionError));
     }
   }

@@ -1,6 +1,7 @@
 import 'package:fitmotion/data/local/local_api.dart';
 import 'package:fitmotion/data/network/remote_api.dart';
 import 'package:fitmotion/repository/user_repository.dart';
+import 'package:fitmotion/view/signup_view/components/signup_music_loading.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fitmotion/shared/components/loading_screen.dart';
@@ -41,7 +42,7 @@ class SignupScreen extends StatelessWidget {
         },
         builder: (cubitContext, state) {
           final cubit = SignupCubit.get(cubitContext);
-          if(state is! SignUpLoadingState) {
+          if(state is! SignUpLoadingState && state is! SignupMusicLoadingState) {
             return Scaffold(
               appBar: AppBar(
                 centerTitle: true,
@@ -127,6 +128,10 @@ class SignupScreen extends StatelessWidget {
                   ),
                 )
             );
+          }
+
+          else if (state is SignupMusicLoadingState) {
+            return SignupMusicLoading(downloadPercentage: cubit.musicDownloadedPercentage);
           }
 
           else {

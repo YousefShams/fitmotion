@@ -98,6 +98,8 @@ class AssetsData {
 
   static const starImage = "${imagesPath}star.png";
 
+  static const starAnimation = "${imagesPath}star.json";
+
   static const pushupImage = "${imagesPath}pushup.json";
 
   static const squatsImage = "${imagesPath}squats.json";
