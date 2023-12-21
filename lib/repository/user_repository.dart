@@ -125,7 +125,6 @@ class UserRepository {
       await item.writeToFile(localFile);
       i++;
       updateLoadingUI(i/result.items.length);
-      debugPrint('File downloaded to: $filePath');
     }
   }
 

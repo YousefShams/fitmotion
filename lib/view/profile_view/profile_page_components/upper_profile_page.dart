@@ -62,9 +62,9 @@ class CoverImage extends StatelessWidget {
     return Container (
       alignment: Alignment.topLeft,
       padding: const EdgeInsets.fromLTRB(10,10,10,0),
-      decoration: BoxDecoration(
-          gradient: LinearGradient(colors: [Colors.purple.shade500,AppStyles.primaryColorDarker]),
-          borderRadius: const BorderRadius.only(
+      decoration: const BoxDecoration(
+          gradient: LinearGradient(colors: [AppStyles.primaryColorDarker, AppStyles.primaryColor]),
+          borderRadius: BorderRadius.only(
             bottomLeft: Radius.circular(30), bottomRight: Radius.circular(30),
           )
       ),

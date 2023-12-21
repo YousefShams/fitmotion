@@ -77,10 +77,8 @@ class ProfileMenuWidget extends StatelessWidget {
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(100)),
         child: Icon(icon, color: AppStyles.primaryColorDarker, size: 30,),
       ),
-      title: Text(title,
-        style: const TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight.w700,
+      title: Text(title, style: const TextStyle(
+          fontSize: 20, fontWeight: FontWeight.w700,
         ),
       ),
       trailing:endIcon? Container(

@@ -71,6 +71,7 @@ dependencies:
   showcaseview: ^1.1.8
   string_similarity: ^2.0.0
   path: ^1.8.3
+  rename: ^3.0.1
 
 dependency_overrides:
   fluttertoast: 8.1.1
