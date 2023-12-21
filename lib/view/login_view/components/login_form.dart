@@ -1,23 +1,25 @@
 import 'package:flutter/material.dart';
-import '../../../view_model/login_view_model/login_cubit.dart';
 import '../components/login_email.dart';
 import '../components/login_password.dart';
 
 
 class LoginForm extends StatelessWidget {
-  final LoginCubit cubit;
-  const LoginForm(this.cubit,{Key? key}) : super(key: key);
+  final GlobalKey<FormState> formKey;
+  final TextEditingController emailController;
+  final TextEditingController passController;
+  const LoginForm(this.formKey, {Key? key, required this.emailController,
+    required this.passController}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical:30),
       child: Form(
-        key: cubit.formKey,
+        key: formKey,
         child: Column(
           children: [
-            LoginEmailField(cubit),
-            LoginPasswordField(cubit),
+            LoginEmailField(emailController),
+            LoginPasswordField(passController: passController),
           ],
         ),
       ),

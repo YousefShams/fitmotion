@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../../shared/components/default_text_field.dart';
-import '../../../view_model/login_view_model/login_cubit.dart';
 
 class LoginEmailField extends StatelessWidget {
-  final LoginCubit cubit;
-  const LoginEmailField(this.cubit,{Key? key}) : super(key: key);
+  final TextEditingController controller;
+  const LoginEmailField(this.controller,{Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -12,7 +11,7 @@ class LoginEmailField extends StatelessWidget {
         keyboardType: TextInputType.emailAddress,
         hint: "Email",
         icon: Icons.email,
-        controller: cubit.emailController ,
+        controller: controller ,
         pattern: RegExp(r"\w+"),
         errorMessage: "This Field is Required",
         autoValidate: false

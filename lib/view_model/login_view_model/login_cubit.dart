@@ -1,15 +1,18 @@
 // ignore_for_file: non_constant_identifier_names
+import 'package:fitmotion/shared/constants/app_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fitmotion/shared/routes/app_routes.dart';
 import 'package:fitmotion/shared/services/utils.dart';
 import '../../repository/authentication_repository.dart';
+import '../../repository/user_repository.dart';
 import 'login_states.dart';
 
 
 class LoginCubit extends Cubit<LoginStates> {
 
-  LoginCubit(): super(OnPressedButton());
+  final UserRepository _userRepo;
+  LoginCubit(this._userRepo): super(OnPressedButton());
   static  LoginCubit get(context)=>BlocProvider.of(context);
 
   //Variables
@@ -18,11 +21,39 @@ class LoginCubit extends Cubit<LoginStates> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   bool isLoaded = false;
+  bool audioLoaded = false;
+
+  Future downloadMusic() async {
+    try {
+      emit(AuthLoadingState());
+      final hasAudio = await _userRepo.hasMusicFiles();
+      if(!hasAudio) {
+        final isConnected = await Utils.isConnected();
+        if(isConnected) {
+          await _userRepo.downloadMusicFiles((){}).timeout(const Duration(minutes: 4),
+              onTimeout: (){ throw Exception("");});
+        }
+        else {
+          throw Exception("");
+        }
+      }
+      audioLoaded = true;
+    }
+    catch(e) {
+      audioLoaded = false;
+      Utils.showToastMessage(AppStrings.connectionError);
+      emit(AuthErrorState(AppStrings.connectionError));
+    }
+  }
 
   Future LoginSubmitEvent(context) async {
     final authRepo = AuthRepository();
 
-    if(formKey.currentState!.validate()) {
+    final isFormValid = formKey.currentState!.validate();
+
+    await downloadMusic();
+
+    if(isFormValid && audioLoaded) {
       emit(AuthLoadingState());
 
       authRepo.loginUser(email: emailController.text, password: passwordController.text).then((value) async {
@@ -38,10 +69,6 @@ class LoginCubit extends Cubit<LoginStates> {
     }
   }
 
-  void rememberMeButtonIsTrue () {
-    value=!value;
-    emit(RememberMeButtonIsTrueState()); //here
-  }
 
   void OnAnimationLoaded() {
     isLoaded = true;

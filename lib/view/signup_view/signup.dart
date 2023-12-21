@@ -1,3 +1,6 @@
+import 'package:fitmotion/data/local/local_api.dart';
+import 'package:fitmotion/data/network/remote_api.dart';
+import 'package:fitmotion/repository/user_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fitmotion/shared/components/loading_screen.dart';
@@ -27,7 +30,7 @@ class SignupScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => SignupCubit()..initScrollListeners(),
+      create: (_) => SignupCubit(UserRepository(LocalApi(), RemoteApi()))..initScrollListeners(),
       child: BlocConsumer<SignupCubit, SignupState>(
         listener: (context, state) {
           if (state is SignUpErrorState) {

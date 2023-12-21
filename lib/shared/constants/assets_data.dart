@@ -207,16 +207,17 @@ class AssetsData {
   static const cheeringAudio = "audio/cheering.mp3";
   static const whistleAudio = "audio/whistle.mp3";
   static const positiveAudio = "audio/positive_beep2.mp3";
-  static const yogaAudio = "audio/yoga.mp3";
-  static const yoga2Audio = "audio/yoga2.mp3";
-  static const fitnessAudio = "audio/workout.mp3";
-  static const fitness2Audio = "audio/workout2.mp3";
-  static const fitness3Audio = "audio/workout3.mp3";
-  static const fitness4Audio = "audio/workout4.mp3";
-  static const fitness5Audio = "audio/synthwave.mp3";
-  static const fitness6Audio = "audio/synthwave2.mp3";
-  static const fitness7Audio = "audio/retro.mp3";
-  static const fitness8Audio = "audio/workout5.mp3";
+
+  static const yogaAudio = "yoga.mp3";
+  static const yoga2Audio = "yoga2.mp3";
+  static const fitnessAudio = "workout.mp3";
+  static const fitness2Audio = "workout2.mp3";
+  static const fitness3Audio = "workout3.mp3";
+  static const fitness4Audio = "workout4.mp3";
+  static const fitness5Audio = "synthwave.mp3";
+  static const fitness6Audio = "synthwave2.mp3";
+  static const fitness7Audio = "retro.mp3";
+  static const fitness8Audio = "workout5.mp3";
 
 
   static const yogaAudios = [AssetsData.yogaAudio,AssetsData.yoga2Audio];

@@ -1,5 +1,4 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
-
 import 'dart:io';
 import 'dart:math';
 import 'package:collection/collection.dart';
@@ -42,7 +41,7 @@ class ProfileCubit extends Cubit<ProfileStates> {
   //create object to call this cubit from this object
 
   //call things from class without take object from the class--> static
-  static ProfileCubit get(context)=>BlocProvider.of(context);
+  static ProfileCubit get(context) => BlocProvider.of(context);
 
 
   Future pickImage(bool fromGallery) async {
@@ -74,7 +73,7 @@ class ProfileCubit extends Cubit<ProfileStates> {
 
       if(pickedImage != null) {
 
-        final ref = FirebaseStorage.instance.ref().child(user.email);
+        final ref = FirebaseStorage.instance.ref().child("${DBKeys.storageImagesPath}/${user.email}");
         final upload = ref.putFile(File(pickedImage!.path));
         final snapshot = await upload.whenComplete((){}).timeout(
             const Duration(seconds: 25), onTimeout: (){ throw Exception(); });

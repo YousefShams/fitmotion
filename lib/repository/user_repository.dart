@@ -1,6 +1,10 @@
+import 'dart:io';
 import 'dart:math';
+import 'package:fitmotion/shared/constants/assets_data.dart';
+import 'package:path/path.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:fitmotion/data/local/local_api.dart';
 import 'package:fitmotion/data/network/remote_api.dart';
 import 'package:fitmotion/data/plans/plans_data.dart';
@@ -16,6 +20,8 @@ import 'package:fitmotion/model/user_model.dart';
 import 'package:fitmotion/shared/constants/app_strings.dart';
 import 'package:fitmotion/shared/constants/general_constants.dart';
 import 'package:fitmotion/shared/services/utils.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:path_provider/path_provider.dart';
 import '../model/exercise_chart_model.dart';
 import '../model/plan.dart';
 import '../shared/constants/database_keys.dart';
@@ -102,6 +108,36 @@ class UserRepository {
       rethrow;
     }
 
+  }
+
+  Future downloadMusicFiles(Function updateLoadingUI) async {
+    final ref = FirebaseStorage.instance.ref().child(DBKeys.storageAudioPath);
+    final appDirectory = await getApplicationDocumentsDirectory();
+    final audioDirectory = Directory(join(appDirectory.path,DBKeys.storageAudioPath));
+    audioDirectory.createSync();
+
+    final result = await ref.listAll();
+    for(var item in result.items) {
+      final String fileName = item.name;
+      final String filePath = '${audioDirectory.path}/$fileName';
+      final File localFile = File(filePath);
+      await item.writeToFile(localFile);
+      updateLoadingUI();
+      debugPrint('File downloaded to: $filePath');
+    }
+  }
+
+  Future<bool> hasMusicFiles() async {
+    final appDirectory = await getApplicationDocumentsDirectory();
+    final audioDirectory = Directory(join(appDirectory.path,DBKeys.storageAudioPath));
+    final audioFolderExists = audioDirectory.existsSync();
+    if(audioFolderExists) {
+      return audioDirectory.listSync().length >=
+          AssetsData.yogaAudios.length+AssetsData.fitnessAudios.length;
+    }
+    else {
+      return false;
+    }
   }
 
   Future saveRecommendedPosesInLocal(List<String> posesNames) async {

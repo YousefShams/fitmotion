@@ -60,4 +60,7 @@ class DBKeys {
   static const communityDailyPlansKey = "communityDailyPlans";
 
 
+  //STORAGE
+  static const storageImagesPath = "images";
+  static const storageAudioPath = "music";
 }

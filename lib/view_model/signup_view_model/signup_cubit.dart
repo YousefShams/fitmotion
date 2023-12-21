@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:firebase_storage/firebase_storage.dart';
+import 'package:fitmotion/shared/constants/database_keys.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,6 +13,7 @@ import 'package:fitmotion/shared/services/utils.dart';
 import '../../main.dart';
 import '../../model/user_model.dart';
 import '../../repository/authentication_repository.dart';
+import '../../repository/user_repository.dart';
 import 'signup_states.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:fitmotion/shared/routes/app_routes.dart';
@@ -20,7 +22,8 @@ import 'dart:io';
 
 class SignupCubit extends Cubit<SignupState> {
 
-  SignupCubit() : super(SignupInitialState());
+  final UserRepository _userRepo;
+  SignupCubit(this._userRepo) : super(SignupInitialState());
 
   static SignupCubit get(context) => BlocProvider.of(context);
 
@@ -55,11 +58,56 @@ class SignupCubit extends Cubit<SignupState> {
 
   // EVENTS
   // Event that runs whenever we change the value of gender radio button
+
+  // Event that runs whenever we press Signup button
+  Future signUp(context) async{
+
+    if(isFormValid) {
+
+      emit(SignUpLoadingState());
+
+      final authRepo = AuthRepository();
+
+      UserModel user = UserModel(
+          name: nameController.text,
+          email: emailController.text,
+          id: emailController.text,
+          password: EncryptionRepository.encryptPassword(passwordController.text),
+          gender: gender,
+          height: height.toInt(),
+          weights: [WeightData(weight.toInt(), DateTime.now())],
+          goal : goal,
+          imgUrl: imgUrl,
+          initialLevel: initialLevel,
+          activityLevel: initialActivityLevel
+      );
+
+      await downloadMusic();
+
+      try {
+        await authRepo.signUpUser(user, passwordController.text);
+        navigatorKey.currentState?.pushNamedAndRemoveUntil(AppRoutes.mainRoute, (_) => false);
+        emit(SignUpSuccessState());
+      }
+
+      catch(e) {
+        currentPage = 0;
+        isFormValid = false;
+        emit(SignUpErrorState(e.toString()));
+      }
+
+    }
+
+    else {
+      autoValidate = true;
+      emit(ValidationErrorState());
+    }
+  }
+
   void genderToggleEvent (value) {
     gender = value;
     emit(GenderToggleState());
   }
-
 
   void initScrollListeners() {
     genderController.addListener(() { emit(SignUpSuccessState()); });
@@ -120,12 +168,10 @@ class SignupCubit extends Cubit<SignupState> {
     try {
       XFile? image = await ImagePicker().pickImage(source: ImageSource.gallery, maxHeight: 900);
       final imgName = emailController.text.isEmpty ? image!.name : emailController.text;
-      final ref = FirebaseStorage.instance.ref().child(imgName);
-      debugPrint(image!.path);
-      final upload = ref.putFile(File(image.path));
+      final ref = FirebaseStorage.instance.ref().child("${DBKeys.storageImagesPath}/$imgName");
+      final upload = ref.putFile(File(image!.path));
       final snapshot = await upload.whenComplete((){});
       imgUrl = await snapshot.ref.getDownloadURL();
-      debugPrint(imgUrl);
       imageLoading = false;
       emit(ImageUploadSuccessState());
     }
@@ -137,56 +183,31 @@ class SignupCubit extends Cubit<SignupState> {
     }
   }
 
-
-
-  // Event that runs whenever we press Signup button
-  Future submitFormEvent(context) async{
-
-    if(isFormValid) {
-
+  Future downloadMusic() async {
+    try {
       emit(SignUpLoadingState());
-
-      final authRepo = AuthRepository();
-
-      UserModel user = UserModel(
-        name: nameController.text,
-        email: emailController.text,
-        id: emailController.text,
-        password: EncryptionRepository.encryptPassword(passwordController.text),
-        gender: gender,
-        height: height.toInt(),
-        weights: [WeightData(weight.toInt(), DateTime.now())],
-        goal : goal,
-        imgUrl: imgUrl,
-        initialLevel: initialLevel,
-        activityLevel: initialActivityLevel
-      );
-
-
-      try {
-        await authRepo.signUpUser(user, passwordController.text);
-        navigatorKey.currentState?.pushNamedAndRemoveUntil(AppRoutes.mainRoute, (_) => false);
-        emit(SignUpSuccessState());
+      final hasAudio = await _userRepo.hasMusicFiles();
+      if(!hasAudio) {
+        final isConnected = await Utils.isConnected();
+        if(isConnected) {
+          await _userRepo.downloadMusicFiles((){}).timeout(const Duration(minutes: 4),
+              onTimeout: (){ throw Exception("");});
+        }
+        else {
+          throw Exception("");
+        }
       }
-
-      catch(e) {
-        currentPage = 0;
-        isFormValid = false;
-        emit(SignUpErrorState(e.toString()));
-      }
-
+      emit(SignUpSuccessState());
     }
-
-    else {
-      autoValidate = true;
-      emit(ValidationErrorState());
+    catch(e) {
+      emit(SignUpErrorState(AppStrings.connectionError));
     }
   }
 
   Future onPageChange(bool next, BuildContext context) async {
 
     if(currentPage == maxPageIndex && next) {
-      await submitFormEvent(context);
+      await signUp(context);
     }
 
     else {

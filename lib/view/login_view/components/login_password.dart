@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/components/default_text_field.dart';
-import '../../../view_model/login_view_model/login_cubit.dart';
 
 class LoginPasswordField extends StatelessWidget {
-  final LoginCubit cubit;
-  const LoginPasswordField(this.cubit,{Key? key}) : super(key: key);
+  final TextEditingController passController;
+  const LoginPasswordField({Key? key, required this.passController}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +12,7 @@ class LoginPasswordField extends StatelessWidget {
         keyboardType: TextInputType.visiblePassword, //text?
         hint: "Password",
         icon: Icons.password,
-        controller: cubit.passwordController,
+        controller: passController,
         pattern: RegExp(r"\w+"),
         obscure: true,
         errorMessage: "This Field is Required",

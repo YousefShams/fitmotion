@@ -15,17 +15,19 @@ import '../enums/activity_type_enum.dart';
 class Utils {
 
 
-  static void showToastMessage(text,{toast = false, isError = true, isInfo = false, isSuccess=false, long = true}) {
+  static void showToastMessage(text,{isError = true, isInfo = false, isSuccess=false, long = true}) {
     Color color = Colors.red;
     if(isInfo) { color = Colors.orangeAccent; }
     else if(isSuccess) { color = Colors.green; }
-    if(!toast) showDefaultSnackBar(text, color, long);
-    else {
+    try {
+      showDefaultSnackBar(text, color, long);
+    }
+    catch(_) {
       Fluttertoast.showToast(
-        msg: text,
-        backgroundColor: color,
-        fontSize: 16,
-        toastLength: long ? Toast.LENGTH_LONG : Toast.LENGTH_SHORT
+          msg: text,
+          backgroundColor: color,
+          fontSize: 16,
+          toastLength: long ? Toast.LENGTH_LONG : Toast.LENGTH_SHORT
       );
     }
   }
@@ -128,17 +130,18 @@ class Utils {
     return days[DateTime.now().weekday-1];
   }
 
-  static Future isConnected() async {
+  static Future<bool> isConnected() async {
     try {
       var result = await InternetAddress.lookup("google.com");
       if(result.isNotEmpty && result[0].rawAddress.isNotEmpty) {
         return true;
+      } else {
+        return false;
       }
     }
     on SocketException catch(_) {
       return false;
     }
-
   }
 
   static String capitalizeText(String text, {getFirst = false, getFirstAndSecond=false}) {

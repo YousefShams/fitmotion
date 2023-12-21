@@ -1,8 +1,15 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
+import 'dart:io';
+
 import 'package:audioplayers/audioplayers.dart';
 import 'package:fitmotion/shared/constants/assets_data.dart';
 import 'package:fitmotion/shared/enums/activity_type_enum.dart';
+import 'package:path/path.dart';
 import 'dart:math';
+
+import 'package:path_provider/path_provider.dart';
+
+import '../constants/database_keys.dart';
 
 class AudioService {
 
@@ -64,10 +71,12 @@ class AudioService {
       double yogaVolume, double fitnessVolume, String musicTrack) async {
 
     final volume = exerciseType == ActivityType.yoga ? yogaVolume : fitnessVolume;
+    final appDirectory = await getApplicationDocumentsDirectory();
+    final musicFile = File(join(appDirectory.path,DBKeys.storageAudioPath,musicTrack));
     await workoutPlayer.stop();
     await workoutPlayer.setReleaseMode(ReleaseMode.loop);
     await workoutPlayer.setVolume(volume);
-    await workoutPlayer.play(AssetSource(musicTrack));
+    await workoutPlayer.play(DeviceFileSource(musicFile.path));
   }
 
   Future stopWorkoutMusic() async {

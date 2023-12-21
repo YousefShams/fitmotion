@@ -1,4 +1,3 @@
-
 import 'package:camera/camera.dart';
 
 class ExerciseConsts {
@@ -47,9 +46,13 @@ class ExerciseConsts {
   static const fitnessAccuracyThreshold = 75;
   static const allowedBodyDirectionDistance = 45;
 
-  static const cameraQuality = 1;
-  static const camQualities = {1: ResolutionPreset.low,
-    2 : ResolutionPreset.high, 3: ResolutionPreset.veryHigh};
+  static const defaultCameraQuality = 1;
+
+  static const cameraQualities = {
+    1: ResolutionPreset.low,
+    2: ResolutionPreset.high,
+    3: ResolutionPreset.veryHigh
+  };
 
   static const landmarkLineSize = 6.0;
 

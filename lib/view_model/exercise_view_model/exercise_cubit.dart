@@ -428,9 +428,9 @@ class ExerciseCubit extends Cubit<ExerciseState> {
 
     initTimerCounter = settingsData[countdownKey] == null ? initTimerCounter : (settingsData[countdownKey] as int);
     cameraQuality =  exercise.calculator.getType()==ActivityType.yoga
-        ? ExerciseConsts.camQualities[ExerciseConsts.camQualities.keys.max]!
-        : (ExerciseConsts.camQualities[(settingsData[camQualityKey] == null ?
-    ExerciseConsts.cameraQuality : settingsData[camQualityKey]!)]!);
+        ? ExerciseConsts.cameraQualities[ExerciseConsts.cameraQualities.keys.max]!
+        : (ExerciseConsts.cameraQualities[(settingsData[camQualityKey] == null ?
+    ExerciseConsts.defaultCameraQuality : settingsData[camQualityKey]!)]!);
 
     yogaVolume = settingsData[DBKeys.yogaVolumeKey] ?? yogaVolume;
     fitnessVolume = settingsData[DBKeys.fitnessVolumeKey] ?? fitnessVolume;

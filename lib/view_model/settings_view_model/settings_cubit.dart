@@ -41,7 +41,7 @@ class SettingsCubit extends Cubit<SettingsState> {
     chosenReminderTime = (reminderTime == null) ? const TimeOfDay(hour: 12, minute: 0)
         : TimeOfDay(hour: reminderTime["hour"], minute: reminderTime["minute"]);
 
-    cameraQuality = settingsMap[DBKeys.cameraQualityKey] ?? ExerciseConsts.cameraQuality;
+    cameraQuality = settingsMap[DBKeys.cameraQualityKey] ?? ExerciseConsts.defaultCameraQuality;
     yogaVolume = settingsMap[DBKeys.yogaVolumeKey] ?? AudioService.defaultVolume;
     fitnessVolume = settingsMap[DBKeys.fitnessVolumeKey] ?? AudioService.defaultVolume/5;
 
