@@ -31,13 +31,14 @@ class DefaultButton extends StatelessWidget {
         ),
         color: color ?? AppStyles.primaryColorDarker,
         textColor: Colors.white,
-        splashColor: Colors.blue,
+        splashColor: AppStyles.primaryColorDarker,
         elevation: elevation,
         child: Container(
           padding: EdgeInsets.all(size/2),
           width: (expanded) ? double.infinity : null,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
@@ -47,7 +48,7 @@ class DefaultButton extends StatelessWidget {
                     fontWeight: FontWeight.w700
                 ),
               ),
-              (icon != null) ? const SizedBox(width: 15) : const SizedBox.shrink(),
+              (icon != null) ? const SizedBox(width: 10) : const SizedBox.shrink(),
               (icon != null) ? Icon(icon, color: Colors.white,) : const SizedBox.shrink(),
             ],
           ),

@@ -10,14 +10,59 @@ import 'package:fitmotion/shared/components/wavy_title.dart';
 import 'package:fitmotion/view/profile_view/profile_pages/progress/default_progress_container.dart';
 import 'package:fitmotion/view/profile_view/profile_pages/progress/exercise_chart.dart';
 import 'package:fitmotion/view/profile_view/profile_pages/progress/weight_chart.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../../../../shared/components/loading_screen.dart';
 import '../../../../shared/components/progress_data.dart';
+import '../../../../shared/services/ad_manager.dart';
 import '../../../../view_model/profile_view_model/profile_cubit.dart';
 import '../../../../view_model/profile_view_model/profile_states.dart';
 import 'accuracy.dart';
 
-class ProgressPage extends StatelessWidget {
+class ProgressPage extends StatefulWidget {
   const ProgressPage( {Key? key}) : super(key: key);
+
+  @override
+  State<ProgressPage> createState() => _ProgressPageState();
+}
+
+class _ProgressPageState extends State<ProgressPage> {
+  InterstitialAd? _interstitialAd;
+  bool isAdLoading = true;
+
+  void loadAd() {
+    InterstitialAd.load(
+        adUnitId: AdManager.interstitialAdUnitID,
+        request: const AdRequest(),
+        adLoadCallback: InterstitialAdLoadCallback(
+          // Called when an ad is successfully received.
+          onAdLoaded: (ad) {
+            debugPrint('$ad loaded.');
+            _interstitialAd = ad;
+            setState(() { isAdLoading = false; });
+            _interstitialAd?.show();
+            ad.fullScreenContentCallback = FullScreenContentCallback(
+                onAdImpression: (ad) {},
+                onAdFailedToShowFullScreenContent: (ad, err) {
+                  ad.dispose();
+                  setState(() { isAdLoading = false; });
+                },
+                onAdDismissedFullScreenContent: (ad) {
+                  ad.dispose();
+                }
+            );
+          },
+          onAdFailedToLoad: (LoadAdError error) {
+            setState(() { isAdLoading = false; });
+          },
+        ));
+  }
+
+
+  @override
+  void initState() {
+    super.initState();
+    loadAd();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +71,7 @@ class ProgressPage extends StatelessWidget {
       child:  BlocBuilder<ProfileCubit,ProfileStates>(
         builder: (context, state){
           ProfileCubit cubit = ProfileCubit.get(context); //call object from bloc
-          if(state is ProfileLoadingState) { return const LoadingScreen(); }
+          if(state is ProfileLoadingState || isAdLoading) { return const LoadingScreen(); }
           else {
             return Scaffold(
               appBar: FitmotionAppBarWithBack(context),
@@ -93,6 +138,6 @@ class ProgressPage extends StatelessWidget {
       ),
     );
   }
-  }
+}
 
 

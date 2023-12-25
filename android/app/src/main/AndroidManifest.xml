@@ -38,6 +38,10 @@
             android:name="flutterEmbedding"
             android:value="2" />
 
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-7778050937368691~5093881716"/>
+
        <meta-data
            android:name="com.google.android.geo.API_KEY"
            android:value="AIzaSyCXlwN9f8pX1rT251zN8xBdbT790yjvgBw" />

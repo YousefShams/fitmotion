@@ -59,6 +59,7 @@ class PlansScreen extends StatelessWidget {
                           physics: const NeverScrollableScrollPhysics(),
                           shrinkWrap: true,
                           itemCount: cubit.savedMonthlyPlans.length,
+                          padding: EdgeInsets.zero,
                           itemBuilder: (context, index) => PlanDelete(
                             onDelete: cubit.onDeleteSavedPlan,
                             monthly: true,
@@ -73,10 +74,12 @@ class PlansScreen extends StatelessWidget {
                       ],
                     ),
                   ),
+                  const SizedBox(height: 20),
                   Visibility(
                     visible: cubit.savedDailyPlans.isNotEmpty,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
                       children: [
                         const PageSubtitle(subtitle: AppStrings.yourDailyPlans,
                           shouldTopPadding: false),
@@ -84,6 +87,7 @@ class PlansScreen extends StatelessWidget {
                           physics: const NeverScrollableScrollPhysics(),
                           shrinkWrap: true,
                           itemCount: cubit.savedDailyPlans.length,
+                          padding: EdgeInsets.zero,
                           itemBuilder: (context, index) => PlanDelete(
                             onDelete: cubit.onDeleteSavedPlan,
                             monthly: false,

@@ -1,3 +1,4 @@
+import 'package:fitmotion/shared/components/rewarded_ad_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:fitmotion/model/daily_plan.dart';
 import 'package:fitmotion/shared/components/default_animation.dart';
@@ -26,8 +27,10 @@ class ExploreButton extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(20,0,20,20),
         child: GestureDetector(
           onTap: (){
-            Navigator.pushNamed(context, AppRoutes.programExercisesRoute,
-                arguments: dailyPlan);
+            showRewardedAdBottomSheet(context, (){
+              Navigator.pushReplacementNamed(context, AppRoutes.programExercisesRoute,
+                  arguments: dailyPlan);
+            });
           },
           child: SizedBox(
             height: buttonHeight,

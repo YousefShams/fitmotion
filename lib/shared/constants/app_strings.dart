@@ -220,6 +220,14 @@ class AppStrings {
     false : "ending"
   };
 
+  static const rewardedAdBottomSheetTitle = "Unlock Premium Workout";
+  static const rewardedAdBottomSheetSubtitle = "Watch a short video ad to unlock the premium workout once for free";
+  static const rewardedAdBottomSheetPremium = "GO PREMIUM";
+  static const rewardedAdBottomSheetWatch = "WATCH AD";
+  static const rewardedAdBottomSheetPremiumDetails = "Access all premium features"
+      " and remove ads forever with just one time payment of 4.99\$";
+
+  static const adLoadFailed = "Rewarded ad failed to load";
   static String getProgramTitle(String programName) => "$programName Plan";
   static String getMonthlyPlanTitle(String planName, int dayIndex) =>
       "$planName Day ${dayIndex+1}";

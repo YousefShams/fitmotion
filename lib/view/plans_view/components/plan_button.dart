@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:fitmotion/shared/components/rewarded_ad_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:fitmotion/model/monthly_plan.dart';
 import 'package:fitmotion/shared/components/default_animation.dart';
@@ -26,8 +27,10 @@ class PlanButton extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(20,0,20,20),
         child: GestureDetector(
           onTap: (){
-            Navigator.pushNamed(context, AppRoutes.planDayPickerRoute,
-              arguments: monthlyPlan);
+            showRewardedAdBottomSheet(context, () {
+              Navigator.pushReplacementNamed(context,
+                  AppRoutes.planDayPickerRoute, arguments: monthlyPlan);
+            });
           },
           child: SizedBox(
             height: buttonHeight,

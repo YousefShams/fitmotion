@@ -20,7 +20,6 @@ import 'package:fitmotion/model/user_model.dart';
 import 'package:fitmotion/shared/constants/app_strings.dart';
 import 'package:fitmotion/shared/constants/general_constants.dart';
 import 'package:fitmotion/shared/services/utils.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:path_provider/path_provider.dart';
 import '../model/exercise_chart_model.dart';
 import '../model/plan.dart';

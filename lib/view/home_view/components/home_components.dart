@@ -1,5 +1,6 @@
 // ignore_for_file: non_constant_identifier_names
 import 'dart:math';
+import 'package:fitmotion/shared/components/rewarded_ad_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:fitmotion/shared/components/default_animation.dart';
 import 'package:fitmotion/shared/components/show_case_widget.dart';
@@ -121,7 +122,11 @@ class HomeContinue extends StatelessWidget {
             textStart: false,
             height: height,
             shadow: Colors.pink[600],
-            onPressed: (){Navigator.pushNamed(context, AppRoutes.continueJourneyRoute);}
+            onPressed: (){
+              showRewardedAdBottomSheet(context, () {
+                Navigator.pushReplacementNamed(context, AppRoutes.continueJourneyRoute);
+              });
+            }
         ),
       ),
     );

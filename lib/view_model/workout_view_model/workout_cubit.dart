@@ -80,11 +80,15 @@ class WorkoutCubit extends Cubit<WorkoutState> {
     emit(WorkoutSearchState());
   }
 
-  void onPosePressed(context, Activity pose) {
+  void onPosePressed(context, Activity pose, {bool replacementNavigator = false}) {
     ExerciseVariables.setExerciseMode(ExerciseMode.practice);
     ExerciseVariables.setExercises([pose]);
-    Navigator.pushNamed(context, AppRoutes.poseDetailsRoute,
-        arguments: {"pose":pose, "visible" : true});
+    final argument = {"pose" : pose, "visible" : true};
+    if(replacementNavigator) {
+      Navigator.pushReplacementNamed(context, AppRoutes.poseDetailsRoute, arguments: argument);
+    } else {
+      Navigator.pushNamed(context, AppRoutes.poseDetailsRoute, arguments: argument);
+    }
   }
 
   void resetView(int index) {

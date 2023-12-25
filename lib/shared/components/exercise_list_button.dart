@@ -4,6 +4,7 @@ import 'default_button.dart';
 import '../styles/app_styles.dart';
 
 class ExerciseListButton extends StatelessWidget {
+
   final Function onPressed;
   const ExerciseListButton({Key? key, required this.onPressed}) : super(key: key);
 

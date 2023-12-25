@@ -19,9 +19,7 @@ class WorkoutItem extends StatelessWidget {
       child: WorkoutItemContainer(
         title: WorkoutItemTitle(pose.name),
         image:  WorkoutItemImage(pose.imageUrl, type: pose.calculator.getType(), index: index),
-        details: WorkoutItemDetails(
-          pose : pose
-        ),
+        details: WorkoutItemDetails(pose : pose),
         pose: pose,
         width: screenWidth*0.7,
         height: screenWidth,

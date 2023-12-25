@@ -1,3 +1,4 @@
+import 'package:fitmotion/shared/components/rewarded_ad_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:fitmotion/view_model/workout_view_model/workout_cubit.dart';
 import '../../../model/activity_model.dart';
@@ -18,7 +19,11 @@ class WorkoutItemContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     const borderRadius = BorderRadius.only(bottomRight: Radius.circular(25), bottomLeft: Radius.circular(25), topLeft: Radius.circular(130), topRight: Radius.circular(130));
     return InkWell(
-      onTap: (){ WorkoutCubit.get(context).onPosePressed(context,pose); },
+      onTap: (){
+        showRewardedAdBottomSheet(context, () {
+          WorkoutCubit.get(context).onPosePressed(context,pose, replacementNavigator: true);
+        });
+      },
       borderRadius: borderRadius,
       child: Container(
         decoration: BoxDecoration(

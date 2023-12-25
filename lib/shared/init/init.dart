@@ -1,4 +1,5 @@
 import 'package:firebase_core/firebase_core.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:fitmotion/repository/notification_repository.dart';
 import 'package:fitmotion/repository/tts_repository.dart';
@@ -9,6 +10,7 @@ import '../../firebase_options.dart';
 
 Future initApp() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await MobileAds.instance.initialize();
   await Hive.initFlutter();
   await LocalApi.init();
   await NotificationRepository.initialize();
