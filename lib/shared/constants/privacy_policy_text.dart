@@ -50,7 +50,7 @@ Changes to the Privacy Policy:
 We may update this Privacy Policy periodically. The date of the latest revision will be indicated.
 
 Contact Us:
-For questions or concerns about this Privacy Policy, contact us at FitMotion.dev@gmail.com .
+For questions or concerns about this Privacy Policy, contact us at fitmotion.dev@gmail.com .
 
 By using FitMotion, you consent to the terms outlined in this Privacy Policy.
  ''';

@@ -2,6 +2,7 @@ import 'package:fitmotion/shared/components/default_button.dart';
 import 'package:fitmotion/shared/components/page_title.dart';
 import 'package:fitmotion/shared/components/page_transition.dart';
 import 'package:fitmotion/shared/constants/app_strings.dart';
+import 'package:fitmotion/shared/services/utils.dart';
 import 'package:fitmotion/view/rewarded_ad_screen/rewarded_ad_view.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -58,7 +59,9 @@ void showRewardedAdBottomSheet(BuildContext context, VoidCallback onRewarding) {
                   ),
                   DefaultButton(text: AppStrings.rewardedAdBottomSheetPremium,
                       expanded: true, icon: FontAwesomeIcons.crown,
-                      color: Colors.orangeAccent, onPressed: (){}),
+                      color: Colors.orangeAccent, onPressed: (){
+                    Utils.showToastMessage("Coming Soon", isToast: true, isInfo: true);
+                  }),
                   const SizedBox(height: 20),
                   Text(AppStrings.rewardedAdBottomSheetPremiumDetails,
                       textAlign: TextAlign.center,

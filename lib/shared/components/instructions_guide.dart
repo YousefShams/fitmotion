@@ -17,13 +17,18 @@ class InstructionsGuide extends StatelessWidget {
             const SizedBox(height: 25),
             Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text("Optimal Detection Guidelines",
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)
+                  const Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.only(right: 5),
+                      child: Text("Optimal Detection Guidelines",
+                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)
+                      ),
+                    ),
                   ),
-                  const Spacer(),
                   IconButton(onPressed: (){Navigator.pop(context);},
-                      iconSize:40 , icon: const Icon(Icons.arrow_drop_down_rounded)
+                      iconSize : 40 , icon: const Icon(Icons.arrow_drop_down_rounded)
                   )
                 ]
             ),

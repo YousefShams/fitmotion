@@ -21,7 +21,7 @@ class LeaderboardsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider<LeaderboardsCubit>(
       create: (BuildContext context) => LeaderboardsCubit(UserRepository(LocalApi(), RemoteApi()))
-        ..initListener()..getCurrentUserData()..getNextTop10Users(),
+        ..initListener(context)..getCurrentUserData()..getNextTop10Users(context),
       child: BlocConsumer<LeaderboardsCubit, LeaderboardsState>(
         listener: (BuildContext context, LeaderboardsState state) {
           // Add listener logic here
@@ -47,7 +47,8 @@ class LeaderboardsScreen extends StatelessWidget {
                               LeaderboardsAllUsersScore(
                                 users: cubit.viewUsers,
                                 controller: cubit.scrollController,
-                                state: state, currentUser: cubit.currentUser,),
+                                state: state, currentUser: cubit.currentUser
+                              ),
                             ],
                           ),
                         )

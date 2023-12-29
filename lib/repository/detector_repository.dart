@@ -142,7 +142,7 @@ class DetectorRepository {
     final isEssentialLandmarksInFrame = landmarks.sublist(0,27).where(
             (landmark) => landmark.accuracy > 70).length;
     final isBottomEdgesLandmarksInFrame = landmarks.sublist(27,landmarks.length)
-        .where((landmark) => landmark.accuracy > 35).length;
+        .where((landmark) => landmark.accuracy > 20).length;
 
     return isEssentialLandmarksInFrame+isBottomEdgesLandmarksInFrame == 33;
   }

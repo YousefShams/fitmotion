@@ -109,7 +109,7 @@ class UserRepository {
 
   }
 
-  Future downloadMusicFiles(Function updateLoadingUI) async {
+  Future downloadMusicFiles({Function? updateLoadingUI}) async {
     final ref = FirebaseStorage.instance.ref().child(DBKeys.storageAudioPath);
     final appDirectory = await getApplicationDocumentsDirectory();
     final audioDirectory = Directory(join(appDirectory.path,DBKeys.storageAudioPath));
@@ -123,7 +123,7 @@ class UserRepository {
       final File localFile = File(filePath);
       await item.writeToFile(localFile);
       i++;
-      updateLoadingUI(i/result.items.length);
+      if(updateLoadingUI!=null) updateLoadingUI(i/result.items.length);
     }
   }
 

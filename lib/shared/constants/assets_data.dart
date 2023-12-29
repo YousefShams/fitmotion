@@ -182,21 +182,21 @@ class AssetsData {
 
 
   //User
-  static const femaleSmall = "${imagesPath}female-small.jpg";
-  static const femaleLarge = "${imagesPath}female-large.jpg";
+  static const femaleSmall = "${imagesPath}female-small.png";
+  static const femaleLarge = "${imagesPath}female-large.png";
 
-  static const maleSmall = "${imagesPath}male-small.jpg";
-  static const maleLarge = "${imagesPath}male-large.jpg";
+  static const maleSmall = "${imagesPath}male-small.png";
+  static const maleLarge = "${imagesPath}male-large.png";
 
   //Male Female
   static const Map profileImageUrls = {
     "female" : {
-      "small" :"${imagesPath}female-small.jpg",
-      "large" :"${imagesPath}female-large.jpg"
+      "small" :"${imagesPath}female-small.png",
+      "large" :"${imagesPath}female-large.png"
     },
     "male" : {
-      "small" :"${imagesPath}male-small.jpg",
-      "large" :"${imagesPath}male-large.jpg"
+      "small" :"${imagesPath}male-small.png",
+      "large" :"${imagesPath}male-large.png"
     },
   };
 

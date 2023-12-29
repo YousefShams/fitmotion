@@ -106,7 +106,7 @@ class AppRoutes {
     //     if(currentRoute.name == poseDetailsRoute) {
     //       return SlidePageTransition(screens[currentRoute.name]!, setting: currentRoute);
     //     }
-        return PageTransition(screens[currentRoute.name]!, setting: currentRoute);
+    return PageTransition(screens[currentRoute.name]!, setting: currentRoute);
     //   }
     //
     // }

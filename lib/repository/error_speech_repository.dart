@@ -68,7 +68,7 @@ class ErrorSpeechRepository {
           newLastSpeak = DateTime.now();
         } else {
           if(DateTime.now().difference(lastMessage).inSeconds>ExerciseConsts.speakEverySeconds){
-            Utils.showToastMessage(text, long: true);
+            Utils.showToastMessage(text, isToast: true, long: true);
             lastMessage = DateTime.now();
           }
         }

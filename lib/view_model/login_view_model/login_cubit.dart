@@ -30,7 +30,7 @@ class LoginCubit extends Cubit<LoginStates> {
       if(!hasAudio) {
         final isConnected = await Utils.isConnected();
         if(isConnected) {
-          await _userRepo.downloadMusicFiles((){}).timeout(const Duration(minutes: 4),
+          await _userRepo.downloadMusicFiles().timeout(const Duration(minutes: 4),
               onTimeout: (){ throw Exception("");});
           audioLoaded = true;
         }
@@ -38,6 +38,9 @@ class LoginCubit extends Cubit<LoginStates> {
           audioLoaded = false;
           throw Exception("");
         }
+      }
+      else {
+        audioLoaded = true;
       }
     }
     catch(e) {

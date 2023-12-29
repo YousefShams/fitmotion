@@ -27,7 +27,7 @@ class LeaderboardsCubit extends Cubit<LeaderboardsState> {
 
   LeaderboardsCubit(this.userRepo) : super(LeaderboardsLoadingState());
 
-  Future getCurrentUserData() async {
+  void getCurrentUserData() {
     try {
       currentUser = userRepo.getCurrentUserFromLocal();
       userImgPath = Utils.getUserImagePath(currentUser?.imgUrl, currentUser!.gender);
@@ -37,7 +37,8 @@ class LeaderboardsCubit extends Cubit<LeaderboardsState> {
     }
   }
 
-  Future<void> getNextTop10Users() async {
+  Future<void> getNextTop10Users(BuildContext context) async {
+
     if(allUsers.isEmpty) emit(LeaderboardsLoadingState());
     else emit(LeaderboardsListLoadingState());
 
@@ -58,12 +59,12 @@ class LeaderboardsCubit extends Cubit<LeaderboardsState> {
       viewUsers = sortedUsers.toList();
 
 
-      emit(LeaderboardsSuccessState());
+      if(context.mounted) emit(LeaderboardsSuccessState());
     }
 
     catch (error) {
       Utils.showToastMessage(AppStrings.connectionError);
-      emit(LeaderboardsErrorState());
+      if(context.mounted) emit(LeaderboardsErrorState());
     }
   }
 
@@ -89,13 +90,13 @@ class LeaderboardsCubit extends Cubit<LeaderboardsState> {
     emit(LeaderboardsSuccessState());
   }
 
-  void initListener() {
-    scrollController.addListener(onScrollEnd);
+  void initListener(BuildContext context) {
+    scrollController.addListener(() { onScrollEnd(context); });
   }
 
-  Future onScrollEnd() async {
+  Future onScrollEnd(BuildContext context) async {
     if (scrollController.offset >= scrollController.position.maxScrollExtent && !scrollController.position.outOfRange) {
-      await getNextTop10Users();
+      await getNextTop10Users(context);
       Future.delayed(const Duration(seconds: 1), (){
         if(scrollController.hasClients) {
           scrollController.animateTo(scrollController.position.maxScrollExtent-0.01,

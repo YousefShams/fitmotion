@@ -15,12 +15,20 @@ import '../enums/activity_type_enum.dart';
 class Utils {
 
 
-  static void showToastMessage(text,{isError = true, isInfo = false, isSuccess=false, long = true}) {
+  static void showToastMessage(text, {bool isToast = false, isError = true, isInfo = false, isSuccess=false, long = true}) {
     Color color = Colors.red;
     if(isInfo) { color = Colors.orangeAccent; }
     else if(isSuccess) { color = Colors.green; }
     try {
-      showDefaultSnackBar(text, color, long);
+      if(!isToast) showDefaultSnackBar(text, color, long);
+      else {
+        Fluttertoast.showToast(
+            msg: text,
+            backgroundColor: color,
+            fontSize: 16,
+            toastLength: long ? Toast.LENGTH_LONG : Toast.LENGTH_SHORT
+        );
+      }
     }
     catch(_) {
       Fluttertoast.showToast(

@@ -198,13 +198,15 @@ class SignupCubit extends Cubit<SignupState> {
       if(!hasAudio) {
         final isConnected = await Utils.isConnected();
         if(isConnected) {
-          await _userRepo.downloadMusicFiles(updateMusicDownloadedPercentageNumber)
+          await _userRepo.downloadMusicFiles(updateLoadingUI: updateMusicDownloadedPercentageNumber)
               .timeout(const Duration(minutes: 4), onTimeout: (){ throw Exception("");});
           audioDownloaded = true;
         } else {
           audioDownloaded = false;
           throw Exception("");
         }
+      } else {
+        audioDownloaded = true;
       }
       emit(SignUpSuccessState());
     }

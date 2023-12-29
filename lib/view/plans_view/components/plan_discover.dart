@@ -1,7 +1,6 @@
 import 'package:fitmotion/shared/constants/assets_data.dart';
 import 'package:fitmotion/view_model/main_view_model/main_cubit.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lottie/lottie.dart';
 
 class PlanDiscover extends StatelessWidget {
@@ -41,10 +40,10 @@ class PlanDiscover extends StatelessWidget {
                   ),
                 ),
                   Expanded(
-                      flex:2,
+                      flex : 2,
                       child: Transform.scale(
-                          scale: 1.3,
-                          child: SvgPicture.asset(AssetsData.agilityDrillImage, height: 95)
+                        scale: 1.7,
+                        child: Lottie.asset(AssetsData.agilityDrillAnimation, height: 95)
                       )
                   )
               ],
