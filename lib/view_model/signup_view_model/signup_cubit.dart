@@ -57,6 +57,7 @@ class SignupCubit extends Cubit<SignupState> {
   bool isGenderDragEnd = true;
   bool audioDownloaded = false;
   double musicDownloadedPercentage = 0;
+  DateTime? loadingStartTime;
 
   // EVENTS
 
@@ -193,11 +194,13 @@ class SignupCubit extends Cubit<SignupState> {
 
   Future downloadMusic() async {
     try {
+      loadingStartTime = null;
       emit(SignupMusicLoadingState());
       final hasAudio = await _userRepo.hasMusicFiles();
       if(!hasAudio) {
         final isConnected = await Utils.isConnected();
         if(isConnected) {
+          loadingStartTime = DateTime.now();
           await _userRepo.downloadMusicFiles(updateLoadingUI: updateMusicDownloadedPercentageNumber)
               .timeout(const Duration(minutes: 4), onTimeout: (){ throw Exception("");});
           audioDownloaded = true;

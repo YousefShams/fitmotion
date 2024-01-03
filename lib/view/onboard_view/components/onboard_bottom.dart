@@ -16,14 +16,17 @@ class OnboardBottom extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.max,
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        LeftButton(pageController, cubit, context),
-        PageIndicator(pageController, pagesLength),
-        RightButton(pageController, cubit, context)
-      ],
+    return Padding(
+      padding: const EdgeInsets.all(20.0),
+      child: Row(
+        mainAxisSize: MainAxisSize.max,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          LeftButton(pageController, cubit, context),
+          PageIndicator(pageController, pagesLength),
+          RightButton(pageController, cubit, context)
+        ],
+      ),
     );
   }
 }

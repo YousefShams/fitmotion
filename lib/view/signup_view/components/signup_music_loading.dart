@@ -1,12 +1,31 @@
+import 'dart:async';
 import 'package:fitmotion/shared/constants/assets_data.dart';
 import 'package:fitmotion/shared/styles/app_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 
-class SignupMusicLoading extends StatelessWidget {
+class SignupMusicLoading extends StatefulWidget {
   final double downloadPercentage;
-  const SignupMusicLoading({Key? key, required this.downloadPercentage}) : super(key: key);
+  final DateTime? loadingStartTime;
+  const SignupMusicLoading({Key? key, required this.downloadPercentage,
+    required this.loadingStartTime}) : super(key: key);
+
+  @override
+  State<SignupMusicLoading> createState() => _SignupMusicLoadingState();
+}
+
+class _SignupMusicLoadingState extends State<SignupMusicLoading> {
+
+  final showLongLoadingTextAfterSeconds = 25;
+
+
+  @override
+  void initState() {
+    super.initState();
+    Future.delayed(Duration(seconds: showLongLoadingTextAfterSeconds),
+            (){ setState(() {}); });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -22,9 +41,9 @@ class SignupMusicLoading extends StatelessWidget {
               lineWidth: 27.0,
               animation: true,
               animateFromLastPercent: true,
-              percent: downloadPercentage,
+              percent: widget.downloadPercentage,
               center: Text(
-                "${(downloadPercentage*100).round()}%",
+                "${(widget.downloadPercentage*100).round()}%",
                 style: const TextStyle(fontWeight: FontWeight.w700,
                     fontSize: 38.0),
               ),
@@ -43,7 +62,18 @@ class SignupMusicLoading extends StatelessWidget {
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 21.0),
                   ),
                   const SizedBox(width: 5),
-                  Lottie.asset(AssetsData.starAnimation, height: 50)
+                  Lottie.asset(AssetsData.starAnimation, height: 50),
+                  const SizedBox(width: 5),
+                  (widget.loadingStartTime==null)
+                      ? const SizedBox.shrink()
+                      : Visibility(
+                         visible: DateTime.now().difference(widget.loadingStartTime!)
+                             .inSeconds > showLongLoadingTextAfterSeconds,
+                         child: const Text(
+                           "Please wait as this may take a few minutes", textAlign: TextAlign.center,
+                           style: TextStyle(fontWeight: FontWeight.w300, fontSize: 14.0, color: Colors.blueGrey),
+                         ),
+                      ),
                 ],
               ),
             )

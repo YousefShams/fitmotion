@@ -11,18 +11,21 @@ class OnboardItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Expanded(child: SizedBox()),
-          OnBoardImage(index, cubit),
-          const Spacer(),
-          OnBoardTitle(context, index, cubit),
-          const SizedBox(height: 15),
-          OnBoardCaption(context, index, cubit),
-          const Expanded(child: SizedBox()),
-        ]
+    return Padding(
+      padding: const EdgeInsets.all(20.0),
+      child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Expanded(child: SizedBox()),
+            OnBoardImage(index, cubit),
+            const Spacer(),
+            OnBoardTitle(context, index, cubit),
+            const SizedBox(height: 15),
+            OnBoardCaption(context, index, cubit),
+            const Expanded(child: SizedBox()),
+          ]
+      ),
     );
   }
 }

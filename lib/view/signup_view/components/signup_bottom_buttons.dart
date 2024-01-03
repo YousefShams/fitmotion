@@ -31,7 +31,9 @@ class SignupBottomButtons extends StatelessWidget {
             expanded: true,
             size: 20,
             onPressed: (state is ImageUploadLoadingState)
-                ? null : () { cubit.onPageChange(true,context);},
+                ? null : () {
+              FocusScope.of(context).requestFocus(FocusNode());
+              cubit.onPageChange(true,context);},
             elevation: 0,
             color: state is ImageUploadLoadingState ? Colors.grey : null,
             text: cubit.maxPageIndex==cubit.currentPage ? 'Prepare My Plans' : 'Next',

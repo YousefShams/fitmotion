@@ -27,15 +27,12 @@ class OnboardScreen extends StatelessWidget {
 
               if (state is! DatabaseLoadingState) {
                 return Scaffold(
-                    body: Padding(
-                      padding: const EdgeInsets.all(20.0),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          PagesContainer(pageController, cubit.onBoard.length, cubit),
-                          OnboardBottom(cubit: cubit, pagesLength: 3, pageController: pageController, context : context),
-                        ],
-                      ),
+                    body: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        PagesContainer(pageController, cubit.onBoard.length, cubit),
+                        OnboardBottom(cubit: cubit, pagesLength: 3, pageController: pageController, context : context),
+                      ],
                     )
                 );
               }

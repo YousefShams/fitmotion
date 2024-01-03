@@ -131,7 +131,8 @@ class SignupScreen extends StatelessWidget {
           }
 
           else if (state is SignupMusicLoadingState) {
-            return SignupMusicLoading(downloadPercentage: cubit.musicDownloadedPercentage);
+            return SignupMusicLoading(downloadPercentage: cubit.musicDownloadedPercentage,
+            loadingStartTime: cubit.loadingStartTime);
           }
 
           else {

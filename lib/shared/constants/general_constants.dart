@@ -5,4 +5,5 @@ class GeneralConstants {
   static const defaultWeekGoalNumber = 3;
   static const weekStartDay = 6; //Saturday
   static const celebrationAccuracy = 70;
+  static const isAdsTest = false;
 }

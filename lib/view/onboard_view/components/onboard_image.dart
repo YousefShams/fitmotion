@@ -18,12 +18,10 @@ class OnBoardImage extends StatelessWidget {
               frameRate: FrameRate(45),
               animate: true,
               fit: BoxFit.cover,
-              onLoaded: (_) {
-                cubit.animationOnLoadedEvent(index);
-              },
-              height: height
+              onLoaded: (_) { cubit.animationOnLoadedEvent(index); },
+              height: height,
           ),
-          secondChild: Container(height: height),
+          secondChild: SizedBox(height: height, width: double.infinity,),
           crossFadeState: cubit.isLoaded[index] ? CrossFadeState.showFirst : CrossFadeState.showSecond,
           duration: const Duration(seconds: 1),
           firstCurve: Curves.easeInOut,
