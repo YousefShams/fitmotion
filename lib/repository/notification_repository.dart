@@ -1,3 +1,4 @@
+import 'package:fitmotion/shared/services/utils.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:fitmotion/data/local/local_api.dart';
@@ -26,34 +27,40 @@ class NotificationRepository {
   static Future scheduleNotification({int reminderHour = dailyNotificationHour,
     int reminderMins = 0, bool forceSchedule = false}) async {
 
-    final pendingNotifications = await notificationsPlugin.pendingNotificationRequests();
+    try {
+      final pendingNotifications = await notificationsPlugin.pendingNotificationRequests();
 
-    dynamic allowNotifications = await localApi.getData(databaseName: DBKeys.settingsBoxKey,
-        id: DBKeys.allowNotificationsKey);
-    allowNotifications = (allowNotifications==null) ? true : allowNotifications;
+      dynamic allowNotifications = await localApi.getData(databaseName: DBKeys.settingsBoxKey,
+          id: DBKeys.allowNotificationsKey);
+      allowNotifications = (allowNotifications==null) ? true : allowNotifications;
 
-    if(allowNotifications && (pendingNotifications.isEmpty || forceSchedule)) {
+      if(allowNotifications && (pendingNotifications.isEmpty || forceSchedule)) {
 
-      const androidDetails = AndroidNotificationDetails('channelId','channelName');
-      const iOSDetails = DarwinNotificationDetails();
-      const notificationDetails = NotificationDetails(android: androidDetails, iOS: iOSDetails);
+        const androidDetails = AndroidNotificationDetails('channelId','channelName');
+        const iOSDetails = DarwinNotificationDetails();
+        const notificationDetails = NotificationDetails(android: androidDetails, iOS: iOSDetails);
 
-      tz_latest.initializeTimeZones();
-      final now = DateTime.now();
-      final scheduleTime = tz.TZDateTime.from(DateTime(now.year,now.month,now.day,reminderHour,reminderMins), tz.local);
+        tz_latest.initializeTimeZones();
+        final now = DateTime.now();
+        final scheduleTime = tz.TZDateTime.from(DateTime(now.year,now.month,now.day,reminderHour,reminderMins), tz.local);
 
-      debugPrint(scheduleTime.toString());
+        debugPrint(scheduleTime.toString());
 
-      await notificationsPlugin.zonedSchedule(
-          0,
-          dailyNotificationTitle,
-          dailyNotificationBody,
-          scheduleTime,
-          notificationDetails,
-          androidAllowWhileIdle: true,
-          uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.wallClockTime,
-          matchDateTimeComponents: DateTimeComponents.time
-      );
+        await notificationsPlugin.zonedSchedule(
+            0,
+            dailyNotificationTitle,
+            dailyNotificationBody,
+            scheduleTime,
+            notificationDetails,
+            androidAllowWhileIdle: true,
+            uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.wallClockTime,
+            matchDateTimeComponents: DateTimeComponents.time
+        );
+      }
+    }
+
+    catch(e) {
+      Utils.showToastMessage("Couldn't Schedule a Notification");
     }
   }
 

@@ -6,7 +6,9 @@ class SettingsItem extends StatelessWidget {
   final String text;
   final Widget? child;
   final Function onTap;
-  const SettingsItem({Key? key, required this.iconData, required this.text, this.child, required this.onTap}) : super(key: key);
+  final Color color;
+  const SettingsItem({Key? key, required this.iconData, required this.text, this.child,
+    required this.onTap, this.color = AppStyles.primaryColorDarker}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +27,7 @@ class SettingsItem extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(iconData, color: AppStyles.primaryColorDarker),
+                Icon(iconData, color: color),
                 const SizedBox(width: 15),
                 Text(text, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w300)),
               ],

@@ -24,7 +24,7 @@ class _SignupMusicLoadingState extends State<SignupMusicLoading> {
   void initState() {
     super.initState();
     Future.delayed(Duration(seconds: showLongLoadingTextAfterSeconds),
-            (){ setState(() {}); });
+            (){ if(context.mounted) setState(() {}); });
   }
 
   @override

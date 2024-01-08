@@ -1,5 +1,8 @@
 // ignore_for_file: non_constant_identifier_names, use_build_context_synchronously
 import 'dart:math';
+import 'package:fitmotion/main.dart';
+import 'package:fitmotion/shared/routes/app_routes.dart';
+import 'package:fitmotion/shared/services/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fitmotion/repository/notification_repository.dart';
@@ -9,11 +12,12 @@ import 'package:fitmotion/shared/services/audio_service.dart';
 import 'package:fitmotion/view_model/settings_view_model/settings_states.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../data/local/local_api.dart';
+import '../../repository/user_repository.dart';
 
 class SettingsCubit extends Cubit<SettingsState> {
   final LocalApi localApi;
-
-  SettingsCubit(this.localApi) : super(SettingsInitialState());
+  final UserRepository _userRepo;
+  SettingsCubit(this.localApi, this._userRepo) : super(SettingsInitialState());
 
   static SettingsCubit get(context) => BlocProvider.of(context);
 
@@ -122,6 +126,15 @@ class SettingsCubit extends Cubit<SettingsState> {
     Navigator.pop(passedContext);
   }
 
+  Future deleteUserAccount() async {
+    try {
+      navigatorKey.currentState?.pushNamedAndRemoveUntil(AppRoutes.signupRoute, (_)=>false);
+      await _userRepo.deleteUser();
+    }
+    catch(e) {
+      Utils.showToastMessage("Some error occurred");
+    }
+  }
 
   Future launchExternal(url) async {
     if (await canLaunchUrl(Uri.parse(url))) {

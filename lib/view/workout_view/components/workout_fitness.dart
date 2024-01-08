@@ -17,7 +17,8 @@ class WorkoutFitness extends StatelessWidget {
             child: WorkoutItems(
               posesData: fitnessData,
               isYoga: false,
-              isFound: WorkoutCubit.get(context).isFitnessPoseFound,),
+              isFound: WorkoutCubit.get(context).isFitnessPoseFound
+            ),
           ),
         ],
       );

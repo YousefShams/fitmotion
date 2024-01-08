@@ -1,3 +1,4 @@
+import 'package:fitmotion/main.dart';
 import 'package:fitmotion/shared/components/loading_screen.dart';
 import 'package:fitmotion/shared/constants/app_strings.dart';
 import 'package:fitmotion/shared/services/utils.dart';
@@ -42,9 +43,15 @@ class _RewardedAdScreenState extends State<RewardedAdScreen> {
             );
           },
           // Called when an ad request failed.
-          onAdFailedToLoad: (LoadAdError error) {
-            Utils.showToastMessage(AppStrings.adLoadFailed);
-            Navigator.pop(context);
+          onAdFailedToLoad: (LoadAdError error) async {
+            final isConnected = await Utils.isConnected();
+            if(!isConnected) {
+              Utils.showToastMessage(AppStrings.adLoadFailed);
+              navigatorKey.currentState?.pop();
+            }
+            else {
+              widget.onRewarding();
+            }
           },
         ));
   }

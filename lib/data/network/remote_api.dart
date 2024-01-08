@@ -101,11 +101,16 @@ class RemoteApi implements BaseApi {
   }
 
   @override
-  Future deleteData({required id, required databaseName}) async {
+  Future deleteData({required id, required databaseName, bool isTimed = true}) async {
     try {
-      await firestoreInstance.collection(databaseName).doc(id).delete()
-      // ignore: void_checks
-          .timeout(_timeoutDuration, onTimeout: (){throw timeoutException;});
+      if(isTimed) {
+        await firestoreInstance.collection(databaseName).doc(id).delete()
+        // ignore: void_checks
+            .timeout(_timeoutDuration, onTimeout: (){throw timeoutException;});
+      }
+      else {
+        await firestoreInstance.collection(databaseName).doc(id).delete();
+      }
     }
 
     on FirebaseException {

@@ -1,4 +1,5 @@
 // ignore_for_file: file_names, depend_on_referenced_packages, non_constant_identifier_names
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:fitmotion/repository/user_repository.dart';
 import 'package:fitmotion/shared/components/page_transition.dart';
@@ -119,7 +120,7 @@ class AppRoutes {
 
     final Map authData = await userRepo.getAllDataFromLocal(DBKeys.authBoxKey);
     final isOnBoard = authData[DBKeys.isOnBoardUserKey];
-    final isSignedIn = authData[DBKeys.isSignedInUserKey];
+    final isSignedIn = FirebaseAuth.instance.currentUser != null;
 
     if (isOnBoard==null) {
       return PageTransition(screens[onBoardRoute]);

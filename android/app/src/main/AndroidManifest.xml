@@ -1,5 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.fitmotion.fitmotion">
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <!--Allowing notification permissions to be able to remind the users of their daily scheduled workouts-->
     <application
         android:label="FitMotion"
         android:name="${applicationName}"

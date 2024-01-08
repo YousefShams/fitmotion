@@ -1,4 +1,5 @@
 // ignore_for_file: file_names
+import 'package:fitmotion/view/profile_view/profile_pages/settings/components/settings_delete_account_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:fitmotion/shared/components/app_bar.dart';
 import 'package:fitmotion/shared/constants/general_constants.dart';
@@ -120,6 +121,13 @@ class SettingsPage extends StatelessWidget {
                     iconData: Icons.email,
                     text: "Feedback",
                     onTap: (){cubit.launchExternal("mailto:${GeneralConstants.developerMail}");},
+                  ),
+                  const SettingSubtitle(subtitle: "Account Deletion", color: Colors.red),
+                  SettingsItem(
+                    iconData: Icons.delete_forever_rounded,
+                    text: "Delete Account",
+                    color:  Colors.red,
+                    onTap: (){ showDeleteAccountDialog(context, cubit.deleteUserAccount); },
                   ),
                   const SizedBox(height: 70)
                 ],

@@ -1,3 +1,5 @@
+import 'package:fitmotion/data/network/remote_api.dart';
+import 'package:fitmotion/repository/user_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fitmotion/data/local/local_api.dart';
@@ -14,7 +16,8 @@ class SettingsBloc extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => SettingsCubit(LocalApi())..getLocalSettings(),
+      create: (context) => SettingsCubit(LocalApi(),
+          UserRepository(LocalApi(), RemoteApi()))..getLocalSettings(),
       child: BlocBuilder<SettingsCubit,SettingsState>(
         builder: (context, state) {
          SettingsCubit cubit = SettingsCubit.get(context);

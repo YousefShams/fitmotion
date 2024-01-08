@@ -13,11 +13,11 @@ class LocalApi {
 
   
   static Future init() async {
-    databases[DBKeys.userBoxKey] = await Hive.openBox(DBKeys.userBoxKey);
-    databases[DBKeys.authBoxKey] = await Hive.openBox(DBKeys.authBoxKey);
-    databases[DBKeys.settingsBoxKey] = await Hive.openBox(DBKeys.settingsBoxKey);
-    databases[DBKeys.recommendedPosesBoxKey] = await Hive.openBox(DBKeys.recommendedPosesBoxKey);
-    databases[DBKeys.plansDaysBoxKey] = await Hive.openBox(DBKeys.plansDaysBoxKey);
+    databases[DBKeys.userBoxKey] = await Hive.openBox(DBKeys.userBoxKey, );
+    databases[DBKeys.authBoxKey] = await Hive.openBox(DBKeys.authBoxKey, );
+    databases[DBKeys.settingsBoxKey] = await Hive.openBox(DBKeys.settingsBoxKey, );
+    databases[DBKeys.recommendedPosesBoxKey] = await Hive.openBox(DBKeys.recommendedPosesBoxKey, );
+    databases[DBKeys.plansDaysBoxKey] = await Hive.openBox(DBKeys.plansDaysBoxKey, );
 
 
     // await databases[DBKeys.userBoxKey]?.clear();
@@ -57,6 +57,10 @@ class LocalApi {
   Future saveData({id, required Map<String,dynamic> value, required databaseName}) async {
     final Box database = databases[databaseName]!;
     await database.putAll(value);
+  }
+  Future clearData({required databaseName}) async {
+    final Box database = databases[databaseName]!;
+    await database.clear();
   }
 
   static int getPlanDaysCompleted(String planId) {

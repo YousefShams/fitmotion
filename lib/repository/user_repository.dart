@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'dart:math';
+import 'package:fitmotion/main.dart';
 import 'package:fitmotion/shared/constants/assets_data.dart';
+import 'package:fitmotion/shared/routes/app_routes.dart';
 import 'package:path/path.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -88,7 +90,7 @@ class UserRepository {
 
   Future saveCurrentUserInLocal(Map<String,dynamic> userJson) async {
     try {
-      await localApi.saveData(databaseName:DBKeys.userBoxKey, value:userJson);
+      await localApi.saveData(databaseName:DBKeys.userBoxKey, value: userJson);
     }
     catch(e) {
       Utils.showToastMessage(e.toString());
@@ -108,6 +110,36 @@ class UserRepository {
     }
 
   }
+
+  Future deleteUser() async {
+    final user = getCurrentUserFromLocal();
+    try {
+      await localApi.clearData(databaseName: DBKeys.userBoxKey);
+      await remoteApi.deleteData(id: user!.id, databaseName: DBKeys.remoteUsersKey, isTimed: false);
+      await deleteAccount();
+    }
+
+    on FirebaseException {
+      if(FirebaseAuth.instance.currentUser!=null) {
+        await saveCurrentUserInRemote(user?.toDatabase());
+      }
+      rethrow;
+    }
+
+  }
+
+  Future deleteAccount() async {
+    try {
+      await FirebaseAuth.instance.currentUser!.delete();
+    } on FirebaseAuthException catch (e) {
+      if (e.code == "requires-recent-login") {
+        await FirebaseAuth.instance.signOut();
+        navigatorKey.currentState?.pushNamedAndRemoveUntil(AppRoutes.loginRoute,(_)=>false);
+        Utils.showToastMessage("Recent login are required before account deletion");
+      } else { rethrow; }
+    } catch (e) { rethrow; }
+  }
+
 
   Future downloadMusicFiles({Function? updateLoadingUI}) async {
     final ref = FirebaseStorage.instance.ref().child(DBKeys.storageAudioPath);

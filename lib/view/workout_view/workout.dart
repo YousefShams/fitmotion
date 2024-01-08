@@ -33,8 +33,7 @@ class WorkoutScreen extends StatelessWidget {
                       decoration: const BoxDecoration(
                         image: DecorationImage(
                           image: AssetImage(AssetsData.dumbellsImage),
-                          repeat: ImageRepeat.repeat,
-                          opacity: 0.4
+                          repeat: ImageRepeat.repeat, opacity: 0.55
                         )
                       ),
                       child: Column(
