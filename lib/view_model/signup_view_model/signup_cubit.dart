@@ -1,4 +1,6 @@
 import 'dart:math';
+import 'package:facebook_app_events/facebook_app_events.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:fitmotion/shared/constants/database_keys.dart';
 import 'package:flutter/cupertino.dart';
@@ -89,6 +91,8 @@ class SignupCubit extends Cubit<SignupState> {
 
       try {
         await authRepo.signUpUser(user, passwordController.text);
+        await FacebookAppEvents().logCompletedRegistration(registrationMethod: "email");
+        await FirebaseAnalytics.instance.logSignUp(signUpMethod: "email");
         navigatorKey.currentState?.pushNamedAndRemoveUntil(AppRoutes.mainRoute, (_) => false);
         emit(SignUpSuccessState());
       }

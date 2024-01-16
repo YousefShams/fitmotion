@@ -57,5 +57,20 @@
     <true/>
     <key>UIFileSharingEnabled</key>
     <true/>
+    <key>CFBundleURLTypes</key>
+    <array>
+      <dict>
+      <key>CFBundleURLSchemes</key>
+      <array>
+        <string>fb925320309068911</string>
+      </array>
+      </dict>
+    </array>
+    <key>FacebookAppID</key>
+    <string>925320309068911</string>
+    <key>FacebookClientToken</key>
+    <string>28e384f913a0439ec158c6e59f66db83</string>
+    <key>FacebookDisplayName</key>
+    <string>FitMotion</string>
 </dict>
 </plist>

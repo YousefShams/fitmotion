@@ -30,6 +30,7 @@ class LoginCubit extends Cubit<LoginStates> {
       if(!hasAudio) {
         final isConnected = await Utils.isConnected();
         if(isConnected) {
+          Utils.showToastMessage("Preparing your plans, this may take a few minutes", isInfo: true);
           await _userRepo.downloadMusicFiles().timeout(const Duration(minutes: 4),
               onTimeout: (){ throw Exception("");});
           audioLoaded = true;

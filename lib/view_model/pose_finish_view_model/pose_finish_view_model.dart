@@ -1,5 +1,7 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 import 'dart:math';
+import 'package:facebook_app_events/facebook_app_events.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:fitmotion/shared/constants/general_constants.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:fitmotion/model/user_model.dart';
@@ -33,6 +35,7 @@ class PoseFinishViewModel {
   Future sendStats() async {
     speakCelebration();
     _calculateStats();
+    sendAnalytics();
     await _combineStats();
     await _sendStatsToLocal();
     await _sendStatsToRemote();
@@ -178,5 +181,12 @@ class PoseFinishViewModel {
     });
   }
 
+  Future sendAnalytics() async {
+    try {
+      await FacebookAppEvents().logEvent(name: "workout session complete", parameters: {"length": poses.length});
+      await FirebaseAnalytics.instance.logEvent(name: "workout session complete", parameters: {"length": poses.length});
+    }
+    catch(_){}
+  }
 
 }

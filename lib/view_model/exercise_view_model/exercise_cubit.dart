@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'package:collection/collection.dart';
+import 'package:facebook_app_events/facebook_app_events.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:fitmotion/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -125,6 +127,7 @@ class ExerciseCubit extends Cubit<ExerciseState> {
     model = PoseDetector(options: PoseDetectorOptions(model: exercise.calculator.getModelType()));
     await Wakelock.enable();
     await getDataFromLocal();
+    sendAnalytics();
 
 
     try {
@@ -449,6 +452,17 @@ class ExerciseCubit extends Cubit<ExerciseState> {
       await camController?.stopImageStream();
       isCamInit = false;
     }
+  }
+
+  Future sendAnalytics() async {
+    try {
+      final posesLength = ExerciseVariables.getCurrentExercises().length;
+      if(ExerciseVariables.isFirstExercise()) {
+        await FacebookAppEvents().logEvent(name: "workout session start", parameters: {"length": posesLength});
+        await FirebaseAnalytics.instance.logEvent(name: "workout session start", parameters: {"length": posesLength});
+      }
+    }
+    catch(_){}
   }
 
   @override
