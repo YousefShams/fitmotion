@@ -34,18 +34,18 @@ class MainScreen extends StatelessWidget {
             }
             else {
               return ShowCaseWidget(
-                builder: Builder(builder: (context) =>
-                    Scaffold(
-                      extendBody: true,
-                      body: cubit.body,
-                      bottomNavigationBar: BottomNavBar(
-                        cubit.navBarIndex,
-                        cubit.toggleNavBar,
-                        cubit.navBarKey,
-                        context,
-                      ),
-                    )
-                )
+                builder: (BuildContext context) {
+                  return Scaffold(
+                    extendBody: true,
+                    body: cubit.body,
+                    bottomNavigationBar: BottomNavBar(
+                      cubit.navBarIndex,
+                      cubit.toggleNavBar,
+                      cubit.navBarKey,
+                      context,
+                    ),
+                  );
+                },
               );
             }
         }

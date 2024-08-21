@@ -79,9 +79,15 @@ dependencies:
 
 dependency_overrides:
   fluttertoast: 8.1.1
+  win32: 5.5.4
+  archive: 3.6.1
+  showcaseview: 3.0.0
+  flutter_local_notifications: ^17.0.0
+  audioplayers: 
 
 dev_dependencies:
   flutter_launcher_icons: "^0.13.1"
+
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
   # activated in the `analysis_options.yaml` file located at the root of your

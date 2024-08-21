@@ -21,11 +21,11 @@ class ShowCaseView extends StatelessWidget {
     return Showcase(
       key: globalKey,
       title: title,
-      contentPadding: const EdgeInsets.all(20),
+      targetPadding: const EdgeInsets.all(20),
       description: description,
-      radius: BorderRadius.circular(50),
-      overlayPadding: const EdgeInsets.fromLTRB(5,3,5,10),
-      shapeBorder: shapeBorder,
+      targetBorderRadius: BorderRadius.circular(50),
+      tooltipPadding: const EdgeInsets.fromLTRB(5,3,5,10),
+      targetShapeBorder: shapeBorder,
       child: child
     );
   }
